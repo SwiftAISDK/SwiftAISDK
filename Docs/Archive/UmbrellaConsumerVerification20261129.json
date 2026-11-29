@@ -1,0 +1,1886 @@
+{
+  "schemaVersion": 1,
+  "status": "passed",
+  "umbrellaVersion": "3.8.0",
+  "sourceCommit": "00e99e168260058bdf898e37b9d604b23959fc2d",
+  "testedAtUTC": "2026-11-29T03:15:52.074487+00:00",
+  "mirrors": false,
+  "localOverrides": false,
+  "tagObject": "f004e5b69549c9742ddf7200c14299bae4aa8c0b",
+  "release": {
+    "id": 462035474,
+    "url": "https://github.com/SwiftAISDK/SwiftAISDK/releases/tag/3.8.0",
+    "target": "00e99e168260058bdf898e37b9d604b23959fc2d"
+  },
+  "manifestSHA256": "bcb189f0c0bf030aae8a1b7a23dae520e121af7828b08fd057d5e2813fa0a389",
+  "currentAndPreservedConsumers": [
+    {
+      "version": "3.8.0",
+      "commit": "00e99e168260058bdf898e37b9d604b23959fc2d",
+      "manifest": "// swift-tools-version: 6.3\nimport PackageDescription\nlet package = Package(\n    name: \"CompleteConsumer\",\n    platforms: [.macOS(.v12), .iOS(.v15)],\n    dependencies: [.package(url: \"https://github.com/SwiftAISDK/SwiftAISDK.git\", exact: \"3.8.0\")],\n    targets: [.executableTarget(name: \"CompleteConsumer\", dependencies: [\n        .product(name: \"SwiftAISDK\", package: \"SwiftAISDK\")\n    ])],\n    swiftLanguageModes: [.v6]\n)\n",
+      "lockfile": {
+        "originHash": "409bebb197922e5aa661d32ebe56cf0ed80fa4ba09c1dceab47770a45764c2af",
+        "pins": [
+          {
+            "identity": "swift-ai-alibaba",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/SwiftAISDK/swift-ai-alibaba.git",
+            "state": {
+              "revision": "f0ca96ca4dd5665896bc2edf7a0221feaef2c8e4",
+              "version": "1.2.2"
+            }
+          },
+          {
+            "identity": "swift-ai-amazon-bedrock",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/SwiftAISDK/swift-ai-amazon-bedrock.git",
+            "state": {
+              "revision": "e656c6f657ebc7220061c5279ab31b76480f19ce",
+              "version": "1.4.0"
+            }
+          },
+          {
+            "identity": "swift-ai-anthropic",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/SwiftAISDK/swift-ai-anthropic.git",
+            "state": {
+              "revision": "87e88cbd378948ca572e667398358d4b81535abe",
+              "version": "1.6.0"
+            }
+          },
+          {
+            "identity": "swift-ai-anthropic-aws",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/SwiftAISDK/swift-ai-anthropic-aws.git",
+            "state": {
+              "revision": "44628e26619828821dcf6d527bca1b2ed5848d7f",
+              "version": "1.4.0"
+            }
+          },
+          {
+            "identity": "swift-ai-assemblyai",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/SwiftAISDK/swift-ai-assemblyai.git",
+            "state": {
+              "revision": "e809b298c852f85f1d9c380c09b9d4f6bfaa911a",
+              "version": "1.3.1"
+            }
+          },
+          {
+            "identity": "swift-ai-azure",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/SwiftAISDK/swift-ai-azure.git",
+            "state": {
+              "revision": "1d7b621538c029b43752807b12b94a65c6480355",
+              "version": "1.5.0"
+            }
+          },
+          {
+            "identity": "swift-ai-baseten",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/SwiftAISDK/swift-ai-baseten.git",
+            "state": {
+              "revision": "eb8e66b67cb991d913d7f66b7f841100f8501ad0",
+              "version": "1.3.0"
+            }
+          },
+          {
+            "identity": "swift-ai-black-forest-labs",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/SwiftAISDK/swift-ai-black-forest-labs.git",
+            "state": {
+              "revision": "67b41f38ffafdba803fde62d9a622d8fa7eb40ce",
+              "version": "1.2.2"
+            }
+          },
+          {
+            "identity": "swift-ai-bytedance",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/SwiftAISDK/swift-ai-bytedance.git",
+            "state": {
+              "revision": "8c56eedc407c5d32a6fed00bb5e65d6564a316f9",
+              "version": "1.1.0"
+            }
+          },
+          {
+            "identity": "swift-ai-cartesia",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/SwiftAISDK/swift-ai-cartesia.git",
+            "state": {
+              "revision": "1ca128c627fd8930b0bee3cfee54696c5f9a181c",
+              "version": "1.3.2"
+            }
+          },
+          {
+            "identity": "swift-ai-cerebras",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/SwiftAISDK/swift-ai-cerebras.git",
+            "state": {
+              "revision": "ff4c72bd1e94caec847f66d86baa483c27b6f324",
+              "version": "1.4.1"
+            }
+          },
+          {
+            "identity": "swift-ai-cohere",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/SwiftAISDK/swift-ai-cohere.git",
+            "state": {
+              "revision": "6216d8252eaad5766752b964574eee260201723e",
+              "version": "1.3.2"
+            }
+          },
+          {
+            "identity": "swift-ai-core",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/SwiftAISDK/swift-ai-core.git",
+            "state": {
+              "revision": "4ec07d2561465ddf6eb5085dfff9f74f8886e484",
+              "version": "1.8.0"
+            }
+          },
+          {
+            "identity": "swift-ai-deepgram",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/SwiftAISDK/swift-ai-deepgram.git",
+            "state": {
+              "revision": "fee4ddc77ff0b116b4328b708b750dfeab1887be",
+              "version": "1.3.2"
+            }
+          },
+          {
+            "identity": "swift-ai-deepinfra",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/SwiftAISDK/swift-ai-deepinfra.git",
+            "state": {
+              "revision": "51a2b48ecf0462a10ac0e6ea435ba72f622a51d0",
+              "version": "1.2.2"
+            }
+          },
+          {
+            "identity": "swift-ai-deepseek",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/SwiftAISDK/swift-ai-deepseek.git",
+            "state": {
+              "revision": "16b30774adef3b2915006314d8187b7519436027",
+              "version": "1.3.2"
+            }
+          },
+          {
+            "identity": "swift-ai-elevenlabs",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/SwiftAISDK/swift-ai-elevenlabs.git",
+            "state": {
+              "revision": "719fdc8523516ae06260a5a95d34afcd63b2055a",
+              "version": "1.3.2"
+            }
+          },
+          {
+            "identity": "swift-ai-fal",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/SwiftAISDK/swift-ai-fal.git",
+            "state": {
+              "revision": "55a004118a4467a87cc4d400ab2c22fe0e7a5203",
+              "version": "1.2.2"
+            }
+          },
+          {
+            "identity": "swift-ai-fireworks",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/SwiftAISDK/swift-ai-fireworks.git",
+            "state": {
+              "revision": "3e39b2eae56234f70e8b5b82e687d719284c18f7",
+              "version": "1.2.2"
+            }
+          },
+          {
+            "identity": "swift-ai-fish-audio",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/SwiftAISDK/swift-ai-fish-audio.git",
+            "state": {
+              "revision": "3155721af5ce7c80a2cca26e47674c67222da6d7",
+              "version": "1.1.4"
+            }
+          },
+          {
+            "identity": "swift-ai-gateway",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/SwiftAISDK/swift-ai-gateway.git",
+            "state": {
+              "revision": "5a76f4ddb08349a62558821b3ab41d68324f4095",
+              "version": "1.6.0"
+            }
+          },
+          {
+            "identity": "swift-ai-gladia",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/SwiftAISDK/swift-ai-gladia.git",
+            "state": {
+              "revision": "57de79cc355cef5ea951f3759e26af649afa072d",
+              "version": "1.3.2"
+            }
+          },
+          {
+            "identity": "swift-ai-gmicloud",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/SwiftAISDK/swift-ai-gmicloud.git",
+            "state": {
+              "revision": "7afe60573c718e4f416b5b912e14b6ce591f53c3",
+              "version": "1.2.2"
+            }
+          },
+          {
+            "identity": "swift-ai-google",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/SwiftAISDK/swift-ai-google.git",
+            "state": {
+              "revision": "87c0108004cc195aecef14824c7808e8ed6d0b0c",
+              "version": "1.6.0"
+            }
+          },
+          {
+            "identity": "swift-ai-google-vertex",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/SwiftAISDK/swift-ai-google-vertex.git",
+            "state": {
+              "revision": "dfbdeffa7fc508a5353cb6299fa05edee28615be",
+              "version": "1.5.0"
+            }
+          },
+          {
+            "identity": "swift-ai-groq",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/SwiftAISDK/swift-ai-groq.git",
+            "state": {
+              "revision": "d35878084009f96fa6f85b78d31654e57bf55a84",
+              "version": "1.3.2"
+            }
+          },
+          {
+            "identity": "swift-ai-heygen",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/SwiftAISDK/swift-ai-heygen.git",
+            "state": {
+              "revision": "14775c5a930af54c3bc06a5a73371888a6b8372b",
+              "version": "1.2.2"
+            }
+          },
+          {
+            "identity": "swift-ai-huggingface",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/SwiftAISDK/swift-ai-huggingface.git",
+            "state": {
+              "revision": "6aeb080449d35bda43156d18cf915ebe1923cb00",
+              "version": "1.2.0"
+            }
+          },
+          {
+            "identity": "swift-ai-hume",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/SwiftAISDK/swift-ai-hume.git",
+            "state": {
+              "revision": "dbfe8633f8770f3d80252efd13be1a1687fa48e2",
+              "version": "1.2.2"
+            }
+          },
+          {
+            "identity": "swift-ai-klingai",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/SwiftAISDK/swift-ai-klingai.git",
+            "state": {
+              "revision": "41bcfb6ee75515985010917dce7338eb214b5d77",
+              "version": "1.1.5"
+            }
+          },
+          {
+            "identity": "swift-ai-liquid",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/SwiftAISDK/swift-ai-liquid.git",
+            "state": {
+              "revision": "8973284b4c6876d7a7ca4c6fcf7d9385c36f7357",
+              "version": "1.0.1"
+            }
+          },
+          {
+            "identity": "swift-ai-lmnt",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/SwiftAISDK/swift-ai-lmnt.git",
+            "state": {
+              "revision": "6e06398bf19939f408facaf780811cee7c795b4a",
+              "version": "1.1.0"
+            }
+          },
+          {
+            "identity": "swift-ai-luma",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/SwiftAISDK/swift-ai-luma.git",
+            "state": {
+              "revision": "f33e71c599eb1d2b16b00e00b50b6c7b02d91417",
+              "version": "1.1.5"
+            }
+          },
+          {
+            "identity": "swift-ai-mcp",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/SwiftAISDK/swift-ai-mcp.git",
+            "state": {
+              "revision": "b492220e6a12113215b5f7a3b0bec17f6b97c135",
+              "version": "1.5.0"
+            }
+          },
+          {
+            "identity": "swift-ai-minimax",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/SwiftAISDK/swift-ai-minimax.git",
+            "state": {
+              "revision": "94c706bcbf4786fa5ae9c63507de9dca09557dd6",
+              "version": "1.4.2"
+            }
+          },
+          {
+            "identity": "swift-ai-mistral",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/SwiftAISDK/swift-ai-mistral.git",
+            "state": {
+              "revision": "a57dc6a1d9f678d60bbfa94ae7153095219c9d35",
+              "version": "1.3.2"
+            }
+          },
+          {
+            "identity": "swift-ai-moonshotai",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/SwiftAISDK/swift-ai-moonshotai.git",
+            "state": {
+              "revision": "be5a4b862835bd5f683c5b274505e247e05abd6a",
+              "version": "1.3.1"
+            }
+          },
+          {
+            "identity": "swift-ai-open-responses",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/SwiftAISDK/swift-ai-open-responses.git",
+            "state": {
+              "revision": "342b5ac8770a6a0368b6782aa99f848b5ee1f5ce",
+              "version": "1.1.4"
+            }
+          },
+          {
+            "identity": "swift-ai-openai",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/SwiftAISDK/swift-ai-openai.git",
+            "state": {
+              "revision": "a5c20e20d8eadfd1eaf936ee5bbc3c22139cf3bb",
+              "version": "1.6.0"
+            }
+          },
+          {
+            "identity": "swift-ai-openai-compatible",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/SwiftAISDK/swift-ai-openai-compatible.git",
+            "state": {
+              "revision": "65d8fd439f36a7408d14d11ddb7af60ce103dc4c",
+              "version": "1.4.2"
+            }
+          },
+          {
+            "identity": "swift-ai-parallel",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/SwiftAISDK/swift-ai-parallel.git",
+            "state": {
+              "revision": "711f9dd5b280e2dfb46b2dc8a1bff2830af8eff4",
+              "version": "1.0.2"
+            }
+          },
+          {
+            "identity": "swift-ai-perplexity",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/SwiftAISDK/swift-ai-perplexity.git",
+            "state": {
+              "revision": "7dce8847122ad538058b34c998069ca4928513dd",
+              "version": "1.3.2"
+            }
+          },
+          {
+            "identity": "swift-ai-prodia",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/SwiftAISDK/swift-ai-prodia.git",
+            "state": {
+              "revision": "22b29cff19cbeb4a64901220fbd365702a5dee12",
+              "version": "1.2.2"
+            }
+          },
+          {
+            "identity": "swift-ai-quiverai",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/SwiftAISDK/swift-ai-quiverai.git",
+            "state": {
+              "revision": "c94ded46513b7a403dd4d35d720ba0d2f81a6f92",
+              "version": "1.2.2"
+            }
+          },
+          {
+            "identity": "swift-ai-replicate",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/SwiftAISDK/swift-ai-replicate.git",
+            "state": {
+              "revision": "6c25108ee1c0752ca9a53ff1ed5f09aa0c82f339",
+              "version": "1.2.2"
+            }
+          },
+          {
+            "identity": "swift-ai-revai",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/SwiftAISDK/swift-ai-revai.git",
+            "state": {
+              "revision": "18feac041bc4a1c305f7e1e473e2b7d1fc12a522",
+              "version": "1.2.2"
+            }
+          },
+          {
+            "identity": "swift-ai-scaledown",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/SwiftAISDK/swift-ai-scaledown.git",
+            "state": {
+              "revision": "7f95c616d237080ea80bd1a22c21c1c6de112004",
+              "version": "1.1.1"
+            }
+          },
+          {
+            "identity": "swift-ai-tencent",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/SwiftAISDK/swift-ai-tencent.git",
+            "state": {
+              "revision": "8030238fda0f25d6d85c1c46a4b7fc225f16df83",
+              "version": "1.0.2"
+            }
+          },
+          {
+            "identity": "swift-ai-togetherai",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/SwiftAISDK/swift-ai-togetherai.git",
+            "state": {
+              "revision": "27c72426aadd547ff489c99b5f7c4c94dae568cc",
+              "version": "1.2.2"
+            }
+          },
+          {
+            "identity": "swift-ai-topaz",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/SwiftAISDK/swift-ai-topaz.git",
+            "state": {
+              "revision": "cecdaa55b0231deb318f0018474d40525a4fc8bd",
+              "version": "1.2.2"
+            }
+          },
+          {
+            "identity": "swift-ai-typesafe-ai",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/SwiftAISDK/swift-ai-typesafe-ai.git",
+            "state": {
+              "revision": "6c66c6d6bf6c3817eb78ab88c40ecd313f925adf",
+              "version": "1.3.2"
+            }
+          },
+          {
+            "identity": "swift-ai-ui",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/SwiftAISDK/swift-ai-ui.git",
+            "state": {
+              "revision": "557fd5a549412bfe9ded900dc1ee72606fe40036",
+              "version": "1.3.1"
+            }
+          },
+          {
+            "identity": "swift-ai-vercel",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/SwiftAISDK/swift-ai-vercel.git",
+            "state": {
+              "revision": "c77f343cb8cfb257af7fc6f5fe6f25ed11f1dc8a",
+              "version": "1.1.0"
+            }
+          },
+          {
+            "identity": "swift-ai-voyage",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/SwiftAISDK/swift-ai-voyage.git",
+            "state": {
+              "revision": "3cc7257f2195a0624e5c1a57cb2e0c4442f0fdf4",
+              "version": "1.2.2"
+            }
+          },
+          {
+            "identity": "swift-ai-xai",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/SwiftAISDK/swift-ai-xai.git",
+            "state": {
+              "revision": "624e409d3b4ce5d30a97df6afc9c20bfead73584",
+              "version": "1.5.0"
+            }
+          },
+          {
+            "identity": "swift-ai-zai",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/SwiftAISDK/swift-ai-zai.git",
+            "state": {
+              "revision": "f56ace885e38e41986d6cc548a16507d0e7ae739",
+              "version": "1.2.2"
+            }
+          },
+          {
+            "identity": "swiftaisdk",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/SwiftAISDK/SwiftAISDK.git",
+            "state": {
+              "revision": "00e99e168260058bdf898e37b9d604b23959fc2d",
+              "version": "3.8.0"
+            }
+          }
+        ],
+        "version": 3
+      },
+      "reportedMarker": "COMPLETE_CONSUMER_OK"
+    },
+    {
+      "version": "2.8.1",
+      "commit": "fc4e5dc5116435d995c71ef36062662b38c42181",
+      "manifest": "// swift-tools-version: 6.3\nimport PackageDescription\nlet package = Package(\n    name: \"CompleteConsumer\",\n    platforms: [.macOS(.v12), .iOS(.v15)],\n    dependencies: [.package(url: \"https://github.com/SwiftAISDK/SwiftAISDK.git\", exact: \"2.8.1\")],\n    targets: [.executableTarget(name: \"CompleteConsumer\", dependencies: [\n        .product(name: \"SwiftAISDK\", package: \"SwiftAISDK\")\n    ])],\n    swiftLanguageModes: [.v6]\n)\n",
+      "lockfile": {
+        "originHash": "69445eb0241b10f63e3be3c8f4986177b974d09a50aef6a86c7c61811a7d9e44",
+        "pins": [
+          {
+            "identity": "swiftaisdk",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/SwiftAISDK/SwiftAISDK.git",
+            "state": {
+              "revision": "fc4e5dc5116435d995c71ef36062662b38c42181",
+              "version": "2.8.1"
+            }
+          }
+        ],
+        "version": 3
+      },
+      "reportedMarker": "COMPLETE_CONSUMER_OK"
+    }
+  ],
+  "tagSourceCompatibilityTests": 1761,
+  "tagSourceLockfile": {
+    "originHash": "bcb189f0c0bf030aae8a1b7a23dae520e121af7828b08fd057d5e2813fa0a389",
+    "pins": [
+      {
+        "identity": "swift-ai-alibaba",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftAISDK/swift-ai-alibaba.git",
+        "state": {
+          "revision": "f0ca96ca4dd5665896bc2edf7a0221feaef2c8e4",
+          "version": "1.2.2"
+        }
+      },
+      {
+        "identity": "swift-ai-amazon-bedrock",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftAISDK/swift-ai-amazon-bedrock.git",
+        "state": {
+          "revision": "e656c6f657ebc7220061c5279ab31b76480f19ce",
+          "version": "1.4.0"
+        }
+      },
+      {
+        "identity": "swift-ai-anthropic",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftAISDK/swift-ai-anthropic.git",
+        "state": {
+          "revision": "87e88cbd378948ca572e667398358d4b81535abe",
+          "version": "1.6.0"
+        }
+      },
+      {
+        "identity": "swift-ai-anthropic-aws",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftAISDK/swift-ai-anthropic-aws.git",
+        "state": {
+          "revision": "44628e26619828821dcf6d527bca1b2ed5848d7f",
+          "version": "1.4.0"
+        }
+      },
+      {
+        "identity": "swift-ai-assemblyai",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftAISDK/swift-ai-assemblyai.git",
+        "state": {
+          "revision": "e809b298c852f85f1d9c380c09b9d4f6bfaa911a",
+          "version": "1.3.1"
+        }
+      },
+      {
+        "identity": "swift-ai-azure",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftAISDK/swift-ai-azure.git",
+        "state": {
+          "revision": "1d7b621538c029b43752807b12b94a65c6480355",
+          "version": "1.5.0"
+        }
+      },
+      {
+        "identity": "swift-ai-baseten",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftAISDK/swift-ai-baseten.git",
+        "state": {
+          "revision": "eb8e66b67cb991d913d7f66b7f841100f8501ad0",
+          "version": "1.3.0"
+        }
+      },
+      {
+        "identity": "swift-ai-black-forest-labs",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftAISDK/swift-ai-black-forest-labs.git",
+        "state": {
+          "revision": "67b41f38ffafdba803fde62d9a622d8fa7eb40ce",
+          "version": "1.2.2"
+        }
+      },
+      {
+        "identity": "swift-ai-bytedance",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftAISDK/swift-ai-bytedance.git",
+        "state": {
+          "revision": "8c56eedc407c5d32a6fed00bb5e65d6564a316f9",
+          "version": "1.1.0"
+        }
+      },
+      {
+        "identity": "swift-ai-cartesia",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftAISDK/swift-ai-cartesia.git",
+        "state": {
+          "revision": "1ca128c627fd8930b0bee3cfee54696c5f9a181c",
+          "version": "1.3.2"
+        }
+      },
+      {
+        "identity": "swift-ai-cerebras",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftAISDK/swift-ai-cerebras.git",
+        "state": {
+          "revision": "ff4c72bd1e94caec847f66d86baa483c27b6f324",
+          "version": "1.4.1"
+        }
+      },
+      {
+        "identity": "swift-ai-cohere",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftAISDK/swift-ai-cohere.git",
+        "state": {
+          "revision": "6216d8252eaad5766752b964574eee260201723e",
+          "version": "1.3.2"
+        }
+      },
+      {
+        "identity": "swift-ai-core",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftAISDK/swift-ai-core.git",
+        "state": {
+          "revision": "4ec07d2561465ddf6eb5085dfff9f74f8886e484",
+          "version": "1.8.0"
+        }
+      },
+      {
+        "identity": "swift-ai-deepgram",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftAISDK/swift-ai-deepgram.git",
+        "state": {
+          "revision": "fee4ddc77ff0b116b4328b708b750dfeab1887be",
+          "version": "1.3.2"
+        }
+      },
+      {
+        "identity": "swift-ai-deepinfra",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftAISDK/swift-ai-deepinfra.git",
+        "state": {
+          "revision": "51a2b48ecf0462a10ac0e6ea435ba72f622a51d0",
+          "version": "1.2.2"
+        }
+      },
+      {
+        "identity": "swift-ai-deepseek",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftAISDK/swift-ai-deepseek.git",
+        "state": {
+          "revision": "16b30774adef3b2915006314d8187b7519436027",
+          "version": "1.3.2"
+        }
+      },
+      {
+        "identity": "swift-ai-elevenlabs",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftAISDK/swift-ai-elevenlabs.git",
+        "state": {
+          "revision": "719fdc8523516ae06260a5a95d34afcd63b2055a",
+          "version": "1.3.2"
+        }
+      },
+      {
+        "identity": "swift-ai-fal",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftAISDK/swift-ai-fal.git",
+        "state": {
+          "revision": "55a004118a4467a87cc4d400ab2c22fe0e7a5203",
+          "version": "1.2.2"
+        }
+      },
+      {
+        "identity": "swift-ai-fireworks",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftAISDK/swift-ai-fireworks.git",
+        "state": {
+          "revision": "3e39b2eae56234f70e8b5b82e687d719284c18f7",
+          "version": "1.2.2"
+        }
+      },
+      {
+        "identity": "swift-ai-fish-audio",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftAISDK/swift-ai-fish-audio.git",
+        "state": {
+          "revision": "3155721af5ce7c80a2cca26e47674c67222da6d7",
+          "version": "1.1.4"
+        }
+      },
+      {
+        "identity": "swift-ai-gateway",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftAISDK/swift-ai-gateway.git",
+        "state": {
+          "revision": "5a76f4ddb08349a62558821b3ab41d68324f4095",
+          "version": "1.6.0"
+        }
+      },
+      {
+        "identity": "swift-ai-gladia",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftAISDK/swift-ai-gladia.git",
+        "state": {
+          "revision": "57de79cc355cef5ea951f3759e26af649afa072d",
+          "version": "1.3.2"
+        }
+      },
+      {
+        "identity": "swift-ai-gmicloud",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftAISDK/swift-ai-gmicloud.git",
+        "state": {
+          "revision": "7afe60573c718e4f416b5b912e14b6ce591f53c3",
+          "version": "1.2.2"
+        }
+      },
+      {
+        "identity": "swift-ai-google",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftAISDK/swift-ai-google.git",
+        "state": {
+          "revision": "87c0108004cc195aecef14824c7808e8ed6d0b0c",
+          "version": "1.6.0"
+        }
+      },
+      {
+        "identity": "swift-ai-google-vertex",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftAISDK/swift-ai-google-vertex.git",
+        "state": {
+          "revision": "dfbdeffa7fc508a5353cb6299fa05edee28615be",
+          "version": "1.5.0"
+        }
+      },
+      {
+        "identity": "swift-ai-groq",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftAISDK/swift-ai-groq.git",
+        "state": {
+          "revision": "d35878084009f96fa6f85b78d31654e57bf55a84",
+          "version": "1.3.2"
+        }
+      },
+      {
+        "identity": "swift-ai-heygen",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftAISDK/swift-ai-heygen.git",
+        "state": {
+          "revision": "14775c5a930af54c3bc06a5a73371888a6b8372b",
+          "version": "1.2.2"
+        }
+      },
+      {
+        "identity": "swift-ai-huggingface",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftAISDK/swift-ai-huggingface.git",
+        "state": {
+          "revision": "6aeb080449d35bda43156d18cf915ebe1923cb00",
+          "version": "1.2.0"
+        }
+      },
+      {
+        "identity": "swift-ai-hume",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftAISDK/swift-ai-hume.git",
+        "state": {
+          "revision": "dbfe8633f8770f3d80252efd13be1a1687fa48e2",
+          "version": "1.2.2"
+        }
+      },
+      {
+        "identity": "swift-ai-klingai",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftAISDK/swift-ai-klingai.git",
+        "state": {
+          "revision": "41bcfb6ee75515985010917dce7338eb214b5d77",
+          "version": "1.1.5"
+        }
+      },
+      {
+        "identity": "swift-ai-liquid",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftAISDK/swift-ai-liquid.git",
+        "state": {
+          "revision": "8973284b4c6876d7a7ca4c6fcf7d9385c36f7357",
+          "version": "1.0.1"
+        }
+      },
+      {
+        "identity": "swift-ai-lmnt",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftAISDK/swift-ai-lmnt.git",
+        "state": {
+          "revision": "6e06398bf19939f408facaf780811cee7c795b4a",
+          "version": "1.1.0"
+        }
+      },
+      {
+        "identity": "swift-ai-luma",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftAISDK/swift-ai-luma.git",
+        "state": {
+          "revision": "f33e71c599eb1d2b16b00e00b50b6c7b02d91417",
+          "version": "1.1.5"
+        }
+      },
+      {
+        "identity": "swift-ai-mcp",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftAISDK/swift-ai-mcp.git",
+        "state": {
+          "revision": "b492220e6a12113215b5f7a3b0bec17f6b97c135",
+          "version": "1.5.0"
+        }
+      },
+      {
+        "identity": "swift-ai-minimax",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftAISDK/swift-ai-minimax.git",
+        "state": {
+          "revision": "94c706bcbf4786fa5ae9c63507de9dca09557dd6",
+          "version": "1.4.2"
+        }
+      },
+      {
+        "identity": "swift-ai-mistral",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftAISDK/swift-ai-mistral.git",
+        "state": {
+          "revision": "a57dc6a1d9f678d60bbfa94ae7153095219c9d35",
+          "version": "1.3.2"
+        }
+      },
+      {
+        "identity": "swift-ai-moonshotai",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftAISDK/swift-ai-moonshotai.git",
+        "state": {
+          "revision": "be5a4b862835bd5f683c5b274505e247e05abd6a",
+          "version": "1.3.1"
+        }
+      },
+      {
+        "identity": "swift-ai-open-responses",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftAISDK/swift-ai-open-responses.git",
+        "state": {
+          "revision": "342b5ac8770a6a0368b6782aa99f848b5ee1f5ce",
+          "version": "1.1.4"
+        }
+      },
+      {
+        "identity": "swift-ai-openai",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftAISDK/swift-ai-openai.git",
+        "state": {
+          "revision": "a5c20e20d8eadfd1eaf936ee5bbc3c22139cf3bb",
+          "version": "1.6.0"
+        }
+      },
+      {
+        "identity": "swift-ai-openai-compatible",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftAISDK/swift-ai-openai-compatible.git",
+        "state": {
+          "revision": "65d8fd439f36a7408d14d11ddb7af60ce103dc4c",
+          "version": "1.4.2"
+        }
+      },
+      {
+        "identity": "swift-ai-parallel",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftAISDK/swift-ai-parallel.git",
+        "state": {
+          "revision": "711f9dd5b280e2dfb46b2dc8a1bff2830af8eff4",
+          "version": "1.0.2"
+        }
+      },
+      {
+        "identity": "swift-ai-perplexity",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftAISDK/swift-ai-perplexity.git",
+        "state": {
+          "revision": "7dce8847122ad538058b34c998069ca4928513dd",
+          "version": "1.3.2"
+        }
+      },
+      {
+        "identity": "swift-ai-prodia",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftAISDK/swift-ai-prodia.git",
+        "state": {
+          "revision": "22b29cff19cbeb4a64901220fbd365702a5dee12",
+          "version": "1.2.2"
+        }
+      },
+      {
+        "identity": "swift-ai-quiverai",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftAISDK/swift-ai-quiverai.git",
+        "state": {
+          "revision": "c94ded46513b7a403dd4d35d720ba0d2f81a6f92",
+          "version": "1.2.2"
+        }
+      },
+      {
+        "identity": "swift-ai-replicate",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftAISDK/swift-ai-replicate.git",
+        "state": {
+          "revision": "6c25108ee1c0752ca9a53ff1ed5f09aa0c82f339",
+          "version": "1.2.2"
+        }
+      },
+      {
+        "identity": "swift-ai-revai",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftAISDK/swift-ai-revai.git",
+        "state": {
+          "revision": "18feac041bc4a1c305f7e1e473e2b7d1fc12a522",
+          "version": "1.2.2"
+        }
+      },
+      {
+        "identity": "swift-ai-scaledown",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftAISDK/swift-ai-scaledown.git",
+        "state": {
+          "revision": "7f95c616d237080ea80bd1a22c21c1c6de112004",
+          "version": "1.1.1"
+        }
+      },
+      {
+        "identity": "swift-ai-tencent",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftAISDK/swift-ai-tencent.git",
+        "state": {
+          "revision": "8030238fda0f25d6d85c1c46a4b7fc225f16df83",
+          "version": "1.0.2"
+        }
+      },
+      {
+        "identity": "swift-ai-togetherai",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftAISDK/swift-ai-togetherai.git",
+        "state": {
+          "revision": "27c72426aadd547ff489c99b5f7c4c94dae568cc",
+          "version": "1.2.2"
+        }
+      },
+      {
+        "identity": "swift-ai-topaz",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftAISDK/swift-ai-topaz.git",
+        "state": {
+          "revision": "cecdaa55b0231deb318f0018474d40525a4fc8bd",
+          "version": "1.2.2"
+        }
+      },
+      {
+        "identity": "swift-ai-typesafe-ai",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftAISDK/swift-ai-typesafe-ai.git",
+        "state": {
+          "revision": "6c66c6d6bf6c3817eb78ab88c40ecd313f925adf",
+          "version": "1.3.2"
+        }
+      },
+      {
+        "identity": "swift-ai-ui",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftAISDK/swift-ai-ui.git",
+        "state": {
+          "revision": "557fd5a549412bfe9ded900dc1ee72606fe40036",
+          "version": "1.3.1"
+        }
+      },
+      {
+        "identity": "swift-ai-vercel",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftAISDK/swift-ai-vercel.git",
+        "state": {
+          "revision": "c77f343cb8cfb257af7fc6f5fe6f25ed11f1dc8a",
+          "version": "1.1.0"
+        }
+      },
+      {
+        "identity": "swift-ai-voyage",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftAISDK/swift-ai-voyage.git",
+        "state": {
+          "revision": "3cc7257f2195a0624e5c1a57cb2e0c4442f0fdf4",
+          "version": "1.2.2"
+        }
+      },
+      {
+        "identity": "swift-ai-xai",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftAISDK/swift-ai-xai.git",
+        "state": {
+          "revision": "624e409d3b4ce5d30a97df6afc9c20bfead73584",
+          "version": "1.5.0"
+        }
+      },
+      {
+        "identity": "swift-ai-zai",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftAISDK/swift-ai-zai.git",
+        "state": {
+          "revision": "f56ace885e38e41986d6cc548a16507d0e7ae739",
+          "version": "1.2.2"
+        }
+      }
+    ],
+    "version": 3
+  },
+  "checks": [
+    {
+      "check": "tag-3.8.0",
+      "logSHA256": "f7bad2a3412cf7decae75fd0e7199edd36b437d5f89951a85cc89558470d4b88",
+      "exit": 0
+    },
+    {
+      "check": "tag-2.8.1",
+      "logSHA256": "0823791940ee5c171bb3f82b1de34b4d2a25403257fecd56955e394755c7458f",
+      "exit": 0
+    },
+    {
+      "check": "github-release",
+      "logSHA256": "25b99213529be4b2ae04e03cb257f194354c3d69479190221fe7898aa6776537",
+      "exit": 0
+    },
+    {
+      "check": "consumer-3.8.0",
+      "logSHA256": "321dc2e09e0cb1de1fa96e056079c52ace13d3a21b8971143253a566888fa419",
+      "exit": 0
+    },
+    {
+      "check": "consumer-2.8.1",
+      "logSHA256": "30631d6111f9b2528fac11425a717ce721014bb2ab1a7d8069ff69be7d44843d",
+      "exit": 0
+    },
+    {
+      "check": "fetch-tag-source",
+      "logSHA256": "c8afe36b8f3a0a1fffc763d43a2407b9ac3415a4edb261daa93dd14f3295f3aa",
+      "exit": 0
+    },
+    {
+      "check": "tag-source-head",
+      "logSHA256": "b1c7e87879a13c80c5b3c1592c22f9ba1b229a8430e3101c7e0f1ba713bb15cd",
+      "exit": 0
+    },
+    {
+      "check": "tag-source-test",
+      "logSHA256": "9b157758b0dacdce9f4c83f157c916e606b6b5d47d3463d0fdecb3adcba299a7",
+      "exit": 0
+    }
+  ],
+  "canonicalCI": {
+    "status": "passed",
+    "sourceCommit": "00e99e168260058bdf898e37b9d604b23959fc2d",
+    "id": 46218175127,
+    "url": "https://github.com/SwiftAISDK/SwiftAISDK/actions/runs/46218175127",
+    "kind": "swift",
+    "testedOn": [
+      "oz-m3-swiftaisdk"
+    ],
+    "checkedUTC": "2026-11-29T03:07:24.987185+00:00"
+  },
+  "exactMinimumConsumer": {
+    "name": "swift-ai-sdk-3.8.0",
+    "selection": {
+      "swift-ai-alibaba": {
+        "version": "1.2.0",
+        "revision": "e121d46ae7480ad8d41171e6525a1fef7b2d5324"
+      },
+      "swift-ai-amazon-bedrock": {
+        "version": "1.3.0",
+        "revision": "c75db6d2bbd4d933a4bd7ebecf3fef8384fd02e8"
+      },
+      "swift-ai-anthropic": {
+        "version": "1.6.0",
+        "revision": "87e88cbd378948ca572e667398358d4b81535abe"
+      },
+      "swift-ai-anthropic-aws": {
+        "version": "1.3.0",
+        "revision": "85ebced67ee9d19282ae59a3f2ae0638ed37b2a3"
+      },
+      "swift-ai-assemblyai": {
+        "version": "1.3.0",
+        "revision": "9b30c970a89d16bc3537bb0cc208f53f6b8a145f"
+      },
+      "swift-ai-azure": {
+        "version": "1.5.0",
+        "revision": "1d7b621538c029b43752807b12b94a65c6480355"
+      },
+      "swift-ai-baseten": {
+        "version": "1.3.0",
+        "revision": "eb8e66b67cb991d913d7f66b7f841100f8501ad0"
+      },
+      "swift-ai-black-forest-labs": {
+        "version": "1.2.0",
+        "revision": "fb3659f496717764fb88e381e1b635bf5245a9a2"
+      },
+      "swift-ai-bytedance": {
+        "version": "1.1.0",
+        "revision": "8c56eedc407c5d32a6fed00bb5e65d6564a316f9"
+      },
+      "swift-ai-cartesia": {
+        "version": "1.3.0",
+        "revision": "9bc93585268d2b3407b6847e81d09fb57fed69f1"
+      },
+      "swift-ai-cerebras": {
+        "version": "1.4.0",
+        "revision": "3eab341f35d8aa2a29bbdaf4548dfd86ce3d996a"
+      },
+      "swift-ai-cohere": {
+        "version": "1.3.0",
+        "revision": "39c40dbc286ae637a6875ed2b4a677d92e920e1d"
+      },
+      "swift-ai-core": {
+        "version": "1.8.0",
+        "revision": "4ec07d2561465ddf6eb5085dfff9f74f8886e484"
+      },
+      "swift-ai-deepgram": {
+        "version": "1.3.0",
+        "revision": "027076ce30e45cd89d065d668a7a0c1b0c31cc7e"
+      },
+      "swift-ai-deepinfra": {
+        "version": "1.2.0",
+        "revision": "25ab6193e32f5196c43240990416734dc8836d71"
+      },
+      "swift-ai-deepseek": {
+        "version": "1.3.0",
+        "revision": "69b45db0846c5a5b409bf2472c8342ca989c867d"
+      },
+      "swift-ai-elevenlabs": {
+        "version": "1.3.0",
+        "revision": "8b4fef05f41a58ca2073c9f846d263cb2dd7882a"
+      },
+      "swift-ai-fal": {
+        "version": "1.2.0",
+        "revision": "8f44c67d58c2b9a26f8e8dde8348133b6b898d07"
+      },
+      "swift-ai-fireworks": {
+        "version": "1.2.0",
+        "revision": "fc083908b350b72626f6da2f2b6edcd0170e85b3"
+      },
+      "swift-ai-fish-audio": {
+        "version": "1.1.2",
+        "revision": "e6fbaa233670418ec97a518dfc9510841995fa0b"
+      },
+      "swift-ai-gateway": {
+        "version": "1.6.0",
+        "revision": "5a76f4ddb08349a62558821b3ab41d68324f4095"
+      },
+      "swift-ai-gladia": {
+        "version": "1.3.0",
+        "revision": "52b11bbb27dde5e88425a26022dc0472be85dd5a"
+      },
+      "swift-ai-gmicloud": {
+        "version": "1.2.0",
+        "revision": "14e12d625f429232258daa04b4795ac07e38eda1"
+      },
+      "swift-ai-google": {
+        "version": "1.6.0",
+        "revision": "87c0108004cc195aecef14824c7808e8ed6d0b0c"
+      },
+      "swift-ai-google-vertex": {
+        "version": "1.5.0",
+        "revision": "dfbdeffa7fc508a5353cb6299fa05edee28615be"
+      },
+      "swift-ai-groq": {
+        "version": "1.3.0",
+        "revision": "c855ab0f8e6fd257b71644cb7544c9d68596cb7e"
+      },
+      "swift-ai-heygen": {
+        "version": "1.2.0",
+        "revision": "22207bfbe1c7ff26c8715a3231b0ed401b55748b"
+      },
+      "swift-ai-huggingface": {
+        "version": "1.2.0",
+        "revision": "6aeb080449d35bda43156d18cf915ebe1923cb00"
+      },
+      "swift-ai-hume": {
+        "version": "1.2.0",
+        "revision": "b9e3aedc2ec2fbaa1c3f1839913553373269aa76"
+      },
+      "swift-ai-klingai": {
+        "version": "1.1.2",
+        "revision": "0b77ffc8993d16d5139bf1a66d9dfa46f1c883ea"
+      },
+      "swift-ai-liquid": {
+        "version": "1.0.0",
+        "revision": "45b0136b5755490a8b0a4b844fce3c45c70f68b2"
+      },
+      "swift-ai-lmnt": {
+        "version": "1.1.0",
+        "revision": "6e06398bf19939f408facaf780811cee7c795b4a"
+      },
+      "swift-ai-luma": {
+        "version": "1.1.2",
+        "revision": "2061963ffa25d3691a66197036aec423ce63afbc"
+      },
+      "swift-ai-mcp": {
+        "version": "1.5.0",
+        "revision": "b492220e6a12113215b5f7a3b0bec17f6b97c135"
+      },
+      "swift-ai-minimax": {
+        "version": "1.4.0",
+        "revision": "34b3da8c2fc9b8811276c06a5e4abcf84e281927"
+      },
+      "swift-ai-mistral": {
+        "version": "1.3.0",
+        "revision": "30e2ed48be4149c559ee9118b32fff101b24814e"
+      },
+      "swift-ai-moonshotai": {
+        "version": "1.3.0",
+        "revision": "c28f39173322109eca1d89c137eb82412d65068e"
+      },
+      "swift-ai-open-responses": {
+        "version": "1.1.2",
+        "revision": "022205e992f379f4dc5002a9ab3f164a6c6c7ae5"
+      },
+      "swift-ai-openai": {
+        "version": "1.6.0",
+        "revision": "a5c20e20d8eadfd1eaf936ee5bbc3c22139cf3bb"
+      },
+      "swift-ai-openai-compatible": {
+        "version": "1.4.0",
+        "revision": "af9b8e9c8497b7bf4e0fc8b5b4f868f005818ad6"
+      },
+      "swift-ai-parallel": {
+        "version": "1.0.0",
+        "revision": "927c6634c04ee98ec989235f0c48cabf586cc455"
+      },
+      "swift-ai-perplexity": {
+        "version": "1.3.0",
+        "revision": "97c828bb6f32a862f84e7e60bcf6a6fbbc5856ba"
+      },
+      "swift-ai-prodia": {
+        "version": "1.2.0",
+        "revision": "d7032a7e49a5266de7c4378a997aea37c601b852"
+      },
+      "swift-ai-quiverai": {
+        "version": "1.2.0",
+        "revision": "40ec42937ea78d7d47ecb82eb71d176282c30203"
+      },
+      "swift-ai-replicate": {
+        "version": "1.2.0",
+        "revision": "4e043ebde18526ad5015e905283fc825b686a12d"
+      },
+      "swift-ai-revai": {
+        "version": "1.2.0",
+        "revision": "97ed5d38179d60f3c5c3074dfb1f800196cb6118"
+      },
+      "swift-ai-scaledown": {
+        "version": "1.1.0",
+        "revision": "8c77f135e27f8f810502ae7aa0392a6f8fd91b7c"
+      },
+      "swift-ai-tencent": {
+        "version": "1.0.0",
+        "revision": "2eeec06c1ecaabbc2f42a774c11d503039810a91"
+      },
+      "swift-ai-togetherai": {
+        "version": "1.2.0",
+        "revision": "6e3bfb03164e456c8b048ff8919a8a589cde764d"
+      },
+      "swift-ai-topaz": {
+        "version": "1.2.0",
+        "revision": "368e128a9c438ad5a985200d364bc42367b4d75c"
+      },
+      "swift-ai-typesafe-ai": {
+        "version": "1.3.0",
+        "revision": "e01bd1e69e53160ce714d4a5eca0b96352194dd5"
+      },
+      "swift-ai-ui": {
+        "version": "1.3.1",
+        "revision": "557fd5a549412bfe9ded900dc1ee72606fe40036"
+      },
+      "swift-ai-vercel": {
+        "version": "1.1.0",
+        "revision": "c77f343cb8cfb257af7fc6f5fe6f25ed11f1dc8a"
+      },
+      "swift-ai-voyage": {
+        "version": "1.2.0",
+        "revision": "091312ec36b6b91baff13d21351fe2673bf4d7da"
+      },
+      "swift-ai-xai": {
+        "version": "1.5.0",
+        "revision": "624e409d3b4ce5d30a97df6afc9c20bfead73584"
+      },
+      "swift-ai-zai": {
+        "version": "1.2.0",
+        "revision": "c53884cf18d0374e2b72d3f1190b9e5cf59989e5"
+      }
+    },
+    "lockfile": [
+      {
+        "identity": "swift-ai-alibaba",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftAISDK/swift-ai-alibaba.git",
+        "state": {
+          "revision": "e121d46ae7480ad8d41171e6525a1fef7b2d5324",
+          "version": "1.2.0"
+        }
+      },
+      {
+        "identity": "swift-ai-amazon-bedrock",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftAISDK/swift-ai-amazon-bedrock.git",
+        "state": {
+          "revision": "c75db6d2bbd4d933a4bd7ebecf3fef8384fd02e8",
+          "version": "1.3.0"
+        }
+      },
+      {
+        "identity": "swift-ai-anthropic",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftAISDK/swift-ai-anthropic.git",
+        "state": {
+          "revision": "87e88cbd378948ca572e667398358d4b81535abe",
+          "version": "1.6.0"
+        }
+      },
+      {
+        "identity": "swift-ai-anthropic-aws",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftAISDK/swift-ai-anthropic-aws.git",
+        "state": {
+          "revision": "85ebced67ee9d19282ae59a3f2ae0638ed37b2a3",
+          "version": "1.3.0"
+        }
+      },
+      {
+        "identity": "swift-ai-assemblyai",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftAISDK/swift-ai-assemblyai.git",
+        "state": {
+          "revision": "9b30c970a89d16bc3537bb0cc208f53f6b8a145f",
+          "version": "1.3.0"
+        }
+      },
+      {
+        "identity": "swift-ai-azure",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftAISDK/swift-ai-azure.git",
+        "state": {
+          "revision": "1d7b621538c029b43752807b12b94a65c6480355",
+          "version": "1.5.0"
+        }
+      },
+      {
+        "identity": "swift-ai-baseten",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftAISDK/swift-ai-baseten.git",
+        "state": {
+          "revision": "eb8e66b67cb991d913d7f66b7f841100f8501ad0",
+          "version": "1.3.0"
+        }
+      },
+      {
+        "identity": "swift-ai-black-forest-labs",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftAISDK/swift-ai-black-forest-labs.git",
+        "state": {
+          "revision": "fb3659f496717764fb88e381e1b635bf5245a9a2",
+          "version": "1.2.0"
+        }
+      },
+      {
+        "identity": "swift-ai-bytedance",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftAISDK/swift-ai-bytedance.git",
+        "state": {
+          "revision": "8c56eedc407c5d32a6fed00bb5e65d6564a316f9",
+          "version": "1.1.0"
+        }
+      },
+      {
+        "identity": "swift-ai-cartesia",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftAISDK/swift-ai-cartesia.git",
+        "state": {
+          "revision": "9bc93585268d2b3407b6847e81d09fb57fed69f1",
+          "version": "1.3.0"
+        }
+      },
+      {
+        "identity": "swift-ai-cerebras",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftAISDK/swift-ai-cerebras.git",
+        "state": {
+          "revision": "3eab341f35d8aa2a29bbdaf4548dfd86ce3d996a",
+          "version": "1.4.0"
+        }
+      },
+      {
+        "identity": "swift-ai-cohere",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftAISDK/swift-ai-cohere.git",
+        "state": {
+          "revision": "39c40dbc286ae637a6875ed2b4a677d92e920e1d",
+          "version": "1.3.0"
+        }
+      },
+      {
+        "identity": "swift-ai-core",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftAISDK/swift-ai-core.git",
+        "state": {
+          "revision": "4ec07d2561465ddf6eb5085dfff9f74f8886e484",
+          "version": "1.8.0"
+        }
+      },
+      {
+        "identity": "swift-ai-deepgram",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftAISDK/swift-ai-deepgram.git",
+        "state": {
+          "revision": "027076ce30e45cd89d065d668a7a0c1b0c31cc7e",
+          "version": "1.3.0"
+        }
+      },
+      {
+        "identity": "swift-ai-deepinfra",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftAISDK/swift-ai-deepinfra.git",
+        "state": {
+          "revision": "25ab6193e32f5196c43240990416734dc8836d71",
+          "version": "1.2.0"
+        }
+      },
+      {
+        "identity": "swift-ai-deepseek",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftAISDK/swift-ai-deepseek.git",
+        "state": {
+          "revision": "69b45db0846c5a5b409bf2472c8342ca989c867d",
+          "version": "1.3.0"
+        }
+      },
+      {
+        "identity": "swift-ai-elevenlabs",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftAISDK/swift-ai-elevenlabs.git",
+        "state": {
+          "revision": "8b4fef05f41a58ca2073c9f846d263cb2dd7882a",
+          "version": "1.3.0"
+        }
+      },
+      {
+        "identity": "swift-ai-fal",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftAISDK/swift-ai-fal.git",
+        "state": {
+          "revision": "8f44c67d58c2b9a26f8e8dde8348133b6b898d07",
+          "version": "1.2.0"
+        }
+      },
+      {
+        "identity": "swift-ai-fireworks",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftAISDK/swift-ai-fireworks.git",
+        "state": {
+          "revision": "fc083908b350b72626f6da2f2b6edcd0170e85b3",
+          "version": "1.2.0"
+        }
+      },
+      {
+        "identity": "swift-ai-fish-audio",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftAISDK/swift-ai-fish-audio.git",
+        "state": {
+          "revision": "e6fbaa233670418ec97a518dfc9510841995fa0b",
+          "version": "1.1.2"
+        }
+      },
+      {
+        "identity": "swift-ai-gateway",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftAISDK/swift-ai-gateway.git",
+        "state": {
+          "revision": "5a76f4ddb08349a62558821b3ab41d68324f4095",
+          "version": "1.6.0"
+        }
+      },
+      {
+        "identity": "swift-ai-gladia",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftAISDK/swift-ai-gladia.git",
+        "state": {
+          "revision": "52b11bbb27dde5e88425a26022dc0472be85dd5a",
+          "version": "1.3.0"
+        }
+      },
+      {
+        "identity": "swift-ai-gmicloud",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftAISDK/swift-ai-gmicloud.git",
+        "state": {
+          "revision": "14e12d625f429232258daa04b4795ac07e38eda1",
+          "version": "1.2.0"
+        }
+      },
+      {
+        "identity": "swift-ai-google",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftAISDK/swift-ai-google.git",
+        "state": {
+          "revision": "87c0108004cc195aecef14824c7808e8ed6d0b0c",
+          "version": "1.6.0"
+        }
+      },
+      {
+        "identity": "swift-ai-google-vertex",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftAISDK/swift-ai-google-vertex.git",
+        "state": {
+          "revision": "dfbdeffa7fc508a5353cb6299fa05edee28615be",
+          "version": "1.5.0"
+        }
+      },
+      {
+        "identity": "swift-ai-groq",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftAISDK/swift-ai-groq.git",
+        "state": {
+          "revision": "c855ab0f8e6fd257b71644cb7544c9d68596cb7e",
+          "version": "1.3.0"
+        }
+      },
+      {
+        "identity": "swift-ai-heygen",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftAISDK/swift-ai-heygen.git",
+        "state": {
+          "revision": "22207bfbe1c7ff26c8715a3231b0ed401b55748b",
+          "version": "1.2.0"
+        }
+      },
+      {
+        "identity": "swift-ai-huggingface",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftAISDK/swift-ai-huggingface.git",
+        "state": {
+          "revision": "6aeb080449d35bda43156d18cf915ebe1923cb00",
+          "version": "1.2.0"
+        }
+      },
+      {
+        "identity": "swift-ai-hume",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftAISDK/swift-ai-hume.git",
+        "state": {
+          "revision": "b9e3aedc2ec2fbaa1c3f1839913553373269aa76",
+          "version": "1.2.0"
+        }
+      },
+      {
+        "identity": "swift-ai-klingai",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftAISDK/swift-ai-klingai.git",
+        "state": {
+          "revision": "0b77ffc8993d16d5139bf1a66d9dfa46f1c883ea",
+          "version": "1.1.2"
+        }
+      },
+      {
+        "identity": "swift-ai-liquid",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftAISDK/swift-ai-liquid.git",
+        "state": {
+          "revision": "45b0136b5755490a8b0a4b844fce3c45c70f68b2",
+          "version": "1.0.0"
+        }
+      },
+      {
+        "identity": "swift-ai-lmnt",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftAISDK/swift-ai-lmnt.git",
+        "state": {
+          "revision": "6e06398bf19939f408facaf780811cee7c795b4a",
+          "version": "1.1.0"
+        }
+      },
+      {
+        "identity": "swift-ai-luma",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftAISDK/swift-ai-luma.git",
+        "state": {
+          "revision": "2061963ffa25d3691a66197036aec423ce63afbc",
+          "version": "1.1.2"
+        }
+      },
+      {
+        "identity": "swift-ai-mcp",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftAISDK/swift-ai-mcp.git",
+        "state": {
+          "revision": "b492220e6a12113215b5f7a3b0bec17f6b97c135",
+          "version": "1.5.0"
+        }
+      },
+      {
+        "identity": "swift-ai-minimax",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftAISDK/swift-ai-minimax.git",
+        "state": {
+          "revision": "34b3da8c2fc9b8811276c06a5e4abcf84e281927",
+          "version": "1.4.0"
+        }
+      },
+      {
+        "identity": "swift-ai-mistral",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftAISDK/swift-ai-mistral.git",
+        "state": {
+          "revision": "30e2ed48be4149c559ee9118b32fff101b24814e",
+          "version": "1.3.0"
+        }
+      },
+      {
+        "identity": "swift-ai-moonshotai",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftAISDK/swift-ai-moonshotai.git",
+        "state": {
+          "revision": "c28f39173322109eca1d89c137eb82412d65068e",
+          "version": "1.3.0"
+        }
+      },
+      {
+        "identity": "swift-ai-open-responses",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftAISDK/swift-ai-open-responses.git",
+        "state": {
+          "revision": "022205e992f379f4dc5002a9ab3f164a6c6c7ae5",
+          "version": "1.1.2"
+        }
+      },
+      {
+        "identity": "swift-ai-openai",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftAISDK/swift-ai-openai.git",
+        "state": {
+          "revision": "a5c20e20d8eadfd1eaf936ee5bbc3c22139cf3bb",
+          "version": "1.6.0"
+        }
+      },
+      {
+        "identity": "swift-ai-openai-compatible",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftAISDK/swift-ai-openai-compatible.git",
+        "state": {
+          "revision": "af9b8e9c8497b7bf4e0fc8b5b4f868f005818ad6",
+          "version": "1.4.0"
+        }
+      },
+      {
+        "identity": "swift-ai-parallel",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftAISDK/swift-ai-parallel.git",
+        "state": {
+          "revision": "927c6634c04ee98ec989235f0c48cabf586cc455",
+          "version": "1.0.0"
+        }
+      },
+      {
+        "identity": "swift-ai-perplexity",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftAISDK/swift-ai-perplexity.git",
+        "state": {
+          "revision": "97c828bb6f32a862f84e7e60bcf6a6fbbc5856ba",
+          "version": "1.3.0"
+        }
+      },
+      {
+        "identity": "swift-ai-prodia",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftAISDK/swift-ai-prodia.git",
+        "state": {
+          "revision": "d7032a7e49a5266de7c4378a997aea37c601b852",
+          "version": "1.2.0"
+        }
+      },
+      {
+        "identity": "swift-ai-quiverai",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftAISDK/swift-ai-quiverai.git",
+        "state": {
+          "revision": "40ec42937ea78d7d47ecb82eb71d176282c30203",
+          "version": "1.2.0"
+        }
+      },
+      {
+        "identity": "swift-ai-replicate",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftAISDK/swift-ai-replicate.git",
+        "state": {
+          "revision": "4e043ebde18526ad5015e905283fc825b686a12d",
+          "version": "1.2.0"
+        }
+      },
+      {
+        "identity": "swift-ai-revai",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftAISDK/swift-ai-revai.git",
+        "state": {
+          "revision": "97ed5d38179d60f3c5c3074dfb1f800196cb6118",
+          "version": "1.2.0"
+        }
+      },
+      {
+        "identity": "swift-ai-scaledown",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftAISDK/swift-ai-scaledown.git",
+        "state": {
+          "revision": "8c77f135e27f8f810502ae7aa0392a6f8fd91b7c",
+          "version": "1.1.0"
+        }
+      },
+      {
+        "identity": "swift-ai-tencent",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftAISDK/swift-ai-tencent.git",
+        "state": {
+          "revision": "2eeec06c1ecaabbc2f42a774c11d503039810a91",
+          "version": "1.0.0"
+        }
+      },
+      {
+        "identity": "swift-ai-togetherai",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftAISDK/swift-ai-togetherai.git",
+        "state": {
+          "revision": "6e3bfb03164e456c8b048ff8919a8a589cde764d",
+          "version": "1.2.0"
+        }
+      },
+      {
+        "identity": "swift-ai-topaz",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftAISDK/swift-ai-topaz.git",
+        "state": {
+          "revision": "368e128a9c438ad5a985200d364bc42367b4d75c",
+          "version": "1.2.0"
+        }
+      },
+      {
+        "identity": "swift-ai-typesafe-ai",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftAISDK/swift-ai-typesafe-ai.git",
+        "state": {
+          "revision": "e01bd1e69e53160ce714d4a5eca0b96352194dd5",
+          "version": "1.3.0"
+        }
+      },
+      {
+        "identity": "swift-ai-ui",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftAISDK/swift-ai-ui.git",
+        "state": {
+          "revision": "557fd5a549412bfe9ded900dc1ee72606fe40036",
+          "version": "1.3.1"
+        }
+      },
+      {
+        "identity": "swift-ai-vercel",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftAISDK/swift-ai-vercel.git",
+        "state": {
+          "revision": "c77f343cb8cfb257af7fc6f5fe6f25ed11f1dc8a",
+          "version": "1.1.0"
+        }
+      },
+      {
+        "identity": "swift-ai-voyage",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftAISDK/swift-ai-voyage.git",
+        "state": {
+          "revision": "091312ec36b6b91baff13d21351fe2673bf4d7da",
+          "version": "1.2.0"
+        }
+      },
+      {
+        "identity": "swift-ai-xai",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftAISDK/swift-ai-xai.git",
+        "state": {
+          "revision": "624e409d3b4ce5d30a97df6afc9c20bfead73584",
+          "version": "1.5.0"
+        }
+      },
+      {
+        "identity": "swift-ai-zai",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftAISDK/swift-ai-zai.git",
+        "state": {
+          "revision": "c53884cf18d0374e2b72d3f1190b9e5cf59989e5",
+          "version": "1.2.0"
+        }
+      },
+      {
+        "identity": "swiftaisdk",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftAISDK/SwiftAISDK.git",
+        "state": {
+          "revision": "00e99e168260058bdf898e37b9d604b23959fc2d",
+          "version": "3.8.0"
+        }
+      }
+    ],
+    "marker": "PUBLIC_MINIMUM_IMPORTS_OK"
+  },
+  "exactMinimumChecks": [
+    {
+      "name": "swift-version",
+      "exit": 0,
+      "logSHA256": "dd5881ad49c05a44ae3eec513dbbb0a782ce8b2dfb0cf07bf75ab553150a8ad6"
+    },
+    {
+      "name": "swift-ai-sdk-3.8.0",
+      "exit": 0,
+      "logSHA256": "efe62a58afc787bfea5aac2104c47dd83108eea6ac03baf06e4b735c1483c296"
+    }
+  ],
+  "localProviderCalls": false
+}

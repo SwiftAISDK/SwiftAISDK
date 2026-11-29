@@ -13,7 +13,7 @@ For a smaller dependency graph, add only core and `swift-ai-vercel`:
 
 ```swift
 // Package.swift
-.package(url: "https://github.com/SwiftAISDK/swift-ai-core.git", from: "1.7.0"),
+.package(url: "https://github.com/SwiftAISDK/swift-ai-core.git", from: "1.8.0"),
 .package(url: "https://github.com/SwiftAISDK/swift-ai-vercel.git", from: "1.1.0"),
 
 // Target dependencies
@@ -26,7 +26,7 @@ import SwiftAI
 import SwiftAIVercel
 ```
 
-Versions shown are from the tested 3.7.0 release set. See [Install](https://swiftaisdk.github.io/SwiftAISDK/getting-started/install/) for credentials and native factory settings.
+Versions shown are from the tested 3.8.0 release set. See [Install](https://swiftaisdk.github.io/SwiftAISDK/getting-started/install/) for credentials and native factory settings.
 
 ## Credentials
 

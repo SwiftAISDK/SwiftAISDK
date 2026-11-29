@@ -18,9 +18,9 @@ them only when investigating an earlier pass.
 - The canonical catalog tracks 58 npm packages across 56 independent Swift
   packages, including core, 53 provider adapters, MCP and UI. All 56 Swift
   packages are published.
-- SwiftAISDK 3.7.0 is the current optional compatibility umbrella. Its tested
-  dependency selection is `Releases/umbrella/3.7.0.json`, with the public tag
-  checks in [UmbrellaConsumerVerification20261122.json](Archive/UmbrellaConsumerVerification20261122.json).
+- SwiftAISDK 3.8.0 is the current optional compatibility umbrella. Its tested
+  dependency selection is `Releases/umbrella/3.8.0.json`, with the public tag
+  checks in [UmbrellaConsumerVerification20261129.json](Archive/UmbrellaConsumerVerification20261129.json).
 - The latest source review is in
   [WeeklyUpstreamAudit20261129.md](Archive/WeeklyUpstreamAudit20261129.md).
   The latest published refs, CI and consumer checks are in
