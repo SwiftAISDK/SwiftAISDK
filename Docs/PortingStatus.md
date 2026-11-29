@@ -24,7 +24,7 @@ them only when investigating an earlier pass.
 - The latest source review is in
   [WeeklyUpstreamAudit20261129.md](Archive/WeeklyUpstreamAudit20261129.md).
   The latest published refs, CI and consumer checks are in
-  [ReleaseVerification20261122.json](Archive/ReleaseVerification20261122.json).
+  [ReleaseVerification20261129.json](Archive/ReleaseVerification20261129.json).
 - The later `parity-repairs-20261115` set (`Releases/sets/parity-repairs-20261115.json`)
   publishes Prodia, Rev.ai and Together AI 1.2.0 with their reviewed upstream
   tests translated; its public consumer evidence is

@@ -1,0 +1,1696 @@
+{
+  "schemaVersion": 1,
+  "status": "passed",
+  "kind": "github-modular-refs-provenance-and-standalone-ci",
+  "sourceCommit": "7f1e3b6e828e63edba852168f3fbc7c2152de2ef",
+  "checkedAtUTC": "2026-11-29T02:42:31.918343+00:00",
+  "canonicalCI": {
+    "id": 46214655127,
+    "url": "https://github.com/SwiftAISDK/SwiftAISDK/actions/runs/46214655127",
+    "sourceCommit": "7f1e3b6e828e63edba852168f3fbc7c2152de2ef"
+  },
+  "packages": [
+    {
+      "package": "swift-ai-core",
+      "version": "1.8.0",
+      "sourceCommit": "7f1e3b6e828e63edba852168f3fbc7c2152de2ef",
+      "remoteMain": "4ec07d2561465ddf6eb5085dfff9f74f8886e484",
+      "tagObject": "72428671c8ffdc84018cff1d46e25d80a3daff04",
+      "exportCommit": "4ec07d2561465ddf6eb5085dfff9f74f8886e484",
+      "exportSHA256": "97bf02fb18213da309f49861ccc26a4731e1857be252308f09b02e62f6bcc66d",
+      "provenanceSHA256": "0af8db53e7c6bb1218803b5ddf5c3c7b41cd4bcccb647e46ad40a7b456944306",
+      "release": {
+        "id": 462014584,
+        "url": "https://github.com/SwiftAISDK/swift-ai-core/releases/tag/1.8.0",
+        "target": "4ec07d2561465ddf6eb5085dfff9f74f8886e484",
+        "notesSHA256": "f27b6f55d16121ad12acdf58863260a2ef0318e4ea4504120b0c41e36de1823e"
+      },
+      "olderTagVersionsVerified": 8,
+      "dependencies": []
+    },
+    {
+      "package": "swift-ai-alibaba",
+      "version": "1.2.2",
+      "sourceCommit": "7f1e3b6e828e63edba852168f3fbc7c2152de2ef",
+      "remoteMain": "f0ca96ca4dd5665896bc2edf7a0221feaef2c8e4",
+      "tagObject": "5e745132b700e255dea4d7243bd5390271391e0d",
+      "exportCommit": "f0ca96ca4dd5665896bc2edf7a0221feaef2c8e4",
+      "exportSHA256": "8e9053a7181dc20d5083b62502bf1cdbf48086a6423ad63519fe8873b79d4a0c",
+      "provenanceSHA256": "04ad84f5e43caea54e5e10a0a019ceaa23bef6c64a0bda8380e974aa41f6cc36",
+      "release": {
+        "id": 462014746,
+        "url": "https://github.com/SwiftAISDK/swift-ai-alibaba/releases/tag/1.2.2",
+        "target": "f0ca96ca4dd5665896bc2edf7a0221feaef2c8e4",
+        "notesSHA256": "9d985db46726f154f74a14d41d0da0e94de7836a34e1ff068fdbe3e5a1e626ba"
+      },
+      "olderTagVersionsVerified": 7,
+      "dependencies": [
+        {
+          "package": "swift-ai-core",
+          "from": "1.6.0"
+        }
+      ]
+    },
+    {
+      "package": "swift-ai-anthropic",
+      "version": "1.6.0",
+      "sourceCommit": "7f1e3b6e828e63edba852168f3fbc7c2152de2ef",
+      "remoteMain": "87e88cbd378948ca572e667398358d4b81535abe",
+      "tagObject": "bfeff345c399720b6cc1114b28beda235c98d0f1",
+      "exportCommit": "87e88cbd378948ca572e667398358d4b81535abe",
+      "exportSHA256": "6815feb940d51c0fbc6709b5e81092f997771097d24da58eedc441f6c2bfd1b3",
+      "provenanceSHA256": "10765304b7f64415d6dcbc24502debc5ed7daef508723d2dcc96646191d1fce6",
+      "release": {
+        "id": 462014914,
+        "url": "https://github.com/SwiftAISDK/swift-ai-anthropic/releases/tag/1.6.0",
+        "target": "87e88cbd378948ca572e667398358d4b81535abe",
+        "notesSHA256": "83b3e4d553d48c73d09a5724e3fa266c59bfb6334ada1aa5e266d16897eb7cce"
+      },
+      "olderTagVersionsVerified": 8,
+      "dependencies": [
+        {
+          "package": "swift-ai-core",
+          "from": "1.4.0"
+        }
+      ]
+    },
+    {
+      "package": "swift-ai-openai-compatible",
+      "version": "1.4.2",
+      "sourceCommit": "7f1e3b6e828e63edba852168f3fbc7c2152de2ef",
+      "remoteMain": "65d8fd439f36a7408d14d11ddb7af60ce103dc4c",
+      "tagObject": "f35e5bcf2761e7d9c858ef0fe36cd5aefa59e5e8",
+      "exportCommit": "65d8fd439f36a7408d14d11ddb7af60ce103dc4c",
+      "exportSHA256": "7c3d6e053aac7e4c1e1c61084d96872ef08d1b421ebbc7e912ee30891f13f1be",
+      "provenanceSHA256": "ac4baa470228b86077f2c69f9a1d7d25539ec7aad91e3e088309a9b8de3188c6",
+      "release": {
+        "id": 462015075,
+        "url": "https://github.com/SwiftAISDK/swift-ai-openai-compatible/releases/tag/1.4.2",
+        "target": "65d8fd439f36a7408d14d11ddb7af60ce103dc4c",
+        "notesSHA256": "cd50c7deb6909f21380367001d5743070550eb45d788b936954d3be86c173c0b"
+      },
+      "olderTagVersionsVerified": 6,
+      "dependencies": [
+        {
+          "package": "swift-ai-core",
+          "from": "1.6.0"
+        }
+      ]
+    },
+    {
+      "package": "swift-ai-openai",
+      "version": "1.6.0",
+      "sourceCommit": "7f1e3b6e828e63edba852168f3fbc7c2152de2ef",
+      "remoteMain": "a5c20e20d8eadfd1eaf936ee5bbc3c22139cf3bb",
+      "tagObject": "9b8706332a5b34e889fce812a16185ece7462149",
+      "exportCommit": "a5c20e20d8eadfd1eaf936ee5bbc3c22139cf3bb",
+      "exportSHA256": "83b8cb1d43788be685e4349aa4bb620d21882ef5cbcbf942b5293275bbab8cbe",
+      "provenanceSHA256": "93bba9cfa549758633f2a3386a5e95fa8303973026e86c93e29501861426bf3a",
+      "release": {
+        "id": 462015244,
+        "url": "https://github.com/SwiftAISDK/swift-ai-openai/releases/tag/1.6.0",
+        "target": "a5c20e20d8eadfd1eaf936ee5bbc3c22139cf3bb",
+        "notesSHA256": "7daab9073da2a4e23f82e5dca249901bc1d81ed175c0f900dfb97d26ec32d5e3"
+      },
+      "olderTagVersionsVerified": 7,
+      "dependencies": [
+        {
+          "package": "swift-ai-core",
+          "from": "1.8.0"
+        },
+        {
+          "package": "swift-ai-openai-compatible",
+          "from": "1.4.0"
+        }
+      ]
+    },
+    {
+      "package": "swift-ai-amazon-bedrock",
+      "version": "1.4.0",
+      "sourceCommit": "7f1e3b6e828e63edba852168f3fbc7c2152de2ef",
+      "remoteMain": "e656c6f657ebc7220061c5279ab31b76480f19ce",
+      "tagObject": "5555db4be51f5a5da76700552ba3c83b03b2beda",
+      "exportCommit": "e656c6f657ebc7220061c5279ab31b76480f19ce",
+      "exportSHA256": "3e8de760f50af6e44a4e2bfab9bd249a04523c06442b0879b44d3b070d2c55ea",
+      "provenanceSHA256": "efaf651331538cd28cafaa15a13606e562f19b975f33d741f058dec8cd724da6",
+      "release": {
+        "id": 462015478,
+        "url": "https://github.com/SwiftAISDK/swift-ai-amazon-bedrock/releases/tag/1.4.0",
+        "target": "e656c6f657ebc7220061c5279ab31b76480f19ce",
+        "notesSHA256": "c727c374f1239a70264a815805acf075fd9bd040ef6f3b33679f64038d245a15"
+      },
+      "olderTagVersionsVerified": 7,
+      "dependencies": [
+        {
+          "package": "swift-ai-core",
+          "from": "1.6.0"
+        },
+        {
+          "package": "swift-ai-anthropic",
+          "from": "1.6.0"
+        },
+        {
+          "package": "swift-ai-openai",
+          "from": "1.2.0"
+        },
+        {
+          "package": "swift-ai-openai-compatible",
+          "from": "1.4.0"
+        }
+      ]
+    },
+    {
+      "package": "swift-ai-anthropic-aws",
+      "version": "1.4.0",
+      "sourceCommit": "7f1e3b6e828e63edba852168f3fbc7c2152de2ef",
+      "remoteMain": "44628e26619828821dcf6d527bca1b2ed5848d7f",
+      "tagObject": "61d0e48340dee0b5bdd583ff6a481a76866565a7",
+      "exportCommit": "44628e26619828821dcf6d527bca1b2ed5848d7f",
+      "exportSHA256": "cb0851b99ff108cfd93ddef1c431e44b68a76536333bc360ad5ef7a5d0141286",
+      "provenanceSHA256": "6b6c9f60364f0f316fc8b428d8d5209a856566f1c91009bd1e00626d4a7a81c1",
+      "release": {
+        "id": 462015658,
+        "url": "https://github.com/SwiftAISDK/swift-ai-anthropic-aws/releases/tag/1.4.0",
+        "target": "44628e26619828821dcf6d527bca1b2ed5848d7f",
+        "notesSHA256": "5728b118328ef20c367d02b10f78e65b84da80a4bc9277daa5773012c41b1f49"
+      },
+      "olderTagVersionsVerified": 7,
+      "dependencies": [
+        {
+          "package": "swift-ai-core",
+          "from": "1.2.0"
+        },
+        {
+          "package": "swift-ai-anthropic",
+          "from": "1.6.0"
+        }
+      ]
+    },
+    {
+      "package": "swift-ai-assemblyai",
+      "version": "1.3.1",
+      "sourceCommit": "7f1e3b6e828e63edba852168f3fbc7c2152de2ef",
+      "remoteMain": "e809b298c852f85f1d9c380c09b9d4f6bfaa911a",
+      "tagObject": "cbc7db4a573ba47e0f88ff7b0e724fa753001b2d",
+      "exportCommit": "e809b298c852f85f1d9c380c09b9d4f6bfaa911a",
+      "exportSHA256": "68020d51bef199dc7bf1bd4e8ce6c2e31e8c4580f6ec912a98522a054705abf1",
+      "provenanceSHA256": "70e57f2992784ac14c3e2718fa9e502814b860722a8ff393f91a7f879d177880",
+      "release": {
+        "id": 462015826,
+        "url": "https://github.com/SwiftAISDK/swift-ai-assemblyai/releases/tag/1.3.1",
+        "target": "e809b298c852f85f1d9c380c09b9d4f6bfaa911a",
+        "notesSHA256": "86014571113039d228ba0dd1818f4ec9f92d5fa638e85041e95e9348409e03fb"
+      },
+      "olderTagVersionsVerified": 6,
+      "dependencies": [
+        {
+          "package": "swift-ai-core",
+          "from": "1.2.0"
+        }
+      ]
+    },
+    {
+      "package": "swift-ai-deepseek",
+      "version": "1.3.2",
+      "sourceCommit": "7f1e3b6e828e63edba852168f3fbc7c2152de2ef",
+      "remoteMain": "16b30774adef3b2915006314d8187b7519436027",
+      "tagObject": "fec60ab70a4a6200c69ed9831724aee8749a8113",
+      "exportCommit": "16b30774adef3b2915006314d8187b7519436027",
+      "exportSHA256": "b9a535cce1035ab7f69cba3b72c1c64ef49c3860992166bab2ff1f4a2e1e429a",
+      "provenanceSHA256": "791f12b55ff7b1548b42a21d6385cd6f7d9d79394c601a09e79299e827126d49",
+      "release": {
+        "id": 462016003,
+        "url": "https://github.com/SwiftAISDK/swift-ai-deepseek/releases/tag/1.3.2",
+        "target": "16b30774adef3b2915006314d8187b7519436027",
+        "notesSHA256": "74750598ac99398e3c7749c0b6b71e5d0841e9236f02fe28638f02daef277d53"
+      },
+      "olderTagVersionsVerified": 7,
+      "dependencies": [
+        {
+          "package": "swift-ai-core",
+          "from": "1.6.0"
+        }
+      ]
+    },
+    {
+      "package": "swift-ai-azure",
+      "version": "1.5.0",
+      "sourceCommit": "7f1e3b6e828e63edba852168f3fbc7c2152de2ef",
+      "remoteMain": "1d7b621538c029b43752807b12b94a65c6480355",
+      "tagObject": "28a252411da624ed83d20369f89c2a3e4c6813ac",
+      "exportCommit": "1d7b621538c029b43752807b12b94a65c6480355",
+      "exportSHA256": "ee910aeb7bec5f41820f8f239ef406cc51be94c12258aa8173cd4f8809cb2544",
+      "provenanceSHA256": "2f1041dbe557c60eb9b94b87c45e3aa3634e413ed3897751c4653bea63c7dc17",
+      "release": {
+        "id": 462016230,
+        "url": "https://github.com/SwiftAISDK/swift-ai-azure/releases/tag/1.5.0",
+        "target": "1d7b621538c029b43752807b12b94a65c6480355",
+        "notesSHA256": "0afae065dcfee7651d944fdf1ee8e1eccac10f52ae171fe484c1913d6deae50c"
+      },
+      "olderTagVersionsVerified": 7,
+      "dependencies": [
+        {
+          "package": "swift-ai-core",
+          "from": "1.3.0"
+        },
+        {
+          "package": "swift-ai-openai",
+          "from": "1.6.0"
+        },
+        {
+          "package": "swift-ai-openai-compatible",
+          "from": "1.2.0"
+        },
+        {
+          "package": "swift-ai-deepseek",
+          "from": "1.1.1"
+        }
+      ]
+    },
+    {
+      "package": "swift-ai-baseten",
+      "version": "1.3.0",
+      "sourceCommit": "7f1e3b6e828e63edba852168f3fbc7c2152de2ef",
+      "remoteMain": "eb8e66b67cb991d913d7f66b7f841100f8501ad0",
+      "tagObject": "109ff3374c695ec2c01017f9a8515433cf5b1180",
+      "exportCommit": "eb8e66b67cb991d913d7f66b7f841100f8501ad0",
+      "exportSHA256": "704c2b77d78e057d84fb4305f2f9ec455fe70376ab7b4d037bd7019d6651eee1",
+      "provenanceSHA256": "7f182fc813807a46104a8805989e1d4682317251506f23f56bcfdfe232c8b718",
+      "release": {
+        "id": 462016398,
+        "url": "https://github.com/SwiftAISDK/swift-ai-baseten/releases/tag/1.3.0",
+        "target": "eb8e66b67cb991d913d7f66b7f841100f8501ad0",
+        "notesSHA256": "b5530a0df49dc11a2491c3f3d1a377cfeb9d892da6e52e9fa68846b8134b9f44"
+      },
+      "olderTagVersionsVerified": 7,
+      "dependencies": [
+        {
+          "package": "swift-ai-core",
+          "from": "1.2.0"
+        },
+        {
+          "package": "swift-ai-openai-compatible",
+          "from": "1.2.0"
+        }
+      ]
+    },
+    {
+      "package": "swift-ai-black-forest-labs",
+      "version": "1.2.2",
+      "sourceCommit": "7f1e3b6e828e63edba852168f3fbc7c2152de2ef",
+      "remoteMain": "67b41f38ffafdba803fde62d9a622d8fa7eb40ce",
+      "tagObject": "0c7f241ba38604210f0ef65c549dbdad84652c9d",
+      "exportCommit": "67b41f38ffafdba803fde62d9a622d8fa7eb40ce",
+      "exportSHA256": "fb0c38e040fc09a762117d340d56a31f1b21de29bb37d91351424fa2a0c9e12e",
+      "provenanceSHA256": "69259d7021ff156d8cfcee53216d02e1b281e3079c51d4df62ce322099790986",
+      "release": {
+        "id": 462016563,
+        "url": "https://github.com/SwiftAISDK/swift-ai-black-forest-labs/releases/tag/1.2.2",
+        "target": "67b41f38ffafdba803fde62d9a622d8fa7eb40ce",
+        "notesSHA256": "a2a175bcfbdf1cd5add83220e890a6f3446c12411d39ab65c826f8fa2e7e065d"
+      },
+      "olderTagVersionsVerified": 7,
+      "dependencies": [
+        {
+          "package": "swift-ai-core",
+          "from": "1.2.0"
+        }
+      ]
+    },
+    {
+      "package": "swift-ai-cartesia",
+      "version": "1.3.2",
+      "sourceCommit": "7f1e3b6e828e63edba852168f3fbc7c2152de2ef",
+      "remoteMain": "1ca128c627fd8930b0bee3cfee54696c5f9a181c",
+      "tagObject": "2b9d22db0648e428f00c2c1dbea3c4de4245829b",
+      "exportCommit": "1ca128c627fd8930b0bee3cfee54696c5f9a181c",
+      "exportSHA256": "1f529bae9733530931c48d76d8b42eb8990ca71066fd729e4fca906e489f26d5",
+      "provenanceSHA256": "e48ea0c85e9545b703b38d63f7c4895b6f9f2a045bb7a4b565cf4ef61782644e",
+      "release": {
+        "id": 462016711,
+        "url": "https://github.com/SwiftAISDK/swift-ai-cartesia/releases/tag/1.3.2",
+        "target": "1ca128c627fd8930b0bee3cfee54696c5f9a181c",
+        "notesSHA256": "26bb1531ea1d96dda6beb6c96a12440c0d5644428d6f51443d6c16cb5eee3c8d"
+      },
+      "olderTagVersionsVerified": 6,
+      "dependencies": [
+        {
+          "package": "swift-ai-core",
+          "from": "1.2.0"
+        }
+      ]
+    },
+    {
+      "package": "swift-ai-cerebras",
+      "version": "1.4.1",
+      "sourceCommit": "7f1e3b6e828e63edba852168f3fbc7c2152de2ef",
+      "remoteMain": "ff4c72bd1e94caec847f66d86baa483c27b6f324",
+      "tagObject": "8c376379f574b05a92df77690a72559f87741a6d",
+      "exportCommit": "ff4c72bd1e94caec847f66d86baa483c27b6f324",
+      "exportSHA256": "d366975686f430d5a3f5289cba7bf1988a0d8f6aa9c42f130fe2524af9deeff4",
+      "provenanceSHA256": "7a3c1650eb2e1aa9aa93024aa64ace1c89b3ed269610ee6a1dd923adf2190e23",
+      "release": {
+        "id": 462016891,
+        "url": "https://github.com/SwiftAISDK/swift-ai-cerebras/releases/tag/1.4.1",
+        "target": "ff4c72bd1e94caec847f66d86baa483c27b6f324",
+        "notesSHA256": "2ff5ef451704952cd7b3a8c02a2a4a7866ad5343e1932e0cabe681292c5f7fc6"
+      },
+      "olderTagVersionsVerified": 7,
+      "dependencies": [
+        {
+          "package": "swift-ai-core",
+          "from": "1.6.0"
+        },
+        {
+          "package": "swift-ai-openai-compatible",
+          "from": "1.4.0"
+        }
+      ]
+    },
+    {
+      "package": "swift-ai-cohere",
+      "version": "1.3.2",
+      "sourceCommit": "7f1e3b6e828e63edba852168f3fbc7c2152de2ef",
+      "remoteMain": "6216d8252eaad5766752b964574eee260201723e",
+      "tagObject": "f37e571e80cc468c4b3ccbdd97e53e1eb13bc347",
+      "exportCommit": "6216d8252eaad5766752b964574eee260201723e",
+      "exportSHA256": "c6969e70af188a11c02974d476b8f363b051d1ee268cb03d4801e1b2313a8f24",
+      "provenanceSHA256": "6de2df8b19f02d68a8d71072095afed1f1acbb4c2d8d87d019fbc7bc74e1b59a",
+      "release": {
+        "id": 462017032,
+        "url": "https://github.com/SwiftAISDK/swift-ai-cohere/releases/tag/1.3.2",
+        "target": "6216d8252eaad5766752b964574eee260201723e",
+        "notesSHA256": "d07bcbe558d58064c3596e78f2c6f5ae0a12db07a4a408812a955aa82588daf5"
+      },
+      "olderTagVersionsVerified": 7,
+      "dependencies": [
+        {
+          "package": "swift-ai-core",
+          "from": "1.6.0"
+        }
+      ]
+    },
+    {
+      "package": "swift-ai-deepgram",
+      "version": "1.3.2",
+      "sourceCommit": "7f1e3b6e828e63edba852168f3fbc7c2152de2ef",
+      "remoteMain": "fee4ddc77ff0b116b4328b708b750dfeab1887be",
+      "tagObject": "8833744bea52f3229e5a85301ecc00bb707d8d56",
+      "exportCommit": "fee4ddc77ff0b116b4328b708b750dfeab1887be",
+      "exportSHA256": "fbfe041ea3f8f353d3f43ca51ace33e93b50ce8205538da313dba1681ac08d7a",
+      "provenanceSHA256": "c0ee0f2bd61d6f0d2b7bd6e691d49024a6edff811d41917162214e20a486552e",
+      "release": {
+        "id": 462017190,
+        "url": "https://github.com/SwiftAISDK/swift-ai-deepgram/releases/tag/1.3.2",
+        "target": "fee4ddc77ff0b116b4328b708b750dfeab1887be",
+        "notesSHA256": "7d8e6179033d598d33ed68951981385a129e1b7c2f25fa98249a4a55cc70d127"
+      },
+      "olderTagVersionsVerified": 6,
+      "dependencies": [
+        {
+          "package": "swift-ai-core",
+          "from": "1.3.0"
+        }
+      ]
+    },
+    {
+      "package": "swift-ai-deepinfra",
+      "version": "1.2.2",
+      "sourceCommit": "7f1e3b6e828e63edba852168f3fbc7c2152de2ef",
+      "remoteMain": "51a2b48ecf0462a10ac0e6ea435ba72f622a51d0",
+      "tagObject": "5ab5ae7e064598208092ab06052d466b27586b53",
+      "exportCommit": "51a2b48ecf0462a10ac0e6ea435ba72f622a51d0",
+      "exportSHA256": "8b187e5810af1c51984c607eb70c712f980fc9b30e99cbb494ace464a3a4978b",
+      "provenanceSHA256": "5485d42ba97a22e52c2159da0a262a15a9885da186d4c07ab20dc762035dddbe",
+      "release": {
+        "id": 462017355,
+        "url": "https://github.com/SwiftAISDK/swift-ai-deepinfra/releases/tag/1.2.2",
+        "target": "51a2b48ecf0462a10ac0e6ea435ba72f622a51d0",
+        "notesSHA256": "b5f4c646f273ec0b9a72d4a28ce5d6179d7eae9b1bd74a71a42d92f4d77c74bb"
+      },
+      "olderTagVersionsVerified": 7,
+      "dependencies": [
+        {
+          "package": "swift-ai-core",
+          "from": "1.2.0"
+        },
+        {
+          "package": "swift-ai-openai-compatible",
+          "from": "1.2.0"
+        }
+      ]
+    },
+    {
+      "package": "swift-ai-elevenlabs",
+      "version": "1.3.2",
+      "sourceCommit": "7f1e3b6e828e63edba852168f3fbc7c2152de2ef",
+      "remoteMain": "719fdc8523516ae06260a5a95d34afcd63b2055a",
+      "tagObject": "87f0232c1397b679a79d4d9c94840074dd83328e",
+      "exportCommit": "719fdc8523516ae06260a5a95d34afcd63b2055a",
+      "exportSHA256": "0ae8470203eff52a98198765abaf4bf3f7162a7743deb7af6dfb1ee25aa37366",
+      "provenanceSHA256": "e1e8d912e89737003b0451718977fa2378f527a953c37e8bc8285c9800609855",
+      "release": {
+        "id": 462017512,
+        "url": "https://github.com/SwiftAISDK/swift-ai-elevenlabs/releases/tag/1.3.2",
+        "target": "719fdc8523516ae06260a5a95d34afcd63b2055a",
+        "notesSHA256": "45e811f6e78c3d0b03970198560f2d3e4bdbc7e9687e5bfbf1a2284d1a252beb"
+      },
+      "olderTagVersionsVerified": 6,
+      "dependencies": [
+        {
+          "package": "swift-ai-core",
+          "from": "1.2.0"
+        }
+      ]
+    },
+    {
+      "package": "swift-ai-fal",
+      "version": "1.2.2",
+      "sourceCommit": "7f1e3b6e828e63edba852168f3fbc7c2152de2ef",
+      "remoteMain": "55a004118a4467a87cc4d400ab2c22fe0e7a5203",
+      "tagObject": "87d93c8aafdf2d7e32eb8e49c24d41db71c6aa6c",
+      "exportCommit": "55a004118a4467a87cc4d400ab2c22fe0e7a5203",
+      "exportSHA256": "0a5a3abe961dd5283b075ba6e9eaebcf410d0281c9ed9b0edfeba9fc4c30b536",
+      "provenanceSHA256": "f3779ef4b6503e2f113864a860e932b3791830d45669a01c7901702fdf1f6ecd",
+      "release": {
+        "id": 462017639,
+        "url": "https://github.com/SwiftAISDK/swift-ai-fal/releases/tag/1.2.2",
+        "target": "55a004118a4467a87cc4d400ab2c22fe0e7a5203",
+        "notesSHA256": "fd9e11232fa42794b430a8474317495b4e20a3ec74f4029483dbbe95fb7262dd"
+      },
+      "olderTagVersionsVerified": 7,
+      "dependencies": [
+        {
+          "package": "swift-ai-core",
+          "from": "1.2.0"
+        }
+      ]
+    },
+    {
+      "package": "swift-ai-fireworks",
+      "version": "1.2.2",
+      "sourceCommit": "7f1e3b6e828e63edba852168f3fbc7c2152de2ef",
+      "remoteMain": "3e39b2eae56234f70e8b5b82e687d719284c18f7",
+      "tagObject": "07f5aaa4dfb2677f5230b0517e9836cac9ed431e",
+      "exportCommit": "3e39b2eae56234f70e8b5b82e687d719284c18f7",
+      "exportSHA256": "6047b619b3cf0b6b68e0b419596a9274f11190ee688970ea12629232bc523dc0",
+      "provenanceSHA256": "f28112e924ea25784aee5edf39abac55a2463c2e533f23dc0cb221ed1156f5cc",
+      "release": {
+        "id": 462017804,
+        "url": "https://github.com/SwiftAISDK/swift-ai-fireworks/releases/tag/1.2.2",
+        "target": "3e39b2eae56234f70e8b5b82e687d719284c18f7",
+        "notesSHA256": "63842b4a253b5abbfa13c5f61ea80cfbaef9e2596c40a348663287973815e9e1"
+      },
+      "olderTagVersionsVerified": 7,
+      "dependencies": [
+        {
+          "package": "swift-ai-core",
+          "from": "1.2.0"
+        },
+        {
+          "package": "swift-ai-openai-compatible",
+          "from": "1.3.0"
+        }
+      ]
+    },
+    {
+      "package": "swift-ai-fish-audio",
+      "version": "1.1.4",
+      "sourceCommit": "7f1e3b6e828e63edba852168f3fbc7c2152de2ef",
+      "remoteMain": "3155721af5ce7c80a2cca26e47674c67222da6d7",
+      "tagObject": "e8489d28bc2f1fbfec561e202e351c3628f5dbff",
+      "exportCommit": "3155721af5ce7c80a2cca26e47674c67222da6d7",
+      "exportSHA256": "2786433523941e27ca7217e7e469b596327c922442e836b4f8d068a6a3e4f9b9",
+      "provenanceSHA256": "ec0d2078b5b0068600e0d8e0fd0e364dc077a096ea86ceb94d9561644d11188b",
+      "release": {
+        "id": 462018006,
+        "url": "https://github.com/SwiftAISDK/swift-ai-fish-audio/releases/tag/1.1.4",
+        "target": "3155721af5ce7c80a2cca26e47674c67222da6d7",
+        "notesSHA256": "b555331426555470b343211994c844c0a3a787be9de2586258d1c5e3a765274a"
+      },
+      "olderTagVersionsVerified": 5,
+      "dependencies": [
+        {
+          "package": "swift-ai-core",
+          "from": "1.2.0"
+        }
+      ]
+    },
+    {
+      "package": "swift-ai-gateway",
+      "version": "1.6.0",
+      "sourceCommit": "7f1e3b6e828e63edba852168f3fbc7c2152de2ef",
+      "remoteMain": "5a76f4ddb08349a62558821b3ab41d68324f4095",
+      "tagObject": "da512bd496b797e19e97762b50eb15821f5e5ea1",
+      "exportCommit": "5a76f4ddb08349a62558821b3ab41d68324f4095",
+      "exportSHA256": "0da84424b509c110cd6e50c1babb65d31f4885a8d4852656aec6e666ee953249",
+      "provenanceSHA256": "fabd11a45bcfe50efe85ba6174e7ae8aeba13c86460aca94d063c92cd97b358b",
+      "release": {
+        "id": 462018159,
+        "url": "https://github.com/SwiftAISDK/swift-ai-gateway/releases/tag/1.6.0",
+        "target": "5a76f4ddb08349a62558821b3ab41d68324f4095",
+        "notesSHA256": "29f0727c3ef9a74cce1fa7cb5f8dfabcdf70dc47a8c714687817b177b7c316c4"
+      },
+      "olderTagVersionsVerified": 7,
+      "dependencies": [
+        {
+          "package": "swift-ai-core",
+          "from": "1.8.0"
+        }
+      ]
+    },
+    {
+      "package": "swift-ai-gladia",
+      "version": "1.3.2",
+      "sourceCommit": "7f1e3b6e828e63edba852168f3fbc7c2152de2ef",
+      "remoteMain": "57de79cc355cef5ea951f3759e26af649afa072d",
+      "tagObject": "8436a754ab54f0e914bb908bad634c15c10e77c9",
+      "exportCommit": "57de79cc355cef5ea951f3759e26af649afa072d",
+      "exportSHA256": "1efb85e1d92c47bcbd3d193a45452b7585e7cc82bd4b38753cc3d3f953465ba8",
+      "provenanceSHA256": "44b8380347a9308424e3b5cbeceb40403264e414825918d55721a371626996d8",
+      "release": {
+        "id": 462018373,
+        "url": "https://github.com/SwiftAISDK/swift-ai-gladia/releases/tag/1.3.2",
+        "target": "57de79cc355cef5ea951f3759e26af649afa072d",
+        "notesSHA256": "c57f27345cbc5e87e239d2a73b0c18d57fb4cf4a680117ddfc1e1c0f7bee77c5"
+      },
+      "olderTagVersionsVerified": 6,
+      "dependencies": [
+        {
+          "package": "swift-ai-core",
+          "from": "1.3.0"
+        }
+      ]
+    },
+    {
+      "package": "swift-ai-gmicloud",
+      "version": "1.2.2",
+      "sourceCommit": "7f1e3b6e828e63edba852168f3fbc7c2152de2ef",
+      "remoteMain": "7afe60573c718e4f416b5b912e14b6ce591f53c3",
+      "tagObject": "3a1cc089a84e632045ebe0e9a704ba8ab0a117b7",
+      "exportCommit": "7afe60573c718e4f416b5b912e14b6ce591f53c3",
+      "exportSHA256": "3396c8de167075fc2e0abb0e55f7252d3c76530b4bfb2621a615a69c99c7f78b",
+      "provenanceSHA256": "936e27f7165ada2cd31f134802649ac3dfc03210140611d68fe3d78ff4302064",
+      "release": {
+        "id": 462018568,
+        "url": "https://github.com/SwiftAISDK/swift-ai-gmicloud/releases/tag/1.2.2",
+        "target": "7afe60573c718e4f416b5b912e14b6ce591f53c3",
+        "notesSHA256": "677c29bc5015fb9120f1d64e3a4651f3f7ffb9288376e8a46b153e0e925b09b3"
+      },
+      "olderTagVersionsVerified": 7,
+      "dependencies": [
+        {
+          "package": "swift-ai-core",
+          "from": "1.2.0"
+        },
+        {
+          "package": "swift-ai-openai-compatible",
+          "from": "1.2.0"
+        }
+      ]
+    },
+    {
+      "package": "swift-ai-google",
+      "version": "1.6.0",
+      "sourceCommit": "7f1e3b6e828e63edba852168f3fbc7c2152de2ef",
+      "remoteMain": "87c0108004cc195aecef14824c7808e8ed6d0b0c",
+      "tagObject": "7c8858412d8a88d50fb990f9f7186cc082790c08",
+      "exportCommit": "87c0108004cc195aecef14824c7808e8ed6d0b0c",
+      "exportSHA256": "5b114886f6813cba806299e16f5ce3a27092ad5bcc265643f583f30905fac336",
+      "provenanceSHA256": "c2fd2c92128795ec1a8face3a4f37ddd0191e6a1a5b024266c1c79400b0f2dd3",
+      "release": {
+        "id": 462018743,
+        "url": "https://github.com/SwiftAISDK/swift-ai-google/releases/tag/1.6.0",
+        "target": "87c0108004cc195aecef14824c7808e8ed6d0b0c",
+        "notesSHA256": "298d6960395ec1910ee14e5b25714ca3e9445a5df3d1fd8ac37db8e73fd74c9f"
+      },
+      "olderTagVersionsVerified": 7,
+      "dependencies": [
+        {
+          "package": "swift-ai-core",
+          "from": "1.7.0"
+        }
+      ]
+    },
+    {
+      "package": "swift-ai-google-vertex",
+      "version": "1.5.0",
+      "sourceCommit": "7f1e3b6e828e63edba852168f3fbc7c2152de2ef",
+      "remoteMain": "dfbdeffa7fc508a5353cb6299fa05edee28615be",
+      "tagObject": "a43d1627b8be2bb81e74116f18287414d94170c3",
+      "exportCommit": "dfbdeffa7fc508a5353cb6299fa05edee28615be",
+      "exportSHA256": "725a079ed6daddcc8c20fe4e4c0f0542afa802fc8256fd54d43a6a5c5c4ee0c5",
+      "provenanceSHA256": "2112f0833889212e464666b244730cc914f81ad6360982a5f3c182f26cc0d254",
+      "release": {
+        "id": 462018938,
+        "url": "https://github.com/SwiftAISDK/swift-ai-google-vertex/releases/tag/1.5.0",
+        "target": "dfbdeffa7fc508a5353cb6299fa05edee28615be",
+        "notesSHA256": "000d1d752bfb4a6de374ac8eef328f2759aa6a0c3b4e9149233ceb163d52f8a6"
+      },
+      "olderTagVersionsVerified": 7,
+      "dependencies": [
+        {
+          "package": "swift-ai-core",
+          "from": "1.4.0"
+        },
+        {
+          "package": "swift-ai-google",
+          "from": "1.6.0"
+        },
+        {
+          "package": "swift-ai-anthropic",
+          "from": "1.4.0"
+        },
+        {
+          "package": "swift-ai-openai-compatible",
+          "from": "1.4.0"
+        },
+        {
+          "package": "swift-ai-openai",
+          "from": "1.0.0"
+        }
+      ]
+    },
+    {
+      "package": "swift-ai-groq",
+      "version": "1.3.2",
+      "sourceCommit": "7f1e3b6e828e63edba852168f3fbc7c2152de2ef",
+      "remoteMain": "d35878084009f96fa6f85b78d31654e57bf55a84",
+      "tagObject": "4cdb450e4f000918a20faac9462635e442ad48d2",
+      "exportCommit": "d35878084009f96fa6f85b78d31654e57bf55a84",
+      "exportSHA256": "db29cd841c7eebfb4ce7f66e07f49641f8079480f9b2701d27afad6660b06ed3",
+      "provenanceSHA256": "ac27039a33cdd5076ce085733e9309032a7e786f6c4c64388ecb14211111cd85",
+      "release": {
+        "id": 462019080,
+        "url": "https://github.com/SwiftAISDK/swift-ai-groq/releases/tag/1.3.2",
+        "target": "d35878084009f96fa6f85b78d31654e57bf55a84",
+        "notesSHA256": "61e8f289ad8cc01d6a123040ed84065586362d116b29fa401d62e87a346da988"
+      },
+      "olderTagVersionsVerified": 7,
+      "dependencies": [
+        {
+          "package": "swift-ai-core",
+          "from": "1.6.0"
+        }
+      ]
+    },
+    {
+      "package": "swift-ai-heygen",
+      "version": "1.2.2",
+      "sourceCommit": "7f1e3b6e828e63edba852168f3fbc7c2152de2ef",
+      "remoteMain": "14775c5a930af54c3bc06a5a73371888a6b8372b",
+      "tagObject": "e493a12ff9d5366af5559199414413a25500946d",
+      "exportCommit": "14775c5a930af54c3bc06a5a73371888a6b8372b",
+      "exportSHA256": "e8a2cf2aaa62a1821b20e86b42dcbd17e72af8ccc91279f5edd2fd5d8beb3a7c",
+      "provenanceSHA256": "4b872818eef2d184627143a6b5808873dcc68375a4387413b8df8a0ef7041120",
+      "release": {
+        "id": 462019248,
+        "url": "https://github.com/SwiftAISDK/swift-ai-heygen/releases/tag/1.2.2",
+        "target": "14775c5a930af54c3bc06a5a73371888a6b8372b",
+        "notesSHA256": "cd18099ef21c66587f0f01bac4aa1e2add1ee3b8414c81c8fcc9a9ad89ee21cf"
+      },
+      "olderTagVersionsVerified": 6,
+      "dependencies": [
+        {
+          "package": "swift-ai-core",
+          "from": "1.4.0"
+        }
+      ]
+    },
+    {
+      "package": "swift-ai-hume",
+      "version": "1.2.2",
+      "sourceCommit": "7f1e3b6e828e63edba852168f3fbc7c2152de2ef",
+      "remoteMain": "dbfe8633f8770f3d80252efd13be1a1687fa48e2",
+      "tagObject": "dd59146077bb0578f7be5bcedfe196340f25d262",
+      "exportCommit": "dbfe8633f8770f3d80252efd13be1a1687fa48e2",
+      "exportSHA256": "537b1f9ee09c3b819d799e93a78c98e1034d89eb5b4dfb3e84c5d19ee125c0e2",
+      "provenanceSHA256": "b7d7ed147cd05424d86b299b9f8051bd785866a197e95d23df4c87490c4f3af3",
+      "release": {
+        "id": 462019380,
+        "url": "https://github.com/SwiftAISDK/swift-ai-hume/releases/tag/1.2.2",
+        "target": "dbfe8633f8770f3d80252efd13be1a1687fa48e2",
+        "notesSHA256": "94758de59d92a6f90ddfff15fee334ae014d45ddfb8b6e25b96b0ec9881bee0f"
+      },
+      "olderTagVersionsVerified": 6,
+      "dependencies": [
+        {
+          "package": "swift-ai-core",
+          "from": "1.2.0"
+        }
+      ]
+    },
+    {
+      "package": "swift-ai-klingai",
+      "version": "1.1.5",
+      "sourceCommit": "7f1e3b6e828e63edba852168f3fbc7c2152de2ef",
+      "remoteMain": "41bcfb6ee75515985010917dce7338eb214b5d77",
+      "tagObject": "63c25c0bea25553eae7fb929a6d8906592823b4f",
+      "exportCommit": "41bcfb6ee75515985010917dce7338eb214b5d77",
+      "exportSHA256": "e93b0643c37371f7131960f03b4a663ecfbdbed79f535939bc8f35e7e0d24ae0",
+      "provenanceSHA256": "c6a1eaea461381b423d7be50486683cdd4a23b29d4f2746cec9eccce2cd899f8",
+      "release": {
+        "id": 462019545,
+        "url": "https://github.com/SwiftAISDK/swift-ai-klingai/releases/tag/1.1.5",
+        "target": "41bcfb6ee75515985010917dce7338eb214b5d77",
+        "notesSHA256": "42426295af58c267555754548c22f73738538e13feffa438ab4f366ffe398668"
+      },
+      "olderTagVersionsVerified": 6,
+      "dependencies": [
+        {
+          "package": "swift-ai-core",
+          "from": "1.2.0"
+        }
+      ]
+    },
+    {
+      "package": "swift-ai-liquid",
+      "version": "1.0.1",
+      "sourceCommit": "7f1e3b6e828e63edba852168f3fbc7c2152de2ef",
+      "remoteMain": "8973284b4c6876d7a7ca4c6fcf7d9385c36f7357",
+      "tagObject": "b084b8168c6feb3bfa790c5f9d34aba63e162db8",
+      "exportCommit": "8973284b4c6876d7a7ca4c6fcf7d9385c36f7357",
+      "exportSHA256": "c57e74f373bb266690e962bdbb80e5905b060b5365e008f32cc7279fbc100df8",
+      "provenanceSHA256": "ea539ffe93df7ef579f841ead2c8e6a7247cdc3c86fb77d71d2c29cbf3ecd03b",
+      "release": {
+        "id": 462019696,
+        "url": "https://github.com/SwiftAISDK/swift-ai-liquid/releases/tag/1.0.1",
+        "target": "8973284b4c6876d7a7ca4c6fcf7d9385c36f7357",
+        "notesSHA256": "5fcb09f036d74b47acc036ed092b8933526095a6bc4d9fa857d503c031ffc744"
+      },
+      "olderTagVersionsVerified": 1,
+      "dependencies": [
+        {
+          "package": "swift-ai-core",
+          "from": "1.6.0"
+        }
+      ]
+    },
+    {
+      "package": "swift-ai-luma",
+      "version": "1.1.5",
+      "sourceCommit": "7f1e3b6e828e63edba852168f3fbc7c2152de2ef",
+      "remoteMain": "f33e71c599eb1d2b16b00e00b50b6c7b02d91417",
+      "tagObject": "04091a808e274691b863cb113f825e34cd3b8034",
+      "exportCommit": "f33e71c599eb1d2b16b00e00b50b6c7b02d91417",
+      "exportSHA256": "5869dad17975477a488e686ddbbaeeafba82a348f57e6ebab746db0b25d73e0d",
+      "provenanceSHA256": "3d2bbc1b865398a20448997d1f8757bfcae083fc15fe0ac4a723948ac7785d18",
+      "release": {
+        "id": 462019843,
+        "url": "https://github.com/SwiftAISDK/swift-ai-luma/releases/tag/1.1.5",
+        "target": "f33e71c599eb1d2b16b00e00b50b6c7b02d91417",
+        "notesSHA256": "f9d1fa31643aa661f630ff49e03158faae0cd82e647f60186e88ac3e6f283362"
+      },
+      "olderTagVersionsVerified": 6,
+      "dependencies": [
+        {
+          "package": "swift-ai-core",
+          "from": "1.2.0"
+        }
+      ]
+    },
+    {
+      "package": "swift-ai-mcp",
+      "version": "1.5.0",
+      "sourceCommit": "7f1e3b6e828e63edba852168f3fbc7c2152de2ef",
+      "remoteMain": "b492220e6a12113215b5f7a3b0bec17f6b97c135",
+      "tagObject": "652bded41f31f0e230867df1fc8ab0b15d162e8e",
+      "exportCommit": "b492220e6a12113215b5f7a3b0bec17f6b97c135",
+      "exportSHA256": "311398116729dc188a5d788a31c724823a4a2dd91f1ebe1b035d8b6916d7b678",
+      "provenanceSHA256": "076c643bf293ec6832a76402c894db8e9e486b34934a7d251e272e60db757674",
+      "release": {
+        "id": 462019977,
+        "url": "https://github.com/SwiftAISDK/swift-ai-mcp/releases/tag/1.5.0",
+        "target": "b492220e6a12113215b5f7a3b0bec17f6b97c135",
+        "notesSHA256": "317057860660e08aec127a9fddab4c60eff4dbb8b18ea35f94749302625b5da1"
+      },
+      "olderTagVersionsVerified": 6,
+      "dependencies": [
+        {
+          "package": "swift-ai-core",
+          "from": "1.3.0"
+        }
+      ]
+    },
+    {
+      "package": "swift-ai-minimax",
+      "version": "1.4.2",
+      "sourceCommit": "7f1e3b6e828e63edba852168f3fbc7c2152de2ef",
+      "remoteMain": "94c706bcbf4786fa5ae9c63507de9dca09557dd6",
+      "tagObject": "f6d0e59dc8850b89100a44ecb5aa2d10e5af083c",
+      "exportCommit": "94c706bcbf4786fa5ae9c63507de9dca09557dd6",
+      "exportSHA256": "7b73746ed70771be9855e8de41f104d4aa8e615e0e2a91c2345201a9aecc3fd9",
+      "provenanceSHA256": "13a62126034453692ba710f921692f96040c2a68766ef0c497745b1e5833623b",
+      "release": {
+        "id": 462020132,
+        "url": "https://github.com/SwiftAISDK/swift-ai-minimax/releases/tag/1.4.2",
+        "target": "94c706bcbf4786fa5ae9c63507de9dca09557dd6",
+        "notesSHA256": "97ac781a8537bb2b34785b2fedb12275203e72babbf9e2224c2ff8c7ba6e20b8"
+      },
+      "olderTagVersionsVerified": 7,
+      "dependencies": [
+        {
+          "package": "swift-ai-core",
+          "from": "1.2.0"
+        },
+        {
+          "package": "swift-ai-anthropic",
+          "from": "1.3.0"
+        }
+      ]
+    },
+    {
+      "package": "swift-ai-mistral",
+      "version": "1.3.2",
+      "sourceCommit": "7f1e3b6e828e63edba852168f3fbc7c2152de2ef",
+      "remoteMain": "a57dc6a1d9f678d60bbfa94ae7153095219c9d35",
+      "tagObject": "5481a787fde55228ba9062769dc8923db8a3f5a4",
+      "exportCommit": "a57dc6a1d9f678d60bbfa94ae7153095219c9d35",
+      "exportSHA256": "ac4dfbcfede5c71517f299d8273d86b0666babb276d82004d6398afe37a73f0a",
+      "provenanceSHA256": "66799b0fccb19f02d04769e14b5de4bf6adb8ce554e23f3daa428f58951f0ba1",
+      "release": {
+        "id": 462020278,
+        "url": "https://github.com/SwiftAISDK/swift-ai-mistral/releases/tag/1.3.2",
+        "target": "a57dc6a1d9f678d60bbfa94ae7153095219c9d35",
+        "notesSHA256": "4383112387a56868d03a033ab81d9b6cce152ea61229b0ab9a9c8e44f3d99e71"
+      },
+      "olderTagVersionsVerified": 7,
+      "dependencies": [
+        {
+          "package": "swift-ai-core",
+          "from": "1.6.0"
+        }
+      ]
+    },
+    {
+      "package": "swift-ai-moonshotai",
+      "version": "1.3.1",
+      "sourceCommit": "7f1e3b6e828e63edba852168f3fbc7c2152de2ef",
+      "remoteMain": "be5a4b862835bd5f683c5b274505e247e05abd6a",
+      "tagObject": "ecaa238b0feb2b6d519e13b1f7a89b4958f77f8c",
+      "exportCommit": "be5a4b862835bd5f683c5b274505e247e05abd6a",
+      "exportSHA256": "ac11c529ad623bf7218a8f563932feaded64ec414e004cceb1091b7e9fb8f96c",
+      "provenanceSHA256": "e43f97e9aeb1d94e3daeda7341a343543e68e611d378a341a26714f4d4a86539",
+      "release": {
+        "id": 462020436,
+        "url": "https://github.com/SwiftAISDK/swift-ai-moonshotai/releases/tag/1.3.1",
+        "target": "be5a4b862835bd5f683c5b274505e247e05abd6a",
+        "notesSHA256": "09a2df53f8e107c83f6388db2213947103b6aacdbb5842d5b760827c069ee306"
+      },
+      "olderTagVersionsVerified": 7,
+      "dependencies": [
+        {
+          "package": "swift-ai-core",
+          "from": "1.6.0"
+        },
+        {
+          "package": "swift-ai-openai-compatible",
+          "from": "1.4.0"
+        }
+      ]
+    },
+    {
+      "package": "swift-ai-open-responses",
+      "version": "1.1.4",
+      "sourceCommit": "7f1e3b6e828e63edba852168f3fbc7c2152de2ef",
+      "remoteMain": "342b5ac8770a6a0368b6782aa99f848b5ee1f5ce",
+      "tagObject": "3ca6551212acfdbe404db3db75de84e9d30138ce",
+      "exportCommit": "342b5ac8770a6a0368b6782aa99f848b5ee1f5ce",
+      "exportSHA256": "ab659dcc4a9b6130ec4c917a4bb5f7dd3e79c32322039c51ad3c52f32966b5c0",
+      "provenanceSHA256": "d67bdafd7e1d22e55ecf4e3ed516aaa812311212466537bce10e8d45b49fd6b5",
+      "release": {
+        "id": 462020592,
+        "url": "https://github.com/SwiftAISDK/swift-ai-open-responses/releases/tag/1.1.4",
+        "target": "342b5ac8770a6a0368b6782aa99f848b5ee1f5ce",
+        "notesSHA256": "259a948e509f3656f2c56acbab5c5e9cae2b8293c8da62f90f24fdf0ee56e62b"
+      },
+      "olderTagVersionsVerified": 5,
+      "dependencies": [
+        {
+          "package": "swift-ai-core",
+          "from": "1.2.0"
+        },
+        {
+          "package": "swift-ai-openai",
+          "from": "1.1.0"
+        }
+      ]
+    },
+    {
+      "package": "swift-ai-parallel",
+      "version": "1.0.2",
+      "sourceCommit": "7f1e3b6e828e63edba852168f3fbc7c2152de2ef",
+      "remoteMain": "711f9dd5b280e2dfb46b2dc8a1bff2830af8eff4",
+      "tagObject": "69a8debf462da1d19c9d8296d2a89c0e0db35b08",
+      "exportCommit": "711f9dd5b280e2dfb46b2dc8a1bff2830af8eff4",
+      "exportSHA256": "ab735e44b61457d8507e2206b58ab86d2979c6bc85a55f68bb46de9f3c34c34a",
+      "provenanceSHA256": "1a85f9039aa1f862b3135d22c4400997c88ac314a57ed6cc64bddfb1ae0f84b9",
+      "release": {
+        "id": 462020745,
+        "url": "https://github.com/SwiftAISDK/swift-ai-parallel/releases/tag/1.0.2",
+        "target": "711f9dd5b280e2dfb46b2dc8a1bff2830af8eff4",
+        "notesSHA256": "3f42acaa27d6651fd23f0b1c1f787eafffc1273bfaeebfa05d614631acbf8916"
+      },
+      "olderTagVersionsVerified": 2,
+      "dependencies": [
+        {
+          "package": "swift-ai-core",
+          "from": "1.4.0"
+        }
+      ]
+    },
+    {
+      "package": "swift-ai-perplexity",
+      "version": "1.3.2",
+      "sourceCommit": "7f1e3b6e828e63edba852168f3fbc7c2152de2ef",
+      "remoteMain": "7dce8847122ad538058b34c998069ca4928513dd",
+      "tagObject": "f6d584318ec130c46f6ad6b991b6931c513c6b81",
+      "exportCommit": "7dce8847122ad538058b34c998069ca4928513dd",
+      "exportSHA256": "565f7421a03388ce4403f735adecee5251e7785c542172f494ce85645626f278",
+      "provenanceSHA256": "d4abedd0991525eafe94bbf074d89890b78ee2e2341292ac4c4dedc42fa142a1",
+      "release": {
+        "id": 462020913,
+        "url": "https://github.com/SwiftAISDK/swift-ai-perplexity/releases/tag/1.3.2",
+        "target": "7dce8847122ad538058b34c998069ca4928513dd",
+        "notesSHA256": "bac67c2237adde97e6fede831bb86bed2ceb4afaa4ce961e6539b724e66cb56a"
+      },
+      "olderTagVersionsVerified": 7,
+      "dependencies": [
+        {
+          "package": "swift-ai-core",
+          "from": "1.6.0"
+        }
+      ]
+    },
+    {
+      "package": "swift-ai-prodia",
+      "version": "1.2.2",
+      "sourceCommit": "7f1e3b6e828e63edba852168f3fbc7c2152de2ef",
+      "remoteMain": "22b29cff19cbeb4a64901220fbd365702a5dee12",
+      "tagObject": "d070accca87678e1fceb72c12a0e037eb2d5813f",
+      "exportCommit": "22b29cff19cbeb4a64901220fbd365702a5dee12",
+      "exportSHA256": "40a862226e8a8f9758b689506c61b104fc1b21ed3cab915e189ab929d87c8948",
+      "provenanceSHA256": "b11bf5336938574fd24e318036f54f59a85cbd933eff1e02af88ccd113d2e74f",
+      "release": {
+        "id": 462021044,
+        "url": "https://github.com/SwiftAISDK/swift-ai-prodia/releases/tag/1.2.2",
+        "target": "22b29cff19cbeb4a64901220fbd365702a5dee12",
+        "notesSHA256": "3158f8fa3046ae8af89d62ce7a574b2ef205038bba762ca8ac07ac6f12d163e5"
+      },
+      "olderTagVersionsVerified": 7,
+      "dependencies": [
+        {
+          "package": "swift-ai-core",
+          "from": "1.2.0"
+        }
+      ]
+    },
+    {
+      "package": "swift-ai-quiverai",
+      "version": "1.2.2",
+      "sourceCommit": "7f1e3b6e828e63edba852168f3fbc7c2152de2ef",
+      "remoteMain": "c94ded46513b7a403dd4d35d720ba0d2f81a6f92",
+      "tagObject": "0272c7e8c04485770ee439b26e45996016675751",
+      "exportCommit": "c94ded46513b7a403dd4d35d720ba0d2f81a6f92",
+      "exportSHA256": "4e7db3fc3bba8a725b4c4f53b71a84aa72519b60bb1c927f0fed25f9d23cbb7b",
+      "provenanceSHA256": "dac428124d1625b19ef5e5a89d574cd90e0ef12d86c1cb435ddb0c0efe184ec6",
+      "release": {
+        "id": 462021228,
+        "url": "https://github.com/SwiftAISDK/swift-ai-quiverai/releases/tag/1.2.2",
+        "target": "c94ded46513b7a403dd4d35d720ba0d2f81a6f92",
+        "notesSHA256": "6ecf3a8b19d9a6255c941c653dc1b6fa3667192f8ebecc94502bfa8bb48b5d01"
+      },
+      "olderTagVersionsVerified": 6,
+      "dependencies": [
+        {
+          "package": "swift-ai-core",
+          "from": "1.2.0"
+        },
+        {
+          "package": "swift-ai-open-responses",
+          "from": "1.1.0"
+        }
+      ]
+    },
+    {
+      "package": "swift-ai-replicate",
+      "version": "1.2.2",
+      "sourceCommit": "7f1e3b6e828e63edba852168f3fbc7c2152de2ef",
+      "remoteMain": "6c25108ee1c0752ca9a53ff1ed5f09aa0c82f339",
+      "tagObject": "5f10d0e520cfca90dd5032e3667020a76d3d8454",
+      "exportCommit": "6c25108ee1c0752ca9a53ff1ed5f09aa0c82f339",
+      "exportSHA256": "db0a114c19bda23e18183508482ca2883428c70283ed1e56119a0e08d00497df",
+      "provenanceSHA256": "2b61be71d5ab7107ffae9ba5d11ba82bf80036fc7a8b424d88ebb214251d75fe",
+      "release": {
+        "id": 462021393,
+        "url": "https://github.com/SwiftAISDK/swift-ai-replicate/releases/tag/1.2.2",
+        "target": "6c25108ee1c0752ca9a53ff1ed5f09aa0c82f339",
+        "notesSHA256": "62262222f9e1dbfcc0729d71e549df9f2d24ff53c087b88a155a7ba2d147f241"
+      },
+      "olderTagVersionsVerified": 7,
+      "dependencies": [
+        {
+          "package": "swift-ai-core",
+          "from": "1.2.0"
+        }
+      ]
+    },
+    {
+      "package": "swift-ai-revai",
+      "version": "1.2.2",
+      "sourceCommit": "7f1e3b6e828e63edba852168f3fbc7c2152de2ef",
+      "remoteMain": "18feac041bc4a1c305f7e1e473e2b7d1fc12a522",
+      "tagObject": "07b63f0149431343146a1f7060189b29cc88fa4a",
+      "exportCommit": "18feac041bc4a1c305f7e1e473e2b7d1fc12a522",
+      "exportSHA256": "225e036b1213cb5c028aed74885e0951943555199eae9a6ca07b6ab44f08ba04",
+      "provenanceSHA256": "99a3e4a89ac75b7b9dc70243a0933f8e9d406fbb0724e4a253f0845de4e8cbfc",
+      "release": {
+        "id": 462021556,
+        "url": "https://github.com/SwiftAISDK/swift-ai-revai/releases/tag/1.2.2",
+        "target": "18feac041bc4a1c305f7e1e473e2b7d1fc12a522",
+        "notesSHA256": "253a77995a3c022e3fe54553be5addcad9c2df48d7793f1eb23399e44f932f13"
+      },
+      "olderTagVersionsVerified": 6,
+      "dependencies": [
+        {
+          "package": "swift-ai-core",
+          "from": "1.2.0"
+        }
+      ]
+    },
+    {
+      "package": "swift-ai-scaledown",
+      "version": "1.1.1",
+      "sourceCommit": "7f1e3b6e828e63edba852168f3fbc7c2152de2ef",
+      "remoteMain": "7f95c616d237080ea80bd1a22c21c1c6de112004",
+      "tagObject": "b9bda771eeceb46d102b746d7f488f2b57cb3a9f",
+      "exportCommit": "7f95c616d237080ea80bd1a22c21c1c6de112004",
+      "exportSHA256": "b3b83878c57f93c26937ecd8fc6b2ca3ad436332c8d0e347606eb3dd12ca1d9a",
+      "provenanceSHA256": "0bac545091da92d433cfc76c02c8f20a7145176b9665250556382d55c456fd72",
+      "release": {
+        "id": 462021701,
+        "url": "https://github.com/SwiftAISDK/swift-ai-scaledown/releases/tag/1.1.1",
+        "target": "7f95c616d237080ea80bd1a22c21c1c6de112004",
+        "notesSHA256": "c0d688f8551646d13ac3adf953c544485e3489ab96ad2107f0e12aa55697eae6"
+      },
+      "olderTagVersionsVerified": 2,
+      "dependencies": [
+        {
+          "package": "swift-ai-core",
+          "from": "1.7.0"
+        }
+      ]
+    },
+    {
+      "package": "swift-ai-tencent",
+      "version": "1.0.2",
+      "sourceCommit": "7f1e3b6e828e63edba852168f3fbc7c2152de2ef",
+      "remoteMain": "8030238fda0f25d6d85c1c46a4b7fc225f16df83",
+      "tagObject": "fe6c874234f1e196ebd49df88f2064872e338ffd",
+      "exportCommit": "8030238fda0f25d6d85c1c46a4b7fc225f16df83",
+      "exportSHA256": "bfddc76e4b189321de4b6e74e61f1e6ff88cf5a9eef8cc8dc8c5bdf4a2751bd9",
+      "provenanceSHA256": "dc4820ff4e9c92c1b777c6bbfb0ea5a43c2e804fe822742b3a67a4a8f37dc698",
+      "release": {
+        "id": 462021864,
+        "url": "https://github.com/SwiftAISDK/swift-ai-tencent/releases/tag/1.0.2",
+        "target": "8030238fda0f25d6d85c1c46a4b7fc225f16df83",
+        "notesSHA256": "8630b1f5f9e37e296b288b2fa1fb810979bdeb73ec050f00f836c671f51fa584"
+      },
+      "olderTagVersionsVerified": 2,
+      "dependencies": [
+        {
+          "package": "swift-ai-core",
+          "from": "1.5.0"
+        },
+        {
+          "package": "swift-ai-openai-compatible",
+          "from": "1.2.1"
+        }
+      ]
+    },
+    {
+      "package": "swift-ai-togetherai",
+      "version": "1.2.2",
+      "sourceCommit": "7f1e3b6e828e63edba852168f3fbc7c2152de2ef",
+      "remoteMain": "27c72426aadd547ff489c99b5f7c4c94dae568cc",
+      "tagObject": "562b6f0b149df78809aec5936a6cab15453bb94f",
+      "exportCommit": "27c72426aadd547ff489c99b5f7c4c94dae568cc",
+      "exportSHA256": "95f22f68878dbf2e484acaeaaca4fae862890ac09d4ab867004de115b5b9f527",
+      "provenanceSHA256": "0fba448c7ada2493e309d83bc5fdcee53fc958b1207284c4b8315f1d752cca9b",
+      "release": {
+        "id": 462022000,
+        "url": "https://github.com/SwiftAISDK/swift-ai-togetherai/releases/tag/1.2.2",
+        "target": "27c72426aadd547ff489c99b5f7c4c94dae568cc",
+        "notesSHA256": "eedc3118ad3daacf997a4bab3f09ad18c125ee6e0f208ef0a5658e773dc8ad0e"
+      },
+      "olderTagVersionsVerified": 7,
+      "dependencies": [
+        {
+          "package": "swift-ai-core",
+          "from": "1.2.0"
+        },
+        {
+          "package": "swift-ai-openai-compatible",
+          "from": "1.2.0"
+        }
+      ]
+    },
+    {
+      "package": "swift-ai-topaz",
+      "version": "1.2.2",
+      "sourceCommit": "7f1e3b6e828e63edba852168f3fbc7c2152de2ef",
+      "remoteMain": "cecdaa55b0231deb318f0018474d40525a4fc8bd",
+      "tagObject": "f2a695cb5607ffd58b78c5e48858bdfb57355787",
+      "exportCommit": "cecdaa55b0231deb318f0018474d40525a4fc8bd",
+      "exportSHA256": "031b9cafa960f55bf93b77008ef1a01d8d476e514ffd64a30268eb1c8c92778b",
+      "provenanceSHA256": "9c369292a8729c9e4139f6e36f640cdc9b05090c0b3191c9f699273485959db2",
+      "release": {
+        "id": 462022142,
+        "url": "https://github.com/SwiftAISDK/swift-ai-topaz/releases/tag/1.2.2",
+        "target": "cecdaa55b0231deb318f0018474d40525a4fc8bd",
+        "notesSHA256": "0496d3a8339a8ffbc883b9a99f372d3a8d415b1d470cda0ecb478430809f8511"
+      },
+      "olderTagVersionsVerified": 6,
+      "dependencies": [
+        {
+          "package": "swift-ai-core",
+          "from": "1.2.0"
+        }
+      ]
+    },
+    {
+      "package": "swift-ai-typesafe-ai",
+      "version": "1.3.2",
+      "sourceCommit": "7f1e3b6e828e63edba852168f3fbc7c2152de2ef",
+      "remoteMain": "6c66c6d6bf6c3817eb78ab88c40ecd313f925adf",
+      "tagObject": "34d56a75cf265a4f0d7d0e67d2fe5f53b1826e93",
+      "exportCommit": "6c66c6d6bf6c3817eb78ab88c40ecd313f925adf",
+      "exportSHA256": "40cec8a7b64c01e28566c07dfe485b88ba084d09d2ce45e3d96d19130c4f9294",
+      "provenanceSHA256": "a53ba294c1020d81fabe8bc8c4725f32bfd43c1242c6f2b24229e06b3a0b2b55",
+      "release": {
+        "id": 462022310,
+        "url": "https://github.com/SwiftAISDK/swift-ai-typesafe-ai/releases/tag/1.3.2",
+        "target": "6c66c6d6bf6c3817eb78ab88c40ecd313f925adf",
+        "notesSHA256": "0512b712bc342be51c4872ff9153b266b6125541da57185d73ad567ef5417f55"
+      },
+      "olderTagVersionsVerified": 6,
+      "dependencies": [
+        {
+          "package": "swift-ai-core",
+          "from": "1.3.0"
+        }
+      ]
+    },
+    {
+      "package": "swift-ai-voyage",
+      "version": "1.2.2",
+      "sourceCommit": "7f1e3b6e828e63edba852168f3fbc7c2152de2ef",
+      "remoteMain": "3cc7257f2195a0624e5c1a57cb2e0c4442f0fdf4",
+      "tagObject": "4331a83d1dfdbc2ec2bfde27fcf69df237afb39b",
+      "exportCommit": "3cc7257f2195a0624e5c1a57cb2e0c4442f0fdf4",
+      "exportSHA256": "ede9c27c7ba7f6f02c96ef8e42a6266ff11a2557283a58e00e1fd9170cd92f9b",
+      "provenanceSHA256": "db7bbb1247684c380a336f2ef191ec8326dfbcc8c5bb70d533e2edac8fa5aa9a",
+      "release": {
+        "id": 462022459,
+        "url": "https://github.com/SwiftAISDK/swift-ai-voyage/releases/tag/1.2.2",
+        "target": "3cc7257f2195a0624e5c1a57cb2e0c4442f0fdf4",
+        "notesSHA256": "f2f49bf8e999fa43786795c28465a04f5f28a1aac95bff71c87c53e4b0e67df7"
+      },
+      "olderTagVersionsVerified": 7,
+      "dependencies": [
+        {
+          "package": "swift-ai-core",
+          "from": "1.2.0"
+        }
+      ]
+    },
+    {
+      "package": "swift-ai-xai",
+      "version": "1.5.0",
+      "sourceCommit": "7f1e3b6e828e63edba852168f3fbc7c2152de2ef",
+      "remoteMain": "624e409d3b4ce5d30a97df6afc9c20bfead73584",
+      "tagObject": "e9afe48864ed15ac2b0c6c1c986b320d32d70bef",
+      "exportCommit": "624e409d3b4ce5d30a97df6afc9c20bfead73584",
+      "exportSHA256": "6dca6cbcc536ea1b7718ad063908021b7f971f14c1900cdf073ab7d6ae5156cb",
+      "provenanceSHA256": "b889229dc8f7e8340cfd84f571a72f28a5a8d4f5b11eec12aa1ab5367f0bafce",
+      "release": {
+        "id": 462022653,
+        "url": "https://github.com/SwiftAISDK/swift-ai-xai/releases/tag/1.5.0",
+        "target": "624e409d3b4ce5d30a97df6afc9c20bfead73584",
+        "notesSHA256": "4bf96e618bef17e0a7ea161dc5ce0c794363551cfd5b393032b6e3cfc3b3b05a"
+      },
+      "olderTagVersionsVerified": 7,
+      "dependencies": [
+        {
+          "package": "swift-ai-core",
+          "from": "1.6.0"
+        },
+        {
+          "package": "swift-ai-openai",
+          "from": "1.6.0"
+        },
+        {
+          "package": "swift-ai-openai-compatible",
+          "from": "1.4.0"
+        }
+      ]
+    },
+    {
+      "package": "swift-ai-zai",
+      "version": "1.2.2",
+      "sourceCommit": "7f1e3b6e828e63edba852168f3fbc7c2152de2ef",
+      "remoteMain": "f56ace885e38e41986d6cc548a16507d0e7ae739",
+      "tagObject": "1a87cecbc8cc3d14ac12cca915f40a383d252c16",
+      "exportCommit": "f56ace885e38e41986d6cc548a16507d0e7ae739",
+      "exportSHA256": "95b963862e3abf08c056d66dd2e13ea7098720318b1ce1b94d1f06806872465d",
+      "provenanceSHA256": "d57b430a7c9ca1ee2009f33a558d69f4393acba28993b9223fa9839c4470c82e",
+      "release": {
+        "id": 462022831,
+        "url": "https://github.com/SwiftAISDK/swift-ai-zai/releases/tag/1.2.2",
+        "target": "f56ace885e38e41986d6cc548a16507d0e7ae739",
+        "notesSHA256": "757b7b8ad65c2ab9d405e22c23186fa5e109b8d357f0a8b76d59de273ccb144c"
+      },
+      "olderTagVersionsVerified": 7,
+      "dependencies": [
+        {
+          "package": "swift-ai-core",
+          "from": "1.2.0"
+        },
+        {
+          "package": "swift-ai-openai-compatible",
+          "from": "1.2.0"
+        }
+      ]
+    }
+  ],
+  "standaloneCI": [
+    {
+      "package": "swift-ai-core",
+      "status": "success",
+      "ciID": 46215465897,
+      "jobID": 141198442903,
+      "url": "https://github.com/SwiftAISDK/swift-ai-core/actions/runs/46215465897",
+      "exportCommit": "4ec07d2561465ddf6eb5085dfff9f74f8886e484"
+    },
+    {
+      "package": "swift-ai-alibaba",
+      "status": "success",
+      "ciID": 46215494940,
+      "jobID": 141198536299,
+      "url": "https://github.com/SwiftAISDK/swift-ai-alibaba/actions/runs/46215494940",
+      "exportCommit": "f0ca96ca4dd5665896bc2edf7a0221feaef2c8e4"
+    },
+    {
+      "package": "swift-ai-anthropic",
+      "status": "success",
+      "ciID": 46215522536,
+      "jobID": 141198622669,
+      "url": "https://github.com/SwiftAISDK/swift-ai-anthropic/actions/runs/46215522536",
+      "exportCommit": "87e88cbd378948ca572e667398358d4b81535abe"
+    },
+    {
+      "package": "swift-ai-openai-compatible",
+      "status": "success",
+      "ciID": 46215552635,
+      "jobID": 141198715911,
+      "url": "https://github.com/SwiftAISDK/swift-ai-openai-compatible/actions/runs/46215552635",
+      "exportCommit": "65d8fd439f36a7408d14d11ddb7af60ce103dc4c"
+    },
+    {
+      "package": "swift-ai-openai",
+      "status": "success",
+      "ciID": 46215584203,
+      "jobID": 141198815195,
+      "url": "https://github.com/SwiftAISDK/swift-ai-openai/actions/runs/46215584203",
+      "exportCommit": "a5c20e20d8eadfd1eaf936ee5bbc3c22139cf3bb"
+    },
+    {
+      "package": "swift-ai-amazon-bedrock",
+      "status": "success",
+      "ciID": 46215620012,
+      "jobID": 141198931448,
+      "url": "https://github.com/SwiftAISDK/swift-ai-amazon-bedrock/actions/runs/46215620012",
+      "exportCommit": "e656c6f657ebc7220061c5279ab31b76480f19ce"
+    },
+    {
+      "package": "swift-ai-anthropic-aws",
+      "status": "success",
+      "ciID": 46215647908,
+      "jobID": 141199023132,
+      "url": "https://github.com/SwiftAISDK/swift-ai-anthropic-aws/actions/runs/46215647908",
+      "exportCommit": "44628e26619828821dcf6d527bca1b2ed5848d7f"
+    },
+    {
+      "package": "swift-ai-assemblyai",
+      "status": "success",
+      "ciID": 46215674786,
+      "jobID": 141199111215,
+      "url": "https://github.com/SwiftAISDK/swift-ai-assemblyai/actions/runs/46215674786",
+      "exportCommit": "e809b298c852f85f1d9c380c09b9d4f6bfaa911a"
+    },
+    {
+      "package": "swift-ai-deepseek",
+      "status": "success",
+      "ciID": 46215704319,
+      "jobID": 141199205956,
+      "url": "https://github.com/SwiftAISDK/swift-ai-deepseek/actions/runs/46215704319",
+      "exportCommit": "16b30774adef3b2915006314d8187b7519436027"
+    },
+    {
+      "package": "swift-ai-azure",
+      "status": "success",
+      "ciID": 46215739453,
+      "jobID": 141199320771,
+      "url": "https://github.com/SwiftAISDK/swift-ai-azure/actions/runs/46215739453",
+      "exportCommit": "1d7b621538c029b43752807b12b94a65c6480355"
+    },
+    {
+      "package": "swift-ai-baseten",
+      "status": "success",
+      "ciID": 46215769467,
+      "jobID": 141199416671,
+      "url": "https://github.com/SwiftAISDK/swift-ai-baseten/actions/runs/46215769467",
+      "exportCommit": "eb8e66b67cb991d913d7f66b7f841100f8501ad0"
+    },
+    {
+      "package": "swift-ai-black-forest-labs",
+      "status": "success",
+      "ciID": 46215794698,
+      "jobID": 141199498727,
+      "url": "https://github.com/SwiftAISDK/swift-ai-black-forest-labs/actions/runs/46215794698",
+      "exportCommit": "67b41f38ffafdba803fde62d9a622d8fa7eb40ce"
+    },
+    {
+      "package": "swift-ai-cartesia",
+      "status": "success",
+      "ciID": 46215819862,
+      "jobID": 141199585136,
+      "url": "https://github.com/SwiftAISDK/swift-ai-cartesia/actions/runs/46215819862",
+      "exportCommit": "1ca128c627fd8930b0bee3cfee54696c5f9a181c"
+    },
+    {
+      "package": "swift-ai-cerebras",
+      "status": "success",
+      "ciID": 46215848350,
+      "jobID": 141199674145,
+      "url": "https://github.com/SwiftAISDK/swift-ai-cerebras/actions/runs/46215848350",
+      "exportCommit": "ff4c72bd1e94caec847f66d86baa483c27b6f324"
+    },
+    {
+      "package": "swift-ai-cohere",
+      "status": "success",
+      "ciID": 46215873300,
+      "jobID": 141199757505,
+      "url": "https://github.com/SwiftAISDK/swift-ai-cohere/actions/runs/46215873300",
+      "exportCommit": "6216d8252eaad5766752b964574eee260201723e"
+    },
+    {
+      "package": "swift-ai-deepgram",
+      "status": "success",
+      "ciID": 46215898874,
+      "jobID": 141199837868,
+      "url": "https://github.com/SwiftAISDK/swift-ai-deepgram/actions/runs/46215898874",
+      "exportCommit": "fee4ddc77ff0b116b4328b708b750dfeab1887be"
+    },
+    {
+      "package": "swift-ai-deepinfra",
+      "status": "success",
+      "ciID": 46215927323,
+      "jobID": 141199931607,
+      "url": "https://github.com/SwiftAISDK/swift-ai-deepinfra/actions/runs/46215927323",
+      "exportCommit": "51a2b48ecf0462a10ac0e6ea435ba72f622a51d0"
+    },
+    {
+      "package": "swift-ai-elevenlabs",
+      "status": "success",
+      "ciID": 46215953392,
+      "jobID": 141200015275,
+      "url": "https://github.com/SwiftAISDK/swift-ai-elevenlabs/actions/runs/46215953392",
+      "exportCommit": "719fdc8523516ae06260a5a95d34afcd63b2055a"
+    },
+    {
+      "package": "swift-ai-fal",
+      "status": "success",
+      "ciID": 46215978277,
+      "jobID": 141200096305,
+      "url": "https://github.com/SwiftAISDK/swift-ai-fal/actions/runs/46215978277",
+      "exportCommit": "55a004118a4467a87cc4d400ab2c22fe0e7a5203"
+    },
+    {
+      "package": "swift-ai-fireworks",
+      "status": "success",
+      "ciID": 46216005500,
+      "jobID": 141200182634,
+      "url": "https://github.com/SwiftAISDK/swift-ai-fireworks/actions/runs/46216005500",
+      "exportCommit": "3e39b2eae56234f70e8b5b82e687d719284c18f7"
+    },
+    {
+      "package": "swift-ai-fish-audio",
+      "status": "success",
+      "ciID": 46216030940,
+      "jobID": 141200263006,
+      "url": "https://github.com/SwiftAISDK/swift-ai-fish-audio/actions/runs/46216030940",
+      "exportCommit": "3155721af5ce7c80a2cca26e47674c67222da6d7"
+    },
+    {
+      "package": "swift-ai-gateway",
+      "status": "success",
+      "ciID": 46216058061,
+      "jobID": 141200348455,
+      "url": "https://github.com/SwiftAISDK/swift-ai-gateway/actions/runs/46216058061",
+      "exportCommit": "5a76f4ddb08349a62558821b3ab41d68324f4095"
+    },
+    {
+      "package": "swift-ai-gladia",
+      "status": "success",
+      "ciID": 46216090163,
+      "jobID": 141200439766,
+      "url": "https://github.com/SwiftAISDK/swift-ai-gladia/actions/runs/46216090163",
+      "exportCommit": "57de79cc355cef5ea951f3759e26af649afa072d"
+    },
+    {
+      "package": "swift-ai-gmicloud",
+      "status": "success",
+      "ciID": 46216123314,
+      "jobID": 141200534466,
+      "url": "https://github.com/SwiftAISDK/swift-ai-gmicloud/actions/runs/46216123314",
+      "exportCommit": "7afe60573c718e4f416b5b912e14b6ce591f53c3"
+    },
+    {
+      "package": "swift-ai-google",
+      "status": "success",
+      "ciID": 46216155490,
+      "jobID": 141200629386,
+      "url": "https://github.com/SwiftAISDK/swift-ai-google/actions/runs/46216155490",
+      "exportCommit": "87c0108004cc195aecef14824c7808e8ed6d0b0c"
+    },
+    {
+      "package": "swift-ai-google-vertex",
+      "status": "success",
+      "ciID": 46216196467,
+      "jobID": 141200753123,
+      "url": "https://github.com/SwiftAISDK/swift-ai-google-vertex/actions/runs/46216196467",
+      "exportCommit": "dfbdeffa7fc508a5353cb6299fa05edee28615be"
+    },
+    {
+      "package": "swift-ai-groq",
+      "status": "success",
+      "ciID": 46216225069,
+      "jobID": 141200843592,
+      "url": "https://github.com/SwiftAISDK/swift-ai-groq/actions/runs/46216225069",
+      "exportCommit": "d35878084009f96fa6f85b78d31654e57bf55a84"
+    },
+    {
+      "package": "swift-ai-heygen",
+      "status": "success",
+      "ciID": 46216251087,
+      "jobID": 141200925382,
+      "url": "https://github.com/SwiftAISDK/swift-ai-heygen/actions/runs/46216251087",
+      "exportCommit": "14775c5a930af54c3bc06a5a73371888a6b8372b"
+    },
+    {
+      "package": "swift-ai-hume",
+      "status": "success",
+      "ciID": 46216278194,
+      "jobID": 141201010299,
+      "url": "https://github.com/SwiftAISDK/swift-ai-hume/actions/runs/46216278194",
+      "exportCommit": "dbfe8633f8770f3d80252efd13be1a1687fa48e2"
+    },
+    {
+      "package": "swift-ai-klingai",
+      "status": "success",
+      "ciID": 46216305237,
+      "jobID": 141201095305,
+      "url": "https://github.com/SwiftAISDK/swift-ai-klingai/actions/runs/46216305237",
+      "exportCommit": "41bcfb6ee75515985010917dce7338eb214b5d77"
+    },
+    {
+      "package": "swift-ai-liquid",
+      "status": "success",
+      "ciID": 46216333231,
+      "jobID": 141201182318,
+      "url": "https://github.com/SwiftAISDK/swift-ai-liquid/actions/runs/46216333231",
+      "exportCommit": "8973284b4c6876d7a7ca4c6fcf7d9385c36f7357"
+    },
+    {
+      "package": "swift-ai-luma",
+      "status": "success",
+      "ciID": 46216360279,
+      "jobID": 141201268666,
+      "url": "https://github.com/SwiftAISDK/swift-ai-luma/actions/runs/46216360279",
+      "exportCommit": "f33e71c599eb1d2b16b00e00b50b6c7b02d91417"
+    },
+    {
+      "package": "swift-ai-mcp",
+      "status": "success",
+      "ciID": 46216385914,
+      "jobID": 141201351777,
+      "url": "https://github.com/SwiftAISDK/swift-ai-mcp/actions/runs/46216385914",
+      "exportCommit": "b492220e6a12113215b5f7a3b0bec17f6b97c135"
+    },
+    {
+      "package": "swift-ai-minimax",
+      "status": "success",
+      "ciID": 46216413529,
+      "jobID": 141201444139,
+      "url": "https://github.com/SwiftAISDK/swift-ai-minimax/actions/runs/46216413529",
+      "exportCommit": "94c706bcbf4786fa5ae9c63507de9dca09557dd6"
+    },
+    {
+      "package": "swift-ai-mistral",
+      "status": "success",
+      "ciID": 46216440690,
+      "jobID": 141201528491,
+      "url": "https://github.com/SwiftAISDK/swift-ai-mistral/actions/runs/46216440690",
+      "exportCommit": "a57dc6a1d9f678d60bbfa94ae7153095219c9d35"
+    },
+    {
+      "package": "swift-ai-moonshotai",
+      "status": "success",
+      "ciID": 46216472647,
+      "jobID": 141201629930,
+      "url": "https://github.com/SwiftAISDK/swift-ai-moonshotai/actions/runs/46216472647",
+      "exportCommit": "be5a4b862835bd5f683c5b274505e247e05abd6a"
+    },
+    {
+      "package": "swift-ai-open-responses",
+      "status": "success",
+      "ciID": 46216506191,
+      "jobID": 141201728941,
+      "url": "https://github.com/SwiftAISDK/swift-ai-open-responses/actions/runs/46216506191",
+      "exportCommit": "342b5ac8770a6a0368b6782aa99f848b5ee1f5ce"
+    },
+    {
+      "package": "swift-ai-parallel",
+      "status": "success",
+      "ciID": 46216532015,
+      "jobID": 141201812125,
+      "url": "https://github.com/SwiftAISDK/swift-ai-parallel/actions/runs/46216532015",
+      "exportCommit": "711f9dd5b280e2dfb46b2dc8a1bff2830af8eff4"
+    },
+    {
+      "package": "swift-ai-perplexity",
+      "status": "success",
+      "ciID": 46216556011,
+      "jobID": 141201894069,
+      "url": "https://github.com/SwiftAISDK/swift-ai-perplexity/actions/runs/46216556011",
+      "exportCommit": "7dce8847122ad538058b34c998069ca4928513dd"
+    },
+    {
+      "package": "swift-ai-prodia",
+      "status": "success",
+      "ciID": 46216582993,
+      "jobID": 141201978515,
+      "url": "https://github.com/SwiftAISDK/swift-ai-prodia/actions/runs/46216582993",
+      "exportCommit": "22b29cff19cbeb4a64901220fbd365702a5dee12"
+    },
+    {
+      "package": "swift-ai-quiverai",
+      "status": "success",
+      "ciID": 46216613471,
+      "jobID": 141202070126,
+      "url": "https://github.com/SwiftAISDK/swift-ai-quiverai/actions/runs/46216613471",
+      "exportCommit": "c94ded46513b7a403dd4d35d720ba0d2f81a6f92"
+    },
+    {
+      "package": "swift-ai-replicate",
+      "status": "success",
+      "ciID": 46216639840,
+      "jobID": 141202149933,
+      "url": "https://github.com/SwiftAISDK/swift-ai-replicate/actions/runs/46216639840",
+      "exportCommit": "6c25108ee1c0752ca9a53ff1ed5f09aa0c82f339"
+    },
+    {
+      "package": "swift-ai-revai",
+      "status": "success",
+      "ciID": 46216665570,
+      "jobID": 141202230372,
+      "url": "https://github.com/SwiftAISDK/swift-ai-revai/actions/runs/46216665570",
+      "exportCommit": "18feac041bc4a1c305f7e1e473e2b7d1fc12a522"
+    },
+    {
+      "package": "swift-ai-scaledown",
+      "status": "success",
+      "ciID": 46216689070,
+      "jobID": 141202306173,
+      "url": "https://github.com/SwiftAISDK/swift-ai-scaledown/actions/runs/46216689070",
+      "exportCommit": "7f95c616d237080ea80bd1a22c21c1c6de112004"
+    },
+    {
+      "package": "swift-ai-tencent",
+      "status": "success",
+      "ciID": 46216716374,
+      "jobID": 141202391474,
+      "url": "https://github.com/SwiftAISDK/swift-ai-tencent/actions/runs/46216716374",
+      "exportCommit": "8030238fda0f25d6d85c1c46a4b7fc225f16df83"
+    },
+    {
+      "package": "swift-ai-togetherai",
+      "status": "success",
+      "ciID": 46216746389,
+      "jobID": 141202481052,
+      "url": "https://github.com/SwiftAISDK/swift-ai-togetherai/actions/runs/46216746389",
+      "exportCommit": "27c72426aadd547ff489c99b5f7c4c94dae568cc"
+    },
+    {
+      "package": "swift-ai-topaz",
+      "status": "success",
+      "ciID": 46216772136,
+      "jobID": 141202560064,
+      "url": "https://github.com/SwiftAISDK/swift-ai-topaz/actions/runs/46216772136",
+      "exportCommit": "cecdaa55b0231deb318f0018474d40525a4fc8bd"
+    },
+    {
+      "package": "swift-ai-typesafe-ai",
+      "status": "success",
+      "ciID": 46216797847,
+      "jobID": 141202636943,
+      "url": "https://github.com/SwiftAISDK/swift-ai-typesafe-ai/actions/runs/46216797847",
+      "exportCommit": "6c66c6d6bf6c3817eb78ab88c40ecd313f925adf"
+    },
+    {
+      "package": "swift-ai-voyage",
+      "status": "success",
+      "ciID": 46216823709,
+      "jobID": 141202715150,
+      "url": "https://github.com/SwiftAISDK/swift-ai-voyage/actions/runs/46216823709",
+      "exportCommit": "3cc7257f2195a0624e5c1a57cb2e0c4442f0fdf4"
+    },
+    {
+      "package": "swift-ai-xai",
+      "status": "success",
+      "ciID": 46216853650,
+      "jobID": 141202809523,
+      "url": "https://github.com/SwiftAISDK/swift-ai-xai/actions/runs/46216853650",
+      "exportCommit": "624e409d3b4ce5d30a97df6afc9c20bfead73584"
+    },
+    {
+      "package": "swift-ai-zai",
+      "status": "success",
+      "ciID": 46216886597,
+      "jobID": 141202902044,
+      "url": "https://github.com/SwiftAISDK/swift-ai-zai/actions/runs/46216886597",
+      "exportCommit": "f56ace885e38e41986d6cc548a16507d0e7ae739"
+    }
+  ]
+}
