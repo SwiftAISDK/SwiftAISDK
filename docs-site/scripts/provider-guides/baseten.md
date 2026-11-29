@@ -51,6 +51,61 @@ direct `embed` call with more than 128 values throws
 `AITooManyEmbeddingValuesForCallError`. Calling `embeddingModel` without a
 suitable `modelURL` throws `AIError.invalidArgument`.
 
+## System One decisions
+
+Create a Decision V4 model with `decisionModel(...)` and pass it to
+[`AI.experimentalDecide`](../../core/decide/).
+Decision requests always use the Model APIs `/systemone` endpoint. Set
+`baseURL` to change the API prefix. The provider uses `modelURL` for chat and
+embeddings on dedicated deployments.
+
+```swift
+import SwiftAISDK
+
+let provider = try AIProviders.baseten(configuration: BasetenProviderSettings())
+let model = provider.decisionModel("decision-models/baseten-bison-latest")
+let result = try await AI.experimentalDecide(
+    model: model,
+    state: "I was charged twice for my subscription. Please refund the duplicate.",
+    questions: [
+        "team": .choice(instructions: "Which team should handle this?",
+                        criteria: ["billing": "Charges and refunds", "engineering": "Bugs and outages"]),
+        "refund": .boolean(instructions: "Is the customer asking for a refund?"),
+        "urgency": .score(instructions: "How urgent is the ticket?",
+                          criteria: ["Can wait", "Handle today", "Blocking revenue"])
+    ]
+)
+
+if case let .boolean(probability)? = result.answers["refund"] {
+    print(probability)
+}
+```
+
+Choice returns the selected label and a probability distribution. Score returns
+a fractional position on the zero-based scale and its probability distribution.
+Boolean returns the probability of true. When you pass Boolean criteria, the
+provider fills any missing outcome with `null` to use Baseten's default.
+`providerMetadata["baseten"]` holds Choice and Score confidence and the Score
+legends by question ID. Reported input tokens include image tokens.
+
+Use `.parts(...)` with ordered text, JSON and JPEG, PNG or WebP evidence.
+When the state includes an image, the adapter sends a single user message and
+renders JSON parts as text. Otherwise a single text, JSON object or JSON array
+is sent as-is and multiple parts are joined with newlines. For a file URL,
+`AI.experimentalDecide` downloads the image before encoding it inline. A
+direct `doDecide` call forwards the URL for Baseten to fetch.
+
+Each request supports up to 16 images and 512 options. Choice questions accept
+1–255 options and Score questions accept 1–10 levels. Each Boolean question
+counts as two options. Box questions, audio, video and provider-native file
+references are unsupported. The adapter omits `maxOutputTokens`, `reasoning`
+and `providerOptions["baseten"]` and returns warnings when they are supplied.
+
+The published IDs include `decision-models/baseten-groundhog-latest`,
+`decision-models/baseten-mammoth-27b-latest`,
+`decision-models/baseten-elephant-9b-latest` and
+`decision-models/baseten-joey-2b-latest`. The factory also accepts custom IDs.
+
 ## Provider options
 
 Options under `providerOptions["baseten"]` (or `providerOptions["openaiCompatible"]`)

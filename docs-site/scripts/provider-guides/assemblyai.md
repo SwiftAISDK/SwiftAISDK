@@ -15,9 +15,10 @@ With modular packages, `import SwiftAI` and `import SwiftAIAssemblyAI`, then cal
 `AIProviders.assemblyAI(configuration: AssemblyAIProviderSettings(...))`; the
 native factory requires the configuration argument.
 
-Each call uploads the audio to `/v2/upload`, submits a transcript job and polls it
-every 3 seconds. Polling gives up after 60 seconds, so very long recordings may
-time out. See [Transcribe](../../core/transcribe/).
+Each call uploads the audio bytes to `/v2/upload`, submits a transcript job and
+polls it every 3 seconds. If your input is a base64 string, decode it with
+`Data(base64Encoded:)` and pass the resulting `Data`. Polling gives up after
+60 seconds, so very long recordings may time out. See [Transcribe](../../core/transcribe/).
 
 ## Transcription models
 

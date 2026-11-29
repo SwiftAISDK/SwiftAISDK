@@ -35,7 +35,7 @@ import Testing
         let request = try #require(await transport.requests().first)
         #expect(request.url.absoluteString == "https://tts.us.assemblyai.com/v1/speech")
         #expect(request.headers["authorization"] == "test-key")
-        #expect(request.headers["user-agent"]?.contains("ai-sdk-assemblyai/3.0.85") == true)
+        #expect(request.headers["user-agent"]?.contains("ai-sdk-assemblyai/3.0.88") == true)
         #expect(try decodeJSONBody(#require(request.body)) == [
             "model_id": "assemblyai-tts-1", "text": "Hello, world!", "encoding": "mp3", "stream": false
         ])

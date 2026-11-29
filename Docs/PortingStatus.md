@@ -1,6 +1,6 @@
 # Porting Status
 
-Snapshot date: 2026-11-22
+Snapshot date: 2026-11-29
 
 SwiftAISDK ports the provider-facing parts of Vercel AI SDK into SwiftPM
 packages: a Swift-native facade, provider registry, provider implementations,
@@ -21,9 +21,9 @@ them only when investigating an earlier pass.
 - SwiftAISDK 3.7.0 is the current optional compatibility umbrella. Its tested
   dependency selection is `Releases/umbrella/3.7.0.json`, with the public tag
   checks in [UmbrellaConsumerVerification20261122.json](Archive/UmbrellaConsumerVerification20261122.json).
-- The latest source review and released package selection are in
-  [WeeklyUpstreamAudit20261122.md](Archive/WeeklyUpstreamAudit20261122.md).
-  Published refs, CI and consumer checks are in
+- The latest source review is in
+  [WeeklyUpstreamAudit20261129.md](Archive/WeeklyUpstreamAudit20261129.md).
+  The latest published refs, CI and consumer checks are in
   [ReleaseVerification20261122.json](Archive/ReleaseVerification20261122.json).
 - The later `parity-repairs-20261115` set (`Releases/sets/parity-repairs-20261115.json`)
   publishes Prodia, Rev.ai and Together AI 1.2.0 with their reviewed upstream
@@ -51,7 +51,7 @@ them only when investigating an earlier pass.
   provider-neutral realtime sessions.
 - Experimental Decision V4 is available through `AI.experimentalDecide` with
   ordered text/JSON/file evidence, typed questions/answers/refusals, optional token
-  budgets/reasoning controls, Perplexity and Liquid native decisions, provider/registry routing,
+  budgets/reasoning controls, native Perplexity, Liquid and Baseten decisions, provider/registry routing,
   and native telemetry. Existing Evaluation V4 is available through `AI.experimentalEvaluate`
   with Choice, Score, Boolean, and TypeSafe Box questions, provider/default-registry model
   resolution, a native TypeSafe AI provider, and OpenAI, Anthropic, Google, and
@@ -59,6 +59,9 @@ them only when investigating an earlier pass.
 - Experimental Extraction V4 supports direct and aliased models, typed fields
   and answers, and redacted operation/model telemetry. Gateway can route native
   extraction and continuous Realtime Live sessions.
+- Completed text loops expose `stoppedBy`, including in the separately awaitable
+  completion from `AI.streamTextResult`. MCP can declare tools without a live
+  connection and can use a WebMCP model context supplied by the host app.
 - Attached citations survive generated/streamed content, typed text output and
   native UI independently of retrieved sources; tool concurrency is configurable.
 - HTTP language-model streaming consumes SSE and Amazon EventStream bodies
@@ -88,7 +91,7 @@ them only when investigating an earlier pass.
 | Provider capabilities | `Porting/packages.json`, generated into `Docs/ProviderCapabilityMatrix.md` |
 | Core AI SDK parity | `Docs/CoreV6Parity.md` |
 | Upstream test inventory | `Docs/UpstreamTestInventory.md` |
-| Latest pass dispositions and retained gaps | `Docs/Archive/WeeklyUpstreamAudit20261122.md` |
+| Latest pass dispositions and retained gaps | `Docs/Archive/WeeklyUpstreamAudit20261129.md` |
 
 ## Active Product Gaps
 

@@ -65,6 +65,10 @@ default and pass no `stopWhen`, the agent stops at step 20 and logs a warning
 that the default limit was reached; pass `stopWhen` or a different `maxSteps`
 to choose the limit yourself.
 
+Inspect `result.stoppedBy` for the loop exit. Set `agent.onWarning` on a mutable
+agent or `AIAgentCallOptions.onWarning` for one invocation to handle nonempty
+warning groups, including the default step-limit warning.
+
 ```swift
 let researcher = AIToolLoopAgent(
     model: model,

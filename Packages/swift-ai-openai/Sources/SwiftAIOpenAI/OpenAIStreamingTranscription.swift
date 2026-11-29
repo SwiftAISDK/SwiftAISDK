@@ -11,7 +11,8 @@ extension OpenAICompatibleTranscriptionModel {
     public func stream(_ request: StreamingTranscriptionRequest) async throws -> StreamingTranscriptionResult {
         let supportsDelay = openAITranscriptionIsStreamingOnly(modelID)
         let turnBased = modelID == "gpt-transcribe" || modelID.hasPrefix("gpt-transcribe-")
-        guard supportsDelay || turnBased else {
+        let supportsStandardRealtime = ["whisper-1", "gpt-4o-transcribe", "gpt-4o-mini-transcribe"].contains(modelID)
+        guard supportsDelay || turnBased || supportsStandardRealtime else {
             throw AIError.invalidArgument(argument: "modelID", message: "Streaming transcription is not supported with \(modelID).")
         }
         try request.abortSignal?.throwIfAborted()

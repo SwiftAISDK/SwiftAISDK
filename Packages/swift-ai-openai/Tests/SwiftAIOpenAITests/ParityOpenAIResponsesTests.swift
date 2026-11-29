@@ -28,7 +28,7 @@ private func parityResponsesRequest(
 // MARK: openai-responses-language-model.test.ts
 
 @Test func parityResponsesWarnsAndDropsFastServiceTierWithoutPriorityProcessing() async throws {
-    let (body, warnings) = try await parityResponsesRequest("gpt-5-nano", LanguageModelRequest(
+    let (body, warnings) = try await parityResponsesRequest("gpt-3.5-turbo", LanguageModelRequest(
         messages: [.user("Hello")], providerOptions: ["openai": ["serviceTier": "fast"]]
     ))
     #expect(body["service_tier"] == nil)
@@ -55,6 +55,30 @@ private func parityResponsesRequest(
     ))
     #expect(supported["service_tier"] == "flex")
     #expect(supportedWarnings.isEmpty)
+}
+
+@Test func parityResponsesOmitsReasoningUpdatesForGPT55() async throws {
+    let (body, warnings) = try await parityResponsesRequest("gpt-5.5", LanguageModelRequest(
+        messages: [.user("Hello")], providerOptions: ["openai": ["reasoningEffortUpdate": "high"]]
+    ))
+    #expect(body["input"] == [parityResponsesHelloJSON])
+    #expect(warnings == [AIWarning(
+        type: "unsupported", feature: "reasoningEffortUpdate",
+        message: "Configuration updates are only supported by GPT-6 and later models"
+    )])
+
+    let update = AIMessage(role: .system, content: [.text("")], providerMetadata: ["openai": ["reasoningEffortUpdate": "high"]])
+    let transport = RecordingTransport(response: jsonResponse(parityResponsesEmptyResponse))
+    let provider = try OpenAIProvider(configuration: .init(apiKey: "test-key", transport: transport))
+    let request = LanguageModelRequest(messages: [update, .user("Hello")])
+    await #expect(throws: AIError.invalidArgument(
+        argument: "messages.providerMetadata.openai.reasoningEffortUpdate",
+        message: "Configuration updates are only supported by GPT-6 and later models"
+    )) {
+        _ = try await provider.responses("gpt-5.5").generate(request)
+    }
+    #expect(await transport.requests().isEmpty)
+    #expect(request.messages == [update, .user("Hello")])
 }
 
 @Test func parityResponsesStripsSamplingAndLogprobSettingsForGPT6InUpstreamOrder() async throws {

@@ -194,6 +194,9 @@ with a nonempty `id`. `appendContext` accepts `openai.channel` values
 - Video supports asynchronous start/status operations and callback registration
   through the shared facade. Completed videos may be returned as `uploadedVideos`
   without URLs or inline bytes.
+- Synchronous video accepts SSE result events up to 512 MiB of UTF-8 data.
+  A streaming-capable transport can return the first result without waiting for
+  the connection to close. Alternate transports can still return buffered results.
 - Image results are buffered base64. The `experimental_streamingImageDecoding`
   option is removed from the request, with a warning when it is `true`.
 - Batches accept text requests for one common model. Result rows are limited to
@@ -269,6 +272,13 @@ key or OIDC token). Network failures become a retryable `GatewayError` of type
 requests forward `VERCEL_DEPLOYMENT_ID`, `VERCEL_ENV`, `VERCEL_REGION` and
 `VERCEL_PROJECT_ID` as `ai-o11y-*` headers; the per-request ID from Vercel's
 Node request context is not available in Swift.
+
+SDK telemetry replaces credential values under
+`providerOptions["gateway"]["byok"]` with `[redacted]`. The Gateway receives
+the original values. Application-facing request metadata and
+`GatewayError.cause?.requestBody` can contain those values, so use the
+telemetry view when recording diagnostics. Streaming text exposes its request
+metadata through `LanguageStreamPart.requestMetadata`.
 
 For access-policy denials, `GatewayError.isAccessPolicyDenied` identifies the
 `access_policy_denied` discriminator. The error reports HTTP 403 and can include

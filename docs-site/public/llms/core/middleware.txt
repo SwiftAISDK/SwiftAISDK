@@ -97,6 +97,9 @@ Set `startWithReasoning: true` when the model omits the opening tag. Both
 extraction middleware also transform `structuredOutputText`, so they compose
 with [structured output](https://swiftaisdk.github.io/SwiftAISDK/core/structured-output/).
 
+`simulateStreamingMiddleware()` emits ordered reasoning parts from a generated
+response with their provider metadata. Each part has its own start and end.
+
 ### Tool input examples
 
 Give a tool `inputExamples`, then add the middleware for providers that do not

@@ -70,7 +70,7 @@ func parityOpenAIChatSendsSupportedPriorityServiceTiers(modelID: String, tier: S
 
 @Test(arguments: ["priority", "fast"])
 func parityOpenAIChatWarnsAndDropsPriorityServiceTierForUnsupportedModel(tier: String) async throws {
-    let (body, warnings) = try await parityChatRequest("gpt-5-nano", LanguageModelRequest(
+    let (body, warnings) = try await parityChatRequest("gpt-5-nano-2025-08-07", LanguageModelRequest(
         messages: parityChatHello, providerOptions: ["openai": ["serviceTier": .string(tier)]]
     ))
     #expect(body["service_tier"] == nil)
@@ -138,6 +138,20 @@ func parityOpenAIChatWarnsAndDropsPriorityServiceTierForUnsupportedModel(tier: S
     ])
 }
 
+@Test func parityOpenAIChatRejectsFunctionToolsWhenReasoningCannotBeDisabled() async throws {
+    let transport = RecordingTransport(response: jsonResponse(parityChatTextResponse))
+    let provider = try OpenAIProvider(configuration: .init(apiKey: "test-key", transport: transport))
+    await #expect(throws: AIError.invalidArgument(
+        argument: "tools", message: "The Chat Completions API does not support function tools with gpt-6.2-astra. Use the Responses API instead."
+    )) {
+        _ = try await provider.chat("gpt-6.2-astra").generate(.init(
+            messages: parityChatHello,
+            tools: ["lookup": ["type": "object"]]
+        ))
+    }
+    #expect(await transport.requests().isEmpty)
+}
+
 @Test(arguments: ["openai", "azure"])
 func parityOpenAIChatWarnsThatReasoningSummaryIsNotSupported(namespace: String) async throws {
     let transport = RecordingTransport(response: jsonResponse(parityChatTextResponse))
@@ -193,8 +207,11 @@ func parityOpenAIChatMapsUnsupportedGPT6ReasoningToLowest(reasoning: String) asy
 
 @Test func parityOpenAIChatClearsTemperatureWhenReasoningNoneOnO4Mini() async throws {
     let (body, warnings) = try await parityChatRequest("o4-mini", LanguageModelRequest(messages: parityChatHello, temperature: 0.5, reasoning: "none"))
-    #expect(body == ["model": "o4-mini", "messages": parityChatHelloJSON, "reasoning_effort": "none"])
-    #expect(warnings == [AIWarning(type: "unsupported", feature: "temperature", message: "temperature is not supported for reasoning models")])
+    #expect(body == ["model": "o4-mini", "messages": parityChatHelloJSON, "reasoning_effort": "low"])
+    #expect(warnings == [
+        AIWarning(type: "compatibility", feature: "reasoning", message: #"reasoning "none" is not directly supported by this model. mapped to effort "low"."#),
+        AIWarning(type: "unsupported", feature: "temperature", message: "temperature is not supported for reasoning models")
+    ])
 }
 
 @Test func parityOpenAIChatPromptCacheRetentionGPT6() async throws {

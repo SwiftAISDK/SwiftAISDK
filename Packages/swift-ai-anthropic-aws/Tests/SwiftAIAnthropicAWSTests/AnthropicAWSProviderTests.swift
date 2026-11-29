@@ -28,11 +28,36 @@ import SwiftAI
     #expect(request.headers["x-api-key"] == "aws-api-key")
     #expect(request.headers["anthropic-workspace-id"] == "wrkspc_test")
     #expect(request.headers["anthropic-version"] == "2023-06-01")
-    #expect(request.headers["user-agent"] == "ai-sdk-anthropic-aws/2.0.100")
+    #expect(request.headers["user-agent"] == "ai-sdk-anthropic-aws/2.0.104")
     let body = try decodeJSONBody(try #require(request.body))
     #expect(body["model"]?.stringValue == "claude-sonnet-4-6")
     #expect(body["messages"]?[0]?["content"]?[0]?["text"]?.stringValue == "Hello")
 }
+
+@Test func anthropicAWSKeepsRequestedMidConversationSystemMessages() async throws {
+    let transport = RecordingTransport(response: jsonResponse("""
+    {"content":[{"type":"text","text":"ok"}],"stop_reason":"end_turn","usage":{"input_tokens":1,"output_tokens":2}}
+    """))
+    let provider = try AnthropicAWSProvider(settings: .init(
+        region: "us-west-2", workspaceID: "wrkspc_test", apiKey: "aws-api-key", transport: transport
+    ))
+    let model = try provider.languageModel("claude-sonnet-4-6")
+    _ = try await model.generate(.init(
+        messages: [.user("Hello"), .system("Be concise.")],
+        providerOptions: ["anthropic": ["midConversationSystemMessages": true]]
+    ))
+
+    let request = try #require(await transport.requests().first)
+    let body = try decodeJSONBody(#require(request.body))
+    #expect(body["system"] == nil)
+    #expect(body["midConversationSystemMessages"] == nil)
+    #expect(body["messages"] == [
+        ["role": "user", "content": [["type": "text", "text": "Hello"]]],
+        ["role": "system", "content": [["type": "text", "text": "Be concise."]]]
+    ])
+    #expect(request.headers["anthropic-beta"]?.contains("mid-conversation-system-2026-04-07") == true)
+}
+
 @Test func anthropicAWSAppendsVersionedUserAgentToCustomHeader() async throws {
     let transport = RecordingTransport(response: jsonResponse("""
     {"content":[{"type":"text","text":"aws custom"}],"stop_reason":"end_turn","usage":{"input_tokens":1,"output_tokens":1}}
@@ -50,7 +75,7 @@ import SwiftAI
 
     let request = try #require(await transport.requests().first)
     #expect(request.headers["x-api-key"] == "aws-api-key")
-    #expect(request.headers["user-agent"] == "CustomApp/1.0 ai-sdk-anthropic-aws/2.0.100")
+    #expect(request.headers["user-agent"] == "CustomApp/1.0 ai-sdk-anthropic-aws/2.0.104")
 }
 @Test func anthropicAWSAPIKeyOverridesCustomXAPIKeyLikeUpstream() async throws {
     let transport = RecordingTransport(response: jsonResponse("""
@@ -103,7 +128,7 @@ import SwiftAI
     #expect(request.headers["x-amz-content-sha256"] != nil)
     #expect(request.headers["authorization"]?.contains("Credential=AKIDEXAMPLE/20240315/us-west-2/aws-external-anthropic/aws4_request") == true)
     #expect(request.headers["anthropic-workspace-id"] == "wrkspc_test")
-    #expect(request.headers["user-agent"] == "ai-sdk-anthropic-aws/2.0.100")
+    #expect(request.headers["user-agent"] == "ai-sdk-anthropic-aws/2.0.104")
 }
 
 @Test func anthropicAWSSigV4WrapperPreservesStreamingTransportCapability() async throws {
@@ -273,10 +298,10 @@ import SwiftAI
     #expect(requests[0].url.absoluteString == "https://aws-external-anthropic.us-west-2.api.aws/v1/files")
     #expect(requests[0].headers["x-api-key"] == "aws-api-key")
     #expect(requests[0].headers["anthropic-beta"] == "files-api-2025-04-14")
-    #expect(requests[0].headers["user-agent"] == "ai-sdk-anthropic-aws/2.0.100")
+    #expect(requests[0].headers["user-agent"] == "ai-sdk-anthropic-aws/2.0.104")
     #expect(requests[1].url.absoluteString == "https://aws-external-anthropic.us-west-2.api.aws/v1/skills")
     #expect(requests[1].headers["anthropic-beta"] == "skills-2025-10-02")
-    #expect(requests[1].headers["user-agent"] == "ai-sdk-anthropic-aws/2.0.100")
+    #expect(requests[1].headers["user-agent"] == "ai-sdk-anthropic-aws/2.0.104")
     #expect(requests[2].url.absoluteString == "https://aws-external-anthropic.us-west-2.api.aws/v1/skills/skill_aws/versions/v1")
-    #expect(requests[2].headers["user-agent"] == "ai-sdk-anthropic-aws/2.0.100")
+    #expect(requests[2].headers["user-agent"] == "ai-sdk-anthropic-aws/2.0.104")
 }

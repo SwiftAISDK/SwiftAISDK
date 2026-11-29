@@ -761,6 +761,7 @@ public final class AnthropicLanguageModel: LanguageModel, @unchecked Sendable {
             from: request.messages,
             providerID: providerID,
             sendReasoning: providerOptions.sendReasoning ?? true,
+            keepMidConversationSystemMessages: providerOptions.midConversationSystemMessages == true,
             toolNameMapping: toolNameMapping,
             policy: policy,
             supportsStructuredOutput: supportsStructuredOutput,
@@ -937,6 +938,7 @@ public final class AnthropicLanguageModel: LanguageModel, @unchecked Sendable {
         from messages: [AIMessage],
         providerID: String,
         sendReasoning: Bool,
+        keepMidConversationSystemMessages: Bool,
         toolNameMapping: AIToolNameMapping,
         policy: AnthropicRequestPolicy = .init(),
         supportsStructuredOutput: Bool = true,
@@ -946,76 +948,98 @@ public final class AnthropicLanguageModel: LanguageModel, @unchecked Sendable {
         warnings: inout [AIWarning]
     ) throws -> (system: [JSONValue], messages: [JSONValue], cacheBreakpointCount: Int) {
         let cacheNamespace = policy.metadataNamespace
-        var sawConversationMessage = false
         var cacheBreakpointCount = initialCacheBreakpointCount
         var system: [JSONValue] = []
         var conversation: [JSONValue] = []
         var lastUserMessageIndex = -1
-        var warnedAboutInitialToolChanges = false
+        var hasTopLevelSystemBlock = false
+        var separatesConversationBlocks = false
         var separatesUserBlocks = false
-        for message in messages {
-            let toolChanges = message.role == .system
-                ? try anthropicToolChanges(from: message.providerMetadata)
-                : []
-            let systemOptions = message.role == .system
-                ? anthropicSystemMessageOptions(from: message.providerMetadata)
-                : (clearAt: nil, effort: nil)
-            if message.role == .system, !sawConversationMessage {
-                if !toolChanges.isEmpty, !warnedAboutInitialToolChanges {
-                    warnings.append(AIWarning(
-                        type: "other",
-                        message: "tool changes on the initial system message are not supported by Anthropic. Configure the initial tool set via the tools option instead. The tool changes have been ignored."
-                    ))
-                    warnedAboutInitialToolChanges = true
-                }
-                let text = message.combinedText
-                if let effort = systemOptions.effort,
-                   systemOptions.clearAt == nil,
-                   toolChanges.isEmpty,
-                   text.isEmpty {
-                    if !betas.contains("mid-conversation-output-config-2026-07-01") {
-                        betas.append("mid-conversation-output-config-2026-07-01")
-                    }
-                    conversation.append(.object([
-                        "role": .string("system"),
-                        "content": .array([] as [JSONValue]),
-                        "output_config": .object(["effort": .string(effort)])
-                    ]))
-                    continue
-                }
-                if systemOptions.clearAt != nil || systemOptions.effort != nil {
-                    warnings.append(AIWarning(
-                        type: "other",
-                        message: "clearAt and effort on this initial system message are not supported by Anthropic. Use a separate effort-only system message with empty content to set effort. These options have been ignored."
-                    ))
-                }
-                if !text.isEmpty || (toolChanges.isEmpty && systemOptions.clearAt == nil && systemOptions.effort == nil) {
-                    var block: [String: JSONValue] = ["type": .string("text"), "text": .string(text)]
-                    anthropicApplyCacheControl(
-                        anthropicCacheControl(from: message.providerMetadata, namespace: cacheNamespace),
-                        to: &block,
+        var index = messages.startIndex
+        while index < messages.endIndex {
+            let message = messages[index]
+            let startsPrompt = index == messages.startIndex
+            if message.role == .system {
+                let group = messages[index...].prefix(while: { $0.role == .system })
+                index = group.endIndex
+                if startsPrompt {
+                    try anthropicLeadingSystemMessages(
+                        group,
+                        cacheNamespace: cacheNamespace,
+                        system: &system,
+                        conversation: &conversation,
                         cacheBreakpointCount: &cacheBreakpointCount,
+                        betas: &betas,
                         warnings: &warnings
                     )
-                    system.append(.object(block))
+                    hasTopLevelSystemBlock = true
+                } else {
+                    let betaIndex = betas.endIndex
+                    var groupUsesInlineControls = false
+                    var convertedGroup: [JSONValue] = []
+                    for message in group {
+                        let toolChanges = try anthropicToolChanges(from: message.providerMetadata)
+                        let options = anthropicSystemMessageOptions(from: message.providerMetadata)
+                        let hasControls = options.clearAt != nil || options.effort != nil
+                        let emitsText = !message.combinedText.isEmpty || (toolChanges.isEmpty && !hasControls)
+                        if options.clearAt != nil, !betas.contains("mid-conversation-system-clear-at-2026-08-21") {
+                            betas.append("mid-conversation-system-clear-at-2026-08-21")
+                        }
+                        if options.effort != nil, !betas.contains("mid-conversation-output-config-2026-07-01") {
+                            betas.append("mid-conversation-output-config-2026-07-01")
+                        }
+                        var converted = try messageJSON(
+                            message,
+                            providerID: providerID,
+                            sendReasoning: sendReasoning,
+                            toolNameMapping: toolNameMapping,
+                            policy: policy,
+                            betas: &betas,
+                            warnings: &warnings,
+                            cacheBreakpointCount: &cacheBreakpointCount,
+                            applyMessageCacheControl: emitsText
+                        )
+                        if !toolChanges.isEmpty {
+                            let cacheControl = emitsText ? nil : anthropicCacheControl(
+                                from: message.providerMetadata, namespace: cacheNamespace
+                            )
+                            converted = try anthropicAppendingToolChanges(
+                                toolChanges,
+                                to: converted,
+                                toolNameMapping: toolNameMapping,
+                                supportsStructuredOutput: supportsStructuredOutput,
+                                supportsStrictTools: supportsStrictTools,
+                                cacheNamespace: cacheNamespace,
+                                messageCacheControl: cacheControl,
+                                cacheBreakpointCount: &cacheBreakpointCount,
+                                betas: &betas,
+                                warnings: &warnings
+                            )
+                        }
+                        if hasControls {
+                            converted = anthropicApplyingSystemMessageOptions(options, to: converted)
+                        }
+                        let content = converted["content"]?.arrayValue ?? []
+                        if !content.isEmpty || hasControls {
+                            convertedGroup.append(converted)
+                            groupUsesInlineControls = groupUsesInlineControls || hasControls
+                                || content.contains { $0["type"] != "text" }
+                        }
+                    }
+                    if !keepMidConversationSystemMessages, !hasTopLevelSystemBlock, !groupUsesInlineControls {
+                        system += convertedGroup.flatMap { $0["content"]?.arrayValue ?? [] }
+                        hasTopLevelSystemBlock = true
+                        separatesConversationBlocks = true
+                    } else {
+                        let beta = "mid-conversation-system-2026-04-07"
+                        if !betas.contains(beta) { betas.insert(beta, at: betaIndex) }
+                        conversation += convertedGroup
+                    }
                 }
                 continue
             }
-            sawConversationMessage = true
-            if message.role == .system {
-                if !betas.contains("mid-conversation-system-2026-04-07") {
-                    betas.append("mid-conversation-system-2026-04-07")
-                }
-                if systemOptions.clearAt != nil,
-                   !betas.contains("mid-conversation-system-clear-at-2026-08-21") {
-                    betas.append("mid-conversation-system-clear-at-2026-08-21")
-                }
-                if systemOptions.effort != nil,
-                   !betas.contains("mid-conversation-output-config-2026-07-01") {
-                    betas.append("mid-conversation-output-config-2026-07-01")
-                }
-            }
-            var converted = try messageJSON(
+            index += 1
+            let converted = try messageJSON(
                 message,
                 providerID: providerID,
                 sendReasoning: sendReasoning,
@@ -1023,32 +1047,8 @@ public final class AnthropicLanguageModel: LanguageModel, @unchecked Sendable {
                 policy: policy,
                 betas: &betas,
                 warnings: &warnings,
-                cacheBreakpointCount: &cacheBreakpointCount,
-                applyMessageCacheControl: message.role != .system
-                    || toolChanges.isEmpty
-                    || !message.combinedText.isEmpty
+                cacheBreakpointCount: &cacheBreakpointCount
             )
-            if message.role == .system, !toolChanges.isEmpty {
-                converted = try anthropicAppendingToolChanges(
-                    toolChanges,
-                    to: converted,
-                    toolNameMapping: toolNameMapping,
-                    supportsStructuredOutput: supportsStructuredOutput,
-                    supportsStrictTools: supportsStrictTools,
-                    cacheNamespace: cacheNamespace,
-                    cacheBreakpointCount: &cacheBreakpointCount,
-                    betas: &betas,
-                    warnings: &warnings
-                )
-                if converted["content"]?.arrayValue?.isEmpty == true, systemOptions.clearAt == nil, systemOptions.effort == nil { continue }
-            }
-            if message.role == .system,
-               systemOptions.clearAt != nil || systemOptions.effort != nil {
-                converted = anthropicApplyingSystemMessageOptions(
-                    systemOptions,
-                    to: converted
-                )
-            }
             if message.role == .assistant,
                converted["content"]?.arrayValue?.isEmpty == true {
                 // Upstream still has an (empty) assistant block here, so the user
@@ -1056,12 +1056,13 @@ public final class AnthropicLanguageModel: LanguageModel, @unchecked Sendable {
                 separatesUserBlocks = true
                 continue
             }
-            let startsNewUserBlock = separatesUserBlocks && message.role != .assistant
-            if message.role != .system { separatesUserBlocks = false }
+            let startsNewBlock = separatesConversationBlocks || (separatesUserBlocks && message.role != .assistant)
+            separatesConversationBlocks = false
+            separatesUserBlocks = false
             if message.role == .user, !message.content.isEmpty {
-                lastUserMessageIndex = !startsNewUserBlock && conversation.last?["role"]?.stringValue == "user" ? conversation.count - 1 : conversation.count
+                lastUserMessageIndex = !startsNewBlock && conversation.last?["role"]?.stringValue == "user" ? conversation.count - 1 : conversation.count
             }
-            if startsNewUserBlock {
+            if startsNewBlock {
                 conversation.append(converted)
             } else {
                 appendAnthropicMessage(
@@ -1073,6 +1074,56 @@ public final class AnthropicLanguageModel: LanguageModel, @unchecked Sendable {
         anthropicNormalizeHistoricalCallers(in: &conversation, before: lastUserMessageIndex, warnings: &warnings)
         trimTrailingAssistantWhitespace(in: &conversation)
         return (system, conversation, cacheBreakpointCount)
+    }
+
+    private static func anthropicLeadingSystemMessages(
+        _ messages: ArraySlice<AIMessage>,
+        cacheNamespace: String,
+        system: inout [JSONValue],
+        conversation: inout [JSONValue],
+        cacheBreakpointCount: inout Int,
+        betas: inout [String],
+        warnings: inout [AIWarning]
+    ) throws {
+        var warnedAboutToolChanges = false
+        for message in messages {
+            let toolChanges = try anthropicToolChanges(from: message.providerMetadata)
+            let options = anthropicSystemMessageOptions(from: message.providerMetadata)
+            if !toolChanges.isEmpty, !warnedAboutToolChanges {
+                warnings.append(AIWarning(
+                    type: "other",
+                    message: "tool changes on the initial system message are not supported by Anthropic. Configure the initial tool set via the tools option instead. The tool changes have been ignored."
+                ))
+                warnedAboutToolChanges = true
+            }
+            let text = message.combinedText
+            if let effort = options.effort, options.clearAt == nil, toolChanges.isEmpty, text.isEmpty {
+                let beta = "mid-conversation-output-config-2026-07-01"
+                if !betas.contains(beta) { betas.append(beta) }
+                conversation.append([
+                    "role": "system",
+                    "content": .array([] as [JSONValue]),
+                    "output_config": ["effort": .string(effort)]
+                ])
+                continue
+            }
+            if options.clearAt != nil || options.effort != nil {
+                warnings.append(AIWarning(
+                    type: "other",
+                    message: "clearAt and effort on this initial system message are not supported by Anthropic. Use a separate effort-only system message with empty content to set effort. These options have been ignored."
+                ))
+            }
+            if !text.isEmpty || (toolChanges.isEmpty && options.clearAt == nil && options.effort == nil) {
+                var block: [String: JSONValue] = ["type": "text", "text": .string(text)]
+                anthropicApplyCacheControl(
+                    anthropicCacheControl(from: message.providerMetadata, namespace: cacheNamespace),
+                    to: &block,
+                    cacheBreakpointCount: &cacheBreakpointCount,
+                    warnings: &warnings
+                )
+                system.append(.object(block))
+            }
+        }
     }
 
     private static func anthropicToolChanges(from providerMetadata: [String: JSONValue]) throws -> [AnthropicToolChange] {
@@ -1120,6 +1171,7 @@ public final class AnthropicLanguageModel: LanguageModel, @unchecked Sendable {
     private static func anthropicAppendingToolChanges(
         _ toolChanges: [AnthropicToolChange], to message: JSONValue, toolNameMapping: AIToolNameMapping,
         supportsStructuredOutput: Bool, supportsStrictTools: Bool, cacheNamespace: String,
+        messageCacheControl: JSONValue?,
         cacheBreakpointCount: inout Int, betas: inout [String], warnings: inout [AIWarning]
     ) throws -> JSONValue {
         guard var object = message.objectValue else { return message }
@@ -1148,6 +1200,16 @@ public final class AnthropicLanguageModel: LanguageModel, @unchecked Sendable {
         }
         let beta = hasInline ? "inline-tools-2026-09-15" : (hasReferences ? "mid-conversation-tool-changes-2026-07-01" : nil)
         if let beta, !betas.contains(beta) { betas.append(beta) }
+        if let last = content.last,
+           last["type"] == "tool_addition" || last["type"] == "tool_removal",
+           last["tool"]?["definition"]?["cache_control"] == nil {
+            anthropicApplyCacheControlToLastPart(
+                messageCacheControl,
+                parts: &content,
+                cacheBreakpointCount: &cacheBreakpointCount,
+                warnings: &warnings
+            )
+        }
         object["content"] = .array(content)
         return .object(object)
     }

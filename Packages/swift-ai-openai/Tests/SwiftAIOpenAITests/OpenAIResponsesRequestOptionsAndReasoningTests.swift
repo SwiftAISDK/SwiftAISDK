@@ -312,7 +312,8 @@ private let openAIResponsesNonReasoningModelIDsLikeUpstream = [
     #expect(!gpt6.supportsNonReasoningParameters)
     #expect(gpt6.supportsConfigurationUpdate)
     #expect(gpt6.supportedReasoningEfforts == ["low", "medium", "high", "xhigh", "max"])
-    #expect(!openAILanguageModelCapabilities("gpt-5.6").supportsConfigurationUpdate)
+    #expect(openAILanguageModelCapabilities("gpt-5.6").supportsConfigurationUpdate)
+    #expect(!openAILanguageModelCapabilities("gpt-5.5").supportsConfigurationUpdate)
 }
 
 @Test func openAIResponsesMapsResponseFormatLikeUpstream() async throws {
@@ -466,9 +467,10 @@ private let openAIResponsesNonReasoningModelIDsLikeUpstream = [
 @Test func openAIResponsesMapsAllTopLevelReasoningValuesLikeUpstream() async throws {
     let transport = RecordingTransport(response: jsonResponse(#"{"id":"resp-reasoning-value","status":"completed","output_text":"done"}"#))
     let provider = try AIProviders.openAI(configuration: OpenAIProviderSettings(apiKey: "test-key", transport: transport))
-    let reasoningValues = ["none", "minimal", "low", "medium", "high", "xhigh"]
+    let cases = [("none", "low"), ("minimal", "low"), ("low", "low"), ("medium", "medium"), ("high", "high"), ("xhigh", "high")]
 
-    for (index, reasoningValue) in reasoningValues.enumerated() {
+    for (index, pair) in cases.enumerated() {
+        let (reasoningValue, expectedEffort) = pair
         let result = try await provider.languageModel("o3-mini").generate(LanguageModelRequest(
             messages: [.user("Hello")],
             reasoning: reasoningValue
@@ -479,13 +481,12 @@ private let openAIResponsesNonReasoningModelIDsLikeUpstream = [
         #expect(body["input"]?[0]?["role"]?.stringValue == "user")
         #expect(body["input"]?[0]?["content"]?[0]?["type"]?.stringValue == "input_text")
         #expect(body["input"]?[0]?["content"]?[0]?["text"]?.stringValue == "Hello")
-        #expect(body["reasoning"]?["effort"]?.stringValue == reasoningValue)
-        if reasoningValue == "none" {
-            #expect(body["reasoning"]?["summary"] == nil)
-            #expect(result.warnings.isEmpty)
-        } else {
-            #expect(body["reasoning"]?["summary"]?.stringValue == "detailed")
-        }
+        #expect(body["reasoning"] == ["effort": .string(expectedEffort), "summary": "detailed"])
+        let expectedWarnings = reasoningValue == expectedEffort ? [] : [AIWarning(
+            type: "compatibility", feature: "reasoning",
+            message: "reasoning \"\(reasoningValue)\" is not directly supported by this model. mapped to effort \"\(expectedEffort)\"."
+        )]
+        #expect(result.warnings == expectedWarnings)
     }
 }
 
@@ -679,18 +680,18 @@ private let openAIResponsesNonReasoningModelIDsLikeUpstream = [
     #expect(result.sources[3].providerMetadata["openai"]?["type"]?.stringValue == "file_path")
 }
 
-// openai-language-model-capabilities.test.ts, @ai-sdk/openai@4.0.122.
+// openai-language-model-capabilities.test.ts, @ai-sdk/openai@4.0.125.
 @Test(arguments: ["gpt-6.2-astra", "gpt-6.2-sol"])
 func openAIGPT62ModelsExposeDocumentedCapabilities(modelID: String) async throws {
     let capabilities = openAILanguageModelCapabilities(modelID)
     #expect(capabilities.isReasoningModel)
-    #expect(capabilities.supportsFlexProcessing)
+    #expect(!capabilities.supportsFlexProcessing)
     #expect(capabilities.supportsPriorityProcessing)
     #expect(capabilities.supportsConfigurationUpdate)
     #expect(capabilities.supportsAsyncToolCalling)
     #expect(capabilities.supportedReasoningEfforts == ["low", "medium", "high", "xhigh", "max"])
     #expect(!capabilities.supportsNonReasoningParameters)
-    #expect(capabilities.supportsChatFunctionToolsWithReasoning)
+    #expect(!capabilities.supportsChatFunctionToolsWithReasoning)
 
     let transport = RecordingTransport(response: jsonResponse(#"{"id":"resp_test","output":[]}"#))
     let provider = try OpenAIProvider(configuration: .init(apiKey: "test-key", transport: transport))

@@ -109,12 +109,15 @@ usage is summed. When a call stops at `MAX_TOKENS` or a continued stream fails,
 provider options with the original prompt and a larger `maxOutputTokens`.
 Continued calls also report `groundingMetadataPerRequest` there.
 
-### Video file parts
+### File inspection
 
-User file parts accept `videoMetadata` (`startOffset`, `endOffset`, `fps`) under
-their `googleVertex`, `vertex` or `google` provider metadata. `GoogleVideoMetadata`
-builds the payload through `jsonValue`. Frame rates must be greater than 0 and at
-most 24.
+Use `GoogleFilePartOptions.jsonValue` under a file part's `googleVertex`
+provider metadata to select document pages, spreadsheet cells, audio offsets,
+or video frames and tracks on supported Gemini models. The converter also
+accepts the `vertex` and `google` namespaces. Page and sheet indexes are
+one-based and media offsets are duration strings such as `"3.5s"`. Gemini
+models that support multimodal function results accept these controls on file
+parts of tool results, including supported Cloud Storage URLs.
 
 ### Tool-result downloads
 
@@ -127,6 +130,11 @@ Express Mode key, up to 7 MiB each by default. Change the limit with
 `interactionsModel("gemini-omni-flash-preview")` and `interactionsAgent(_:)` use
 the location-scoped Interactions API. They need OAuth or service-account
 credentials. Background interactions are polled until they finish.
+
+Use `GoogleInteractionsFileOptions` under the file's `google` provider metadata
+for per-file resolution or page, sheet, and clip selections when the model
+supports them. Tool results use top-level `function_result` steps, so their
+document and audio content can travel with their call ID and signature.
 
 Pass `GoogleVertexTools.mcpServer(name:url:headers:allowedTools:)` in the
 request's `tools` to connect a remote MCP server from an Interactions model.

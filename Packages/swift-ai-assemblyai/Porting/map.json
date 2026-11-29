@@ -47,7 +47,7 @@
     },
     {
       "kind": "native-adaptation",
-      "reason": "The two lazy-schemas.test.ts cases require JavaScript import and Zod factory instrumentation. Swift parses provider options at request time without a Zod validator to cache. JavaScript workflow serialization symbols and the callable provider function are also outside the Swift surface. Swift uses production user-agent version 3.0.85 in place of the Vitest version mock."
+      "reason": "The two lazy-schemas.test.ts cases require JavaScript import and Zod factory instrumentation. Swift parses provider options at request time without a Zod validator to cache. JavaScript workflow serialization symbols and the callable provider function are also outside the Swift surface. Swift asserts the production user-agent in place of the Vitest version mock. Transcription takes Foundation Data, so callers decode base64 strings before submitting their audio."
     },
     {
       "kind": "native-adaptation",
@@ -58,5 +58,5 @@
       "reason": "The pre-existing transcription validator checks core result fields and top-level word timings. It does not validate every optional nested word, diarization and audio-intelligence value the upstream Zod schema checks, or run full completed-payload validation on intermediate polls. Those invalid fixture permutations are absent from the matching-release transcription suite."
     }
   ],
-  "reviewNote": "@ai-sdk/assemblyai 3.0.85 exact test ref 9b8c25e582bb2ca97e459ba3f8f6b325cb9dfb22. assemblyai-speech-model.test.ts maps to AssemblyAISpeechModelTests.swift (17 expanded cases); assemblyai-transcription-model.test.ts maps to AssemblyAIUpstreamParityTests.swift (23); assemblyai-error.test.ts maps to AssemblyAIErrorParityTests.swift (9). The two lazy-schemas.test.ts cases are out of scope. The MP3 fixture retains the release Git blob 6a4cf7b67483c076cebf897b5456f64d0372df90. The completed transcript fixture is the full inline object from the matching-release test. Prior reviews are recorded in Docs/Archive/WeeklyUpstreamAudit20261108.json and Docs/Archive/WeeklyUpstreamAudit20261114.json."
+  "reviewNote": "@ai-sdk/assemblyai 3.0.88 exact test ref 0411a13df36b20bf6c67c82c1056e99d0e48257b. assemblyai-speech-model.test.ts maps to AssemblyAISpeechModelTests.swift (17 expanded cases), assemblyai-transcription-model.test.ts maps to AssemblyAIUpstreamParityTests.swift (24), and assemblyai-error.test.ts maps to AssemblyAIErrorParityTests.swift (9). The two lazy-schemas.test.ts cases exercise JavaScript import behavior. The new binary-upload case decodes the same MP3 fixture from base64 at the Swift Data boundary and asserts byte-for-byte upload equality. The MP3 fixture retains release Git blob 6a4cf7b67483c076cebf897b5456f64d0372df90. The completed transcript fixture is the full inline object from the matching-release test. Prior reviews are recorded in Docs/Archive/WeeklyUpstreamAudit20261108.json, Docs/Archive/WeeklyUpstreamAudit20261114.json and Docs/Archive/WeeklyUpstreamAudit20261122.json."
 }

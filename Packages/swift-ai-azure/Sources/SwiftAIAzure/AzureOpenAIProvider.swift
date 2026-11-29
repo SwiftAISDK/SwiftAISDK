@@ -59,7 +59,7 @@ public final class AzureOpenAIProvider: AIProvider, @unchecked Sendable {
             }
             headers["api-key"] = headers["api-key"] ?? key
         }
-        headers = withUserAgentSuffix(headers, "ai-sdk-azure/4.0.130")
+        headers = withUserAgentSuffix(headers, "ai-sdk-azure/4.0.133")
         let baseURL = withoutTrailingSlash(basePrefix)
         let baseURLInfo = try azureOpenAIBaseURLInfo(settings.baseURL)
         let transport = tokenProvider.map { AzureOpenAITokenProviderTransport(base: settings.transport, tokenProvider: $0) } ?? settings.transport
@@ -86,7 +86,9 @@ public final class AzureOpenAIProvider: AIProvider, @unchecked Sendable {
         })
         var config = OpenAIModelConfiguration(http: http, baseURL: baseURL, openAIBackedProviderRoot: "azure")
         config.downloadTransport = settings.transport
-        config.webSocketTransport = audioSettings.webSocketTransport
+        config.webSocketTransport = tokenProvider.map {
+            AzureOpenAITokenProviderWebSocketTransport(base: audioSettings.webSocketTransport, tokenProvider: $0)
+        } ?? audioSettings.webSocketTransport
         config.supportsStructuredOutputs = settings.supportsStructuredOutputs
         config.transformRequestBody = settings.transformRequestBody
         config.explicitMessageItemType = baseURLInfo.isFoundryProject
@@ -208,6 +210,21 @@ struct AzureOpenAITokenProviderTransport: AIStreamingTransport {
         return request
     }
 }
+
+private struct AzureOpenAITokenProviderWebSocketTransport: AIDuplexWebSocketTransport {
+    let base: any AIDuplexWebSocketTransport
+    let tokenProvider: AzureOpenAITokenProvider
+
+    func connect(_ request: AIDuplexWebSocketRequest) async throws -> any AIDuplexWebSocketConnection {
+        var request = request
+        if !request.headers.keys.contains(where: { $0.caseInsensitiveCompare("authorization") == .orderedSame }) {
+            request.headers["authorization"] = "Bearer \(try await tokenProvider())"
+        }
+        try request.abortSignal?.throwIfAborted()
+        return try await base.connect(request)
+    }
+}
+
 private struct AzureHostedModels: Sendable {
     let config: OpenAIModelConfiguration
     let settings: AzureOpenAIProviderSettings

@@ -15,6 +15,7 @@ struct OpenAIResponsesStreamingToolCalls {
     private var suppressedParallelDeltas: [Int: [String]] = [:]
     private var hostedToolSearchCallIDs: [String] = []
     private var xaiImageGenerationToolCallIDs: Set<String> = []
+    private var xaiCompletedArgumentToolCallIDs: Set<String> = []
     private var approvalToolCallIndex = 0
 
     public init(
@@ -34,6 +35,10 @@ struct OpenAIResponsesStreamingToolCalls {
         switch type {
         case "response.output_item.added":
             guard let item = raw["item"], let index = raw["output_index"]?.intValue else { return [] }
+            if providerID == "xai.responses",
+               openAIResponsesXAIArgumentToolCall(from: item, toolNameAliases: toolNameAliases) != nil {
+                return []
+            }
             switch item["type"]?.stringValue {
             case "web_search_call":
                 return handleImmediateHostedToolAdded(item: item, index: index, emitInputLifecycle: true)
@@ -80,6 +85,9 @@ struct OpenAIResponsesStreamingToolCalls {
             ]
         case "response.function_call_arguments.delta", "response.custom_tool_call_input.delta":
             guard let index = raw["output_index"]?.intValue else { return [] }
+            if providerID == "xai.responses", type == "response.custom_tool_call_input.delta", buffers[index] == nil {
+                return []
+            }
             var buffer = buffers[index] ?? OpenAICompatibleToolCallBuffer()
             let delta = raw["delta"]?.stringValue ?? ""
             buffer.arguments += delta
@@ -96,6 +104,9 @@ struct OpenAIResponsesStreamingToolCalls {
             return parts
         case "response.function_call_arguments.done", "response.custom_tool_call_input.done":
             guard let index = raw["output_index"]?.intValue else { return [] }
+            if providerID == "xai.responses", type == "response.custom_tool_call_input.done", buffers[index] == nil {
+                return []
+            }
             var buffer = buffers[index] ?? OpenAICompatibleToolCallBuffer()
             buffer.arguments = type == "response.function_call_arguments.done"
                 ? raw["arguments"]?.stringValue ?? buffer.arguments
@@ -175,6 +186,20 @@ struct OpenAIResponsesStreamingToolCalls {
             return parts
         case "response.output_item.done":
             guard let item = raw["item"], let index = raw["output_index"]?.intValue else { return [] }
+            if providerID == "xai.responses",
+               let call = openAIResponsesXAIArgumentToolCall(from: item, toolNameAliases: toolNameAliases) {
+                guard xaiCompletedArgumentToolCallIDs.insert(call.id).inserted else { return [] }
+                var parts: [LanguageStreamPart] = [
+                    .toolInputStart(id: call.id, name: call.name, providerExecuted: true),
+                    .toolInputDelta(id: call.id, delta: call.arguments),
+                    .toolInputEnd(id: call.id),
+                    .toolCall(call)
+                ]
+                if let result = openAIResponsesToolResult(from: item, providerID: providerID, toolNameAliases: toolNameAliases) {
+                    parts.append(.toolResult(result))
+                }
+                return parts
+            }
             switch item["type"]?.stringValue {
             case "image_generation_call" where providerID == "xai.responses":
                 var parts = handleXAIImageGenerationCall(item: item, index: index)

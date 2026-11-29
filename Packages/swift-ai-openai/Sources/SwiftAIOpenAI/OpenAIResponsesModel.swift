@@ -211,7 +211,10 @@ public final class OpenAICompatibleResponsesModel: LanguageModel, @unchecked Sen
                     } else {
                         openResponsesProviderOptionsName = nil
                     }
-                    for try await event in serverSentEvents(from: response.body) {
+                    // These APIs repeat every generated image in response.completed.
+                    let maxEventSize = isOpenAIBacked || providerID == "xai.responses"
+                        ? 512 * 1_024 * 1_024 : ServerSentEventParser.defaultMaxEventSize
+                    for try await event in serverSentEvents(from: response, maxEventSize: maxEventSize) {
                         if event.data == "[DONE]" { break }
                         let raw: JSONValue
                         do {
@@ -286,14 +289,16 @@ public final class OpenAICompatibleResponsesModel: LanguageModel, @unchecked Sen
                                         : openResponsesStreamFinishReason(
                                             response: completedResponse,
                                             hasToolCalls: openResponsesHasToolCalls,
-                                            mode: config.responsesRequestMode, hasRefusal: hasRefusal
+                                            mode: config.responsesRequestMode, hasRefusal: hasRefusal,
+                                            terminalEventType: pendingCompletedResponseType
                                         )
                                     : encounteredStreamError
                                         ? "error"
                                         : openResponsesStreamFinishReason(
                                             response: completedResponse,
                                             hasToolCalls: openResponsesHasToolCalls,
-                                            mode: config.responsesRequestMode, hasRefusal: hasRefusal
+                                            mode: config.responsesRequestMode, hasRefusal: hasRefusal,
+                                            terminalEventType: pendingCompletedResponseType
                                         )
                                 continuation.yield(.finishMetadata(
                                     reason: completedFinishReason,
@@ -690,14 +695,16 @@ public final class OpenAICompatibleResponsesModel: LanguageModel, @unchecked Sen
                                 : openResponsesStreamFinishReason(
                                     response: response,
                                     hasToolCalls: openResponsesHasToolCalls,
-                                    mode: config.responsesRequestMode, hasRefusal: hasRefusal
+                                    mode: config.responsesRequestMode, hasRefusal: hasRefusal,
+                                    terminalEventType: pendingCompletedResponseType
                                 )
                             : encounteredStreamError
                                 ? "error"
                                 : openResponsesStreamFinishReason(
                                     response: response,
                                     hasToolCalls: openResponsesHasToolCalls,
-                                    mode: config.responsesRequestMode, hasRefusal: hasRefusal
+                                    mode: config.responsesRequestMode, hasRefusal: hasRefusal,
+                                    terminalEventType: pendingCompletedResponseType
                                 )
                         let finishUsage = tokenUsage(from: response)
                         continuation.yield(.finishMetadata(
@@ -976,7 +983,7 @@ public final class OpenAICompatibleResponsesModel: LanguageModel, @unchecked Sen
         )
         // Upstream order: promptCacheRetention, temperature, topP, then logprobs.
         var gpt6Warnings: [AIWarning] = []
-        openAIResponsesRemoveUnsupportedGPT6Options(
+        openAIResponsesRemoveUnsupportedModelOptions(
             modelID: modelID,
             stripsReasoningModelSampling: stripsReasoningModelSampling,
             options: &options,

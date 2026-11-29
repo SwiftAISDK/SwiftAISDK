@@ -13,13 +13,13 @@ These declarations follow the canonical repository's main branch. Match your ins
 | Symbol kind | Count |
 | --- | --- |
 | Associated Type | 1 |
-| Case | 51 |
+| Case | 55 |
 | Class | 1 |
-| Enumeration | 9 |
+| Enumeration | 10 |
 | Function | 5 |
 | Initializer | 18 |
 | Instance Method | 7 |
-| Instance Property | 159 |
+| Instance Property | 161 |
 | Protocol | 1 |
 | Structure | 16 |
 | Type Method | 29 |
@@ -80,6 +80,10 @@ These declarations follow the canonical repository's main branch. Match your ins
 | Case | `SwiftAIProvider.AIResultContentPart.toolApprovalResponse(_:)` | `case toolApprovalResponse(AIToolApprovalResponse)` | [Packages/swift-ai-core/Sources/SwiftAIProvider/CoreTextObjectResults.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-core/Sources/SwiftAIProvider/CoreTextObjectResults.swift) |
 | Case | `SwiftAIProvider.AIResultContentPart.toolCall(_:)` | `case toolCall(AIToolCall)` | [Packages/swift-ai-core/Sources/SwiftAIProvider/CoreTextObjectResults.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-core/Sources/SwiftAIProvider/CoreTextObjectResults.swift) |
 | Case | `SwiftAIProvider.AIResultContentPart.toolResult(_:)` | `case toolResult(AIToolResult)` | [Packages/swift-ai-core/Sources/SwiftAIProvider/CoreTextObjectResults.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-core/Sources/SwiftAIProvider/CoreTextObjectResults.swift) |
+| Case | `SwiftAIProvider.AITextStoppedBy.approval` | `case approval` | [Packages/swift-ai-core/Sources/SwiftAIProvider/CoreTextObjectResults.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-core/Sources/SwiftAIProvider/CoreTextObjectResults.swift) |
+| Case | `SwiftAIProvider.AITextStoppedBy.model` | `case model` | [Packages/swift-ai-core/Sources/SwiftAIProvider/CoreTextObjectResults.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-core/Sources/SwiftAIProvider/CoreTextObjectResults.swift) |
+| Case | `SwiftAIProvider.AITextStoppedBy.stopCondition` | `case stopCondition` | [Packages/swift-ai-core/Sources/SwiftAIProvider/CoreTextObjectResults.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-core/Sources/SwiftAIProvider/CoreTextObjectResults.swift) |
+| Case | `SwiftAIProvider.AITextStoppedBy.toolWithoutExecute` | `case toolWithoutExecute` | [Packages/swift-ai-core/Sources/SwiftAIProvider/CoreTextObjectResults.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-core/Sources/SwiftAIProvider/CoreTextObjectResults.swift) |
 | Class | `SwiftAI.AIObjectGenerationSession` | `@MainActor final class AIObjectGenerationSession<Output, Partial> where Output : Sendable, Partial : Sendable` | [Packages/swift-ai-core/Sources/SwiftAI/AIObjectGenerationSession.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-core/Sources/SwiftAI/AIObjectGenerationSession.swift) |
 | Enumeration | `SwiftAI.AIObjectGenerationFailureKind` | `enum AIObjectGenerationFailureKind` | [Packages/swift-ai-core/Sources/SwiftAI/CoreTextObjectResults.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-core/Sources/SwiftAI/CoreTextObjectResults.swift) |
 | Enumeration | `SwiftAI.AIObjectGenerationSessionStatus` | `enum AIObjectGenerationSessionStatus` | [Packages/swift-ai-core/Sources/SwiftAI/AIObjectGenerationSession.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-core/Sources/SwiftAI/AIObjectGenerationSession.swift) |
@@ -90,6 +94,7 @@ These declarations follow the canonical repository's main branch. Match your ins
 | Enumeration | `SwiftAI.ObjectStreamPart` | `enum ObjectStreamPart<Object> where Object : Sendable` | [Packages/swift-ai-core/Sources/SwiftAI/CoreTextObjectResults.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-core/Sources/SwiftAI/CoreTextObjectResults.swift) |
 | Enumeration | `SwiftAI.Output` | `enum Output` | [Packages/swift-ai-core/Sources/SwiftAI/Output.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-core/Sources/SwiftAI/Output.swift) |
 | Enumeration | `SwiftAIProvider.AIResultContentPart` | `enum AIResultContentPart` | [Packages/swift-ai-core/Sources/SwiftAIProvider/CoreTextObjectResults.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-core/Sources/SwiftAIProvider/CoreTextObjectResults.swift) |
+| Enumeration | `SwiftAIProvider.AITextStoppedBy` | `enum AITextStoppedBy` | [Packages/swift-ai-core/Sources/SwiftAIProvider/CoreTextObjectResults.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-core/Sources/SwiftAIProvider/CoreTextObjectResults.swift) |
 | Function | `SwiftAI.fixJson(_:)` | `func fixJson(_ input: String) -> String` | [Packages/swift-ai-core/Sources/SwiftAI/AIObjectPartialJSON.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-core/Sources/SwiftAI/AIObjectPartialJSON.swift) |
 | Function | `SwiftAI.parsePartialJSON(_:)` | `func parsePartialJSON(_ jsonText: String?) -> AIParsePartialJSONResult` | [Packages/swift-ai-core/Sources/SwiftAI/AIObjectPartialJSON.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-core/Sources/SwiftAI/AIObjectPartialJSON.swift) |
 | Function | `SwiftAIProvider.resultSources(from:)` | `func resultSources(from content: [AIResultContentPart]) -> [AISource]` | [Packages/swift-ai-core/Sources/SwiftAIProvider/CoreTextObjectResults.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-core/Sources/SwiftAIProvider/CoreTextObjectResults.swift) |
@@ -225,6 +230,7 @@ These declarations follow the canonical repository's main branch. Match your ins
 | Instance Property | `SwiftAI.status` | `@Published @MainActor var status: AIObjectGenerationSessionStatus { get set }` | [Packages/swift-ai-core/Sources/SwiftAI/AIObjectGenerationSession.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-core/Sources/SwiftAI/AIObjectGenerationSession.swift) |
 | Instance Property | `SwiftAI.stepNumber` | `var stepNumber: Int` | [Packages/swift-ai-core/Sources/SwiftAI/CoreTextObjectResults.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-core/Sources/SwiftAI/CoreTextObjectResults.swift) |
 | Instance Property | `SwiftAI.stepNumber` | `var stepNumber: Int` | [Packages/swift-ai-core/Sources/SwiftAI/CoreTextObjectResults.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-core/Sources/SwiftAI/CoreTextObjectResults.swift) |
+| Instance Property | `SwiftAI.stoppedBy` | `var stoppedBy: AITextStoppedBy { get }` | [Packages/swift-ai-core/Sources/SwiftAI/Output.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-core/Sources/SwiftAI/Output.swift) |
 | Instance Property | `SwiftAI.stopSequences` | `var stopSequences: [String]` | [Packages/swift-ai-core/Sources/SwiftAI/AIObjectGenerationSession.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-core/Sources/SwiftAI/AIObjectGenerationSession.swift) |
 | Instance Property | `SwiftAI.strategy` | `var strategy: AIObjectOutputStrategy` | [Packages/swift-ai-core/Sources/SwiftAI/CoreTextObjectResults.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-core/Sources/SwiftAI/CoreTextObjectResults.swift) |
 | Instance Property | `SwiftAI.telemetry` | `var telemetry: Telemetry.Options?` | [Packages/swift-ai-core/Sources/SwiftAI/AIObjectGenerationSession.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-core/Sources/SwiftAI/AIObjectGenerationSession.swift) |
@@ -271,6 +277,7 @@ These declarations follow the canonical repository's main branch. Match your ins
 | Instance Property | `SwiftAIProvider.responseMetadata` | `var responseMetadata: AIResponseMetadata` | [Packages/swift-ai-core/Sources/SwiftAIProvider/CoreTextObjectResults.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-core/Sources/SwiftAIProvider/CoreTextObjectResults.swift) |
 | Instance Property | `SwiftAIProvider.sources` | `var sources: [AISource]` | [Packages/swift-ai-core/Sources/SwiftAIProvider/CoreTextObjectResults.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-core/Sources/SwiftAIProvider/CoreTextObjectResults.swift) |
 | Instance Property | `SwiftAIProvider.steps` | `var steps: [AIToolStep]` | [Packages/swift-ai-core/Sources/SwiftAIProvider/CoreTextObjectResults.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-core/Sources/SwiftAIProvider/CoreTextObjectResults.swift) |
+| Instance Property | `SwiftAIProvider.stoppedBy` | `var stoppedBy: AITextStoppedBy?` | [Packages/swift-ai-core/Sources/SwiftAIProvider/CoreTextObjectResults.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-core/Sources/SwiftAIProvider/CoreTextObjectResults.swift) |
 | Instance Property | `SwiftAIProvider.structuredOutputText` | `var structuredOutputText: String?` | [Packages/swift-ai-core/Sources/SwiftAIProvider/CoreTextObjectResults.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-core/Sources/SwiftAIProvider/CoreTextObjectResults.swift) |
 | Instance Property | `SwiftAIProvider.text` | `var text: String` | [Packages/swift-ai-core/Sources/SwiftAIProvider/CoreTextObjectResults.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-core/Sources/SwiftAIProvider/CoreTextObjectResults.swift) |
 | Instance Property | `SwiftAIProvider.toolApprovalRequests` | `var toolApprovalRequests: [AIToolApprovalRequest]` | [Packages/swift-ai-core/Sources/SwiftAIProvider/CoreTextObjectResults.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-core/Sources/SwiftAIProvider/CoreTextObjectResults.swift) |

@@ -18,7 +18,7 @@ func basetenChatConfig(from config: ModelHTTPConfig) throws -> ModelHTTPConfig {
 }
 
 
-/// Chat, completion and embedding factories of a native package provider.
+/// Factories forwarded to a native package provider.
 /// The umbrella registry factories for Baseten, DeepInfra and Fireworks forward
 /// these surfaces to the native providers, so umbrella users get exactly the
 /// package wire policy (provider options, portable reasoning, empty responses,
@@ -27,6 +27,7 @@ struct NativeOpenAICompatibleDelegate: @unchecked Sendable {
     let languageModel: (String) throws -> any LanguageModel
     let completionModel: ((String) throws -> any LanguageModel)?
     let embeddingModel: (String) throws -> any EmbeddingModel
+    let decisionModel: ((String) throws -> any AIDecisionModelV4)?
 }
 
 func nativeOpenAICompatibleDelegate(
@@ -48,7 +49,8 @@ func nativeOpenAICompatibleDelegate(
         return NativeOpenAICompatibleDelegate(
             languageModel: { try provider.languageModel($0) },
             completionModel: nil,
-            embeddingModel: { try provider.embeddingModel($0) }
+            embeddingModel: { try provider.embeddingModel($0) },
+            decisionModel: { provider.decisionModel($0) }
         )
     case "deepinfra":
         let provider = try DeepInfraProvider(configuration: DeepInfraProviderSettings(
@@ -62,7 +64,8 @@ func nativeOpenAICompatibleDelegate(
         return NativeOpenAICompatibleDelegate(
             languageModel: { try provider.languageModel($0) },
             completionModel: { try provider.completionModel($0) },
-            embeddingModel: { try provider.embeddingModel($0) }
+            embeddingModel: { try provider.embeddingModel($0) },
+            decisionModel: nil
         )
     case "fireworks":
         let provider = try FireworksProvider(configuration: FireworksProviderSettings(
@@ -76,7 +79,8 @@ func nativeOpenAICompatibleDelegate(
         return NativeOpenAICompatibleDelegate(
             languageModel: { try provider.languageModel($0) },
             completionModel: { try provider.completionModel($0) },
-            embeddingModel: { try provider.embeddingModel($0) }
+            embeddingModel: { try provider.embeddingModel($0) },
+            decisionModel: nil
         )
     default:
         return nil

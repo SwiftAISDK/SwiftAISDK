@@ -33,6 +33,7 @@
     ],
     "tests": [
       "Packages/swift-ai-azure/Tests/SwiftAIAzureTests/AzureMAIBackgroundUpstreamTests.swift",
+      "Packages/swift-ai-azure/Tests/SwiftAIAzureTests/AzureOpenAIRealtimeTranscriptionTests.swift",
       "Packages/swift-ai-azure/Tests/SwiftAIAzureTests/AzureProviderTests.swift",
       "Packages/swift-ai-azure/Tests/SwiftAIAzureTests/AzureSocketTestSupport.swift",
       "Packages/swift-ai-azure/Tests/SwiftAIAzureTests/FixtureDownloadTransport.swift",

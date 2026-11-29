@@ -128,21 +128,35 @@ fails, the stream reports the error and then finishes with the resumable token.
 
 ## Files and media input
 
-Messages accept inline images, audio, video and PDFs, URLs, and references
+Messages accept inline media and documents, URLs, and references
 returned by `files()`, which uploads through the Gemini resumable upload API.
 
-Trim or sample video with `GoogleVideoMetadata`:
+Use `GoogleFilePartOptions` to select document pages or layers, spreadsheet
+cells or layers, audio offsets, and video frames or tracks on models that
+support file inspection. Add the options to each file so multiple selections
+can reuse the same upload.
 
 ```swift
-let clip = GoogleVideoMetadata(startOffset: "3.5s", endOffset: "12s", fps: 2)
+import Foundation
+import SwiftAISDK
+
+let pdf = try Data(contentsOf: URL(fileURLWithPath: "handbook.pdf"))
+let selection = GoogleFilePartOptions(
+    mediaResolution: .high,
+    documentMetadata: .init(startPage: 3, endPage: 4)
+)
 let message = AIMessage(role: .user, content: [
-    .text("Describe this clip."),
-    .file(mimeType: "video/mp4", data: videoData,
-          providerMetadata: ["google": ["videoMetadata": clip.jsonValue]]),
+    .text("Summarize these pages."),
+    .file(mimeType: "application/pdf", data: pdf,
+          providerMetadata: ["google": selection.jsonValue]),
 ])
 ```
 
-Offsets are duration strings; `fps` must be greater than 0 and at most 24.
+Use a `.providerReference` with the `google` key for a MIME-bearing Files API
+URL. Gemini tool results can include the same options under each file's
+`providerOptions.google` in a `content` model output. Page and sheet indexes
+are one-based. GenerateContent audio and video offsets are duration strings
+such as `"3.5s"`. `GoogleVideoMetadata` also accepts frame rates in `(0, 24]`.
 
 ## Embeddings, images, speech and video
 
@@ -172,10 +186,19 @@ let report = try await agent.generateText("Survey recent work on solid-state bat
 ```
 
 Interactions supports function and built-in tools, reasoning, response history,
-video input and streaming. The portable `reasoning` option maps to
+file input and streaming. The portable `reasoning` option maps to
 `thinking_level`; `providerOptions["google"]["thinkingLevel"]` takes precedence.
 Agent calls ignore generation controls and warn about each dropped setting.
 Requests with `background: true` are polled until they finish.
+
+Attach `GoogleInteractionsFileOptions` under a file's `providerMetadata["google"]`
+to select its rendering resolution, document pages, spreadsheet cells, or a
+media clip. Select a clip with numeric offsets in seconds. Per-file resolution
+takes precedence over the request's `mediaResolution` for images, documents,
+and video. Malformed inspection options fail before sending the request.
+Tool results are sent as top-level `function_result` steps. Their ordered
+`result` content can include documents and audio along with text, images, and
+video when the model supports those inputs.
 
 Pass `GoogleTools.mcpServer(name:url:headers:allowedTools:)` in a request's tools
 to connect a remote MCP server from an Interactions model. Gemini sends these

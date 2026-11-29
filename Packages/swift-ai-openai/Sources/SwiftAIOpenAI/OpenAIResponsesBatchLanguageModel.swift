@@ -54,7 +54,7 @@ public final class OpenAIResponsesBatchLanguageModel: BatchLanguageModel, @unche
                 message: "The OpenAI Batch API does not support per-batch webhook URLs."
             )))
         }
-        let inputFileExpiresAfter = try openAIBatchInputFileExpiresAfter(
+        let retention = try openAIBatchRetention(
             options.providerOptions,
             providerID: providerID
         )
@@ -102,7 +102,7 @@ public final class OpenAIResponsesBatchLanguageModel: BatchLanguageModel, @unche
         )
         form.appendField(name: "purpose", value: "batch")
         form.appendField(name: "expires_after[anchor]", value: "created_at")
-        form.appendField(name: "expires_after[seconds]", value: String(inputFileExpiresAfter))
+        form.appendField(name: "expires_after[seconds]", value: String(retention.inputFileExpiresAfter))
 
         let headers = openAIBatchHeaders(
             options.headers,
@@ -126,14 +126,21 @@ public final class OpenAIResponsesBatchLanguageModel: BatchLanguageModel, @unche
         )
 
         try options.abortSignal?.throwIfAborted()
+        var createBody: [String: JSONValue] = [
+            "input_file_id": .string(uploadedFile.id),
+            "endpoint": .string("/v1/responses"),
+            "completion_window": .string("24h")
+        ]
+        if let seconds = retention.outputFileExpiresAfter {
+            createBody["output_expires_after"] = .object([
+                "anchor": "created_at",
+                "seconds": .number(Double(seconds))
+            ])
+        }
         let createRequest = try config.request(
             path: "/batches",
             modelID: modelID,
-            body: .object([
-                "input_file_id": .string(uploadedFile.id),
-                "endpoint": .string("/v1/responses"),
-                "completion_window": .string("24h")
-            ]),
+            body: .object(createBody),
             headers: headers,
             abortSignal: options.abortSignal
         )
@@ -161,7 +168,7 @@ public final class OpenAIResponsesBatchLanguageModel: BatchLanguageModel, @unche
     }
 
     public func getBatchStatus(_ options: AIBatchOperationOptions) async throws -> AIBatchStatus {
-        openAIBatchStatus(try await retrieveBatch(options))
+        openAIBatchStatus(try await retrieveBatch(options), includeFileMetadata: true)
     }
 
     public func getBatchResults(
@@ -270,7 +277,7 @@ public final class OpenAIResponsesBatchLanguageModel: BatchLanguageModel, @unche
         }
         let batches = try data.map { value -> AIBatchListItem in
             let batch = try parseOpenAIBatchResponse(value, providerID: providerID)
-            return AIBatchListItem(batchID: batch.id, status: openAIBatchStatus(batch))
+            return AIBatchListItem(batchID: batch.id, status: openAIBatchStatus(batch, includeFileMetadata: true))
         }
         let nextCursor = raw["has_more"]?.boolValue == true
             ? raw["last_id"]?.stringValue
@@ -432,31 +439,32 @@ private let openAIBatchConvertibleProviderToolIDs: Set<String> = [
     "openai.web_search_preview"
 ]
 
-private func openAIBatchInputFileExpiresAfter(
+private func openAIBatchRetention(
     _ providerOptions: [String: JSONValue],
     providerID: String
-) throws -> Int {
-    let optionsValue = providerID.contains("azure")
-        ? (providerOptions["azure"] ?? providerOptions["openai"])
-        : providerOptions["openai"]
-    guard let optionsValue, optionsValue != .null else { return 172_800 }
+) throws -> (inputFileExpiresAfter: Int, outputFileExpiresAfter: Int?) {
+    let namespace = providerID.contains("azure") && providerOptions["azure"].map { $0 != .null } == true
+        ? "azure" : "openai"
+    guard let optionsValue = providerOptions[namespace], optionsValue != .null else { return (172_800, nil) }
     guard let options = optionsValue.objectValue else {
         throw AIError.invalidArgument(
             argument: "providerOptions",
             message: "OpenAI batch provider options must be an object."
         )
     }
-    guard let rawValue = options["inputFileExpiresAfter"] else { return 172_800 }
-    guard let number = rawValue.doubleValue,
-          number.isFinite,
-          number.rounded(.towardZero) == number,
-          (3_600.0...2_592_000.0).contains(number) else {
-        throw AIError.invalidArgument(
-            argument: "providerOptions.openai.inputFileExpiresAfter",
-            message: "inputFileExpiresAfter must be an integer from 3600 through 2592000."
-        )
+    func checkedSeconds(_ key: String) throws -> Int? {
+        guard let rawValue = options[key] else { return nil }
+        guard let number = rawValue.doubleValue,
+              number.rounded(.towardZero) == number,
+              (3_600.0...2_592_000.0).contains(number) else {
+            throw AIError.invalidArgument(
+                argument: "providerOptions.\(namespace).\(key)",
+                message: "\(key) must be an integer from 3600 through 2592000."
+            )
+        }
+        return Int(number)
     }
-    return Int(number)
+    return (try checkedSeconds("inputFileExpiresAfter") ?? 172_800, try checkedSeconds("outputFileExpiresAfter"))
 }
 
 private func parseOpenAIBatchResponse(_ raw: JSONValue, providerID: String) throws -> OpenAIBatchResponse {
@@ -526,8 +534,8 @@ private func parseOpenAIBatchResponse(_ raw: JSONValue, providerID: String) thro
     return OpenAIBatchResponse(
         id: id,
         status: status,
-        outputFileID: object["output_file_id"]?.stringValue,
-        errorFileID: object["error_file_id"]?.stringValue,
+        outputFileID: object["output_file_id"]?.stringValue.flatMap { $0.isEmpty ? nil : $0 },
+        errorFileID: object["error_file_id"]?.stringValue.flatMap { $0.isEmpty ? nil : $0 },
         createdAt: object["created_at"]?.doubleValue,
         expiresAt: object["expires_at"]?.doubleValue,
         requestCounts: counts,
@@ -535,7 +543,7 @@ private func parseOpenAIBatchResponse(_ raw: JSONValue, providerID: String) thro
     )
 }
 
-private func openAIBatchStatus(_ batch: OpenAIBatchResponse) -> AIBatchStatus {
+private func openAIBatchStatus(_ batch: OpenAIBatchResponse, includeFileMetadata: Bool = false) -> AIBatchStatus {
     let status: AIBatchLifecycleStatus
     switch batch.status {
     case "completed":
@@ -567,13 +575,22 @@ private func openAIBatchStatus(_ batch: OpenAIBatchResponse) -> AIBatchStatus {
         )
     }
 
+    var providerMetadata: [String: JSONValue] = [:]
+    if includeFileMetadata {
+        let files: [String: JSONValue] = [
+            "outputFileId": batch.outputFileID.map(JSONValue.string),
+            "errorFileId": batch.errorFileID.map(JSONValue.string)
+        ].compactMapValues { $0 }
+        if !files.isEmpty { providerMetadata["openai"] = .object(files) }
+    }
     return AIBatchStatus(
         status: status,
         rawStatus: batch.status,
         requestCounts: requestCounts,
         error: error,
         createdAt: batch.createdAt.flatMap(openAIBatchISOTimestamp),
-        expiresAt: batch.expiresAt.flatMap(openAIBatchISOTimestamp)
+        expiresAt: batch.expiresAt.flatMap(openAIBatchISOTimestamp),
+        providerMetadata: providerMetadata
     )
 }
 

@@ -104,7 +104,7 @@ func xaiResponsesPreparedRequest(
     var reasoning: [String: JSONValue] = [:]
     if let reasoningEffort = options["reasoningEffort"] {
         reasoning["effort"] = reasoningEffort
-    } else if let reasoningEffort = xaiReasoningEffort(
+    } else if let reasoningEffort = xaiResponsesReasoningEffort(
         request.reasoning,
         modelID: modelID,
         warnings: &warnings

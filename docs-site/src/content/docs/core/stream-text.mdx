@@ -39,6 +39,37 @@ Streaming emits structured lifecycle parts, not just raw strings. That lets you 
 Breaking out of the loop, cancelling the enclosing task, or aborting the
 request's `abortSignal` cancels the remaining provider response.
 
+## Read the loop's completion
+
+`AI.streamTextResult` exposes `parts` and a typed completion for the same call.
+Await `completion` for the final provider finish reason, total usage, and
+`stoppedBy`. It throws when the call aborts or fails. An optional `onEnd`
+callback receives the successful completion. Existing stream parts still record
+the individual model steps.
+
+```swift
+let stream = AI.streamTextResult(
+    model: model,
+    request: .init(messages: [.user("Plan my afternoon.")]),
+    onWarning: { event in
+        for warning in event.warnings {
+            print(warning.message ?? warning.type)
+        }
+    }
+)
+for try await part in stream.parts {
+    if case let .textDeltaPart(_, delta, _) = part {
+        print(delta, terminator: "")
+    }
+}
+print(try await stream.stoppedBy.rawValue)
+```
+
+The request-based `AI.streamText` overload also accepts `onWarning`. Prompt
+conversion warnings arrive in `.streamStart` even when the provider omits its
+own start part. A setup retry does not report them a second time. The callback
+receives nonempty groups and replaces the scoped or global warning logger.
+
 ## Canonical Stream Contract
 
 Built-in language models emit one semantic family for generated content:
@@ -62,6 +93,17 @@ before that step's provider output. The stream also supports `.requestMetadata`
 and `.ping`. Keepalive pings pass through smoothing and retry buffering; they
 neither flush pending text nor reset the semantic-output timeout. Add these
 cases to exhaustive switches over `LanguageStreamPart`.
+
+A preparation hook can add provider options to a steering message without
+changing its delivery receipt. Messages queued after a run return its terminal
+reason, including stops, pending tool results, aborts, and errors.
+
+The incremental HTTP event parser defaults to 64 MiB of buffered SSE data and
+metadata measured in UTF-8 bytes. An unfinished line's field prefix counts
+until the line terminator arrives.
+Provider adapters that handle larger frames can pass `maxEventSize` to
+`serverSentEvents(from:maxEventSize:)`. The HTTP-response form cancels the body
+and throws `AIServerSentEventSizeError` when the limit is exceeded.
 
 ## Tool input and approvals
 

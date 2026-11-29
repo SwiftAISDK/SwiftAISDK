@@ -329,6 +329,9 @@ public final class OpenAICompatibleProvider: AIProvider, AIEvaluationProvider, A
 
     /// Uses the provider's native Decisions API.
     public func decisionModel(_ modelID: String) throws -> any AIDecisionModelV4 {
+        if let nativeDecisionModel = nativeDelegate?.decisionModel {
+            return try nativeDecisionModel(modelID)
+        }
         if providerID == "heygen" {
             return DecisionHeyGenModel(modelID: modelID, config: HeyGenModelConfiguration(http: config.httpClient, baseURL: config.baseURL))
         }
@@ -791,95 +794,95 @@ public final class OpenAICompatibleProvider: AIProvider, AIEvaluationProvider, A
             return withUserAgentSuffix(headers, userAgentSuffix)
         }
         if providerID == "anthropic" {
-            return withUserAgentSuffix(headers, "ai-sdk-anthropic/4.0.107")
+            return withUserAgentSuffix(headers, "ai-sdk-anthropic/4.0.111")
         }
         if providerID == "google.generative-ai" {
-            return withUserAgentSuffix(headers, "ai-sdk-google/4.0.124")
+            return withUserAgentSuffix(headers, "ai-sdk-google/4.0.128")
         }
         if providerID == "moonshotai" {
-            return withUserAgentSuffix(headers, "ai-sdk-moonshotai/3.0.95")
+            return withUserAgentSuffix(headers, "ai-sdk-moonshotai/3.0.97")
         }
         if providerID == "cerebras" {
-            return withUserAgentSuffix(headers, "ai-sdk-cerebras/3.0.95")
+            return withUserAgentSuffix(headers, "ai-sdk-cerebras/3.0.97")
         }
         if providerID == "deepseek" {
-            return withUserAgentSuffix(headers, "ai-sdk-deepseek/3.0.89")
+            return withUserAgentSuffix(headers, "ai-sdk-deepseek/3.0.91")
         }
         if providerID == "baseten" {
-            return withUserAgentSuffix(headers, "ai-sdk-baseten/2.1.73")
+            return withUserAgentSuffix(headers, "ai-sdk-baseten/2.1.76")
         }
         if providerID == "groq" {
-            return withUserAgentSuffix(headers, "ai-sdk-groq/4.0.86")
+            return withUserAgentSuffix(headers, "ai-sdk-groq/4.0.88")
         }
         if providerID == "mistral" {
-            return withUserAgentSuffix(headers, "ai-sdk-mistral/4.0.89")
+            return withUserAgentSuffix(headers, "ai-sdk-mistral/4.0.91")
         }
         if providerID == "cohere" {
-            return withUserAgentSuffix(headers, "ai-sdk-cohere/4.0.86")
+            return withUserAgentSuffix(headers, "ai-sdk-cohere/4.0.88")
         }
         if providerID == "elevenlabs" {
-            return withUserAgentSuffix(headers, "ai-sdk-elevenlabs/3.0.88")
+            return withUserAgentSuffix(headers, "ai-sdk-elevenlabs/3.0.90")
         }
         if providerID == "assemblyai" {
-            return withUserAgentSuffix(headers, "ai-sdk-assemblyai/3.0.85")
+            return withUserAgentSuffix(headers, "ai-sdk-assemblyai/3.0.88")
         }
         if providerID == "deepgram" {
-            return withUserAgentSuffix(headers, "ai-sdk-deepgram/3.1.55")
+            return withUserAgentSuffix(headers, "ai-sdk-deepgram/3.1.57")
         }
         if providerID == "lmnt" {
             return withUserAgentSuffix(headers, "ai-sdk/lmnt/3.0.36")
         }
         if providerID == "hume" {
-            return withUserAgentSuffix(headers, "ai-sdk-hume/3.0.83")
+            return withUserAgentSuffix(headers, "ai-sdk-hume/3.0.85")
         }
         if providerID == "revai" {
-            return withUserAgentSuffix(headers, "ai-sdk-revai/3.0.83")
+            return withUserAgentSuffix(headers, "ai-sdk-revai/3.0.85")
         }
         if providerID == "gladia" {
-            return withUserAgentSuffix(headers, "ai-sdk-gladia/3.0.84")
+            return withUserAgentSuffix(headers, "ai-sdk-gladia/3.0.86")
         }
         if providerID == "fal" {
-            return withUserAgentSuffix(headers, "ai-sdk-fal/3.0.86")
+            return withUserAgentSuffix(headers, "ai-sdk-fal/3.0.88")
         }
         if providerID == "bytedance" {
             // @ai-sdk/bytedance 2.0.86 (and the native package) send no user-agent suffix.
             return normalizeHeaders(headers)
         }
         if providerID == "voyage" {
-            return withUserAgentSuffix(headers, "ai-sdk-voyage/2.0.85")
+            return withUserAgentSuffix(headers, "ai-sdk-voyage/2.0.87")
         }
         if providerID == "alibaba" {
-            return withUserAgentSuffix(headers, "ai-sdk-alibaba/2.0.93")
+            return withUserAgentSuffix(headers, "ai-sdk-alibaba/2.0.95")
         }
         if providerID == "luma" {
-            return withUserAgentSuffix(headers, "ai-sdk-luma/3.0.86")
+            return withUserAgentSuffix(headers, "ai-sdk-luma/3.0.88")
         }
         if providerID == "klingai" {
-            return withUserAgentSuffix(headers, "ai-sdk-klingai/4.0.87")
+            return withUserAgentSuffix(headers, "ai-sdk-klingai/4.0.89")
         }
         if providerID == "replicate" {
-            return withUserAgentSuffix(headers, "ai-sdk-replicate/3.0.86")
+            return withUserAgentSuffix(headers, "ai-sdk-replicate/3.0.88")
         }
         if providerID == "black-forest-labs" {
-            return withUserAgentSuffix(headers, "ai-sdk-black-forest-labs/2.0.87")
+            return withUserAgentSuffix(headers, "ai-sdk-black-forest-labs/2.0.89")
         }
         if providerID == "prodia" {
-            return withUserAgentSuffix(headers, "ai-sdk-prodia/2.0.86")
+            return withUserAgentSuffix(headers, "ai-sdk-prodia/2.0.88")
         }
         if providerID == "quiverai" {
-            return withUserAgentSuffix(headers, "ai-sdk-quiverai/2.0.85")
+            return withUserAgentSuffix(headers, "ai-sdk-quiverai/2.0.87")
         }
         if providerID == "togetherai" {
-            return withUserAgentSuffix(headers, "ai-sdk-togetherai/3.0.96")
+            return withUserAgentSuffix(headers, "ai-sdk-togetherai/3.0.98")
         }
         if providerID == "fireworks" {
-            return withUserAgentSuffix(headers, "ai-sdk-fireworks/3.0.98")
+            return withUserAgentSuffix(headers, "ai-sdk-fireworks/3.0.100")
         }
         if providerID == "deepinfra" {
-            return withUserAgentSuffix(headers, "ai-sdk-deepinfra/3.0.95")
+            return withUserAgentSuffix(headers, "ai-sdk-deepinfra/3.0.97")
         }
         if providerID == "xai" {
-            return withUserAgentSuffix(headers, "ai-sdk-xai/5.0.48")
+            return withUserAgentSuffix(headers, "ai-sdk-xai/5.0.52")
         }
         headers["user-agent"] = headers["user-agent"] ?? userAgent(providerID)
         return headers

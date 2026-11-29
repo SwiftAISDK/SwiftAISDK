@@ -62,6 +62,11 @@ The provider uses the same Messages adapter as [Anthropic](../anthropic/), so
 mode and the rest), `AnthropicTools`, citations and streaming behave as described
 there.
 
+Set `providerOptions["anthropic"]["midConversationSystemMessages"]` to `true`
+to keep later system instructions in the message list on models that support
+them. A system message containing only tool changes uses its last change as a
+cache breakpoint when you attach `cacheControl`.
+
 Message threads are enabled: pass `providerOptions["anthropic"]["thread"]` with
 `["type": "create"]` or `["type": "continue", "previousMessageId": "msg_..."]`,
 and keep the full history locally for recovery when a thread expires.

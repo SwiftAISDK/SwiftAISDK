@@ -4,11 +4,11 @@ import Testing
 @Suite("Weekly20261114 legacy provider package header identities")
 struct Weekly20261114LegacyHeaderTests {
     @Test(arguments: [
-        ("assemblyai", "3.0.85"),
-        ("revai", "3.0.83"),
-        ("deepseek", "3.0.89"),
-        ("elevenlabs", "3.0.88"),
-        ("klingai", "4.0.87")
+        ("assemblyai", "3.0.88"),
+        ("revai", "3.0.85"),
+        ("deepseek", "3.0.91"),
+        ("elevenlabs", "3.0.90"),
+        ("klingai", "4.0.89")
     ])
     func packageVersionMatchesItsOwningProvider(_ providerID: String, _ version: String) throws {
         let headers = try OpenAICompatibleProvider.buildHeaders(
@@ -18,8 +18,7 @@ struct Weekly20261114LegacyHeaderTests {
         #expect(headers["user-agent"] == "application/1 ai-sdk-\(providerID)/\(version)")
     }
 
-    // @ai-sdk/bytedance 2.0.86 and the native SwiftAIByteDance provider send no
-    // user-agent suffix; the umbrella keeps only the caller's user agent.
+    // Both Swift ByteDance factories preserve the caller's user agent.
     @Test func explicitSuffixIsPreservedAndByteDanceAddsNoSuffix() throws {
         let settings = ProviderSettings(headers: ["user-agent": "application/1"], environment: [:])
         let custom = try OpenAICompatibleProvider.buildHeaders(

@@ -116,6 +116,10 @@ streams over a WebSocket; file transcription with that model throws. Configure
 the socket and custom hosts with `AzureOpenAIAudioSettings(speechBaseURL:maiBaseURL:...)`
 passed as `audioSettings:`. See [Transcribe](../../core/transcribe/).
 
+Azure OpenAI deployments for `whisper-1`, `gpt-4o-transcribe` and
+`gpt-4o-mini-transcribe` also use `streamingTranscriptionModel(_:)`. The socket
+uses the configured Azure OpenAI resource and the current API key or Entra token.
+
 ## Images
 
 ```swift

@@ -28,6 +28,10 @@ An HTTP POST event stream must return the JSON-RPC result or error for the
 request ID. If the stream ends or disconnects first, the request throws
 `MCPClientError`.
 
+When a rejected HTTP POST contains a JSON-RPC error, `MCPClientError` retains
+the server's message, code and data alongside the HTTP status, URL and raw
+response body. The underlying JSON-RPC error is available in `cause`.
+
 `MCPSSETransport` is the legacy HTTP+SSE transport (upstream `{ type: 'sse' }`).
 It waits for the server's same-origin `endpoint` event, posts messages to that
 endpoint and receives responses on the event stream. Its `onError` callback
@@ -48,3 +52,36 @@ attempt. A failure after the first attempt is wrapped in `MCPClientError`
 (`Failed after N attempts...`). `MCPApps.fingerprint(_:)` and
 `MCPApps.detectResourceDrift(current:baseline:)` detect MCP App resource changes,
 and `MCPJSONRPC.validateMessage(_:)` validates JSON-RPC messages.
+
+### Tools executed by another process
+
+Use `createMCPTools(_:)` for decoded `MCPToolDefinition` values or
+`createMCPTools(fromJSON:)` for an incoming definitions array. The resulting
+`MCPForwardedTool` values expose closed input schemas, titles, annotations and
+raw MCP metadata. Both factories reject duplicate or malformed definitions.
+
+Pass `tools.mapValues(\.schema)` in `LanguageModelRequest.tools` for a
+model request where your application handles the calls. Use
+`toModelOutput(_:)` to map the forwarded MCP result, or bind an executor with
+`forwarding(execute:)` to use the tool in a native loop.
+
+### Browser-owned tools
+
+`WebMCPTransport` adapts an application's `WebMCPModelContext` bridge to
+`MCPClient`. The bridge reads and invokes browser registrations under the
+browser's origin and permission rules.
+
+```swift
+import SwiftAIMCP
+
+func connectBrowserTools(_ context: any WebMCPModelContext) async throws -> MCPClient {
+    try await MCPClient.connect(transport: WebMCPTransport(modelContext: context))
+}
+```
+
+Refresh `listTools()` when the browser reports a registration change. The
+bridge supplies stable, distinct frame owner tokens via `WebMCPTool.source`.
+The transport keeps approved aliases bound to the original owners until the
+connection closes. A nonempty `fromOrigins` requests additional origins and
+adds a stable origin namespace to every tool name. Calls propagate cancellation
+to the bridge and convert its serialized JSON result into an MCP tool result.

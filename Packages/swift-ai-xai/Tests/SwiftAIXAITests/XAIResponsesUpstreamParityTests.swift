@@ -41,7 +41,7 @@ import Testing
     let grok46Body = try decodeJSONBody(try #require(requests[1].body))
     #expect(grok46Body["reasoning"]?["effort"]?.stringValue == "xhigh")
     let otherModelBody = try decodeJSONBody(try #require(requests[2].body))
-    #expect(otherModelBody["reasoning"]?["effort"]?.stringValue == "high")
+    #expect(otherModelBody["reasoning"]?["effort"]?.stringValue == "xhigh")
 }
 
 @Test func xAIResponsesImageGenerationAndPriorityOptionsValidateLikeUpstream() async throws {

@@ -1,0 +1,314 @@
+{
+  "schemaVersion": 1,
+  "id": "weekly-upstream-20261129",
+  "status": "reviewed",
+  "summary": "Port Baseten Decision V4, Core text completion, Gateway telemetry redaction, Google file inspection, MCP host bridging and provider wire fixes. Matching-release scope and per-package decisions are recorded in Docs/Archive/WeeklyUpstreamAudit20261129.md. Offline validation passed with 56 owning packages, 3839 reported owning tests, 1761 compatibility tests and 55 tooling tests.",
+  "packages": [
+    {
+      "package": "swift-ai-alibaba",
+      "bump": "patch",
+      "notes": "Alibaba’s explicit catalog keeps the same language request policies for preserved thinking and JSON Schema, plus the same embedding and video routes. Refresh the native npm request identity. Reviewed npm @ai-sdk/alibaba 2.0.93 to 2.0.95. Offline validation passed with 56 owning packages, 3839 reported owning tests, 1761 compatibility tests and 55 tooling tests. The source audit records matching-release changes and retained coverage gaps. Paid provider calls were skipped.",
+      "compatibility": "Source-compatible user-agent refresh. Documented model IDs and request behavior are unchanged."
+    },
+    {
+      "package": "swift-ai-amazon-bedrock",
+      "bump": "minor",
+      "notes": "Keep later system messages on supported Anthropic Invoke models while retaining existing Converse reasoning and Mantle endpoint behavior. Reviewed npm @ai-sdk/amazon-bedrock 5.0.146 to 5.0.150. Offline validation passed with 56 owning packages, 3839 reported owning tests, 1761 compatibility tests and 55 tooling tests. The source audit records matching-release changes and retained coverage gaps. Paid provider calls were skipped.",
+      "compatibility": "Converse and Mantle keep existing routing and public selectors. Invoke exposes the new shared option. The dependency minimum guarantees that the option is available in standalone installations."
+    },
+    {
+      "package": "swift-ai-anthropic",
+      "bump": "minor",
+      "notes": "Keep later Claude system instructions in place with midConversationSystemMessages on supported models. Preserve cache breakpoints on tool-change-only messages. Without opting in, the first plain system block becomes the top-level prompt. Reviewed npm @ai-sdk/anthropic 4.0.107 to 4.0.111. Offline validation passed with 56 owning packages, 3839 reported owning tests, 1761 compatibility tests and 55 tooling tests. The source audit records matching-release changes and retained coverage gaps. Paid provider calls were skipped.",
+      "compatibility": "Existing Swift selectors and provider option dictionaries remain source-compatible. Set midConversationSystemMessages to true to preserve the prior wire placement when the first plain system instruction appears after conversation. The bounded Fable alias matcher preserves base-model semantics for dated IDs."
+    },
+    {
+      "package": "swift-ai-anthropic-aws",
+      "bump": "minor",
+      "notes": "Use the current Anthropic Messages option to keep later system instructions in supported Claude Platform on AWS conversations. Reviewed npm @ai-sdk/anthropic-aws 2.0.100 to 2.0.104. Offline validation passed with 56 owning packages, 3839 reported owning tests, 1761 compatibility tests and 55 tooling tests. The source audit records matching-release changes and retained coverage gaps. Paid provider calls were skipped.",
+      "compatibility": "Existing factories, auth modes and workspace headers remain source-compatible. A new minimum on the Anthropic module guarantees the documented shared request behavior."
+    },
+    {
+      "package": "swift-ai-assemblyai",
+      "bump": "patch",
+      "notes": "Align AssemblyAI requests with @ai-sdk/assemblyai 3.0.88. Document how to pass base64-encoded recordings through the native Data API, and verify the published MP3 fixture uploads as binary with the exact wire bytes. The owning AssemblyAI suite passed 63 offline tests. Reviewed npm @ai-sdk/assemblyai 3.0.85 to 3.0.88. Offline validation passed with 56 owning packages, 3839 reported owning tests, 1761 compatibility tests and 55 tooling tests. The source audit records matching-release changes and retained coverage gaps. Paid provider calls were skipped.",
+      "compatibility": "Existing Data-based transcription and speech selectors remain source compatible. The request carries the current npm user-agent suffix."
+    },
+    {
+      "package": "swift-ai-azure",
+      "bump": "minor",
+      "notes": "Supports realtime transcription for standard Azure OpenAI Whisper and GPT-4o deployments through the existing transcription selector. WebSocket setup uses the active Azure API key or Entra token. The OpenAI dependency floor carries the current reasoning and large Responses event behavior. Reviewed npm @ai-sdk/azure 4.0.130 to 4.0.133. Offline validation passed with 56 owning packages, 3839 reported owning tests, 1761 compatibility tests and 55 tooling tests. The source audit records matching-release changes and retained coverage gaps. Paid provider calls were skipped.",
+      "compatibility": "The Azure provider and audio selectors remain compatible. The OpenAI dependency floor must include the Swift release for this pass. The package continues to use its Azure model/deployment routing and separate MAI and Speech APIs."
+    },
+    {
+      "package": "swift-ai-baseten",
+      "bump": "minor",
+      "notes": "Adds Choice, Score and Boolean decisions from Baseten's Model APIs /systemone with text, structured JSON and inline or remote images. Preserves decision probabilities, confidence, legends, optional token counts and response metadata, and reports the validation message and raw API response separately. Chat and embedding selectors and dedicated routing remain compatible. Reviewed npm @ai-sdk/baseten 2.1.73 to 2.1.76. Offline validation passed with 56 owning packages, 3839 reported owning tests, 1761 compatibility tests and 55 tooling tests. The source audit records matching-release changes and retained coverage gaps. Paid provider calls were skipped.",
+      "compatibility": "Additive AIDecisionProvider conformance, decisionModel(_:), DecisionBasetenModel and BasetenDecisionModelID. Existing Baseten chat and embedding APIs stay source-compatible. Keeps direct Core and OpenAI-Compatible ranges from 1.2.0. Actual OpenAI-Compatible 1.2.0 requires Core 1.3.0 or later, so Core 1.3.0 is the effective minimum."
+    },
+    {
+      "package": "swift-ai-black-forest-labs",
+      "bump": "patch",
+      "notes": "Refresh the native request identity. Published runtime bundle differences are limited to the version stamp and package metadata. Declarations and exact test snapshots are unchanged. Reviewed npm @ai-sdk/black-forest-labs 2.0.87 to 2.0.89. Offline validation passed with 56 owning packages, 3839 reported owning tests, 1761 compatibility tests and 55 tooling tests. The source audit records matching-release changes and retained coverage gaps. Paid provider calls were skipped.",
+      "compatibility": "Source-compatible request identity refresh."
+    },
+    {
+      "package": "swift-ai-cartesia",
+      "bump": "patch",
+      "notes": "Refresh the native request identity. Published runtime bundle differences are limited to the version stamp and package metadata. Declarations and exact test snapshots are unchanged. Reviewed npm @ai-sdk/cartesia 3.0.78 to 3.0.80. Offline validation passed with 56 owning packages, 3839 reported owning tests, 1761 compatibility tests and 55 tooling tests. The source audit records matching-release changes and retained coverage gaps. Paid provider calls were skipped.",
+      "compatibility": "Source-compatible request identity refresh."
+    },
+    {
+      "package": "swift-ai-cerebras",
+      "bump": "patch",
+      "notes": "Refresh the native request identity. Published runtime bundle differences are limited to the version stamp and package metadata. Declarations and exact test snapshots are unchanged. Reviewed npm @ai-sdk/cerebras 3.0.95 to 3.0.97. Offline validation passed with 56 owning packages, 3839 reported owning tests, 1761 compatibility tests and 55 tooling tests. The source audit records matching-release changes and retained coverage gaps. Paid provider calls were skipped.",
+      "compatibility": "Source-compatible request identity refresh."
+    },
+    {
+      "package": "swift-ai-cohere",
+      "bump": "patch",
+      "notes": "Refresh the native request identity. Published runtime bundle differences are limited to the version stamp and package metadata. Declarations and exact test snapshots are unchanged. Reviewed npm @ai-sdk/cohere 4.0.86 to 4.0.88. Offline validation passed with 56 owning packages, 3839 reported owning tests, 1761 compatibility tests and 55 tooling tests. The source audit records matching-release changes and retained coverage gaps. Paid provider calls were skipped.",
+      "compatibility": "Source-compatible request identity refresh."
+    },
+    {
+      "package": "swift-ai-core",
+      "bump": "minor",
+      "notes": "Bound native incremental SSE and expose stream-specific limits and typed failure with HTTP-body cancellation. Add typed text-loop completion and call-scoped warnings. Preserve steering receipts after stop, abort, or error and allow prepare-step metadata changes. Retain ordered simulated reasoning, and redact provider-owned request credentials from telemetry while preserving application data and errors. Reviewed npm @ai-sdk/provider-utils 5.0.83 to 5.0.85 and ai 7.0.179 to 7.0.184. Offline validation passed with 56 owning packages, 3839 reported owning tests, 1761 compatibility tests and 55 tooling tests. The source audit records matching-release changes and retained coverage gaps. Paid provider calls were skipped.",
+      "compatibility": "Additive typed completion and per-call warning handlers. Existing selectors remain available. SSE parsing applies a 64 MiB default, with explicit limits for providers and custom transports."
+    },
+    {
+      "package": "swift-ai-deepgram",
+      "bump": "patch",
+      "notes": "Refresh the native request identity. Published runtime bundle differences are limited to the version stamp and package metadata. Declarations and exact test snapshots are unchanged. Reviewed npm @ai-sdk/deepgram 3.1.55 to 3.1.57. Offline validation passed with 56 owning packages, 3839 reported owning tests, 1761 compatibility tests and 55 tooling tests. The source audit records matching-release changes and retained coverage gaps. Paid provider calls were skipped.",
+      "compatibility": "Source-compatible request identity refresh."
+    },
+    {
+      "package": "swift-ai-deepinfra",
+      "bump": "patch",
+      "notes": "Refresh the native request identity. Published runtime bundle differences are limited to the version stamp and package metadata. Declarations and exact test snapshots are unchanged. Reviewed npm @ai-sdk/deepinfra 3.0.95 to 3.0.97. Offline validation passed with 56 owning packages, 3839 reported owning tests, 1761 compatibility tests and 55 tooling tests. The source audit records matching-release changes and retained coverage gaps. Paid provider calls were skipped.",
+      "compatibility": "Source-compatible request identity refresh."
+    },
+    {
+      "package": "swift-ai-deepseek",
+      "bump": "patch",
+      "notes": "Refresh the native request identity. Published runtime bundle differences are limited to the version stamp and package metadata. Declarations and exact test snapshots are unchanged. Reviewed npm @ai-sdk/deepseek 3.0.89 to 3.0.91. Offline validation passed with 56 owning packages, 3839 reported owning tests, 1761 compatibility tests and 55 tooling tests. The source audit records matching-release changes and retained coverage gaps. Paid provider calls were skipped.",
+      "compatibility": "Source-compatible request identity refresh."
+    },
+    {
+      "package": "swift-ai-elevenlabs",
+      "bump": "patch",
+      "notes": "Refresh the native request identity. Published runtime bundle differences are limited to the version stamp and package metadata. Declarations and exact test snapshots are unchanged. Reviewed npm @ai-sdk/elevenlabs 3.0.88 to 3.0.90. Offline validation passed with 56 owning packages, 3839 reported owning tests, 1761 compatibility tests and 55 tooling tests. The source audit records matching-release changes and retained coverage gaps. Paid provider calls were skipped.",
+      "compatibility": "Source-compatible request identity refresh."
+    },
+    {
+      "package": "swift-ai-fal",
+      "bump": "patch",
+      "notes": "Refresh the native request identity. Published runtime bundle differences are limited to the version stamp and package metadata. Declarations and exact test snapshots are unchanged. Reviewed npm @ai-sdk/fal 3.0.86 to 3.0.88. Offline validation passed with 56 owning packages, 3839 reported owning tests, 1761 compatibility tests and 55 tooling tests. The source audit records matching-release changes and retained coverage gaps. Paid provider calls were skipped.",
+      "compatibility": "Source-compatible request identity refresh."
+    },
+    {
+      "package": "swift-ai-fireworks",
+      "bump": "patch",
+      "notes": "Refresh the native request identity. Published runtime bundle differences are limited to the version stamp and package metadata. Declarations and exact test snapshots are unchanged. Reviewed npm @ai-sdk/fireworks 3.0.98 to 3.0.100. Offline validation passed with 56 owning packages, 3839 reported owning tests, 1761 compatibility tests and 55 tooling tests. The source audit records matching-release changes and retained coverage gaps. Paid provider calls were skipped.",
+      "compatibility": "Source-compatible request identity refresh."
+    },
+    {
+      "package": "swift-ai-fish-audio",
+      "bump": "patch",
+      "notes": "Refresh the native request identity. Published runtime bundle differences are limited to the version stamp and package metadata. Declarations and exact test snapshots are unchanged. Reviewed npm @ai-sdk/fish-audio 3.0.61 to 3.0.63. Offline validation passed with 56 owning packages, 3839 reported owning tests, 1761 compatibility tests and 55 tooling tests. The source audit records matching-release changes and retained coverage gaps. Paid provider calls were skipped.",
+      "compatibility": "Source-compatible request identity refresh."
+    },
+    {
+      "package": "swift-ai-gateway",
+      "bump": "minor",
+      "notes": "Add Gateway BYOK credential redaction for SDK telemetry, preserve original request diagnostics for applications, expose language stream request metadata and accept large video SSE results. Reviewed npm @ai-sdk/gateway 4.0.152 to 4.0.157. Offline validation passed with 56 owning packages, 3839 reported owning tests, 1761 compatibility tests and 55 tooling tests. The source audit records matching-release changes and retained coverage gaps. Paid provider calls were skipped.",
+      "compatibility": "Additive telemetry-redactor conformances and existing stream metadata case. Existing send-only transport behavior and named model APIs remain available. Requires the Core release that exports AITelemetryRedactingModel and the event-size-aware SSE parser."
+    },
+    {
+      "package": "swift-ai-gladia",
+      "bump": "patch",
+      "notes": "Refresh the native request identity. Published runtime bundle differences are limited to the version stamp and package metadata. Declarations and exact test snapshots are unchanged. Reviewed npm @ai-sdk/gladia 3.0.84 to 3.0.86. Offline validation passed with 56 owning packages, 3839 reported owning tests, 1761 compatibility tests and 55 tooling tests. The source audit records matching-release changes and retained coverage gaps. Paid provider calls were skipped.",
+      "compatibility": "Source-compatible request identity refresh."
+    },
+    {
+      "package": "swift-ai-gmicloud",
+      "bump": "patch",
+      "notes": "Refresh the native request identity. Published runtime bundle differences are limited to the version stamp and package metadata. Declarations and exact test snapshots are unchanged. Reviewed npm @ai-sdk/gmicloud 3.0.66 to 3.0.68. Offline validation passed with 56 owning packages, 3839 reported owning tests, 1761 compatibility tests and 55 tooling tests. The source audit records matching-release changes and retained coverage gaps. Paid provider calls were skipped.",
+      "compatibility": "Source-compatible request identity refresh."
+    },
+    {
+      "package": "swift-ai-google",
+      "bump": "minor",
+      "notes": "Select document pages or layers, spreadsheet cells, audio offsets, video frames and per-file rendering resolution with typed file-part metadata. Gemini Interactions preserves document and audio inside ordered top-level function results, including during history compaction. Reject malformed inspection settings before transport. Gemini Nano Banana 2.1 respects its per-model function tool limits while qualifying custom models retain the family fallbacks. Reviewed npm @ai-sdk/google 4.0.124 to 4.0.128. Offline validation passed with 56 owning packages, 3839 reported owning tests, 1761 compatibility tests and 55 tooling tests. The source audit records matching-release changes and retained coverage gaps. Paid provider calls were skipped.",
+      "compatibility": "Add public GoogleFilePartOptions and GoogleInteractionsFileOptions, and an overload for additional GoogleVideoMetadata layers. Existing callers keep their selectors. Invalid per-file Interactions processing now fails before submission to avoid sending the whole file. Tool result replay sends native top-level function_result steps."
+    },
+    {
+      "package": "swift-ai-google-vertex",
+      "bump": "minor",
+      "notes": "Forward per-file options on Vertex Gemini inputs and eligible Cloud Storage tool results using the Vertex and Google namespaces. Send Interactions function results at the top level and keep each file selection attached to its call ID and signature. Retain existing routing and authentication behavior across Gemini, Vertex-hosted Anthropic, xAI, and MaaS. Reviewed npm @ai-sdk/google-vertex 5.0.144 to 5.0.149. Offline validation passed with 56 owning packages, 3839 reported owning tests, 1761 compatibility tests and 55 tooling tests. The source audit records matching-release changes and retained coverage gaps. Paid provider calls were skipped.",
+      "compatibility": "Add shared file inspection capabilities for Vertex GenerateContent and Interactions on supported models. SwiftAIGoogle 1.6.0 is required for the shared provider options, function-response file support helper and Interactions supported URL SPI."
+    },
+    {
+      "package": "swift-ai-groq",
+      "bump": "patch",
+      "notes": "Refresh the native request identity. Published runtime bundle differences are limited to the version stamp and package metadata. Declarations and exact test snapshots are unchanged. Reviewed npm @ai-sdk/groq 4.0.86 to 4.0.88. Offline validation passed with 56 owning packages, 3839 reported owning tests, 1761 compatibility tests and 55 tooling tests. The source audit records matching-release changes and retained coverage gaps. Paid provider calls were skipped.",
+      "compatibility": "Source-compatible request identity refresh."
+    },
+    {
+      "package": "swift-ai-heygen",
+      "bump": "patch",
+      "notes": "Refresh the native request identity. Published runtime bundle differences are limited to the version stamp and package metadata. Declarations and exact test snapshots are unchanged. Reviewed npm @ai-sdk/heygen 3.0.27 to 3.0.29. Offline validation passed with 56 owning packages, 3839 reported owning tests, 1761 compatibility tests and 55 tooling tests. The source audit records matching-release changes and retained coverage gaps. Paid provider calls were skipped.",
+      "compatibility": "Source-compatible request identity refresh."
+    },
+    {
+      "package": "swift-ai-hume",
+      "bump": "patch",
+      "notes": "Refresh the native request identity. Published runtime bundle differences are limited to the version stamp and package metadata. Declarations and exact test snapshots are unchanged. Reviewed npm @ai-sdk/hume 3.0.83 to 3.0.85. Offline validation passed with 56 owning packages, 3839 reported owning tests, 1761 compatibility tests and 55 tooling tests. The source audit records matching-release changes and retained coverage gaps. Paid provider calls were skipped.",
+      "compatibility": "Source-compatible request identity refresh."
+    },
+    {
+      "package": "swift-ai-klingai",
+      "bump": "patch",
+      "notes": "Refresh the native request identity. Published runtime bundle differences are limited to the version stamp and package metadata. Declarations and exact test snapshots are unchanged. Reviewed npm @ai-sdk/klingai 4.0.87 to 4.0.89. Offline validation passed with 56 owning packages, 3839 reported owning tests, 1761 compatibility tests and 55 tooling tests. The source audit records matching-release changes and retained coverage gaps. Paid provider calls were skipped.",
+      "compatibility": "Source-compatible request identity refresh."
+    },
+    {
+      "package": "swift-ai-liquid",
+      "bump": "patch",
+      "notes": "Refresh the native request identity. Published runtime bundle differences are limited to the version stamp and package metadata. Declarations and exact test snapshots are unchanged. Reviewed npm @ai-sdk/liquid 3.0.1 to 3.0.3. Offline validation passed with 56 owning packages, 3839 reported owning tests, 1761 compatibility tests and 55 tooling tests. The source audit records matching-release changes and retained coverage gaps. Paid provider calls were skipped.",
+      "compatibility": "Source-compatible request identity refresh."
+    },
+    {
+      "package": "swift-ai-luma",
+      "bump": "patch",
+      "notes": "Refresh the native request identity. Published runtime bundle differences are limited to the version stamp and package metadata. Declarations and exact test snapshots are unchanged. Reviewed npm @ai-sdk/luma 3.0.86 to 3.0.88. Offline validation passed with 56 owning packages, 3839 reported owning tests, 1761 compatibility tests and 55 tooling tests. The source audit records matching-release changes and retained coverage gaps. Paid provider calls were skipped.",
+      "compatibility": "Source-compatible request identity refresh."
+    },
+    {
+      "package": "swift-ai-mcp",
+      "bump": "minor",
+      "notes": "Use WebMCPTransport with an application-provided browser bridge, or create MCP tool declarations for calls executed outside the SDK. Connect to servers that advertise the MCP Events extension and accept signed webhook delivery IDs independently of event IDs. Failed HTTP POST calls preserve HTTP status, URL and response body alongside JSON-RPC error details. Reviewed npm @ai-sdk/mcp 2.0.102 to 2.0.106. Offline validation passed with 56 owning packages, 3839 reported owning tests, 1761 compatibility tests and 55 tooling tests. The source audit records matching-release changes and retained coverage gaps. Paid provider calls were skipped.",
+      "compatibility": "Existing Swift client selectors remain available. Forwarded tools have an executor-free typed representation with explicit executor binding for tool loops. The new browser bridge is additive."
+    },
+    {
+      "package": "swift-ai-minimax",
+      "bump": "patch",
+      "notes": "Align MiniMax request headers with @ai-sdk/minimax 3.0.88. The upstream per-model table keeps the language and video request policies already covered by Swift, including support for custom IDs. The owning MiniMax suite passed 70 offline tests. Reviewed npm @ai-sdk/minimax 3.0.84 to 3.0.88. Offline validation passed with 56 owning packages, 3839 reported owning tests, 1761 compatibility tests and 55 tooling tests. The source audit records matching-release changes and retained coverage gaps. Paid provider calls were skipped.",
+      "compatibility": "Source-compatible user-agent refresh. Existing MiniMax language, image and video model IDs, aliases and request policies retain their behavior."
+    },
+    {
+      "package": "swift-ai-mistral",
+      "bump": "patch",
+      "notes": "Refresh the native request identity. Published runtime bundle differences are limited to the version stamp and package metadata. Declarations and exact test snapshots are unchanged. Reviewed npm @ai-sdk/mistral 4.0.89 to 4.0.91. Offline validation passed with 56 owning packages, 3839 reported owning tests, 1761 compatibility tests and 55 tooling tests. The source audit records matching-release changes and retained coverage gaps. Paid provider calls were skipped.",
+      "compatibility": "Source-compatible request identity refresh."
+    },
+    {
+      "package": "swift-ai-moonshotai",
+      "bump": "patch",
+      "notes": "Moonshot’s explicit catalog keeps its sampling, tool-choice, dynamic-tool, structured-output and reasoning request policies for known and custom IDs. Refresh the native npm request identity. Reviewed npm @ai-sdk/moonshotai 3.0.95 to 3.0.97. Offline validation passed with 56 owning packages, 3839 reported owning tests, 1761 compatibility tests and 55 tooling tests. The source audit records matching-release changes and retained coverage gaps. Paid provider calls were skipped.",
+      "compatibility": "Source-compatible user-agent refresh. Documented model IDs and request behavior are unchanged."
+    },
+    {
+      "package": "swift-ai-open-responses",
+      "bump": "patch",
+      "notes": "Refresh the native request identity. Published runtime bundle differences are limited to the version stamp and package metadata. Declarations and exact test snapshots are unchanged. Reviewed npm @ai-sdk/open-responses 2.0.89 to 2.0.91. Offline validation passed with 56 owning packages, 3839 reported owning tests, 1761 compatibility tests and 55 tooling tests. The source audit records matching-release changes and retained coverage gaps. Paid provider calls were skipped.",
+      "compatibility": "Source-compatible request identity refresh."
+    },
+    {
+      "package": "swift-ai-openai",
+      "bump": "minor",
+      "notes": "Adds outputFileExpiresAfter for batch output and error files and preserves file IDs on status and list results. OpenAI Responses accepts completion SSE events up to 512 MiB. Realtime transcription adds Whisper and both non-diarized GPT-4o transcription models. The model-specific effort catalog aligns reasoning, sampling and service tier policy with this upstream release. Reviewed npm @ai-sdk/openai 4.0.122 to 4.0.125. Offline validation passed with 56 owning packages, 3839 reported owning tests, 1761 compatibility tests and 55 tooling tests. The source audit records matching-release changes and retained coverage gaps. Paid provider calls were skipped.",
+      "compatibility": "Existing selectors remain available. Chat Completions rejects function tools for models that require disabling reasoning and have no none effort. Use Responses for these combinations. Output retention is optional. The new SSE overload requires the Core release for this pass. The Swift capability value adds Sendable conformance."
+    },
+    {
+      "package": "swift-ai-openai-compatible",
+      "bump": "patch",
+      "notes": "Refresh the native request identity. Published runtime bundle differences are limited to the version stamp and package metadata. Declarations and exact test snapshots are unchanged. Reviewed npm @ai-sdk/openai-compatible 3.0.94 to 3.0.96. Offline validation passed with 56 owning packages, 3839 reported owning tests, 1761 compatibility tests and 55 tooling tests. The source audit records matching-release changes and retained coverage gaps. Paid provider calls were skipped.",
+      "compatibility": "Source-compatible request identity refresh."
+    },
+    {
+      "package": "swift-ai-parallel",
+      "bump": "patch",
+      "notes": "Refresh the native request identity. Published runtime bundle differences are limited to the version stamp and package metadata. Declarations and exact test snapshots are unchanged. Reviewed npm @ai-sdk/parallel 3.0.11 to 3.0.13. Offline validation passed with 56 owning packages, 3839 reported owning tests, 1761 compatibility tests and 55 tooling tests. The source audit records matching-release changes and retained coverage gaps. Paid provider calls were skipped.",
+      "compatibility": "Source-compatible request identity refresh."
+    },
+    {
+      "package": "swift-ai-perplexity",
+      "bump": "patch",
+      "notes": "Refresh the native request identity. Published runtime bundle differences are limited to the version stamp and package metadata. Declarations and exact test snapshots are unchanged. Reviewed npm @ai-sdk/perplexity 5.0.37 to 5.0.39. Offline validation passed with 56 owning packages, 3839 reported owning tests, 1761 compatibility tests and 55 tooling tests. The source audit records matching-release changes and retained coverage gaps. Paid provider calls were skipped.",
+      "compatibility": "Source-compatible request identity refresh."
+    },
+    {
+      "package": "swift-ai-prodia",
+      "bump": "patch",
+      "notes": "Refresh the native request identity. Published runtime bundle differences are limited to the version stamp and package metadata. Declarations and exact test snapshots are unchanged. Reviewed npm @ai-sdk/prodia 2.0.86 to 2.0.88. Offline validation passed with 56 owning packages, 3839 reported owning tests, 1761 compatibility tests and 55 tooling tests. The source audit records matching-release changes and retained coverage gaps. Paid provider calls were skipped.",
+      "compatibility": "Source-compatible request identity refresh."
+    },
+    {
+      "package": "swift-ai-quiverai",
+      "bump": "patch",
+      "notes": "Refresh the native request identity. Published runtime bundle differences are limited to the version stamp and package metadata. Declarations and exact test snapshots are unchanged. Reviewed npm @ai-sdk/quiverai 2.0.85 to 2.0.87. Offline validation passed with 56 owning packages, 3839 reported owning tests, 1761 compatibility tests and 55 tooling tests. The source audit records matching-release changes and retained coverage gaps. Paid provider calls were skipped.",
+      "compatibility": "Source-compatible request identity refresh."
+    },
+    {
+      "package": "swift-ai-replicate",
+      "bump": "patch",
+      "notes": "Refresh the native request identity. Published runtime bundle differences are limited to the version stamp and package metadata. Declarations and exact test snapshots are unchanged. Reviewed npm @ai-sdk/replicate 3.0.86 to 3.0.88. Offline validation passed with 56 owning packages, 3839 reported owning tests, 1761 compatibility tests and 55 tooling tests. The source audit records matching-release changes and retained coverage gaps. Paid provider calls were skipped.",
+      "compatibility": "Source-compatible request identity refresh."
+    },
+    {
+      "package": "swift-ai-revai",
+      "bump": "patch",
+      "notes": "Refresh the native request identity. Published runtime bundle differences are limited to the version stamp and package metadata. Declarations and exact test snapshots are unchanged. Reviewed npm @ai-sdk/revai 3.0.83 to 3.0.85. Offline validation passed with 56 owning packages, 3839 reported owning tests, 1761 compatibility tests and 55 tooling tests. The source audit records matching-release changes and retained coverage gaps. Paid provider calls were skipped.",
+      "compatibility": "Source-compatible request identity refresh."
+    },
+    {
+      "package": "swift-ai-scaledown",
+      "bump": "patch",
+      "notes": "Refresh the native request identity. Published runtime bundle differences are limited to the version stamp and package metadata. Declarations and exact test snapshots are unchanged. Reviewed npm @ai-sdk/scaledown 3.0.3 to 3.0.5. Offline validation passed with 56 owning packages, 3839 reported owning tests, 1761 compatibility tests and 55 tooling tests. The source audit records matching-release changes and retained coverage gaps. Paid provider calls were skipped.",
+      "compatibility": "Source-compatible request identity refresh."
+    },
+    {
+      "package": "swift-ai-tencent",
+      "bump": "patch",
+      "notes": "Refresh the native request identity. Published runtime bundle differences are limited to the version stamp and package metadata. Declarations and exact test snapshots are unchanged. Reviewed npm @ai-sdk/tencent 3.0.5 to 3.0.7. Offline validation passed with 56 owning packages, 3839 reported owning tests, 1761 compatibility tests and 55 tooling tests. The source audit records matching-release changes and retained coverage gaps. Paid provider calls were skipped.",
+      "compatibility": "Source-compatible request identity refresh."
+    },
+    {
+      "package": "swift-ai-togetherai",
+      "bump": "patch",
+      "notes": "Refresh the native request identity. Published runtime bundle differences are limited to the version stamp and package metadata. Declarations and exact test snapshots are unchanged. Reviewed npm @ai-sdk/togetherai 3.0.96 to 3.0.98. Offline validation passed with 56 owning packages, 3839 reported owning tests, 1761 compatibility tests and 55 tooling tests. The source audit records matching-release changes and retained coverage gaps. Paid provider calls were skipped.",
+      "compatibility": "Source-compatible request identity refresh."
+    },
+    {
+      "package": "swift-ai-topaz",
+      "bump": "patch",
+      "notes": "Refresh the native request identity. Published runtime bundle differences are limited to the version stamp and package metadata. Declarations and exact test snapshots are unchanged. Reviewed npm @ai-sdk/topaz 3.0.30 to 3.0.32. Offline validation passed with 56 owning packages, 3839 reported owning tests, 1761 compatibility tests and 55 tooling tests. The source audit records matching-release changes and retained coverage gaps. Paid provider calls were skipped.",
+      "compatibility": "Source-compatible request identity refresh."
+    },
+    {
+      "package": "swift-ai-typesafe-ai",
+      "bump": "patch",
+      "notes": "Refresh the native request identity. Published runtime bundle differences are limited to the version stamp and package metadata. Declarations and exact test snapshots are unchanged. Reviewed npm @ai-sdk/typesafe-ai 3.0.42 to 3.0.44. Offline validation passed with 56 owning packages, 3839 reported owning tests, 1761 compatibility tests and 55 tooling tests. The source audit records matching-release changes and retained coverage gaps. Paid provider calls were skipped.",
+      "compatibility": "Source-compatible request identity refresh."
+    },
+    {
+      "package": "swift-ai-voyage",
+      "bump": "patch",
+      "notes": "Refresh the native request identity. Published runtime bundle differences are limited to the version stamp and package metadata. Declarations and exact test snapshots are unchanged. Reviewed npm @ai-sdk/voyage 2.0.85 to 2.0.87. Offline validation passed with 56 owning packages, 3839 reported owning tests, 1761 compatibility tests and 55 tooling tests. The source audit records matching-release changes and retained coverage gaps. Paid provider calls were skipped.",
+      "compatibility": "Source-compatible request identity refresh."
+    },
+    {
+      "package": "swift-ai-xai",
+      "bump": "minor",
+      "notes": "Hosted X search and MCP tool calls retain their provider JSON arguments in unary and streaming Responses results. Grok Responses uses per-model reasoning efforts and accepts large completion events with repeated image content. Reviewed npm @ai-sdk/xai 5.0.48 to 5.0.52. Offline validation passed with 56 owning packages, 3839 reported owning tests, 1761 compatibility tests and 55 tooling tests. The source audit records matching-release changes and retained coverage gaps. Paid provider calls were skipped.",
+      "compatibility": "The deprecated native Chat Completions shim keeps its existing portable reasoning mapping. The Responses changes require the Swift OpenAI release for this pass for the new shared tool lifecycle and event budget. Existing tool selectors remain available."
+    },
+    {
+      "package": "swift-ai-zai",
+      "bump": "patch",
+      "notes": "Refresh the native request identity. Published runtime bundle differences are limited to the version stamp and package metadata. Declarations and exact test snapshots are unchanged. Reviewed npm @ai-sdk/zai 3.0.57 to 3.0.59. Offline validation passed with 56 owning packages, 3839 reported owning tests, 1761 compatibility tests and 55 tooling tests. The source audit records matching-release changes and retained coverage gaps. Paid provider calls were skipped.",
+      "compatibility": "Source-compatible request identity refresh."
+    }
+  ]
+}

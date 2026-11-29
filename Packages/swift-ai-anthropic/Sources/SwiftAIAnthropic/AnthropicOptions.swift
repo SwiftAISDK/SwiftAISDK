@@ -13,6 +13,7 @@ struct AnthropicMappedOptions {
     var sendReasoning: Bool?
     var structuredOutputMode: String?
     var includePings: Bool? = nil
+    var midConversationSystemMessages: Bool? = nil
 }
 
 public struct AnthropicModelCapabilities {
@@ -32,6 +33,7 @@ public struct AnthropicModelCapabilities {
 let anthropicLanguageProviderOptionKeys: Set<String> = [
     "sendReasoning",
     "includePings",
+    "midConversationSystemMessages",
     "thread",
     "structuredOutputMode",
     "thinking",
@@ -62,6 +64,7 @@ func anthropicOptions(from request: LanguageModelRequest, providerID: String) th
     var sendReasoning = request.extraBody["sendReasoning"]?.boolValue ?? true
     var structuredOutputMode = request.extraBody["structuredOutputMode"]?.stringValue
     var includePings = request.extraBody["includePings"]?.boolValue
+    var midConversationSystemMessages = request.extraBody["midConversationSystemMessages"]?.boolValue
 
     if let value = request.providerOptions["anthropic"], value != .null {
         guard let nested = value.objectValue else {
@@ -76,6 +79,7 @@ func anthropicOptions(from request: LanguageModelRequest, providerID: String) th
         sendReasoning = typed.sendReasoning ?? sendReasoning
         structuredOutputMode = typed.structuredOutputMode ?? structuredOutputMode
         includePings = typed.includePings ?? includePings
+        midConversationSystemMessages = typed.midConversationSystemMessages ?? midConversationSystemMessages
     }
 
     let providerOptionsName = anthropicProviderOptionsName(from: providerID)
@@ -103,6 +107,7 @@ func anthropicOptions(from request: LanguageModelRequest, providerID: String) th
         sendReasoning = typed.sendReasoning ?? sendReasoning
         structuredOutputMode = typed.structuredOutputMode ?? structuredOutputMode
         includePings = typed.includePings ?? includePings
+        midConversationSystemMessages = typed.midConversationSystemMessages ?? midConversationSystemMessages
     }
 
     if let betaValue = request.extraBody["anthropicBeta"] {
@@ -110,7 +115,11 @@ func anthropicOptions(from request: LanguageModelRequest, providerID: String) th
     }
     betas.append(contentsOf: anthropicAutomaticBetas(from: output))
 
-    return AnthropicMappedOptions(body: output, betas: betas, toolChoice: toolChoice, disableParallelToolUse: disableParallelToolUse, toolStreaming: toolStreaming, sendReasoning: sendReasoning, structuredOutputMode: structuredOutputMode, includePings: includePings)
+    return AnthropicMappedOptions(
+        body: output, betas: betas, toolChoice: toolChoice, disableParallelToolUse: disableParallelToolUse,
+        toolStreaming: toolStreaming, sendReasoning: sendReasoning, structuredOutputMode: structuredOutputMode,
+        includePings: includePings, midConversationSystemMessages: midConversationSystemMessages
+    )
 }
 
 func anthropicTypedOptions(from options: [String: JSONValue], argumentPrefix: String) throws -> AnthropicMappedOptions {
@@ -120,6 +129,9 @@ func anthropicTypedOptions(from options: [String: JSONValue], argumentPrefix: St
     }
     if let includePings = options["includePings"], includePings.boolValue == nil {
         throw AIError.invalidArgument(argument: "\(argumentPrefix).includePings", message: "includePings must be a Boolean.")
+    }
+    if let value = options["midConversationSystemMessages"], value.boolValue == nil {
+        throw AIError.invalidArgument(argument: "\(argumentPrefix).midConversationSystemMessages", message: "midConversationSystemMessages must be a Boolean.")
     }
     if let thread = options["thread"] {
         guard let object = thread.objectValue,
@@ -157,7 +169,12 @@ func anthropicTypedOptions(from options: [String: JSONValue], argumentPrefix: St
     let sendReasoning = options["sendReasoning"]?.boolValue
     let structuredOutputMode = options["structuredOutputMode"]?.stringValue
     let betas = try anthropicBetaValues(options["anthropicBeta"], argument: "\(argumentPrefix).anthropicBeta")
-    return AnthropicMappedOptions(body: body, betas: betas, toolChoice: toolChoice, disableParallelToolUse: disableParallelToolUse, toolStreaming: toolStreaming, sendReasoning: sendReasoning, structuredOutputMode: structuredOutputMode, includePings: options["includePings"]?.boolValue)
+    return AnthropicMappedOptions(
+        body: body, betas: betas, toolChoice: toolChoice, disableParallelToolUse: disableParallelToolUse,
+        toolStreaming: toolStreaming, sendReasoning: sendReasoning, structuredOutputMode: structuredOutputMode,
+        includePings: options["includePings"]?.boolValue,
+        midConversationSystemMessages: options["midConversationSystemMessages"]?.boolValue
+    )
 }
 
 /// Maps the `thinking` option like the upstream discriminated union: fields that
@@ -333,6 +350,7 @@ func anthropicOptions(from extraBody: [String: JSONValue]) -> [String: JSONValue
     }
 
     output.removeValue(forKey: "includePings")
+    output.removeValue(forKey: "midConversationSystemMessages")
     output.removeValue(forKey: "sendReasoning")
     output.removeValue(forKey: "structuredOutputMode")
     output.removeValue(forKey: "responseFormat")
@@ -476,10 +494,10 @@ public func anthropicModelCapabilities(_ modelID: String) -> AnthropicModelCapab
     // A dated base Fable 5 ID contains "5-2" at the start of its date.
     // Match the complete minor alias before accepting a date/version suffix.
     if modelID.range(of: #"claude-fable-5-(?:1|2)(?=$|[-@:.])"#, options: .regularExpression) != nil {
-        return capabilities(maxOutputTokens: 128_000, supportsStructuredOutput: true, supportsAdaptiveThinking: true, rejectsSamplingParameters: true, supportsXhighEffort: true, rejectsThinkingDisabled: true, rejectsBudgetThinking: true, rejectsForcedToolUse: true, isKnownModel: true)
+        return capabilities(maxOutputTokens: 128_000, supportsStructuredOutput: true, supportsAdaptiveThinking: true, rejectsSamplingParameters: true, supportsXhighEffort: true, rejectsThinkingDisabledAboveHighEffort: true, rejectsThinkingDisabled: true, rejectsBudgetThinking: true, rejectsForcedToolUse: true, isKnownModel: true)
     }
     if modelID.contains("claude-fable-5") {
-        return capabilities(maxOutputTokens: 128_000, supportsStructuredOutput: true, supportsAdaptiveThinking: true, rejectsSamplingParameters: true, supportsXhighEffort: true, rejectsThinkingDisabled: true, rejectsBudgetThinking: true, isKnownModel: true)
+        return capabilities(maxOutputTokens: 128_000, supportsStructuredOutput: true, supportsAdaptiveThinking: true, rejectsSamplingParameters: true, supportsXhighEffort: true, rejectsThinkingDisabledAboveHighEffort: true, rejectsThinkingDisabled: true, rejectsBudgetThinking: true, isKnownModel: true)
     }
     if modelID.contains("claude-opus-4-8") || modelID.contains("claude-opus-4-7") || modelID.contains("claude-sonnet-5") {
         return capabilities(maxOutputTokens: 128_000, supportsStructuredOutput: true, supportsAdaptiveThinking: true, rejectsSamplingParameters: true, supportsXhighEffort: true, isKnownModel: true)

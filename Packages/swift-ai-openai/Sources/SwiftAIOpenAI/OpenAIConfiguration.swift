@@ -104,7 +104,11 @@ public struct OpenAIModelConfiguration: Sendable {
         result.supportsStructuredOutputs = supportsStructuredOutputs || openAIBackedProviderRoot != nil
         if openAIBackedProviderRoot != nil {
             result.prepareBody = { body, request, modelID, warnings in
-                openAIChatApplyModelRestrictions(body, request: request, modelID: modelID, warnings: &warnings)
+                try openAIChatApplyModelRestrictions(
+                    body, request: request, modelID: modelID,
+                    providerID: self.providerID, providerRoot: self.openAIBackedProviderRoot,
+                    warnings: &warnings
+                )
             }
         }
         result.transformRequestBody = transformRequestBody
@@ -118,13 +122,14 @@ public struct OpenAIModelConfiguration: Sendable {
             value.supportsNonReasoningParameters = source.supportsNonReasoningParameters
             value.supportedReasoningEfforts = source.supportedReasoningEfforts
             value.supportsChatFunctionToolsWithReasoning = source.supportsChatFunctionToolsWithReasoning
-            value.supportsPromptCacheRetention = !source.supportsConfigurationUpdate
+            value.supportsPromptCacheRetention = source.supportsPromptCacheRetention
             return value
         }
         result.mapsReasoningEffort = openAICompatibleProviderRoot(providerID) == "openai"
         if openAIBackedProviderRoot != nil {
             result.mapReasoning = { reasoning, modelID, warnings in
-                let efforts = openAILanguageModelCapabilities(modelID).supportedReasoningEfforts?.filter { $0 != "max" } ?? ["none", "minimal", "low", "medium", "high", "xhigh", "max"]
+                let efforts = openAILanguageModelCapabilities(modelID).supportedReasoningEfforts?.filter { $0 != "max" }
+                    ?? ["none", "minimal", "low", "medium", "high", "xhigh"]
                 return mapReasoningToProviderEffort(reasoning: reasoning, effortMap: Dictionary(uniqueKeysWithValues: efforts.map { ($0, $0) }), warnings: &warnings)
             }
         }
@@ -152,10 +157,25 @@ func openAIChatApplyModelRestrictions(
     _ body: [String: JSONValue],
     request: LanguageModelRequest,
     modelID: String,
+    providerID: String,
+    providerRoot: String?,
     warnings: inout [AIWarning]
-) -> [String: JSONValue] {
+) throws -> [String: JSONValue] {
     var body = body
     let capabilities = openAILanguageModelCapabilities(modelID)
+    let options = openAIProviderOptions(
+        providerOptions: request.providerOptions, extraBody: request.extraBody,
+        providerID: providerID, providerRoot: providerRoot
+    )
+    if !capabilities.supportsChatFunctionToolsWithReasoning,
+       capabilities.supportedReasoningEfforts?.contains("none") == false,
+       (options["reasoningEffort"] ?? options["reasoning_effort"])?.stringValue == nil,
+       body["tools"]?.arrayValue?.contains(where: { $0["type"]?.stringValue == "function" }) == true {
+        throw AIError.invalidArgument(
+            argument: "tools",
+            message: "The Chat Completions API does not support function tools with \(modelID). Use the Responses API instead."
+        )
+    }
     // `reasoningSummary` is a Responses-only option that the Chat options schema strips.
     // The shared adapter warns for the `openai` key only; upstream checks `openai` and `azure`.
     body.removeValue(forKey: "reasoningSummary")

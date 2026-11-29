@@ -74,6 +74,25 @@ struct UmbrellaNativeProviderParityTests {
         #expect(try deepgram.streamingTranscriptionModel("nova-3") is DeepgramStreamingTranscriptionModel)
     }
 
+    @Test func basetenDecisionsUseNativeSystemOneEndpoint() async throws {
+        let response = jsonResponse(#"{"answers":{"refund":{"type":"noul","noul":0.92}}}"#)
+        let transport = RecordingTransport(response: response)
+        let settings = ProviderSettings(apiKey: "baseten-key", baseURL: "https://example.com/v1/", transport: transport)
+        let provider = try AIProviders.baseten(settings: settings)
+        #expect(provider.supportedCapabilities == [.language, .embedding, .decision])
+        #expect(AIProviderCapabilities.row(providerID: "baseten")?.supportedCapabilities == provider.supportedCapabilities)
+        let model = try provider.decisionModel("decision-models/baseten-bison-latest")
+        let questions: [String: AIDecisionQuestion] = ["refund": .boolean(instructions: "Refund request?")]
+        let result = try await AI.experimentalDecide(model: .model(model), state: .text("Refund me."), questions: questions)
+        #expect(result.answers == ["refund": .boolean(probability: 0.92)])
+        let request = try #require(await transport.requests().first)
+        #expect(request.url.absoluteString == "https://example.com/v1/systemone")
+        #expect(request.headers["authorization"] == "Bearer baseten-key")
+        let body = try decodeJSONBody(#require(request.body))
+        #expect(body["model"] == "decision-models/baseten-bison-latest")
+        #expect(body["questions"]?["refund"]?["type"] == "noul")
+    }
+
     @Test func alibabaAcceptsNativeEmbeddingURLSetting() async throws {
         let transport = RecordingTransport(response: jsonResponse(#"{"output":{"embeddings":[{"text_index":0,"embedding":[1]}]}}"#))
         let provider = try AIProviders.alibaba(
@@ -90,7 +109,7 @@ struct UmbrellaNativeProviderParityTests {
         let transport = RecordingTransport(response: jsonResponse(chatResponse))
         let compatible = try AIProviders.openAICompatible(name: "custom", baseURL: "https://example.com/v1", apiKey: "key", transport: transport)
         _ = try await compatible.chatModel("m").generate(LanguageModelRequest(messages: [.user("Hi")]))
-        #expect(await transport.requests().first?.headers["user-agent"] == "ai-sdk-openai-compatible/3.0.94")
+        #expect(await transport.requests().first?.headers["user-agent"] == "ai-sdk-openai-compatible/3.0.96")
 
         let settings = ProviderSettings(apiKey: "key", environment: [:])
         let byteDance = try OpenAICompatibleProvider.buildHeaders(providerID: "bytedance", authorization: .none, settings: settings)

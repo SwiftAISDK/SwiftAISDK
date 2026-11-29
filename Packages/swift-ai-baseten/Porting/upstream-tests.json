@@ -1,0 +1,177 @@
+{
+  "schemaVersion": 1,
+  "package": "swift-ai-baseten",
+  "upstream": "@ai-sdk/baseten",
+  "version": "2.1.76",
+  "testRef": "0411a13df36b20bf6c67c82c1056e99d0e48257b",
+  "archiveIntegrity": "sha512-mfV6GVgLCg73+zopm3CLdBGWyqXci1JopxXHwmo59SioAdnwhZTMnphks+25ThUyGoPVpubZ3I0qqFXxa7vdSw==",
+  "archiveSHA256": "2ce5904eb7370b4c618ef7542d8d21f4fe20a5c7b28f943e69f06a68101c31e8",
+  "testDispositions": [
+    {
+      "path": "packages/baseten/src/baseten-decision-model.test.ts",
+      "sha256": "1f994e599f9e1ce1e17bac444eb70a2011e0a284dfee7201aeb07f690a958427",
+      "disposition": "ported-with-platform-exclusion",
+      "scenarios": [
+        {
+          "upstreamScenario": "sends one System One JSON request with configured headers",
+          "swiftFile": "Packages/swift-ai-baseten/Tests/SwiftAIBasetenTests/BasetenDecisionRequestUpstreamTests.swift",
+          "swiftTest": "sendsOneSystemOneRequestWithConfiguredHeaders",
+          "expandedCases": 1
+        },
+        {
+          "upstreamScenario": "maps answers, usage, confidence, legends, and response metadata",
+          "swiftFile": "Packages/swift-ai-baseten/Tests/SwiftAIBasetenTests/BasetenDecisionResponseUpstreamTests.swift",
+          "swiftTest": "mapsAnswersUsageConfidenceLegendsAndResponseMetadata",
+          "expandedCases": 1
+        },
+        {
+          "upstreamScenario": "returns undefined usage when the response has none",
+          "swiftFile": "Packages/swift-ai-baseten/Tests/SwiftAIBasetenTests/BasetenDecisionResponseUpstreamTests.swift",
+          "swiftTest": "leavesUsageAbsentWhenMissing",
+          "expandedCases": 1
+        },
+        {
+          "upstreamScenario": "sends %s (single JSON object, conversation object, text and JSON)",
+          "swiftFile": "Packages/swift-ai-baseten/Tests/SwiftAIBasetenTests/BasetenDecisionRequestUpstreamTests.swift",
+          "swiftTest": "sendsStructuredStateOrNewlineSeparatedText",
+          "expandedCases": 3
+        },
+        {
+          "upstreamScenario": "sends images as JSON in one user message, in request order",
+          "swiftFile": "Packages/swift-ai-baseten/Tests/SwiftAIBasetenTests/BasetenDecisionRequestUpstreamTests.swift",
+          "swiftTest": "sendsImagesInOneUserMessageInRequestOrder",
+          "expandedCases": 1
+        },
+        {
+          "upstreamScenario": "reports image requests usage, including image tokens",
+          "swiftFile": "Packages/swift-ai-baseten/Tests/SwiftAIBasetenTests/BasetenDecisionResponseUpstreamTests.swift",
+          "swiftTest": "reportsImageRequestUsageIncludingImageTokens",
+          "expandedCases": 1
+        },
+        {
+          "upstreamScenario": "rejects %s before HTTP (audio, GIF bytes, provider file reference)",
+          "swiftFile": "Packages/swift-ai-baseten/Tests/SwiftAIBasetenTests/BasetenDecisionRequestUpstreamTests.swift",
+          "swiftTest": "rejectsUnsupportedFilesBeforeHTTP",
+          "expandedCases": 3
+        },
+        {
+          "upstreamScenario": "fills a missing yes/no outcome and omits absent instructions",
+          "swiftFile": "Packages/swift-ai-baseten/Tests/SwiftAIBasetenTests/BasetenDecisionRequestUpstreamTests.swift",
+          "swiftTest": "fillsMissingBooleanOutcomeAndOmitsAbsentInstructions",
+          "expandedCases": 1
+        },
+        {
+          "upstreamScenario": "sends null Score levels",
+          "swiftFile": "Packages/swift-ai-baseten/Tests/SwiftAIBasetenTests/BasetenDecisionRequestUpstreamTests.swift",
+          "swiftTest": "sendsNullScoreLevels",
+          "expandedCases": 1
+        },
+        {
+          "upstreamScenario": "rejects Box questions before HTTP",
+          "swiftFile": "Packages/swift-ai-baseten/Tests/SwiftAIBasetenTests/BasetenDecisionRequestUpstreamTests.swift",
+          "swiftTest": "rejectsBoxQuestionsBeforeHTTP",
+          "expandedCases": 1
+        },
+        {
+          "upstreamScenario": "rejects %s before HTTP (question, option and image limits)",
+          "swiftFile": "Packages/swift-ai-baseten/Tests/SwiftAIBasetenTests/BasetenDecisionRequestUpstreamTests.swift",
+          "swiftTest": "rejectsRequestLimitsBeforeHTTP",
+          "expandedCases": 7
+        },
+        {
+          "upstreamScenario": "warns about unsupported settings without adding fields to the request",
+          "swiftFile": "Packages/swift-ai-baseten/Tests/SwiftAIBasetenTests/BasetenDecisionRequestUpstreamTests.swift",
+          "swiftTest": "warnsAboutUnsupportedSettingsAndKeepsRequestShape",
+          "expandedCases": 1
+        },
+        {
+          "upstreamScenario": "rejects missing and unexpected answers",
+          "swiftFile": "Packages/swift-ai-baseten/Tests/SwiftAIBasetenTests/BasetenDecisionResponseUpstreamTests.swift",
+          "swiftTest": "rejectsMissingAndUnexpectedAnswers",
+          "expandedCases": 3
+        },
+        {
+          "upstreamScenario": "rejects malformed native responses",
+          "swiftFile": "Packages/swift-ai-baseten/Tests/SwiftAIBasetenTests/BasetenDecisionResponseUpstreamTests.swift",
+          "swiftTest": "rejectsMalformedNativeResponsesAsAPIErrors",
+          "expandedCases": 3
+        },
+        {
+          "upstreamScenario": "preserves Baseten validation error messages",
+          "swiftFile": "Packages/swift-ai-baseten/Tests/SwiftAIBasetenTests/BasetenDecisionResponseUpstreamTests.swift",
+          "swiftTest": "preservesBasetenValidationErrorMessage",
+          "expandedCases": 1
+        }
+      ],
+      "platformExclusions": [
+        {
+          "upstreamScenario": "restores the endpoint and authentication across workflow serialization",
+          "expandedCases": 1,
+          "reason": "Uses JavaScript workflow serialization symbols and swaps global fetch. Swift injects an AITransport and has no JavaScript workflow serialization surface."
+        }
+      ]
+    },
+    {
+      "path": "packages/baseten/src/baseten-provider.unit.test.ts",
+      "sha256": "4656583b2d18e82d575e4257bc20a2358d290bdbc994f36e6eac5e71015af4dd",
+      "disposition": "ported-with-platform-exclusion",
+      "scenarios": [
+        {
+          "upstreamScenario": "should call the Model APIs System One endpoint and ignore modelURL",
+          "swiftFile": "Packages/swift-ai-baseten/Tests/SwiftAIBasetenTests/BasetenDecisionResponseUpstreamTests.swift",
+          "swiftTest": "routesDecisionsToModelAPIRegardlessOfDedicatedDeployment",
+          "expandedCases": 1
+        }
+      ],
+      "retainedSwiftFiles": [
+        "Packages/swift-ai-baseten/Tests/SwiftAIBasetenTests/BasetenProviderTests.swift",
+        "Packages/swift-ai-baseten/Tests/SwiftAIBasetenTests/BasetenEmbeddingUpstreamTests.swift",
+        "Packages/swift-ai-baseten/Tests/SwiftAIBasetenTests/Weekly20261101CredentialsTests.swift"
+      ],
+      "retainedDetail": "Existing chat and embedding settings are exercised through Swift public factories and real request/response mapping with an injected transport. The browser-independent portable Decision V4 addition is translated directly.",
+      "platformExclusions": [
+        {
+          "group": "opt-in performance client path",
+          "reason": "The injected constructor represents a Node N-API addon with its own batching and request hedging. Swift uses the HTTP embedding contract and has no N-API addon."
+        },
+        {
+          "group": "constructor mocks, Zod schemas and function-valued provider",
+          "reason": "Vitest checks of mocked JS constructor arguments, direct Zod schemas and callable JS objects have no direct native equivalent. Swift tests exercise the corresponding public factories, HTTP errors and serialized request fields."
+        }
+      ]
+    },
+    {
+      "path": "packages/baseten/src/baseten-chat-language-model.test.ts",
+      "sha256": "58c7e802a2520bf6e33b71685c12ab7e4a5eb468b0f5fa262c282e6ce1888a36",
+      "disposition": "ported",
+      "swiftTests": [
+        "Packages/swift-ai-baseten/Tests/SwiftAIBasetenTests/BasetenUpstreamParityTests.swift"
+      ],
+      "detail": "Exact-release default reasoning, schema and text requests, all three disabled-reasoning forms, other model and dedicated URL. Tests cover generation and streaming with the original JSON and SSE reply values."
+    },
+    {
+      "path": "packages/baseten/src/baseten-embedding-model.test.ts",
+      "sha256": "bc99872413c9f3a662fb0056eeb2116112380c807e78f4e3b88b506a72bda7c7",
+      "disposition": "ported",
+      "swiftTests": [
+        "Packages/swift-ai-baseten/Tests/SwiftAIBasetenTests/BasetenEmbeddingUpstreamTests.swift",
+        "Packages/swift-ai-baseten/Tests/SwiftAIBasetenTests/BasetenProviderTests.swift"
+      ],
+      "detail": "Exact-release text inputs, float vectors, token counts, bearer authentication and headers. Both dedicated URL forms, 128/129-value boundaries and both HTTP error envelopes are exercised."
+    }
+  ],
+  "fixtures": [
+    {
+      "upstreamPath": "packages/baseten/src/__fixtures__/decisions.json",
+      "swiftPath": "Packages/swift-ai-baseten/Tests/SwiftAIBasetenTests/Fixtures/decisions.json",
+      "sha256": "b54dfe9c54203f52f14453c9fccc7cf6a218769e3cf522bd30b9a587cdd0af2a",
+      "gitBlob": "86c9e7de088094e65c09424a0dd777b40770d7d2"
+    },
+    {
+      "upstreamPath": "packages/baseten/src/__fixtures__/decisions-image.json",
+      "swiftPath": "Packages/swift-ai-baseten/Tests/SwiftAIBasetenTests/Fixtures/decisions-image.json",
+      "sha256": "0881c53bd3baf05ada07bb9a5e39bb74991ee485812c9421b14226fa6ee04d77",
+      "gitBlob": "8ffcf5ada782036403e41822ac3ea7f34da0586e"
+    }
+  ]
+}

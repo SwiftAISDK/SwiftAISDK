@@ -10,7 +10,25 @@ Provider ID: `liquid` · Upstream package: `@ai-sdk/liquid`
 
 ## Package
 
-This provider is available through the complete `SwiftAISDK` umbrella (`import SwiftAISDK`).
+The complete `SwiftAISDK` umbrella (`import SwiftAISDK`) already includes this provider.
+For a smaller dependency graph, add only core and `swift-ai-liquid`:
+
+```swift
+// Package.swift
+.package(url: "https://github.com/SwiftAISDK/swift-ai-core.git", from: "1.7.0"),
+.package(url: "https://github.com/SwiftAISDK/swift-ai-liquid.git", from: "1.0.0"),
+
+// Target dependencies
+.product(name: "SwiftAI", package: "swift-ai-core"),
+.product(name: "SwiftAILiquid", package: "swift-ai-liquid"),
+```
+
+```swift
+import SwiftAI
+import SwiftAILiquid
+```
+
+Versions shown are from the tested 3.7.0 release set. See [Install](../../getting-started/install/) for credentials and native factory settings.
 
 ## Credentials
 

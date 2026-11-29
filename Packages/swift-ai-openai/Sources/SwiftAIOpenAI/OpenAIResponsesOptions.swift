@@ -1438,7 +1438,7 @@ func openAIIsReasoningModel(_ modelID: String) -> Bool {
     return capabilities.isReasoningModel
 }
 
-public struct OpenAILanguageModelCapabilities {
+public struct OpenAILanguageModelCapabilities: Sendable {
     public var isReasoningModel: Bool
     public var supportsNonReasoningParameters: Bool
     public var supportsConfigurationUpdate: Bool
@@ -1451,6 +1451,8 @@ public struct OpenAILanguageModelCapabilities {
     public var supportsPriorityProcessing = false
     /// Mirrors `capabilities.language.endpoints.chat.temperatureWithoutReasoning`.
     public var supportsChatTemperatureWithoutReasoning = true
+    var supportsPromptCacheRetention = true
+    var responsesLogprobsRequireNonReasoning = false
 }
 
 /// Upstream `prepareRequest`/`getArgs` service-tier validation shared by Chat and Responses:
@@ -1475,53 +1477,15 @@ func openAIServiceTierUnsupportedWarning(serviceTier: JSONValue?, modelID: Strin
     }
 }
 
-public func openAILanguageModelCapabilities(_ modelID: String) -> OpenAILanguageModelCapabilities {
-    let oSeriesVersion = openAIOSeriesVersion(modelID)
-    let gptVersion = openAIGPTVersion(modelID)
-    let isGPTChatModel = gptVersion?.minor == nil && (gptVersion?.variant?.hasPrefix("chat") ?? false)
-    let isGPT6OrLaterModel = gptVersion.map { $0.major >= 6 } ?? false
-    let isGPT6SolOrLuna = ["gpt-6-sol", "gpt-6-luna", "gpt-6.1-terra"].contains(modelID)
-    let isReasoningModel = oSeriesVersion != nil
-        || (gptVersion.map { $0.major >= 5 } == true && !isGPTChatModel)
-    let standardGPT5 = gptVersion?.major == 5 && (gptVersion?.variant == nil || (gptVersion?.variant?.range(of: #"^(?:(?:mini|nano|sol|luna|terra)(?:-\d{4}-\d{2}-\d{2})?|\d{4}-\d{2}-\d{2})$"#, options: .regularExpression) != nil))
-    let gpt5Efforts: [String]? = standardGPT5 ? ((gptVersion?.minor ?? 0) == 0 ? ["minimal", "low", "medium", "high"] : (gptVersion?.minor ?? 0) == 1 ? ["none", "low", "medium", "high"] : (gptVersion?.minor ?? 0) < 6 ? ["none", "low", "medium", "high", "xhigh"] : ["none", "low", "medium", "high", "xhigh", "max"]) : nil
-    let supportsNonReasoningParameters = isGPT6SolOrLuna || (gptVersion.map {
-        !isGPT6OrLaterModel && $0.major == 5 && ($0.minor ?? 0) >= 1
-    } ?? false)
-    let isGPTNanoModel = gptVersion?.variant?.hasPrefix("nano") ?? false
-    let supportsFlexProcessing = (oSeriesVersion.map { $0 >= 3 } ?? false)
-        || (gptVersion.map { $0.major >= 5 } == true && !isGPTChatModel)
-    let supportsPriorityProcessing = modelID.hasPrefix("gpt-4")
-        || (gptVersion.map { $0.major >= 5 } == true && !isGPTNanoModel && !isGPTChatModel)
-        || (oSeriesVersion.map { $0 >= 3 } ?? false)
-    return OpenAILanguageModelCapabilities(
-        isReasoningModel: isReasoningModel,
-        supportsNonReasoningParameters: supportsNonReasoningParameters,
-        supportsConfigurationUpdate: isGPT6OrLaterModel,
-        supportsAsyncToolCalling: isGPT6OrLaterModel,
-        supportedReasoningEfforts: isGPT6SolOrLuna
-            ? ["none", "low", "medium", "high", "xhigh", "max"]
-            : isGPT6OrLaterModel
-                ? ["low", "medium", "high", "xhigh", "max"]
-                : gpt5Efforts,
-        supportsChatFunctionToolsWithReasoning: !(gptVersion?.major == 5 && (gptVersion?.minor ?? 0) >= 6),
-        supportsFlexProcessing: supportsFlexProcessing,
-        supportsPriorityProcessing: supportsPriorityProcessing,
-        supportsChatTemperatureWithoutReasoning: !modelID.hasPrefix("gpt-4o-search-preview")
-            && !modelID.hasPrefix("gpt-4o-mini-search-preview")
-    )
-}
-
-func openAIResponsesRemoveUnsupportedGPT6Options(
+func openAIResponsesRemoveUnsupportedModelOptions(
     modelID: String,
     stripsReasoningModelSampling: Bool,
     options: inout [String: JSONValue],
     warnings: inout [AIWarning]
 ) {
     let capabilities = openAILanguageModelCapabilities(modelID)
-    guard capabilities.supportsConfigurationUpdate else { return }
-
-    if options.removeValue(forKey: "prompt_cache_retention") != nil {
+    if !capabilities.supportsPromptCacheRetention,
+       options.removeValue(forKey: "prompt_cache_retention") != nil {
         warnings.append(AIWarning(
             type: "unsupported",
             feature: "promptCacheRetention",
@@ -1529,7 +1493,7 @@ func openAIResponsesRemoveUnsupportedGPT6Options(
         ))
     }
 
-    guard stripsReasoningModelSampling else { return }
+    guard capabilities.responsesLogprobsRequireNonReasoning, stripsReasoningModelSampling else { return }
     let removedTopLogprobs = options.removeValue(forKey: "top_logprobs") != nil
     var include = options["include"]?.arrayValue
     let originalIncludeCount = include?.count ?? 0
@@ -1549,30 +1513,6 @@ func openAIResponsesRemoveUnsupportedGPT6Options(
             message: "logprobs is not supported for reasoning models"
         ))
     }
-}
-
-private func openAIOSeriesVersion(_ modelID: String) -> Int? {
-    guard modelID.first == "o" else { return nil }
-    let remainder = modelID.dropFirst()
-    let digits = remainder.prefix(while: \.isNumber)
-    guard !digits.isEmpty,
-          remainder.dropFirst(digits.count).first.map({ $0 == "-" }) ?? true else {
-        return nil
-    }
-    return Int(digits)
-}
-
-private func openAIGPTVersion(_ modelID: String) -> (major: Int, minor: Int?, variant: String?)? {
-    guard modelID.hasPrefix("gpt-") else { return nil }
-    let components = modelID.dropFirst(4).split(separator: "-", maxSplits: 1, omittingEmptySubsequences: false)
-    let versionComponents = components[0].split(separator: ".", maxSplits: 1, omittingEmptySubsequences: false)
-    guard let major = Int(versionComponents[0]),
-          versionComponents.count < 2 || Int(versionComponents[1]) != nil else {
-        return nil
-    }
-    let minor = versionComponents.count == 2 ? Int(versionComponents[1]) : nil
-    let variant = components.count == 2 && !components[1].isEmpty ? String(components[1]) : nil
-    return (major, minor, variant)
 }
 
 private enum OpenAIResponsesAllowedToolResolution: Equatable {

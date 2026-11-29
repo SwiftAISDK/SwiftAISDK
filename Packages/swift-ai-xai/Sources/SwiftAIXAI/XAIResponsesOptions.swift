@@ -4,6 +4,39 @@ import SwiftAITransport
 import SwiftAIProviderUtilities
 import SwiftAIOpenAI
 import SwiftAIOpenAICompatible
+
+private let xaiResponsesReasoningEfforts: [String: [String]] = {
+    let standard = ["none", "low", "medium", "high"]
+    let extended = standard + ["xhigh"]
+    let withoutNone = ["low", "medium", "high", "xhigh"]
+    return [
+        "grok-4.7": withoutNone,
+        "grok-4.6": withoutNone,
+        "grok-4.5": withoutNone,
+        "grok-4.20-reasoning": [],
+        "grok-4.20-non-reasoning": [],
+        "grok-4-1-fast-reasoning": extended,
+        "grok-4-1-fast-non-reasoning": extended,
+        "grok-4-1": standard,
+        "grok-4-fast-reasoning": extended,
+        "grok-4-fast-non-reasoning": extended,
+        "grok-code-fast-1": standard,
+        "grok-4": extended,
+        "grok-3": extended,
+        "grok-3-mini": extended,
+        "grok-4.3": extended,
+        "grok-latest": extended
+    ]
+}()
+
+func xaiResponsesReasoningEffort(_ reasoning: String?, modelID: String, warnings: inout [AIWarning]) -> String? {
+    guard let efforts = xaiResponsesReasoningEfforts[modelID], !efforts.isEmpty else {
+        return xaiReasoningEffort(reasoning, modelID: modelID, warnings: &warnings)
+    }
+    return mapReasoningToProviderEffort(
+        reasoning: reasoning, effortMap: Dictionary(uniqueKeysWithValues: efforts.map { ($0, $0) }), warnings: &warnings
+    )
+}
 import SwiftAIOpenAICompatible
 func xaiResponsesOptions(from extraBody: [String: JSONValue]) -> [String: JSONValue] {
     var output = extraBody

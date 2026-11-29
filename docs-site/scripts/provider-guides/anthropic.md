@@ -155,8 +155,18 @@ Keep the full history locally so you can recover when a thread expires
 (`thread_not_found`). Threads cannot be combined with batches or with compaction
 and context edits other than `clear_thinking_20251015` with `keep: "all"`.
 
+By default, the first block of plain system instructions becomes the top-level
+`system` prompt even when it follows user or assistant messages. On models that
+support mid-conversation system messages, set
+`providerOptions: ["anthropic": ["midConversationSystemMessages": true]]`
+to keep later instructions in place. The adapter sends the beta header
+automatically when a system message stays in the conversation.
+
 Mid-conversation system messages can carry `toolChanges` that add or remove
-tools; changes on the initial system message are ignored with a warning.
+tools. Changes on initial instructions are ignored with a warning. If a
+tool-change message has no text, its `cacheControl` goes on the last tool change.
+A last tool definition with its own cache control already marks the end of
+the cached prefix and uses one breakpoint.
 
 ## Streaming
 

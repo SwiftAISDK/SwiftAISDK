@@ -1,6 +1,6 @@
 # Baseten for Swift
 
-`SwiftAIBaseten` adds Baseten to [SwiftAISDK](https://github.com/SwiftAISDK/SwiftAISDK), an independent Swift port of the Vercel AI SDK. It ports `@ai-sdk/baseten` and supports text generation and embeddings.
+`SwiftAIBaseten` adds Baseten to [SwiftAISDK](https://github.com/SwiftAISDK/SwiftAISDK), an independent Swift port of the Vercel AI SDK. It ports `@ai-sdk/baseten` for text generation, embeddings and System One Decision V4 with image evidence.
 
 Provider guide with models, options, streaming and errors:
 

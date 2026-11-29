@@ -213,6 +213,10 @@ func openAIResponsesProviderToolNameAliases(from tools: [String: JSONValue]) -> 
             aliases["image_generation"] = toolName
         case "openai.web_search", "openai.web_search_preview", "xai.web_search":
             aliases["web_search"] = toolName
+        case "xai.x_search":
+            aliases["x_search"] = name
+        case "xai.mcp":
+            aliases["mcp"] = name
         case "openai.local_shell":
             aliases["local_shell"] = toolName
         case "openai.shell":

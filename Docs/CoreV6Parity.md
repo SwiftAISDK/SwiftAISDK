@@ -9,7 +9,7 @@ and provider behavior belongs in focused tests.
 The current snapshot versions below are generated from `Porting/upstream-lock.json`;
 parity explanations remain hand-authored.
 Implementation-sensitive UI/chat items are also checked against npm source
-snapshots, currently `ai@7.0.179`, `@ai-sdk/provider@4.0.39`, `@ai-sdk/provider-utils@5.0.83`, and `@ai-sdk/react@4.0.183`.
+snapshots, currently `ai@7.0.184`, `@ai-sdk/provider@4.0.39`, `@ai-sdk/provider-utils@5.0.85`, and `@ai-sdk/react@4.0.189`.
 
 References:
 
@@ -34,8 +34,8 @@ Dated core deltas and package diff notes from earlier passes are archived in
 
 | Upstream reference item | SwiftAISDK status | Current Swift evidence | Notes / next decision |
 | --- | --- | --- | --- |
-| `generateText` | `covered` | `AI.generateText`, `LanguageModelRequest`, `TextGenerationResult` | Supports prompt/request overloads, tools, multi-step loops, retries, telemetry, provider metadata, response metadata, raw chunks, and abort signals. Later tool-loop steps recheck cancellation before another model call and preserve the caller's abort reason. |
-| `streamText` | `covered` | `AI.streamText`, `LanguageStreamPart`, `AIStreamProviderError`, `AIStreamingTransport`, `AIStreamTimeoutConfiguration`, incremental SSE/EventStream and semantic-timeout regressions | Async sequence surface with provider parts delivered before HTTP EOF, one part-aware content lifecycle, one built-in terminal outcome per logical response, typed in-band provider failures, tools, approvals, setup retries plus opt-in isolated post-start recovery for retryable in-band provider errors, telemetry, and total/per-step/first-semantic/inter-semantic deadlines. Total/step budgets include retry backoff, step deadlines span client tool execution, typed `Output` streams share the configuration, and timeout aborts propagate to provider/tool signals. |
+| `generateText` | `covered` | `AI.generateText`, `LanguageModelRequest`, `TextGenerationResult` | Supports prompt/request overloads, tool loops, retries, telemetry, metadata, raw chunks, and abort signals. Results expose `stoppedBy` for the cause of a completed loop. A call can attach a warning handler. Later tool-loop steps recheck cancellation before another model call and preserve the caller's abort reason. |
+| `streamText` | `covered` | `AI.streamText`, `AI.streamTextResult`, `LanguageStreamPart`, `AIStreamProviderError`, `AIStreamingTransport`, `AIStreamTimeoutConfiguration`, incremental SSE/EventStream and semantic-timeout regressions | Delivers provider parts before HTTP EOF with one part-aware content lifecycle. `streamTextResult` exposes separately awaitable loop completion and `stoppedBy`. Typed in-band failures, tools, approvals, setup retries and opt-in isolated post-start recovery remain available. Total and step budgets include retry backoff. Step deadlines span client tool execution. Typed `Output` streams share the timeouts, and aborts propagate to provider and tool signals. |
 | `embed` | `covered` | `AI.embed`, `EmbeddingRequest`, `EmbeddingResult` | Single-value helper delegates through the embedding request shape. |
 | `embedMany` | `covered` | `AI.embedMany`, `EmbeddingModel.maxEmbeddingsPerCall`, `EmbeddingModel.maxInputBytesPerCall` | Splits once against the caller/model count limit and provider UTF-8 byte budget, keeps an individually oversized value intact, and aggregates usage/warnings/metadata in request order. |
 | `rerank` | `covered` | `AI.rerank`, `RerankingRequest`, `RerankingResult` | Native model family exists. |

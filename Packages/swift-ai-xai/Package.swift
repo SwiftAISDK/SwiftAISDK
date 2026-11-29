@@ -16,7 +16,7 @@ let package = Package(
     ],
     targets: [
         .target(name: "SwiftAIXAI", dependencies: [.product(name: "SwiftAIProvider", package: "swift-ai-core"), .product(name: "SwiftAITransport", package: "swift-ai-core"), .product(name: "SwiftAIProviderUtilities", package: "swift-ai-core"), .product(name: "SwiftAIOpenAI", package: "swift-ai-openai"), .product(name: "SwiftAIOpenAICompatible", package: "swift-ai-openai-compatible")]),
-        .testTarget(name: "SwiftAIXAITests", dependencies: ["SwiftAIXAI", .product(name: "SwiftAIProvider", package: "swift-ai-core"), .product(name: "SwiftAITransport", package: "swift-ai-core"), .product(name: "SwiftAIProviderUtilities", package: "swift-ai-core"), .product(name: "SwiftAIOpenAI", package: "swift-ai-openai"), .product(name: "SwiftAIOpenAICompatible", package: "swift-ai-openai-compatible"), .product(name: "SwiftAI", package: "swift-ai-core")])
+        .testTarget(name: "SwiftAIXAITests", dependencies: ["SwiftAIXAI", .product(name: "SwiftAIProvider", package: "swift-ai-core"), .product(name: "SwiftAITransport", package: "swift-ai-core"), .product(name: "SwiftAIProviderUtilities", package: "swift-ai-core"), .product(name: "SwiftAIOpenAI", package: "swift-ai-openai"), .product(name: "SwiftAIOpenAICompatible", package: "swift-ai-openai-compatible"), .product(name: "SwiftAI", package: "swift-ai-core")], resources: [.process("Fixtures")])
     ],
     swiftLanguageModes: [.v6]
 )

@@ -4,7 +4,7 @@ import SwiftAITransport
 import Testing
 @testable import SwiftAIAssemblyAI
 
-// Translated from assemblyai-transcription-model.test.ts at @ai-sdk/assemblyai 3.0.85.
+// Translated from assemblyai-transcription-model.test.ts at @ai-sdk/assemblyai 3.0.88.
 @Suite("AssemblyAI transcription (upstream)")
 struct AssemblyAIUpstreamParityTests {
     @Test func sendsFlagshipViaSpeechModels() async throws {
@@ -165,6 +165,18 @@ struct AssemblyAIUpstreamParityTests {
         #expect(result.segments.first == TranscriptionSegment(text: "Hello,", startSecond: 0.25, endSecond: 0.65))
     }
 
+    @Test func uploadsBase64DecodedAudioAsBinaryData() async throws {
+        let fixture = try TranscriptionFixture()
+        let encoded = fixture.audio.base64EncodedString()
+        let audio = try #require(Data(base64Encoded: encoded))
+        _ = try await fixture.model.transcribe(.init(audio: audio, fileName: "test.mp3", mimeType: "audio/mpeg"))
+
+        let upload = try #require(await fixture.transport.requests().first { $0.url.path == "/v2/upload" })
+        #expect(upload.method == "POST")
+        #expect(upload.headers["content-type"] == "application/octet-stream")
+        #expect(upload.body == fixture.audio)
+    }
+
     @Test func passesHeaders() async throws {
         let fixture = try TranscriptionFixture(providerHeaders: ["Custom-Provider-Header": "provider-header-value"])
         _ = try await fixture.transcribe(headers: ["Custom-Request-Header": "request-header-value"])
@@ -173,7 +185,7 @@ struct AssemblyAIUpstreamParityTests {
         #expect(upload["content-type"] == "application/octet-stream")
         #expect(upload["custom-provider-header"] == "provider-header-value")
         #expect(upload["custom-request-header"] == "request-header-value")
-        #expect(upload["user-agent"]?.contains("ai-sdk-assemblyai/3.0.85") == true)
+        #expect(upload["user-agent"]?.contains("ai-sdk-assemblyai/3.0.88") == true)
     }
 
     @Test func extractsTranscriptionText() async throws {

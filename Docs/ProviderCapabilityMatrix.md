@@ -1,6 +1,6 @@
 # Provider Capability Matrix
 
-Snapshot date: 2026-11-22
+Snapshot date: 2026-11-29
 
 This document and `AIProviderCapabilities` are generated from
 `Porting/packages.json`. Update the catalog, then run
@@ -35,7 +35,7 @@ Legend:
 | `@ai-sdk/anthropic-aws` | `anthropic-aws` | `AIProviders.anthropicAWS` | ✅ |  |  |  |  |  |  |  |  |  |  |  |  |  | ✅ | ✅ |
 | `@ai-sdk/assemblyai` | `assemblyai` | `AIProviders.assemblyAI` |  |  |  |  | ✅ | ✅ |  |  |  |  |  |  |  |  |  |  |
 | `@ai-sdk/azure` | `azure` | `AIProviders.azure` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |  |  |  |  |  |  |  |  |  |  |
-| `@ai-sdk/baseten` | `baseten` | `AIProviders.baseten` | ✅ |  | ✅ |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `@ai-sdk/baseten` | `baseten` | `AIProviders.baseten` | ✅ |  | ✅ |  |  |  |  |  |  |  |  |  | ✅ |  |  |  |
 | `@ai-sdk/black-forest-labs` | `black-forest-labs` | `AIProviders.blackForestLabs` |  |  |  | ✅ |  |  |  |  |  | ✅ |  |  |  |  |  |  |
 | `@ai-sdk/bytedance` | `bytedance` | `AIProviders.byteDance` |  |  |  | ✅ |  |  |  |  |  | ✅ |  |  |  |  |  |  |
 | `@ai-sdk/cartesia` | `cartesia` | `AIProviders.cartesia` |  |  |  |  | ✅ | ✅ |  |  |  |  |  |  |  |  |  |  |
@@ -98,7 +98,7 @@ Legend:
 | `anthropic-aws` | Claude models through Anthropic's Claude Platform on AWS, authenticated with an Anthropic AWS API key or AWS SigV4 credentials and scoped to a workspace. It uses the same Messages adapter as the Anthropic provider, including message threads, files and skills. |
 | `assemblyai` | AssemblyAI file transcription with timed words and automatic language detection, plus buffered Speech V4 for MP3 and PCM output. |
 | `azure` | OpenAI models deployed on Azure, using the Responses API by default plus Chat, completions, embeddings, images, transcription and speech, addressed by deployment name. Authenticate with an API key or a Microsoft Entra ID token provider; MAI Voice, MAI Transcribe and MAI Image models use their Azure-specific APIs. |
-| `baseten` | Chat models on Baseten Model APIs or on your own dedicated deployment, plus embeddings from dedicated deployments. Set `modelURL` to target a deployment; embeddings always require a `/sync` or `/sync/v1` model URL. |
+| `baseten` | Chat models on Baseten Model APIs or dedicated deployments, embeddings from dedicated deployments, and System One decisions for choice, score and boolean questions with image evidence. Set modelURL to target a deployment. Embeddings require a /sync or /sync/v1 model URL. |
 | `black-forest-labs` | FLUX image generation and editing and FLUX 3 video generation from Black Forest Labs. Jobs are submitted and polled until the result is ready; the request protocol and available options depend on the model family. |
 | `bytedance` | Seedance video generation and Seedream image generation through BytePlus ModelArk. Video comes from text, first and last frames or reference media; tasks are polled until the video is ready, or run as resumable start/status operations. |
 | `cartesia` | Sonic text-to-speech, Ink Whisper batch transcription and Ink 2 streaming transcription over WebSocket. Streaming transcription uses `streamingTranscriptionModel`; batch transcription only accepts Ink Whisper models. |

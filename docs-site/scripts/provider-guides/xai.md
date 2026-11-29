@@ -38,10 +38,11 @@ in the final output item.
 
 ## Reasoning
 
-Portable `reasoning` maps to xAI effort levels. Grok 4.5–4.9 and Grok 5-family models
-cannot disable reasoning, so `none` maps to `low` with a compatibility warning; older
-families keep `none`. Exactly `grok-4.6` maps `xhigh` and `max` to `xhigh`; other models,
-including `grok-4.7`, map them to `high`. Models without effort control warn instead.
+Portable `reasoning` on Responses uses the model's declared effort levels.
+Grok 4.5, 4.6 and 4.7 map `none` to `low` with a compatibility warning and accept
+`xhigh`. Grok 4.3 also accepts `xhigh`. Unlisted models such as
+`grok-4.20-multi-agent` map `xhigh` to `high`. Models with fixed effort report a
+warning when you request portable reasoning.
 
 ## Server-side tools
 
@@ -49,6 +50,12 @@ including `grok-4.7`, map them to `high`. Models without effort control warn ins
 `xSearch(allowedXHandles:excludedXHandles:fromDate:toDate:...)` (at most 20 handles per
 list), `codeExecution()`, `viewImage()`, `viewXVideo()`, `imageGeneration(action:)`,
 `fileSearch(vectorStoreIDs:maxNumResults:)` and `mcpServer(serverURL:...)`.
+
+An X search or MCP tool call exposes the provider's complete JSON in
+`AIToolCall.arguments` after the tool input completes. Search fields can include
+`query`, `limit` and `mode`. MCP argument names come from the selected server tool.
+Responses streaming accepts individual SSE events up to 512 MiB when a
+completion event repeats generated images.
 
 ```swift
 let answer = try await model.generateText(

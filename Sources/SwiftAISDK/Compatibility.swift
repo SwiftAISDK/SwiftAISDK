@@ -2044,6 +2044,84 @@ public static func rerank(
         return try await SwiftAI.AI.rerank(query: query, documents: documents, using: model, topK: topK, providerOptions: providerOptions, extraBody: extraBody, headers: headers, abortSignal: abortSignal, retryPolicy: retryPolicy, telemetry: telemetry)
     }
 
+    /// Uses a call-scoped warning handler instead of the active logger.
+    public static func generateText(
+        model: any LanguageModel,
+        request: LanguageModelRequest,
+        executableTools: [AITool] = [],
+        maxSteps: Int = 5,
+        toolCallers: AIToolCallerRouting = [:],
+        stopWhen: [AIStopCondition] = [],
+        prepareStep: AIPrepareStep? = nil,
+        toolApproval: AIToolApproval? = nil,
+        toolApprovalSecret: String? = nil,
+        repairToolCall: AIToolCallRepair? = nil,
+        retryPolicy: AIRetryPolicy = .default,
+        telemetry: Telemetry.Options? = nil,
+        includeResponseBody: Bool = false,
+        experimentalSteering: AISteering? = nil,
+        onStepError: AIGenerateTextOnStepError? = nil,
+        onWarning: AICallback<AIWarningLogEvent>?,
+        onEnd: AICallback<TextGenerationResult>? = nil
+    ) async throws -> TextGenerationResult {
+        return try await SwiftAI.AI.generateText(model: model, request: request, executableTools: executableTools, maxSteps: maxSteps, toolCallers: toolCallers, stopWhen: stopWhen, prepareStep: prepareStep, toolApproval: toolApproval, toolApprovalSecret: toolApprovalSecret, repairToolCall: repairToolCall, retryPolicy: retryPolicy, telemetry: telemetry, includeResponseBody: includeResponseBody, experimentalSteering: experimentalSteering, onStepError: onStepError, onWarning: onWarning, onEnd: onEnd)
+    }
+
+
+    /// Uses a call-scoped warning handler for the ordinary stream of model parts.
+    public static func streamText(
+        model: any LanguageModel,
+        request: LanguageModelRequest,
+        executableTools: [AITool] = [],
+        maxSteps: Int = 5,
+        stopWhen: [AIStopCondition] = [],
+        prepareStep: AIPrepareStep? = nil,
+        toolCallers: AIToolCallerRouting = [:],
+        toolApproval: AIToolApproval? = nil,
+        toolApprovalSecret: String? = nil,
+        repairToolCall: AIToolCallRepair? = nil,
+        timeoutNanoseconds: UInt64? = nil,
+        timeout: AIStreamTimeoutConfiguration? = nil,
+        retryPolicy: AIRetryPolicy = .default,
+        streamRetries: Int? = nil,
+        telemetry: Telemetry.Options? = nil,
+        experimentalSteering: AISteering? = nil,
+        onStepError: AIGenerateTextOnStepError? = nil,
+        onError: AIGenerationOnError? = nil,
+        onAbort: AIStreamTextOnAbort? = nil,
+        onWarning: @escaping AICallback<AIWarningLogEvent>
+    ) -> AsyncThrowingStream<LanguageStreamPart, Error> {
+        return SwiftAI.AI.streamText(model: model, request: request, executableTools: executableTools, maxSteps: maxSteps, stopWhen: stopWhen, prepareStep: prepareStep, toolCallers: toolCallers, toolApproval: toolApproval, toolApprovalSecret: toolApprovalSecret, repairToolCall: repairToolCall, timeoutNanoseconds: timeoutNanoseconds, timeout: timeout, retryPolicy: retryPolicy, streamRetries: streamRetries, telemetry: telemetry, experimentalSteering: experimentalSteering, onStepError: onStepError, onError: onError, onAbort: onAbort, onWarning: onWarning)
+    }
+
+
+    /// Starts one text stream and exposes the facade-level completion separately from model parts.
+    public static func streamTextResult(
+        model: any LanguageModel,
+        request: LanguageModelRequest,
+        executableTools: [AITool] = [],
+        maxSteps: Int = 5,
+        stopWhen: [AIStopCondition] = [],
+        prepareStep: AIPrepareStep? = nil,
+        toolCallers: AIToolCallerRouting = [:],
+        toolApproval: AIToolApproval? = nil,
+        toolApprovalSecret: String? = nil,
+        repairToolCall: AIToolCallRepair? = nil,
+        timeoutNanoseconds: UInt64? = nil,
+        timeout: AIStreamTimeoutConfiguration? = nil,
+        retryPolicy: AIRetryPolicy = .default,
+        streamRetries: Int? = nil,
+        telemetry: Telemetry.Options? = nil,
+        experimentalSteering: AISteering? = nil,
+        onStepError: AIGenerateTextOnStepError? = nil,
+        onError: AIGenerationOnError? = nil,
+        onAbort: AIStreamTextOnAbort? = nil,
+        onWarning: AICallback<AIWarningLogEvent>? = nil,
+        onEnd: AICallback<AIStreamTextEndEvent>? = nil
+    ) -> AITextStreamingResult {
+        return SwiftAI.AI.streamTextResult(model: model, request: request, executableTools: executableTools, maxSteps: maxSteps, stopWhen: stopWhen, prepareStep: prepareStep, toolCallers: toolCallers, toolApproval: toolApproval, toolApprovalSecret: toolApprovalSecret, repairToolCall: repairToolCall, timeoutNanoseconds: timeoutNanoseconds, timeout: timeout, retryPolicy: retryPolicy, streamRetries: streamRetries, telemetry: telemetry, experimentalSteering: experimentalSteering, onStepError: onStepError, onError: onError, onAbort: onAbort, onWarning: onWarning, onEnd: onEnd)
+    }
+
     /// Starts one asynchronous video operation without waiting for completion.
     public static func startVideo(
         model: any VideoModel,

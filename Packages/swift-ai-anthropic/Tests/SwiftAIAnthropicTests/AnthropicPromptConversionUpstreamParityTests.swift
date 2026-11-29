@@ -137,7 +137,7 @@ import Testing
     )
 }
 
-@Test func anthropicToolChangesOnlySystemMessageDoesNotConsumeCacheBreakpoint() async throws {
+@Test func anthropicToolChangesOnlySystemMessageConsumesOneCacheBreakpoint() async throws {
     let transport = RecordingTransport(response: jsonResponse("""
     {"content":[{"type":"text","text":"ok"}],"stop_reason":"end_turn","usage":{"input_tokens":3,"output_tokens":2}}
     """))
@@ -173,12 +173,14 @@ import Testing
     let toolChangeContent = try #require(body["messages"]?[1]?["content"]?.arrayValue)
     #expect(toolChangeContent == [[
         "type": "tool_addition",
-        "tool": ["type": "tool_reference", "name": "weather"]
+        "tool": ["type": "tool_reference", "name": "weather"],
+        "cache_control": cacheControl
     ]])
     let cachedContent = try #require(body["messages"]?[2]?["content"]?.arrayValue)
     #expect(cachedContent.count == 4)
-    #expect(cachedContent.allSatisfy { $0["cache_control"] == cacheControl })
-    #expect(result.warnings.isEmpty)
+    #expect(cachedContent.prefix(3).allSatisfy { $0["cache_control"] == cacheControl })
+    #expect(cachedContent[3]["cache_control"] == nil)
+    #expect(result.warnings.map(\.feature) == ["cacheControl breakpoint limit"])
 }
 
 @Test func anthropicInitialSystemToolChangesWarnAndAreIgnoredLikeUpstream() async throws {

@@ -48,6 +48,7 @@ let result = try await model.generateText(
 - `text`
 - `reasoning`
 - `finishReason`
+- `stoppedBy` records why the facade stopped requesting new model steps.
 - `usage`
 - `files`
 - `sources`
@@ -72,6 +73,33 @@ references remain references and are not downloaded.
 
 The default download transport pins the validated DNS addresses; see
 [Files](../files/) for the download security contract.
+
+## Loop completion and warnings
+
+The facade sets `stoppedBy` to `.model`, `.stopCondition`, `.toolWithoutExecute`,
+or `.approval`. A model can finish after returning a normal answer or after an
+interruption or output limit. Inspect `finishReason` for the provider's reason.
+Use `.toolWithoutExecute` to identify a call whose result the application
+needs to supply. `.approval` covers approvals from the application or provider.
+
+Use `onWarning` on the request-based `AI.generateText` overload to handle
+nonempty warning groups for a single call. Prompt conversion warnings are
+unscoped, while model warnings carry the provider and model IDs. Both are
+recorded in the step and result warnings. The facade awaits each handler and
+suppresses its errors.
+
+```swift
+let result = try await AI.generateText(
+    model: model,
+    request: .init(messages: [.user("Plan my afternoon.")]),
+    onWarning: { event in
+        for warning in event.warnings {
+            print(warning.message ?? warning.type)
+        }
+    }
+)
+print(result.stoppedBy?.rawValue ?? "unknown")
+```
 
 ## Multi-step results
 

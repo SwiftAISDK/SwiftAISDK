@@ -18,7 +18,7 @@ Each provider page shows its Swift package, credentials, factories, capabilities
 | [Video](https://swiftaisdk.github.io/SwiftAISDK/core/generate-video/) | 15 |
 | [Reranking](https://swiftaisdk.github.io/SwiftAISDK/core/rerank/) | 5 |
 | [Evaluation](https://swiftaisdk.github.io/SwiftAISDK/core/evaluate/) | 5 |
-| [Decision](https://swiftaisdk.github.io/SwiftAISDK/core/decide/) | 10 |
+| [Decision](https://swiftaisdk.github.io/SwiftAISDK/core/decide/) | 11 |
 | [Extraction](https://swiftaisdk.github.io/SwiftAISDK/core/extract/) | 5 |
 | [Files](https://swiftaisdk.github.io/SwiftAISDK/core/files/) | 6 |
 | [Skills](https://swiftaisdk.github.io/SwiftAISDK/core/files/) | 3 |
@@ -33,7 +33,7 @@ Each provider page shows its Swift package, credentials, factories, capabilities
 | [Claude Platform on AWS](https://swiftaisdk.github.io/SwiftAISDK/providers/anthropic-aws/) | `anthropic-aws` | `AIProviders.anthropicAWS` | Language, Files, Skills |
 | [AssemblyAI](https://swiftaisdk.github.io/SwiftAISDK/providers/assemblyai/) | `assemblyai` | `AIProviders.assemblyAI` | Transcription, Speech |
 | [Azure OpenAI](https://swiftaisdk.github.io/SwiftAISDK/providers/azure/) | `azure` | `AIProviders.azure` | Language, Completion, Embedding, Image, Transcription, Speech |
-| [Baseten](https://swiftaisdk.github.io/SwiftAISDK/providers/baseten/) | `baseten` | `AIProviders.baseten` | Language, Embedding |
+| [Baseten](https://swiftaisdk.github.io/SwiftAISDK/providers/baseten/) | `baseten` | `AIProviders.baseten` | Language, Embedding, Decision |
 | [Black Forest Labs](https://swiftaisdk.github.io/SwiftAISDK/providers/black-forest-labs/) | `black-forest-labs` | `AIProviders.blackForestLabs` | Image, Video |
 | [ByteDance (BytePlus ModelArk)](https://swiftaisdk.github.io/SwiftAISDK/providers/bytedance/) | `bytedance` | `AIProviders.byteDance` | Image, Video |
 | [Cartesia](https://swiftaisdk.github.io/SwiftAISDK/providers/cartesia/) | `cartesia` | `AIProviders.cartesia` | Transcription, Speech |

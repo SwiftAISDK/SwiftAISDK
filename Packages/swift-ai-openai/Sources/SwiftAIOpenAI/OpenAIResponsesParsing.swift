@@ -305,6 +305,10 @@ func openAIResponsesToolCall(
     shellProviderExecuted: Bool? = nil
 ) -> AIToolCall? {
     guard let type = item["type"]?.stringValue else { return nil }
+    if providerID == "xai.responses",
+       let toolCall = openAIResponsesXAIArgumentToolCall(from: item, toolNameAliases: toolNameAliases) {
+        return toolCall
+    }
     switch type {
     case "function_call":
         guard let name = item["name"]?.stringValue else { return nil }
@@ -455,6 +459,31 @@ func openAIResponsesToolCall(
     }
 }
 
+/// xAI's hosted searches and MCP tools use JSON arguments supplied by the provider.
+func openAIResponsesXAIArgumentToolCall(
+    from item: JSONValue,
+    toolNameAliases: [String: String]
+) -> AIToolCall? {
+    guard let id = item["id"]?.stringValue else { return nil }
+    let name: String
+    let arguments: String
+    switch item["type"]?.stringValue {
+    case "mcp_call":
+        name = toolNameAliases["mcp"] ?? item["name"]?.stringValue ?? "mcp"
+        arguments = item["arguments"]?.stringValue ?? ""
+    case "x_search_call":
+        name = toolNameAliases["x_search"] ?? "x_search"
+        arguments = item["arguments"]?.stringValue ?? ""
+    case "custom_tool_call" where ["x_user_search", "x_keyword_search", "x_semantic_search", "x_thread_fetch"]
+        .contains(item["name"]?.stringValue ?? ""):
+        name = toolNameAliases["x_search"] ?? "x_search"
+        arguments = item["input"]?.stringValue ?? ""
+    default:
+        return nil
+    }
+    return AIToolCall(id: id, name: name, arguments: arguments, providerExecuted: true, rawValue: item)
+}
+
 func openAIResponsesToolSearchCall(from item: JSONValue, id: String, providerID: String, providerExecuted: Bool, name: String = "tool_search") -> AIToolCall {
     var input: [String: JSONValue] = [:]
     if let arguments = item["arguments"] { input["arguments"] = arguments }
@@ -475,6 +504,10 @@ func openAIResponsesApplyPatchInputPrefix(callID: String, operation: JSONValue) 
 
 func openAIResponsesToolResult(from item: JSONValue, providerID: String, toolCallIDOverride: String? = nil, toolNameAliases: [String: String] = [:]) -> AIToolResult? {
     guard let type = item["type"]?.stringValue else { return nil }
+    if providerID == "xai.responses", type != "mcp_call",
+       let call = openAIResponsesXAIArgumentToolCall(from: item, toolNameAliases: toolNameAliases) {
+        return AIToolResult(toolCallID: call.id, toolName: call.name, result: .object([:]), providerExecuted: true)
+    }
     switch type {
     case "web_search_call":
         let isError = ["failed", "incomplete", "searching"].contains(item["status"]?.stringValue ?? "")
@@ -568,6 +601,7 @@ func openAIResponsesToolResult(from item: JSONValue, providerID: String, toolCal
         )
     case "mcp_call":
         guard let name = item["name"]?.stringValue else { return nil }
+        let isXAI = providerID == "xai.responses"
         var result: [String: JSONValue] = [
             "type": .string("call"),
             "serverLabel": item["server_label"] ?? .null,
@@ -578,9 +612,10 @@ func openAIResponsesToolResult(from item: JSONValue, providerID: String, toolCal
         if let error = item["error"] { result["error"] = error }
         return AIToolResult(
             toolCallID: item["id"]?.stringValue ?? "mcp-call",
-            toolName: "mcp.\(name)",
+            toolName: isXAI ? (toolNameAliases["mcp"] ?? name) : "mcp.\(name)",
             result: .object(result),
-            dynamic: true,
+            dynamic: !isXAI,
+            providerExecuted: isXAI,
             providerMetadata: openAIResponsesItemProviderMetadata(itemID: item["id"]?.stringValue, providerID: providerID)
         )
     default:
@@ -833,14 +868,15 @@ func openResponsesStreamFinishReason(
     response: JSONValue,
     hasToolCalls: Bool,
     mode: ResponsesRequestMode,
-    hasRefusal: Bool = false
+    hasRefusal: Bool = false,
+    terminalEventType: String? = nil
 ) -> String? {
     let incompleteReason = response["incomplete_details"]?["reason"]?.stringValue
     if case .openResponses = mode {
         return openResponsesFinishReason(incompleteReason: incompleteReason, hasToolCalls: hasToolCalls)
     }
     let reason = openAIResponsesFinishReason(
-        status: response["status"]?.stringValue,
+        status: response["status"]?.stringValue ?? (terminalEventType == "response.completed" ? "completed" : nil),
         incompleteReason: incompleteReason,
         hasToolCalls: hasToolCalls,
         hasRefusal: hasRefusal || openAIResponsesHasRefusal(response)

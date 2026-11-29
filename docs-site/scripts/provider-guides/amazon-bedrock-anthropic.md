@@ -56,6 +56,11 @@ See [Anthropic provider options](../anthropic/#provider-options) for thinking,
 effort, cache control, structured output mode and the other keys. Requests use
 `anthropic_version` `bedrock-2023-05-31`.
 
+On models that support mid-conversation system messages, set
+`providerOptions["anthropic"]["midConversationSystemMessages"]` to `true` to
+keep later system instructions in place. The Invoke adapter sends the feature
+flag in the request's `anthropic_beta` array.
+
 ## Differences from the Anthropic API
 
 - Native JSON Schema output and strict tools are sent only to Claude models that

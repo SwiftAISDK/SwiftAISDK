@@ -57,9 +57,12 @@ whitespace in nonempty strings and retaining answer metadata.
 Use `onStart` and `onEnd` for application callbacks. An opt-in `telemetry`
 integration receives `ai.extract` operation events and
 `ai.extract.doExtract` model-call events. The integration receives filtered
-runtime context and redacted file URLs and references. Request headers and
-provider options remain available to the application callback. A failure emits
-an error event, and the success callback fires after answer validation.
+runtime context, redacted file URLs and references, and a copy with file-part
+provider options omitted. JSON evidence remains application data. Request
+headers and provider options remain available to the application callback.
+Providers can also redact their credential fields from a telemetry event.
+A failure emits an error event, and the success callback fires after answer
+validation.
 
 ## Errors and limitations
 

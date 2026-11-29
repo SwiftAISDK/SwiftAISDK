@@ -110,7 +110,7 @@ func googleVertexRequestByDownloadingToolResultFiles(
             if let modelOutput = result.modelOutput {
                 result.modelOutput = try await googleVertexDownloadedToolResultOutput(
                     modelOutput,
-                    supportsGoogleCloudStorageURLs: googleMessageTargetIsGemini3(modelID),
+                    supportsGoogleCloudStorageURLs: googleSupportsFunctionResponseParts(modelID),
                     transport: transport,
                     abortSignal: request.abortSignal,
                     maxBytes: maxBytes
@@ -118,7 +118,7 @@ func googleVertexRequestByDownloadingToolResultFiles(
             } else {
                 result.result = try await googleVertexDownloadedToolResultOutput(
                     result.result,
-                    supportsGoogleCloudStorageURLs: googleMessageTargetIsGemini3(modelID),
+                    supportsGoogleCloudStorageURLs: googleSupportsFunctionResponseParts(modelID),
                     transport: transport,
                     abortSignal: request.abortSignal,
                     maxBytes: maxBytes
@@ -418,6 +418,7 @@ public final class GoogleVertexInteractionsLanguageModel: LanguageModel, @unchec
     public let providerID: String
     public let modelID: String
     public var telemetryRedactor: AITelemetryRedactor? { googleRedactInteractionsTelemetry }
+    public var supportedURLs: [String: [AISupportedURLPattern]] { googleInteractionsSupportedURLs() }
     private let agent: String?
     private let config: GoogleVertexConfig
 
@@ -843,7 +844,7 @@ private func googleGenerateContentBody(_ request: LanguageModelRequest, modelID:
         providerID: providerID,
         isVertexProvider: true,
         isStreaming: isStreaming,
-        supportsGoogleCloudStorageToolResults: googleMessageTargetIsGemini3(modelID)
+        supportsGoogleCloudStorageToolResults: googleSupportsFunctionResponseParts(modelID)
     )
 }
 

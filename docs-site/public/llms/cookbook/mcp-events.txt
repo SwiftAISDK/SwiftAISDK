@@ -8,6 +8,10 @@ Direct and managed configurations are mutually exclusive. MCP tools and
 connections work without any event configuration. OAuth for the underlying
 connection is described in [MCP tools](https://swiftaisdk.github.io/SwiftAISDK/cookbook/mcp-tools/#oauth).
 
+Servers may advertise the event catalog through `capabilities.events` or
+`capabilities.extensions["io.modelcontextprotocol/events"]`. Modern HTTP
+event requests carry `Mcp-Name` when the request includes an event name.
+
 ## Direct subscriptions
 
 Implement `MCPEventStore` in your application's durable database. It provides
@@ -80,7 +84,9 @@ Secrets use `whsec_` plus base64, default to 32 cryptographically random bytes,
 and accept 24–64 decoded bytes. Standard Webhooks v1 signs the exact
 `webhook-id.timestamp.body` bytes using HMAC-SHA256. The handler checks the
 five-minute timestamp window, rotation signatures, subscription headers,
-event name/ID, ISO timestamps, JSON object data and optional payload validation.
+event name, ISO timestamps, JSON object data and optional payload validation.
+The signed `webhook-id` identifies one delivery. The payload's `eventId`
+identifies the underlying event and may differ from the delivery ID.
 It limits both buffered and streamed bodies to 256 KiB, regardless of
 Content-Length. Mount it on a route that preserves raw body bytes.
 

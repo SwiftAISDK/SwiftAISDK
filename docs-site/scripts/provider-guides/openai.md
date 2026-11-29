@@ -67,7 +67,9 @@ silently disables reasoning. An explicit `reasoningEffort` is sent unchanged. On
 reasoning models, `temperature` and `topP` are removed with warnings. Chat maps
 `max` to the highest supported effort. Responses sends `max` to models that
 support it. `gpt-6.2-astra` and `gpt-6.2-sol` accept `low`, `medium`, `high`,
-`xhigh` and `max` on Responses.
+`xhigh` and `max` on Responses. Use Responses for function tools on models such as
+GPT-6.2 Astra and Sol whose Chat Completions configuration requires disabling reasoning.
+On `o3-mini` and `o4-mini`, portable `none` maps to `low` with a compatibility warning.
 
 ### Structured output
 
@@ -128,8 +130,9 @@ let speech = try await tts.generateSpeech("Hello!", voice: "alloy")
   to `diarized_json`. Shared `timestampGranularities` requests word and segment
   timings, which only `verbose_json` returns. `providerMetadata["openai"]["languages"]`
   lists the detected languages.
-- Native streaming transcription: `streamingTranscriptionModel("gpt-transcribe")`,
-  also `gpt-live-transcribe` and `gpt-realtime-whisper`. See
+- Native streaming transcription uses `streamingTranscriptionModel(_:)` with
+  `gpt-transcribe`, `gpt-live-transcribe`, `gpt-realtime-whisper`, `whisper-1`,
+  `gpt-4o-transcribe` or `gpt-4o-mini-transcribe`. See
   [Transcribe](../../core/transcribe/).
 
 ## Decisions, extraction and realtime
@@ -151,6 +154,15 @@ Responses Batch jobs. `batchResultDownloads` limits each downloaded result line
 to 64 MiB by default. See [Files](../../core/files/) and
 [Batch text](../../core/batch-text/).
 
+Set `providerOptions["openai"]["outputFileExpiresAfter"]` on batch start to retain
+the output and error files for 3,600 to 2,592,000 seconds from file creation.
+Omit the setting to use the provider default. Status and each listed batch's
+status include any known file IDs under `providerMetadata["openai"]` as
+`outputFileId` and `errorFileId`. Download a file before its retention window ends.
+
+Responses streaming accepts individual SSE events up to 512 MiB to handle
+completion events that repeat generated images.
+
 ## Advanced features
 
 ### Mid-conversation configuration updates
@@ -169,7 +181,8 @@ let update = AIMessage(
 )
 ```
 
-Format and effort updates need GPT-6 or later in standard reasoning mode, without
+Format and effort updates need a supported configuration-update model, such as
+GPT-5.6 Sol or GPT-6 Astra, in standard reasoning mode, without
 automatic compaction or `truncation: "auto"`; otherwise they throw before sending.
 Updates cannot be in consecutive messages, so put a format change and an effort
 change in the same empty message. Non-empty system messages with these keys throw.

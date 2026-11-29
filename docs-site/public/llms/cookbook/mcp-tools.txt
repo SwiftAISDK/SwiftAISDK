@@ -41,8 +41,9 @@ Event subscriptions are described in the [MCP Events recipe](https://swiftaisdk.
 ## Transports
 
 For local processes, use `MCPStdioTransport`. For remote servers, use
-`MCPHTTPTransport` (Streamable HTTP). These are the supported transports; the
-deprecated legacy SSE transport is not available.
+`MCPHTTPTransport` (Streamable HTTP). `MCPSSETransport` supports legacy
+HTTP+SSE endpoints. `WebMCPTransport` connects to browser-owned tools through
+an application-provided `WebMCPModelContext` bridge.
 
 For `MCPStdioTransport`, explicitly configured environment values win over the
 small inherited process allowlist. This includes intentionally replacing
@@ -55,7 +56,8 @@ arguments as shell syntax, including expansions; supply trusted command text.
 Direct execution preserves literal argument boundaries.
 
 Non-successful HTTP POST and SSE responses throw with the HTTP status, URL, and
-response-body diagnostics.
+response-body diagnostics. A JSON-RPC error in a rejected HTTP POST also
+retains the server's code, data and underlying error.
 
 ## Connection and protocol discovery
 
@@ -81,6 +83,12 @@ authorization boundary. Malformed values for a known annotation field make
 Servers may return `structuredContent` without a text `content` array. The
 client serializes that value into canonical JSON text for the dynamic tool's
 model-facing result while preserving the structured value.
+
+`createMCPTools` prepares tool definitions for a model while execution stays
+with the source application. Supply its closed schemas through
+`LanguageModelRequest.tools`, or attach the application's executor through
+`MCPForwardedTool.forwarding(execute:)` before adding the tools to
+`LanguageToolOptions`.
 
 ## Prompts
 
