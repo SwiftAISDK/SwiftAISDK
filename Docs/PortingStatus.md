@@ -17,9 +17,9 @@ them only when investigating an earlier pass.
 
 - The catalog tracks 59 npm packages across 57 published standalone Swift
   packages. The current modular release set includes Subquadratic 1.0.0.
-- SwiftAISDK 3.8.0 is the current optional compatibility umbrella. Its tested
-  dependency selection is `Releases/umbrella/3.8.0.json`, with the public tag
-  checks in [UmbrellaConsumerVerification20261129.json](Archive/UmbrellaConsumerVerification20261129.json).
+- SwiftAISDK 3.9.0 is the current optional compatibility umbrella. Its tested
+  dependency selection is `Releases/umbrella/3.9.0.json`, with the public tag
+  checks in [UmbrellaConsumerVerification20261206.json](Archive/UmbrellaConsumerVerification20261206.json).
 - The [current source audit](Archive/WeeklyUpstreamAudit20261206.md) and
   [modular release set](../Releases/sets/weekly-upstream-20261206.json)
   link to the verified [public refs and CI](Archive/ReleaseVerification20261206.json)

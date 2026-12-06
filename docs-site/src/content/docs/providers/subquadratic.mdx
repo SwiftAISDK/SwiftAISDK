@@ -10,7 +10,25 @@ Provider ID: `subquadratic` · Upstream package: `@ai-sdk/subquadratic`
 
 ## Package
 
-This provider is available through the complete `SwiftAISDK` umbrella (`import SwiftAISDK`).
+The complete `SwiftAISDK` umbrella (`import SwiftAISDK`) already includes this provider.
+For a smaller dependency graph, add only core and `swift-ai-subquadratic`:
+
+```swift
+// Package.swift
+.package(url: "https://github.com/SwiftAISDK/swift-ai-core.git", from: "1.9.0"),
+.package(url: "https://github.com/SwiftAISDK/swift-ai-subquadratic.git", from: "1.0.0"),
+
+// Target dependencies
+.product(name: "SwiftAI", package: "swift-ai-core"),
+.product(name: "SwiftAISubquadratic", package: "swift-ai-subquadratic"),
+```
+
+```swift
+import SwiftAI
+import SwiftAISubquadratic
+```
+
+Versions shown are from the tested 3.9.0 release set. See [Install](../../getting-started/install/) for credentials and native factory settings.
 
 ## Credentials
 

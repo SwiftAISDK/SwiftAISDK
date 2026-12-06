@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-12-06",
-  "status": "modular-acceptance-passed",
+  "status": "public-release-acceptance-passed",
   "sourceStartCommit": "8cc76d688567b0fc73f7490d35741b06533e4d6b",
   "branch": "main",
   "upstreamInventoryRef": "768cd3ac4d4940cfe989a32d48dd3701d2ab835e",
@@ -26285,7 +26285,10 @@
     "Canonical Swift 6.3.3 CI run 47611139457 passed on dc8154cc9d43964f83fbcb91c9378b3be992c0f9. The M3 test job passed 5,777 Swift tests, the iOS compile and the example builds. The source Pages deployment succeeded.",
     "Two production exports matched across 55 release units and 1,797 files. The publisher and independent checks verified 55 public annotated tags, Release targets, provenance hashes and standalone Swift CI runs.",
     "All 64 current public-tag consumers and 57 exact minimum-version consumers passed. The release set and its consumer evidence are recorded in Releases/sets/weekly-upstream-20261206.json and PublicConsumerVerification20261206.json.",
-    "The SwiftAISDK 3.9.0 candidate manifest passed the CompleteConsumer check with 57 exact published dependency minima. The separate umbrella CI, tag, public consumers and final documentation readback are pending."
+    "The SwiftAISDK 3.9.0 manifest passed 57 exact published dependency minima. Exact umbrella CI run 47618187075 passed on 7a44f33ddfa9f0efe0050ba723ca78076ba1a6c3 with Swift 6.3.3, 5,777 Swift tests, the iOS compile, and the example builds.",
+    "The annotated SwiftAISDK 3.9.0 tag peels to the verified umbrella commit. GitHub Release 470964344 targets that commit. All 85 earlier root tag references were preserved.",
+    "The ordinary 3.9.0 client, the preserved 2.8.1 client, and the exact 57-package public minimum client executed their offline checks. The published umbrella tag passed 1,764 Swift compatibility tests.",
+    "Final hosted documentation deployment and browser readback are pending."
   ],
   "verification": {
     "affected-closure": {
@@ -26643,6 +26646,22 @@
       "status": "passed",
       "manifestSHA256": "06898cb461a900a0c1ee8cf445e9a9da3454f9f2e3744b0e1e5212636cc5a2a9",
       "reportSHA256": "87f5fa64dc1cbed8f612fb729f51c3a92532b1137e3b02b211ab4e9bc1a87d88"
+    },
+    "umbrellaPublication": {
+      "version": "3.9.0",
+      "manifestSourceCommit": "7a44f33ddfa9f0efe0050ba723ca78076ba1a6c3",
+      "manifestSHA256": "06898cb461a900a0c1ee8cf445e9a9da3454f9f2e3744b0e1e5212636cc5a2a9",
+      "tagObject": "95a52f79c2e402727dd663f6463e21f9c36e407d",
+      "releaseId": 470964344,
+      "canonicalCI": 47618187075,
+      "tagSwiftTests": 1764,
+      "currentAndPreservedConsumers": 2,
+      "exactPublicMinimumPackages": 57,
+      "consumerEvidence": "Docs/Archive/UmbrellaConsumerVerification20261206.json",
+      "consumerEvidenceSHA256": "8b282c44d0db2b043221080df034689efbbde8aa7d04b58b6231991642e39f9a"
+    },
+    "finalDocumentation": {
+      "status": "awaiting-versioned-deployment"
     }
   },
   "paidLiveTests": false,

@@ -147,8 +147,11 @@ The audit verified 114 release archives and 1809 matching tracked and initial-pr
 - Canonical Swift 6.3.3 CI run 47611139457 passed on dc8154cc9d43964f83fbcb91c9378b3be992c0f9. The M3 test job passed 5,777 Swift tests, the iOS compile and the example builds. The source Pages deployment succeeded.
 - Two production exports matched across 55 release units and 1,797 files. The publisher and independent checks verified 55 public annotated tags, Release targets, provenance hashes and standalone Swift CI runs.
 - All 64 current public-tag consumers and 57 exact minimum-version consumers passed. The release set and its consumer evidence are recorded in Releases/sets/weekly-upstream-20261206.json and PublicConsumerVerification20261206.json.
-- The SwiftAISDK 3.9.0 candidate manifest passed the CompleteConsumer check with 57 exact published dependency minima. The separate umbrella CI, tag, public consumers and final documentation readback are pending.
+- The SwiftAISDK 3.9.0 manifest passed 57 exact published dependency minima. Exact umbrella CI run 47618187075 passed on 7a44f33ddfa9f0efe0050ba723ca78076ba1a6c3 with Swift 6.3.3, 5,777 Swift tests, the iOS compile, and the example builds.
+- The annotated SwiftAISDK 3.9.0 tag peels to the verified umbrella commit. GitHub Release 470964344 targets that commit. All 85 earlier root tag references were preserved.
+- The ordinary 3.9.0 client, the preserved 2.8.1 client, and the exact 57-package public minimum client executed their offline checks. The published umbrella tag passed 1,764 Swift compatibility tests.
+- Final hosted documentation deployment and browser readback are pending.
 
-Published ref and CI evidence is in [the release verification](ReleaseVerification20261206.json). See [the public consumer report](PublicConsumerVerification20261206.json) for the resolved versions and commits.
+Published ref and CI evidence is in [the release verification](ReleaseVerification20261206.json). See [the public consumer report](PublicConsumerVerification20261206.json) for the resolved versions and commits. The [umbrella consumer report](UmbrellaConsumerVerification20261206.json) records the exact published tag and dependency checks.
 
 Paid live tests were skipped.
