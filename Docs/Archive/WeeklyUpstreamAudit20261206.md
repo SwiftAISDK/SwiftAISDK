@@ -150,7 +150,7 @@ The audit verified 114 release archives and 1809 matching tracked and initial-pr
 - The SwiftAISDK 3.9.0 manifest passed 57 exact published dependency minima. Exact umbrella CI run 47618187075 passed on 7a44f33ddfa9f0efe0050ba723ca78076ba1a6c3 with Swift 6.3.3, 5,777 Swift tests, the iOS compile, and the example builds.
 - The annotated SwiftAISDK 3.9.0 tag peels to the verified umbrella commit. GitHub Release 470964344 targets that commit. All 85 earlier root tag references were preserved.
 - The ordinary 3.9.0 client, the preserved 2.8.1 client, and the exact 57-package public minimum client executed their offline checks. The published umbrella tag passed 1,764 Swift compatibility tests.
-- Final hosted documentation deployment and browser readback are pending.
+- GitHub Pages deployment 8322280710 passed on documentation commit 80688414e7f982ac88e7ff53641966e28b34e1a9. Live Zen readback confirmed the 3.9.0 install requirement, Subquadratic 1.0.0, streaming transcription and OpenAI speech translation. [GitHub Actions](https://github.com/SwiftAISDK/SwiftAISDK/actions/runs/47620828319)
 
 Published ref and CI evidence is in [the release verification](ReleaseVerification20261206.json). See [the public consumer report](PublicConsumerVerification20261206.json) for the resolved versions and commits. The [umbrella consumer report](UmbrellaConsumerVerification20261206.json) records the exact published tag and dependency checks.
 

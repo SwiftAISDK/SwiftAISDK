@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-12-06",
-  "status": "public-release-acceptance-passed",
+  "status": "verified-and-published",
   "sourceStartCommit": "8cc76d688567b0fc73f7490d35741b06533e4d6b",
   "branch": "main",
   "upstreamInventoryRef": "768cd3ac4d4940cfe989a32d48dd3701d2ab835e",
@@ -26288,7 +26288,7 @@
     "The SwiftAISDK 3.9.0 manifest passed 57 exact published dependency minima. Exact umbrella CI run 47618187075 passed on 7a44f33ddfa9f0efe0050ba723ca78076ba1a6c3 with Swift 6.3.3, 5,777 Swift tests, the iOS compile, and the example builds.",
     "The annotated SwiftAISDK 3.9.0 tag peels to the verified umbrella commit. GitHub Release 470964344 targets that commit. All 85 earlier root tag references were preserved.",
     "The ordinary 3.9.0 client, the preserved 2.8.1 client, and the exact 57-package public minimum client executed their offline checks. The published umbrella tag passed 1,764 Swift compatibility tests.",
-    "Final hosted documentation deployment and browser readback are pending."
+    "GitHub Pages deployment 8322280710 passed on documentation commit 80688414e7f982ac88e7ff53641966e28b34e1a9. Live Zen readback confirmed the 3.9.0 install requirement, Subquadratic 1.0.0, streaming transcription and OpenAI speech translation."
   ],
   "verification": {
     "affected-closure": {
@@ -26661,7 +26661,69 @@
       "consumerEvidenceSHA256": "8b282c44d0db2b043221080df034689efbbde8aa7d04b58b6231991642e39f9a"
     },
     "finalDocumentation": {
-      "status": "awaiting-versioned-deployment"
+      "status": "passed",
+      "sourceCommit": "80688414e7f982ac88e7ff53641966e28b34e1a9",
+      "workflowRunId": 47620828319,
+      "deploymentId": 8322280710,
+      "deploymentURL": "https://swiftaisdk.github.io/SwiftAISDK/",
+      "deployedAt": "2026-12-06T07:05:32Z",
+      "browser": "Zen main",
+      "verifiedAt": "2026-12-06T07:08:07.474Z",
+      "temporaryTabClosed": true,
+      "focusPreserved": true,
+      "pages": [
+        {
+          "path": "getting-started/install/",
+          "url": "https://swiftaisdk.github.io/SwiftAISDK/getting-started/install/",
+          "title": "Install | SwiftAISDK",
+          "headings": [
+            "Install"
+          ],
+          "checks": {
+            "SwiftAISDK/SwiftAISDK.git": true,
+            "from: \"3.9.0\"": true
+          }
+        },
+        {
+          "path": "providers/subquadratic/",
+          "url": "https://swiftaisdk.github.io/SwiftAISDK/providers/subquadratic/",
+          "title": "Subquadratic | SwiftAISDK",
+          "headings": [
+            "Subquadratic"
+          ],
+          "checks": {
+            "from: \"1.0.0\"": true,
+            "Subquadratic": true,
+            "Decision V4": true,
+            "tested 3.9.0 release set": true
+          }
+        },
+        {
+          "path": "core/transcribe/",
+          "url": "https://swiftaisdk.github.io/SwiftAISDK/core/transcribe/",
+          "title": "Transcribe audio | SwiftAISDK",
+          "headings": [
+            "Transcribe audio"
+          ],
+          "checks": {
+            "AI.streamTranscription": true
+          }
+        },
+        {
+          "path": "providers/openai/",
+          "url": "https://swiftaisdk.github.io/SwiftAISDK/providers/openai/",
+          "title": "OpenAI | SwiftAISDK",
+          "headings": [
+            "OpenAI"
+          ],
+          "checks": {
+            "AI.streamSpeechTranslation": true,
+            "Streaming speech translation": true
+          }
+        }
+      ],
+      "pagesProofSHA256": "a5ef2121974142e17fc5cf7badd615705e30ce73da882f3982fa1f36314bedf3",
+      "browserProofSHA256": "6b51ef169b8de5f004e1762dc0167991605bc7e95f1903a1a0a3162baa80bcff"
     }
   },
   "paidLiveTests": false,
