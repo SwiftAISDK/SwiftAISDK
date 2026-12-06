@@ -179,6 +179,10 @@ Portable `reasoning` is translated per model family:
 - OpenAI models on Bedrock and Amazon Nova 2 Lite receive `maxReasoningEffort`;
   GPT-OSS and Nova accept only `low`, `medium` and `high`; other levels map to the
   closest supported level with a warning.
+- Amazon Ergo Converse models accept `low`, `medium`, `high`, `xhigh` and
+  `max` in `reasoning.effort`. The SDK maps `none` and `minimal` to `low`
+  and warns. Temperature, topP and stop sequences produce warnings and are
+  omitted on Ergo. This applies to model IDs and inference profile ARNs.
 - Other models ignore portable reasoning with a warning; use `reasoningConfig`.
 
 Explicit `reasoningConfig` values take precedence over the portable setting.

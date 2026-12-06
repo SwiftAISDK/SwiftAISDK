@@ -26,6 +26,22 @@ public extension AI {
         try (provider ?? AIDefaultProvider.resolved()).speechModel(modelID)
     }
 
+    static func resolveSpeechTranslationModel(
+        _ modelID: String, provider: (any AIProvider)? = nil
+    ) throws -> any SpeechTranslationModel {
+        let resolved = try provider ?? AIDefaultProvider.resolved()
+        guard let translation = resolved as? any AISpeechTranslationProvider else {
+            throw AIError.unsupportedModel(provider: resolved.providerID, capability: .speechTranslation, modelID: modelID)
+        }
+        return try translation.speechTranslationModel(modelID)
+    }
+
+    static func streamSpeechTranslation(
+        model modelID: String, provider: (any AIProvider)? = nil, request: SpeechTranslationRequest
+    ) throws -> StreamingSpeechTranslationResult {
+        try streamSpeechTranslation(model: resolveSpeechTranslationModel(modelID, provider: provider), request: request)
+    }
+
     static func resolveVideoModel(_ modelID: String, provider: (any AIProvider)? = nil) throws -> any VideoModel {
         try (provider ?? AIDefaultProvider.resolved()).videoModel(modelID)
     }

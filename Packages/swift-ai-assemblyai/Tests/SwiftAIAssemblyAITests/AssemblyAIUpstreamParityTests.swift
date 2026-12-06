@@ -185,7 +185,7 @@ struct AssemblyAIUpstreamParityTests {
         #expect(upload["content-type"] == "application/octet-stream")
         #expect(upload["custom-provider-header"] == "provider-header-value")
         #expect(upload["custom-request-header"] == "request-header-value")
-        #expect(upload["user-agent"]?.contains("ai-sdk-assemblyai/3.0.88") == true)
+        #expect(upload["user-agent"]?.contains("ai-sdk-assemblyai/3.0.92") == true)
     }
 
     @Test func extractsTranscriptionText() async throws {

@@ -46,6 +46,7 @@
       "Sources/SwiftAISDK/Models/OpenAICompatibleURL.swift"
     ],
     "tests": [
+      "Packages/swift-ai-openai-compatible/Tests/SwiftAIOpenAICompatibleTests/CompatibleCacheWriteUpstreamTests.swift",
       "Packages/swift-ai-openai-compatible/Tests/SwiftAIOpenAICompatibleTests/FixtureDownloadTransport.swift",
       "Packages/swift-ai-openai-compatible/Tests/SwiftAIOpenAICompatibleTests/OpenAICompatibleChatUpstreamParityTests.swift",
       "Packages/swift-ai-openai-compatible/Tests/SwiftAIOpenAICompatibleTests/OpenAICompatibleWarningTests.swift",

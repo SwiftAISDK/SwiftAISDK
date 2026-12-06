@@ -69,7 +69,8 @@ events, and preserves unknown provider events as `.custom`. Pass an
 
 OpenAI Live provides the continuous adapter. It becomes ready after the
 provider's `session.start` event and finalizes an explicit close after the
-matching `session.close` acknowledgement:
+matching `session.close` acknowledgement. The SDK closes the WebSocket before
+publishing the terminal event and completing `close()`.
 
 ```swift
 let openAI = try AIProviders.openAI()

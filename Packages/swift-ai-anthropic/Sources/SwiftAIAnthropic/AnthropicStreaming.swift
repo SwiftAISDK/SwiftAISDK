@@ -198,6 +198,9 @@ public struct AnthropicStreamingSources {
     }
 
     public mutating func apply(event raw: JSONValue) -> [AISource] {
+        if raw["type"] == "message_start", let blocks = raw["message"]?["content"]?.arrayValue {
+            return blocks.flatMap { apply(event: ["type": "content_block_start", "content_block": $0]) }
+        }
         if raw["type"]?.stringValue == "content_block_delta",
            raw["delta"]?["type"]?.stringValue == "citations_delta",
            let citation = raw["delta"]?["citation"],
@@ -320,6 +323,9 @@ public struct AnthropicStreamingProviderToolResults {
     }
 
     public mutating func apply(event raw: JSONValue) -> [LanguageStreamPart] {
+        if raw["type"] == "message_start", let blocks = raw["message"]?["content"]?.arrayValue {
+            return blocks.flatMap { apply(event: ["type": "content_block_start", "content_block": $0]) }
+        }
         guard raw["type"]?.stringValue == "content_block_start",
               let block = raw["content_block"] else {
             return []

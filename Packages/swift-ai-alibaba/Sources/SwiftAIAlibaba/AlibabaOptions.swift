@@ -63,6 +63,8 @@ func alibabaNormalizeOptions(_ output: inout [String: JSONValue]) {
     alibabaMoveKey("presencePenalty", to: "presence_penalty", in: &output)
     alibabaMoveKey("enableThinking", to: "enable_thinking", in: &output)
     alibabaMoveKey("thinkingBudget", to: "thinking_budget", in: &output)
+    alibabaMoveKey("reasoningEffort", to: "reasoning_effort", in: &output)
+    alibabaMoveKey("promptCacheOptions", to: "prompt_cache_options", in: &output)
     alibabaMoveKey("preserveThinking", to: "preserve_thinking", in: &output)
     alibabaMoveKey("parallelToolCalls", to: "parallel_tool_calls", in: &output)
 }
@@ -81,6 +83,18 @@ func alibabaValidateLanguageProviderOptions(_ options: [String: JSONValue]) thro
                 throw AIError.invalidArgument(argument: "providerOptions.alibaba.thinkingBudget", message: "Alibaba thinkingBudget must be a positive number.")
             }
             output[key] = .number(number)
+        case "reasoningEffort":
+            guard let effort = value.stringValue, alibabaReasoningEfforts.contains(effort) else {
+                throw AIError.invalidArgument(argument: "providerOptions.alibaba.reasoningEffort", message: "Invalid reasoning effort.")
+            }
+            output[key] = value
+        case "promptCacheOptions":
+            guard let settings = value.objectValue,
+                  settings["mode"] == nil || settings["mode"] == "implicit" || settings["mode"] == "explicit",
+                  settings["ttl"] == nil || settings["ttl"] == "5m" || settings["ttl"] == "1h" else {
+                throw AIError.invalidArgument(argument: "providerOptions.alibaba.promptCacheOptions", message: "Expected implicit or explicit mode and a 5m or 1h TTL.")
+            }
+            output[key] = .object(settings.filter { ["mode", "ttl"].contains($0.key) })
         case "preserveThinking":
             guard let bool = value.boolValue else {
                 throw AIError.invalidArgument(argument: "providerOptions.alibaba.preserveThinking", message: "Alibaba preserveThinking must be a boolean.")
@@ -173,7 +187,8 @@ func alibabaSupportsJSONSchemaOutput(_ modelID: String) -> Bool {
         "qwen3.7-flash",
         "qwen3.7-max",
         "qwen3.8-max",
-        "qwen3.8-flash"
+        "qwen3.8-flash",
+        "qwen4-max"
     ]
     return supportedFamilies.contains { family in
         modelID == family || modelID.hasPrefix("\(family)-")
@@ -224,6 +239,7 @@ func alibabaResponseFormat(from value: JSONValue) -> JSONValue {
 
 func alibabaApplyThinking(
     request: LanguageModelRequest,
+    modelID: String,
     options: inout [String: JSONValue],
     body: inout [String: JSONValue],
     warnings: inout [AIWarning]
@@ -234,10 +250,24 @@ func alibabaApplyThinking(
     if let thinkingBudget = options.removeValue(forKey: "thinking_budget") {
         body["thinking_budget"] = thinkingBudget
     }
-    if body["enable_thinking"] != nil || body["thinking_budget"] != nil {
+    if let effort = options.removeValue(forKey: "reasoning_effort") {
+        body["reasoning_effort"] = effort
+    }
+    if body["enable_thinking"] != nil || body["thinking_budget"] != nil || body["reasoning_effort"] != nil {
         return
     }
-    guard let reasoning = request.reasoning, reasoning != "provider-default" else { return }
+    guard let reasoning = request.reasoning, isCustomReasoning(reasoning) else { return }
+    guard let efforts = alibabaPortableReasoningEfforts(modelID) else {
+        body["reasoning_effort"] = .string(reasoning)
+        return
+    }
+    if !efforts.isEmpty {
+        let effortMap = Dictionary(uniqueKeysWithValues: efforts.map { ($0, $0) })
+        body["reasoning_effort"] = mapReasoningToProviderEffort(
+            reasoning: reasoning, effortMap: effortMap, warnings: &warnings
+        ).map(JSONValue.string)
+        return
+    }
     if reasoning == "none" {
         body["enable_thinking"] = .bool(false)
         return
@@ -252,6 +282,20 @@ func alibabaApplyThinking(
             message: "reasoning \"\(reasoning)\" is not supported by this model."
         ))
     }
+}
+
+private let alibabaReasoningEfforts = ["none", "minimal", "low", "medium", "high", "xhigh", "max"]
+
+private func alibabaPortableReasoningEfforts(_ modelID: String) -> [String]? {
+    if let efforts = alibabaModelCapabilities(modelID)?.endpoints["chat"]?.capabilities["reasoning"]?["portableEfforts"]?.arrayValue {
+        return efforts.compactMap(\.stringValue)
+    }
+    if modelID == "glm-5.3" { return ["low", "high", "max"] }
+    if ["qwen-", "qwen2", "qwen3-", "qwq"].contains(where: { modelID.hasPrefix($0) }) { return [] }
+    if ["qwen3.5", "qwen3.6", "qwen3.7"].contains(where: { modelID == $0 || modelID.hasPrefix($0 + "-") }) {
+        return Array(alibabaReasoningEfforts.dropLast())
+    }
+    return nil
 }
 
 func alibabaReasoningBudget(_ reasoning: String) -> Int? {

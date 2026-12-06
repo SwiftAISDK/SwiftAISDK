@@ -18,6 +18,7 @@
   "swift": {
     "sources": [
       "Packages/swift-ai-togetherai/Sources/SwiftAITogetherAI/ImageInputCapabilities.swift",
+      "Packages/swift-ai-togetherai/Sources/SwiftAITogetherAI/PublishedModelCapabilities.swift",
       "Packages/swift-ai-togetherai/Sources/SwiftAITogetherAI/TogetherAIModels.swift",
       "Packages/swift-ai-togetherai/Sources/SwiftAITogetherAI/TogetherAIProvider.swift"
     ],

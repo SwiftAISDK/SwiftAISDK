@@ -145,6 +145,8 @@ that never receives a name fails the stream.
 `acceptedPredictionTokens` and `rejectedPredictionTokens` when reported. A
 `created` value of 0 is treated as a missing timestamp.
 - Once a usage object is returned, missing token counts are reported as 0.
+- When the provider returns cache write tokens, `inputTokensCacheWrite`
+records them and `inputTokensNoCache` excludes both cache reads and writes.
 - Unknown usage fields, including nested prompt and completion details, stay
 available in raw usage.
 

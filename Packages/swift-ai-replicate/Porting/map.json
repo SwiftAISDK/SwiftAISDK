@@ -19,6 +19,7 @@
   "swift": {
     "sources": [
       "Packages/swift-ai-replicate/Sources/SwiftAIReplicate/ImageInputCapabilities.swift",
+      "Packages/swift-ai-replicate/Sources/SwiftAIReplicate/PublishedModelCapabilities.swift",
       "Packages/swift-ai-replicate/Sources/SwiftAIReplicate/ReplicateMediaModels.swift",
       "Packages/swift-ai-replicate/Sources/SwiftAIReplicate/ReplicateProvider.swift"
     ],

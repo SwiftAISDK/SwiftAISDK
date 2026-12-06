@@ -144,7 +144,7 @@ and extra fields.
 ## Gateway tools
 
 `GatewayTools` creates tools that Gateway executes on the server:
-`parallelSearch`, `perplexitySearch`, `exaSearch`, `takoSearch`, `browserbaseSearch`,
+`parallelSearch`, `perplexitySearch`, `exaSearch`, `takoSearch`, `takoContents`, `browserbaseSearch`,
 `browserbaseFetch`, `deepseekSearch` and `deepseekFetch`. Pass them as provider
 tools in the request:
 
@@ -170,6 +170,11 @@ fields (`search_id`, `results[].excerpts`, `session_id`).
 location and locale. The developer controls `variableCost`, `maxVariableCostUSD`
 (`.null` removes the cap) and `extraBody` are set with
 `GatewayTakoSearchConfig(variableCost:maxVariableCostUSD:extraBody:)`.
+- `takoContents(GatewayTakoContentsConfig(...))` fetches a card export or web
+text from a Tako Search result URL. Choose inline results or a signed URL.
+Set `maxRows` and `maxCostUSD` to bound an export. The model can ask for a
+quote with `quote_only`. Provider errors and usage are returned with the tool
+result. Use `GatewayTakoContentsConfig.validateOutput(_:)` for stored results.
 
 ## Speech and transcription
 

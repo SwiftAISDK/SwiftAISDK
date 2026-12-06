@@ -105,6 +105,10 @@ Supported keys: `reasoningEffort`, `safePrompt`, `parallelToolCalls`,
 
 ## Conversations API
 
+For Chat Completions, structured tool results can send text, images and PDFs.
+Unsupported parts produce warnings and the supported parts retain their order.
+Conversations sends the original content as a JSON string in `function.result`.
+
 `conversation(_:)` uses `/conversations` with Mistral's hosted tools:
 
 ```swift

@@ -474,6 +474,16 @@
       ]
     },
     {
+      "package": "swift-ai-subquadratic",
+      "directory": "Packages/swift-ai-subquadratic",
+      "state": "extracted",
+      "independentBuildReady": true,
+      "command": "swift test --package-path Packages/swift-ai-subquadratic",
+      "upstream": [
+        "@ai-sdk/subquadratic"
+      ]
+    },
+    {
       "package": "swift-ai-tencent",
       "directory": "Packages/swift-ai-tencent",
       "state": "extracted",

@@ -144,6 +144,12 @@ errors, clean empty streams, and output-schema failures do not consume this
 post-start retry budget. `retryPolicy` continues to govern setup attempts and
 backoff independently.
 
+In-band retries wait for the provider's `retry-after-ms` or `retry-after`
+header when it supplies an acceptable delay. Otherwise they use the
+configured exponential backoff. An `onError` handler may call
+`event.requestRetry()` to request one additional attempt. The delay begins
+after the handler returns. Aborting or cancelling the stream stops the wait.
+
 ```swift
 for try await part in AI.streamText(
     model: model,

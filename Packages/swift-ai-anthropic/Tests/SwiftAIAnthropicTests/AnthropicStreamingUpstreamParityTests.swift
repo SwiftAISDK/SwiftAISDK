@@ -6,6 +6,42 @@ import Foundation
 import Testing
 @testable import SwiftAIAnthropic
 
+@Test func anthropicResumedMessageStartEmitsToolsSearchAndOriginalRawEvents() async throws {
+    let start = #"{"type":"message_start","message":{"id":"msg_resumed","model":"claude-opus-5-5","usage":{"input_tokens":1,"output_tokens":1},"stop_reason":"tool_use","content":[{"type":"tool_use","id":"toolu_file","name":"get_file","input":{"path":"notes.txt"},"caller":{"type":"code_execution_20260120","tool_id":"srvtoolu_code"}},{"type":"web_search_tool_result","tool_use_id":"srvtoolu_search","content":[{"type":"web_search_result","url":"https://example.com","title":"Example","encrypted_content":"encrypted-result"}]}]}}"#
+    let stop = #"{"type":"message_stop"}"#
+    let transport = RecordingTransport(response: sseResponse("data: \(start)\n\ndata: \(stop)\n\n"))
+    let provider = try AIProviders.anthropic(configuration: .init(apiKey: "test-api-key", transport: transport))
+    let model = try provider.languageModel("claude-opus-5-5")
+    var rawEvents: [JSONValue] = []
+    var order: [String] = []
+    for try await part in model.stream(.init(messages: [.user("Hello")], includeRawChunks: true)) {
+        switch part {
+        case let .toolCall(call):
+            order.append("tool-call")
+            #expect(call.id == "toolu_file")
+            #expect(call.name == "get_file")
+            #expect(call.arguments == #"{"path":"notes.txt"}"#)
+            #expect(call.providerMetadata["anthropic"]?["caller"] == ["type": "code_execution_20260120", "toolId": "srvtoolu_code"])
+        case let .toolResult(result):
+            order.append("tool-result")
+            #expect(result.toolCallID == "srvtoolu_search")
+            #expect(result.toolName == "web_search")
+            #expect(result.result == [["type": "web_search_result", "url": "https://example.com", "title": "Example",
+                                       "pageAge": .null, "encryptedContent": "encrypted-result"]])
+        case let .source(source):
+            order.append("source")
+            #expect(source.url == "https://example.com")
+            #expect(source.title == "Example")
+            #expect(source.providerMetadata["anthropic"] == ["pageAge": .null])
+        case let .raw(value): rawEvents.append(value)
+        case .error: order.append("error")
+        default: break
+        }
+    }
+    #expect(order == ["tool-call", "tool-result", "source"])
+    #expect(rawEvents == [try decodeJSONBody(Data(start.utf8)), try decodeJSONBody(Data(stop.utf8))])
+}
+
 @Test func anthropicStreamUsageUsesMessageDeltaInputTokensLikeUpstream() async throws {
     let transport = RecordingTransport(response: sseResponse("""
     data: {"type":"message_start","message":{"id":"msg_usage","type":"message","role":"assistant","content":[],"model":"claude-3-haiku-20240307","stop_reason":null,"stop_sequence":null,"usage":{"input_tokens":43,"output_tokens":1}}}

@@ -84,6 +84,10 @@ Servers may return `structuredContent` without a text `content` array. The
 client serializes that value into canonical JSON text for the dynamic tool's
 model-facing result while preserving the structured value.
 
+When the server marks a tool result with `isError: true`, the SDK sends an
+error-text or error-JSON result to the model and keeps the original MCP result
+available to the caller.
+
 `createMCPTools` prepares tool definitions for a model while execution stays
 with the source application. Supply its closed schemas through
 `LanguageModelRequest.tools`, or attach the application's executor through

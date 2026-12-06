@@ -1110,6 +1110,12 @@ extension AI {
         return try await SwiftAI.AI.transcribe(model: model, request: request, download: download, downloadTransport: downloadTransport, retryPolicy: retryPolicy, telemetry: telemetry)
     }
 
+    public static func streamSpeechTranslation(
+        model: any SpeechTranslationModel, request: SpeechTranslationRequest
+    ) -> StreamingSpeechTranslationResult {
+        return SwiftAI.AI.streamSpeechTranslation(model: model, request: request)
+    }
+
 public static func streamEnum(
         model: any LanguageModel,
         request: LanguageModelRequest,
@@ -1809,7 +1815,16 @@ public static func streamObject<Object: Decodable & Sendable>(
         return try SwiftAI.AI.experimentalStreamSpeech(model: model, request: request, onError: onError)
     }
 
-    /// Starts native streaming transcription. Telemetry counts audio only as the model consumes it.
+    /// Starts a single-consumer transcription session with asynchronous final results.
+    public static func streamTranscription(
+        model: any StreamingTranscriptionModel,
+        request: StreamingTranscriptionRequest,
+        telemetry: Telemetry.Options? = nil
+    ) -> StreamTranscriptionResult {
+        return SwiftAI.AI.streamTranscription(model: model, request: request, telemetry: telemetry)
+    }
+
+
     public static func streamTranscribe(model: any StreamingTranscriptionModel, request: StreamingTranscriptionRequest,
                                         telemetry: Telemetry.Options? = nil) async throws -> StreamingTranscriptionResult {
         return try await SwiftAI.AI.streamTranscribe(model: model, request: request, telemetry: telemetry)

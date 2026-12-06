@@ -296,14 +296,21 @@ struct WeeklyGoogle20261018Tests {
         RecordingTransport(responses: [jsonResponse(#"{"id":"image","polling_url":"https://api.bfl.ai/v1/result"}"#), jsonResponse(#"{"status":"Ready","result":{"sample":"https://images.example/image.png"}}"#), AIHTTPResponse(statusCode: 200, body: Data([1, 2, 3]))])
     }
 
-    @Test(arguments: ["flux-3-image-klein", "flux-99-image", "future-image"])
-    func latestBFLImagesUseDimensionsAndModernControls(_ id: String) async throws {
+    @Test(arguments: [("flux-3-image-klein", true), ("flux-99-image", false), ("future-image", false)])
+    func latestBFLImagesUseDimensionsAndGateKleinControls(_ id: String, _ klein: Bool) async throws {
         let transport = bflTransport()
         let target = try AIProviders.blackForestLabs(settings: ProviderSettings(apiKey: "key", transport: transport)).imageModel(id)
         let result = try await target.generateImage(ImageGenerationRequest(prompt: "cat", size: "1024x1024", aspectRatio: "3:1", seed: 42, files: [ImageInputFile(data: Data([1, 2, 3]), mediaType: "image/png")], providerOptions: ["blackForestLabs": ["width": 6256, "height": 2688, "resolution": "4k", "steps": 16, "outputFormat": "png", "safetyTolerance": 7]]))
         let body = try decodeJSONBody(try #require(await transport.requests().first?.body))
-        #expect(body == ["prompt": "cat", "width": 6256, "height": 2688, "seed": 42, "steps": 16, "output_format": "png", "safety_tolerance": 7, "images": ["AQID"]])
-        #expect(result.warnings.isEmpty)
+        var expected: [String: JSONValue] = [
+            "prompt": "cat", "width": 6256, "height": 2688, "output_format": "png", "safety_tolerance": 7, "images": ["AQID"]
+        ]
+        if klein {
+            expected["seed"] = 42
+            expected["steps"] = 16
+        }
+        #expect(body == .object(expected))
+        #expect(result.warnings.compactMap(\.feature) == (klein ? [] : ["seed", "blackForestLabs.steps"]))
         #expect(await target.supportsFileInputs == true)
         #expect(await target.supportsMaskInputs == false)
     }

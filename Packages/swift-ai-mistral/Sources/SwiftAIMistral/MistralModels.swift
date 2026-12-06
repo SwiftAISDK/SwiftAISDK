@@ -147,9 +147,10 @@ public final class MistralLanguageModel: LanguageModel, @unchecked Sendable {
         let responseFormat = mistralResolvedResponseFormat(request: request, options: &options)
         var warnings = mistralWarnings(for: request, modelID: modelID)
         let messages = mistralMessages(request.messages, responseFormat: responseFormat, structuredOutputs: options["structuredOutputs"]?.boolValue ?? true)
+        let converted = try mistralMessagesJSON(messages)
         var body: [String: JSONValue] = [
             "model": .string(modelID),
-            "messages": .array(try mistralMessagesJSON(messages))
+            "messages": .array(converted.messages)
         ]
         if stream { body["stream"] = true }
         if let maxOutputTokens = request.maxOutputTokens { body["max_tokens"] = .number(Double(maxOutputTokens)) }
@@ -204,7 +205,7 @@ public final class MistralLanguageModel: LanguageModel, @unchecked Sendable {
            let reasoningEffort = mistralReasoningEffort(request.reasoning, modelID: modelID, warnings: &warnings) {
             body["reasoning_effort"] = reasoningEffort
         }
-        return MistralPreparedCall(body: body, warnings: warnings + preparedTools.warnings)
+        return MistralPreparedCall(body: body, warnings: warnings + converted.warnings + preparedTools.warnings)
     }
 }
 

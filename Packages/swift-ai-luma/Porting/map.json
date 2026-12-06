@@ -19,7 +19,8 @@
     "sources": [
       "Packages/swift-ai-luma/Sources/SwiftAILuma/ImageInputCapabilities.swift",
       "Packages/swift-ai-luma/Sources/SwiftAILuma/LumaMediaModels.swift",
-      "Packages/swift-ai-luma/Sources/SwiftAILuma/LumaProvider.swift"
+      "Packages/swift-ai-luma/Sources/SwiftAILuma/LumaProvider.swift",
+      "Packages/swift-ai-luma/Sources/SwiftAILuma/PublishedModelCapabilities.swift"
     ],
     "tests": [
       "Packages/swift-ai-luma/Tests/SwiftAILumaTests/FixtureDownloadTransport.swift",

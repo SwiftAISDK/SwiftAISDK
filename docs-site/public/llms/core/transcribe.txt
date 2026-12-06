@@ -170,7 +170,7 @@ ends, and cancels the socket and audio producer on abort or early close:
 ```swift
 let azure = try AIProviders.azure(resourceName: "my-resource")
 let model = try azure.streamingTranscriptionModel("mai-transcribe-2-streaming")
-let result = try await AI.streamTranscribe(
+let result = AI.streamTranscription(
     model: model,
     request: StreamingTranscriptionRequest(
         audio: audioPipe.input,
@@ -189,6 +189,13 @@ the OpenAI endpoint. MAI file and streaming models have separate routes;
 
 ## Results
 
+Use `try result.fullStream` for live transcript parts. Claim the stream
+before awaiting final properties such as `result.text` or `result.usage`.
+Awaiting a final property first consumes the stream and retains the final
+metadata. `try await result.finalTranscript()` returns the complete finish
+metadata. If the provider sends no transcript, `AINoTranscriptGeneratedError`
+includes the response metadata and the most recent provider error.
+
 `TranscriptionResult` includes text plus optional timing and language metadata:
 
 - `text`
@@ -203,7 +210,7 @@ the OpenAI endpoint. MAI file and streaming models have separate routes;
 
 `usage` preserves optional provider-native billing JSON, including tokens or
 seconds. `StreamingTranscriptionFinish.usage` preserves stream usage when the
-provider supplies it. `AI.streamTranscribe` records start and one terminal
+provider supplies it. `AI.streamTranscription` records start and one terminal
 telemetry event; its byte length counts only audio consumed by the model.
 
 For diarized OpenAI output, normalized text remains in the shared result while

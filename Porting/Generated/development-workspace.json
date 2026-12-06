@@ -238,6 +238,11 @@
       "remote": "https://github.com/SwiftAISDK/swift-ai-scaledown.git"
     },
     {
+      "identity": "swift-ai-subquadratic",
+      "path": "Packages/swift-ai-subquadratic",
+      "remote": "https://github.com/SwiftAISDK/swift-ai-subquadratic.git"
+    },
+    {
       "identity": "swift-ai-tencent",
       "path": "Packages/swift-ai-tencent",
       "remote": "https://github.com/SwiftAISDK/swift-ai-tencent.git"
@@ -331,6 +336,7 @@
     "swift-ai-replicate",
     "swift-ai-revai",
     "swift-ai-scaledown",
+    "swift-ai-subquadratic",
     "swift-ai-tencent",
     "swift-ai-togetherai",
     "swift-ai-topaz",

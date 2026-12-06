@@ -1,6 +1,6 @@
 # Provider Capability Matrix
 
-Snapshot date: 2026-11-29
+Snapshot date: 2026-12-06
 
 This document and `AIProviderCapabilities` are generated from
 `Porting/packages.json`. Update the catalog, then run
@@ -14,6 +14,7 @@ Legend:
 - `I`: image
 - `T`: transcription
 - `S`: speech
+- `ST`: streaming speech translation
 - `AG`: audio generation
 - `AT`: audio transformation
 - `D`: dubbing
@@ -25,66 +26,67 @@ Legend:
 - `F`: file upload client
 - `K`: skill upload client
 
-| Upstream package | Provider ID | Swift factories | L | C | E | I | T | S | AG | AT | D | V | R | EV | DC | EX | F | K |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `@ai-sdk/alibaba` | `alibaba` | `AIProviders.alibaba` | ✅ |  | ✅ |  |  |  |  |  |  | ✅ |  |  |  |  |  |  |
-| `@ai-sdk/amazon-bedrock` | `amazon-bedrock` | `AIProviders.amazonBedrock` | ✅ |  | ✅ | ✅ |  |  |  |  |  |  | ✅ |  |  |  |  |  |
-| `@ai-sdk/amazon-bedrock` | `amazon-bedrock.anthropic` | `AIProviders.amazonBedrockAnthropic` | ✅ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `@ai-sdk/amazon-bedrock` | `bedrock-mantle` | `AIProviders.bedrockMantle` | ✅ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `@ai-sdk/anthropic` | `anthropic` | `AIProviders.anthropic` | ✅ |  |  |  |  |  |  |  |  |  |  | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `@ai-sdk/anthropic-aws` | `anthropic-aws` | `AIProviders.anthropicAWS` | ✅ |  |  |  |  |  |  |  |  |  |  |  |  |  | ✅ | ✅ |
-| `@ai-sdk/assemblyai` | `assemblyai` | `AIProviders.assemblyAI` |  |  |  |  | ✅ | ✅ |  |  |  |  |  |  |  |  |  |  |
-| `@ai-sdk/azure` | `azure` | `AIProviders.azure` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |  |  |  |  |  |  |  |  |  |  |
-| `@ai-sdk/baseten` | `baseten` | `AIProviders.baseten` | ✅ |  | ✅ |  |  |  |  |  |  |  |  |  | ✅ |  |  |  |
-| `@ai-sdk/black-forest-labs` | `black-forest-labs` | `AIProviders.blackForestLabs` |  |  |  | ✅ |  |  |  |  |  | ✅ |  |  |  |  |  |  |
-| `@ai-sdk/bytedance` | `bytedance` | `AIProviders.byteDance` |  |  |  | ✅ |  |  |  |  |  | ✅ |  |  |  |  |  |  |
-| `@ai-sdk/cartesia` | `cartesia` | `AIProviders.cartesia` |  |  |  |  | ✅ | ✅ |  |  |  |  |  |  |  |  |  |  |
-| `@ai-sdk/cerebras` | `cerebras` | `AIProviders.cerebras` | ✅ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `@ai-sdk/cohere` | `cohere` | `AIProviders.cohere` | ✅ |  | ✅ |  |  |  |  |  |  |  | ✅ |  |  |  |  |  |
-| `@ai-sdk/deepgram` | `deepgram` | `AIProviders.deepgram` |  |  |  |  | ✅ | ✅ |  |  |  |  |  |  |  |  |  |  |
-| `@ai-sdk/deepinfra` | `deepinfra` | `AIProviders.deepInfra` | ✅ | ✅ | ✅ | ✅ |  |  |  |  |  |  |  |  |  |  |  |  |
-| `@ai-sdk/deepseek` | `deepseek` | `AIProviders.deepSeek` | ✅ |  |  |  |  |  |  |  |  |  |  |  |  |  | ✅ |  |
-| `@ai-sdk/elevenlabs` | `elevenlabs` | `AIProviders.elevenLabs` |  |  |  |  | ✅ | ✅ | ✅ | ✅ | ✅ |  |  |  |  |  |  |  |
-| `@ai-sdk/fal` | `fal` | `AIProviders.fal` |  |  |  | ✅ | ✅ | ✅ |  |  |  | ✅ |  |  |  |  |  |  |
-| `@ai-sdk/fish-audio` | `fish-audio` | `AIProviders.fishAudio` |  |  |  |  | ✅ | ✅ |  |  |  |  |  |  |  |  |  |  |
-| `@ai-sdk/fireworks` | `fireworks` | `AIProviders.fireworks` | ✅ | ✅ | ✅ | ✅ |  |  |  |  |  |  |  |  |  |  |  |  |
-| `@ai-sdk/gateway` | `gateway` | `AIProviders.gateway` | ✅ |  | ✅ | ✅ | ✅ | ✅ |  |  |  | ✅ | ✅ | ✅ | ✅ | ✅ |  |  |
-| `@ai-sdk/gmicloud` | `gmicloud` | `AIProviders.gmiCloud` | ✅ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `@ai-sdk/gladia` | `gladia` | `AIProviders.gladia` |  |  |  |  | ✅ |  |  |  |  |  |  |  |  |  |  |  |
-| `@ai-sdk/google` | `google.generative-ai` | `AIProviders.google` | ✅ |  | ✅ | ✅ |  | ✅ |  |  |  | ✅ |  | ✅ | ✅ | ✅ | ✅ |  |
-| `@ai-sdk/google-vertex` | `google.vertex` | `AIProviders.googleVertex` | ✅ |  | ✅ | ✅ | ✅ | ✅ |  |  |  | ✅ |  |  |  |  |  |  |
-| `@ai-sdk/google-vertex` | `googleVertex.maas` | `AIProviders.googleVertexMaaS` | ✅ | ✅ | ✅ | ✅ |  |  |  |  |  |  |  |  |  |  |  |  |
-| `@ai-sdk/google-vertex` | `googleVertex.xai` | `AIProviders.googleVertexXAI` | ✅ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `@ai-sdk/google-vertex` | `googleVertex.anthropic` | `AIProviders.googleVertexAnthropic` | ✅ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `@ai-sdk/groq` | `groq` | `AIProviders.groq` | ✅ |  |  |  | ✅ |  |  |  |  |  |  |  |  |  |  |  |
-| `@ai-sdk/heygen` | `heygen` | `AIProviders.heyGen`, `createHeyGen`, `heygen` |  |  |  |  |  |  |  |  |  | ✅ |  |  | ✅ |  |  |  |
-| `@ai-sdk/huggingface` | `huggingface` | `AIProviders.huggingFace` | ✅ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `@ai-sdk/hume` | `hume` | `AIProviders.hume` |  |  |  |  |  | ✅ |  |  |  |  |  |  |  |  |  |  |
-| `@ai-sdk/klingai` | `klingai` | `AIProviders.klingAI` |  |  |  |  |  |  |  |  |  | ✅ |  |  |  |  |  |  |
-| `@ai-sdk/lmnt` | `lmnt` | `AIProviders.lmnt` |  |  |  |  |  | ✅ |  |  |  |  |  |  |  |  |  |  |
-| `@ai-sdk/luma` | `luma` | `AIProviders.luma` |  |  |  | ✅ |  |  |  |  |  |  |  |  |  |  |  |  |
-| `@ai-sdk/minimax` | `minimax` | `AIProviders.miniMax` | ✅ |  |  | ✅ |  |  |  |  |  | ✅ |  |  |  |  |  |  |
-| `@ai-sdk/mistral` | `mistral` | `AIProviders.mistral` | ✅ |  | ✅ |  | ✅ | ✅ |  |  |  |  |  |  |  |  |  |  |
-| `@ai-sdk/moonshotai` | `moonshotai` | `AIProviders.moonshotAI` | ✅ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `@ai-sdk/open-responses` | `open-responses.responses` | `AIProviders.openResponses` | ✅ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `@ai-sdk/openai` | `openai` | `AIProviders.openAI` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |  |  |  |  |  | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `@ai-sdk/openai-compatible` | `openai-compatible` | `AIProviders.openAICompatible` | ✅ | ✅ | ✅ | ✅ |  |  |  |  |  |  |  |  |  |  |  |  |
-| `@ai-sdk/perplexity` | `perplexity` | `AIProviders.perplexity` | ✅ |  | ✅ |  |  |  |  |  |  |  |  |  | ✅ |  |  |  |
-| `@ai-sdk/prodia` | `prodia` | `AIProviders.prodia` | ✅ |  |  | ✅ |  |  |  |  |  | ✅ |  |  |  |  |  |  |
-| `@ai-sdk/quiverai` | `quiverai` | `AIProviders.quiverAI` | ✅ |  |  | ✅ |  |  |  |  |  |  |  |  |  |  |  |  |
-| `@ai-sdk/replicate` | `replicate` | `AIProviders.replicate` |  |  |  | ✅ |  |  |  |  |  | ✅ |  |  |  |  |  |  |
-| `@ai-sdk/revai` | `revai` | `AIProviders.revAI` |  |  |  |  | ✅ |  |  |  |  |  |  |  |  |  |  |  |
-| `@ai-sdk/togetherai` | `togetherai` | `AIProviders.togetherAI` | ✅ | ✅ | ✅ | ✅ |  |  |  |  |  |  | ✅ |  |  |  |  |  |
-| `@ai-sdk/topaz` | `topaz` | `AIProviders.topaz` |  |  |  | ✅ |  |  |  |  |  | ✅ |  |  |  |  |  |  |
-| `@ai-sdk/typesafe-ai` | `typesafe` | `AIProviders.typeSafeAI` |  |  |  |  |  |  |  |  |  |  |  | ✅ | ✅ |  |  |  |
-| `@ai-sdk/vercel` | `vercel` | `AIProviders.vercel` | ✅ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `@ai-sdk/voyage` | `voyage` | `AIProviders.voyage` |  |  | ✅ |  |  |  |  |  |  |  | ✅ |  |  |  |  |  |
-| `@ai-sdk/xai` | `xai` | `AIProviders.xAI` | ✅ |  |  | ✅ | ✅ | ✅ |  |  |  | ✅ |  |  |  |  | ✅ |  |
-| `@ai-sdk/zai` | `zai` | `AIProviders.zai` | ✅ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `@ai-sdk/parallel` | `parallel` | `AIProviders.parallel`, `createParallel`, `parallel` |  |  |  |  |  |  |  |  |  |  |  |  | ✅ |  |  |  |
-| `@ai-sdk/scaledown` | `scaledown` | `AIProviders.scaleDown` |  |  |  |  |  |  |  |  |  |  |  |  | ✅ | ✅ |  |  |
-| `@ai-sdk/tencent` | `tencent` | `AIProviders.tencent` | ✅ |  |  |  |  |  |  |  |  | ✅ |  |  |  |  |  |  |
-| `@ai-sdk/liquid` | `liquid` | `AIProviders.liquid`, `createLiquid`, `liquid` |  |  |  |  |  |  |  |  |  |  |  |  | ✅ |  |  |  |
+| Upstream package | Provider ID | Swift factories | L | C | E | I | T | S | ST | AG | AT | D | V | R | EV | DC | EX | F | K |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `@ai-sdk/alibaba` | `alibaba` | `AIProviders.alibaba` | ✅ |  | ✅ |  |  |  |  |  |  |  | ✅ |  |  |  |  |  |  |
+| `@ai-sdk/amazon-bedrock` | `amazon-bedrock` | `AIProviders.amazonBedrock` | ✅ |  | ✅ | ✅ |  |  |  |  |  |  |  | ✅ |  |  |  |  |  |
+| `@ai-sdk/amazon-bedrock` | `amazon-bedrock.anthropic` | `AIProviders.amazonBedrockAnthropic` | ✅ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `@ai-sdk/amazon-bedrock` | `bedrock-mantle` | `AIProviders.bedrockMantle` | ✅ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `@ai-sdk/anthropic` | `anthropic` | `AIProviders.anthropic` | ✅ |  |  |  |  |  |  |  |  |  |  |  | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `@ai-sdk/anthropic-aws` | `anthropic-aws` | `AIProviders.anthropicAWS` | ✅ |  |  |  |  |  |  |  |  |  |  |  |  |  |  | ✅ | ✅ |
+| `@ai-sdk/assemblyai` | `assemblyai` | `AIProviders.assemblyAI` |  |  |  |  | ✅ | ✅ |  |  |  |  |  |  |  |  |  |  |  |
+| `@ai-sdk/azure` | `azure` | `AIProviders.azure` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |  |  |  |  |  |  |  |  |  |  |  |
+| `@ai-sdk/baseten` | `baseten` | `AIProviders.baseten` | ✅ |  | ✅ |  |  |  |  |  |  |  |  |  |  | ✅ |  |  |  |
+| `@ai-sdk/black-forest-labs` | `black-forest-labs` | `AIProviders.blackForestLabs` |  |  |  | ✅ |  |  |  |  |  |  | ✅ |  |  |  |  |  |  |
+| `@ai-sdk/bytedance` | `bytedance` | `AIProviders.byteDance` |  |  |  | ✅ |  |  |  |  |  |  | ✅ |  |  |  |  |  |  |
+| `@ai-sdk/cartesia` | `cartesia` | `AIProviders.cartesia` |  |  |  |  | ✅ | ✅ |  |  |  |  |  |  |  |  |  |  |  |
+| `@ai-sdk/cerebras` | `cerebras` | `AIProviders.cerebras` | ✅ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `@ai-sdk/cohere` | `cohere` | `AIProviders.cohere` | ✅ |  | ✅ |  |  |  |  |  |  |  |  | ✅ |  |  |  |  |  |
+| `@ai-sdk/deepgram` | `deepgram` | `AIProviders.deepgram` |  |  |  |  | ✅ | ✅ |  |  |  |  |  |  |  |  |  |  |  |
+| `@ai-sdk/deepinfra` | `deepinfra` | `AIProviders.deepInfra` | ✅ | ✅ | ✅ | ✅ |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `@ai-sdk/deepseek` | `deepseek` | `AIProviders.deepSeek` | ✅ |  |  |  |  |  |  |  |  |  |  |  |  |  |  | ✅ |  |
+| `@ai-sdk/elevenlabs` | `elevenlabs` | `AIProviders.elevenLabs` |  |  |  |  | ✅ | ✅ |  | ✅ | ✅ | ✅ |  |  |  |  |  |  |  |
+| `@ai-sdk/fal` | `fal` | `AIProviders.fal` |  |  |  | ✅ | ✅ | ✅ |  |  |  |  | ✅ |  |  |  |  |  |  |
+| `@ai-sdk/fish-audio` | `fish-audio` | `AIProviders.fishAudio` |  |  |  |  | ✅ | ✅ |  |  |  |  |  |  |  |  |  |  |  |
+| `@ai-sdk/fireworks` | `fireworks` | `AIProviders.fireworks` | ✅ | ✅ | ✅ | ✅ |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `@ai-sdk/gateway` | `gateway` | `AIProviders.gateway` | ✅ |  | ✅ | ✅ | ✅ | ✅ |  |  |  |  | ✅ | ✅ | ✅ | ✅ | ✅ |  |  |
+| `@ai-sdk/gmicloud` | `gmicloud` | `AIProviders.gmiCloud` | ✅ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `@ai-sdk/gladia` | `gladia` | `AIProviders.gladia` |  |  |  |  | ✅ |  |  |  |  |  |  |  |  |  |  |  |  |
+| `@ai-sdk/google` | `google.generative-ai` | `AIProviders.google` | ✅ |  | ✅ | ✅ | ✅ | ✅ | ✅ |  |  |  | ✅ |  | ✅ | ✅ | ✅ | ✅ |  |
+| `@ai-sdk/google-vertex` | `google.vertex` | `AIProviders.googleVertex` | ✅ |  | ✅ | ✅ | ✅ | ✅ |  |  |  |  | ✅ |  |  |  |  |  |  |
+| `@ai-sdk/google-vertex` | `googleVertex.maas` | `AIProviders.googleVertexMaaS` | ✅ | ✅ | ✅ | ✅ |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `@ai-sdk/google-vertex` | `googleVertex.xai` | `AIProviders.googleVertexXAI` | ✅ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `@ai-sdk/google-vertex` | `googleVertex.anthropic` | `AIProviders.googleVertexAnthropic` | ✅ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `@ai-sdk/groq` | `groq` | `AIProviders.groq` | ✅ |  |  |  | ✅ |  |  |  |  |  |  |  |  |  |  |  |  |
+| `@ai-sdk/heygen` | `heygen` | `AIProviders.heyGen`, `createHeyGen`, `heygen` |  |  |  |  |  |  |  |  |  |  | ✅ |  |  | ✅ |  |  |  |
+| `@ai-sdk/huggingface` | `huggingface` | `AIProviders.huggingFace` | ✅ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `@ai-sdk/hume` | `hume` | `AIProviders.hume` |  |  |  |  |  | ✅ |  |  |  |  |  |  |  |  |  |  |  |
+| `@ai-sdk/klingai` | `klingai` | `AIProviders.klingAI` |  |  |  |  |  |  |  |  |  |  | ✅ |  |  |  |  |  |  |
+| `@ai-sdk/lmnt` | `lmnt` | `AIProviders.lmnt` |  |  |  |  |  | ✅ |  |  |  |  |  |  |  |  |  |  |  |
+| `@ai-sdk/luma` | `luma` | `AIProviders.luma` |  |  |  | ✅ |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `@ai-sdk/minimax` | `minimax` | `AIProviders.miniMax` | ✅ |  |  | ✅ |  |  |  |  |  |  | ✅ |  |  |  |  |  |  |
+| `@ai-sdk/mistral` | `mistral` | `AIProviders.mistral` | ✅ |  | ✅ |  | ✅ | ✅ |  |  |  |  |  |  |  |  |  |  |  |
+| `@ai-sdk/moonshotai` | `moonshotai` | `AIProviders.moonshotAI` | ✅ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `@ai-sdk/open-responses` | `open-responses.responses` | `AIProviders.openResponses` | ✅ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `@ai-sdk/openai` | `openai` | `AIProviders.openAI` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |  |  |  |  |  | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `@ai-sdk/openai-compatible` | `openai-compatible` | `AIProviders.openAICompatible` | ✅ | ✅ | ✅ | ✅ |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `@ai-sdk/perplexity` | `perplexity` | `AIProviders.perplexity` | ✅ |  | ✅ |  |  |  |  |  |  |  |  |  |  | ✅ |  |  |  |
+| `@ai-sdk/prodia` | `prodia` | `AIProviders.prodia` | ✅ |  |  | ✅ |  |  |  |  |  |  | ✅ |  |  |  |  |  |  |
+| `@ai-sdk/quiverai` | `quiverai` | `AIProviders.quiverAI` | ✅ |  |  | ✅ |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `@ai-sdk/replicate` | `replicate` | `AIProviders.replicate` |  |  |  | ✅ |  |  |  |  |  |  | ✅ |  |  |  |  |  |  |
+| `@ai-sdk/revai` | `revai` | `AIProviders.revAI` |  |  |  |  | ✅ |  |  |  |  |  |  |  |  |  |  |  |  |
+| `@ai-sdk/togetherai` | `togetherai` | `AIProviders.togetherAI` | ✅ | ✅ | ✅ | ✅ |  |  |  |  |  |  |  | ✅ |  |  |  |  |  |
+| `@ai-sdk/topaz` | `topaz` | `AIProviders.topaz` |  |  |  | ✅ |  |  |  |  |  |  | ✅ |  |  |  |  |  |  |
+| `@ai-sdk/typesafe-ai` | `typesafe` | `AIProviders.typeSafeAI` |  |  |  |  |  |  |  |  |  |  |  |  | ✅ | ✅ |  |  |  |
+| `@ai-sdk/vercel` | `vercel` | `AIProviders.vercel` | ✅ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `@ai-sdk/voyage` | `voyage` | `AIProviders.voyage` |  |  | ✅ |  |  |  |  |  |  |  |  | ✅ |  |  |  |  |  |
+| `@ai-sdk/xai` | `xai` | `AIProviders.xAI` | ✅ |  |  | ✅ | ✅ | ✅ |  |  |  |  | ✅ |  |  |  |  | ✅ |  |
+| `@ai-sdk/zai` | `zai` | `AIProviders.zai` | ✅ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `@ai-sdk/parallel` | `parallel` | `AIProviders.parallel`, `createParallel`, `parallel` |  |  |  |  |  |  |  |  |  |  |  |  |  | ✅ |  |  |  |
+| `@ai-sdk/scaledown` | `scaledown` | `AIProviders.scaleDown` |  |  |  |  |  |  |  |  |  |  |  |  |  | ✅ | ✅ |  |  |
+| `@ai-sdk/tencent` | `tencent` | `AIProviders.tencent` | ✅ |  |  |  |  |  |  |  |  |  | ✅ |  |  |  |  |  |  |
+| `@ai-sdk/liquid` | `liquid` | `AIProviders.liquid`, `createLiquid`, `liquid` |  |  |  |  |  |  |  |  |  |  |  |  |  | ✅ |  |  |  |
+| `@ai-sdk/subquadratic` | `subquadratic` | `AIProviders.subquadratic`, `createSubquadratic`, `subquadratic` | ✅ |  |  |  |  |  |  |  |  |  |  |  |  | ✅ |  |  |  |
 
 ## Provider Notes
 
@@ -96,7 +98,7 @@ Legend:
 | `bedrock-mantle` | OpenAI-compatible Chat Completions and Responses endpoints on Amazon Bedrock Mantle, authenticated with a Bedrock API key or SigV4 credentials. The endpoint path is chosen from the model ID. |
 | `anthropic` | Claude models through the Anthropic Messages API, with thinking, prompt caching, citations, Anthropic-hosted tools, message threads, files, skills and message batches. Decision, evaluation and extraction models run over Messages with structured output. |
 | `anthropic-aws` | Claude models through Anthropic's Claude Platform on AWS, authenticated with an Anthropic AWS API key or AWS SigV4 credentials and scoped to a workspace. It uses the same Messages adapter as the Anthropic provider, including message threads, files and skills. |
-| `assemblyai` | AssemblyAI file transcription with timed words and automatic language detection, plus buffered Speech V4 for MP3 and PCM output. |
+| `assemblyai` | AssemblyAI file transcription and streaming turns with native audio framing. Generates MP3 and PCM through Speech V4. |
 | `azure` | OpenAI models deployed on Azure, using the Responses API by default plus Chat, completions, embeddings, images, transcription and speech, addressed by deployment name. Authenticate with an API key or a Microsoft Entra ID token provider; MAI Voice, MAI Transcribe and MAI Image models use their Azure-specific APIs. |
 | `baseten` | Chat models on Baseten Model APIs or dedicated deployments, embeddings from dedicated deployments, and System One decisions for choice, score and boolean questions with image evidence. Set modelURL to target a deployment. Embeddings require a /sync or /sync/v1 model URL. |
 | `black-forest-labs` | FLUX image generation and editing and FLUX 3 video generation from Black Forest Labs. Jobs are submitted and polled until the result is ready; the request protocol and available options depend on the model family. |
@@ -104,7 +106,7 @@ Legend:
 | `cartesia` | Sonic text-to-speech, Ink Whisper batch transcription and Ink 2 streaming transcription over WebSocket. Streaming transcription uses `streamingTranscriptionModel`; batch transcription only accepts Ink Whisper models. |
 | `cerebras` | Fast chat completions on Cerebras inference hardware, with reasoning effort, service tiers and queue thresholds, structured outputs and tool calling. |
 | `cohere` | Command chat models with reasoning, document grounding and citations, plus Embed models (float, integer and binary vectors) and Rerank models, through Cohere's v2 API. |
-| `deepgram` | Deepgram speech-to-text (Nova models), real-time streaming transcription over WebSocket and Aura text-to-speech for Swift apps. |
+| `deepgram` | Nova and Flux streaming transcription, file transcription, and Aura and Flux text-to-speech over HTTP and WebSocket. |
 | `deepinfra` | Open-weight chat, completion and embedding models through DeepInfra's OpenAI-compatible API, plus image generation and editing. Structured output is enabled for chat models, and image models return one image per call. |
 | `deepseek` | DeepSeek chat and reasoning models with thinking controls, tool calling, vision input on supported models and the DeepSeek Files API. The native provider also offers the Responses API with built-in web search. |
 | `elevenlabs` | ElevenLabs text-to-speech (including WebSocket streaming and multi-speaker dialogue) and Scribe speech-to-text. The provider also exposes music, sound effects, voice changer, voice isolator and dubbing. |
@@ -114,7 +116,7 @@ Legend:
 | `gateway` | One provider for hundreds of models from many vendors through the Vercel AI Gateway: text, embeddings, images, video, speech, transcription, reranking, decisions, realtime and batches. It adds routing and fallback controls, Gateway-executed search tools and account APIs for credits and spend. Includes native Extraction V4 and continuous Realtime Live alongside the turn-based route. |
 | `gmicloud` | Open-weight chat models such as Kimi, GLM, DeepSeek and MiniMax through GMI Cloud's OpenAI-compatible API, with streaming usage and tool calls. Only language models are available. |
 | `gladia` | Gladia pre-recorded speech-to-text with diarization, translation, PII redaction and other add-ons. Jobs are uploaded and polled to completion, and remote audio URLs can be transcribed without uploading. |
-| `google.generative-ai` | Gemini models through the Gemini API (Google AI Studio): text with thinking, tools and Google Search grounding, embeddings, Gemini and Imagen images, TTS speech, Veo video, files, decisions, extraction, Gemini Live realtime and batches. For Gemini on Google Cloud, use the Google Vertex AI provider. |
+| `google.generative-ai` | Gemini API text, embeddings, image, speech, Video, unary and Live transcription, streaming speech translation, files, decisions, extraction, realtime and batches. |
 | `google.vertex` | Gemini language, embedding, image, speech, transcription and Veo video models on Google Cloud Vertex AI. Authenticate with an Express Mode API key, an OAuth access token, or a service account; OAuth and service accounts also need a project and location. |
 | `googleVertex.maas` | Open models from Vertex AI Model Garden, such as Llama, through Vertex's OpenAI-compatible endpoint for chat, completion, embedding and image models. Authenticates with an OAuth access token. |
 | `googleVertex.xai` | xAI Grok language models hosted on Vertex AI through its OpenAI-compatible Chat Completions endpoint. Authenticates with an OAuth access token; reasoning_effort is removed from requests. |
@@ -130,7 +132,7 @@ Legend:
 | `mistral` | Mistral chat, Conversations API with hosted web search, embeddings, Voxtral speech and Voxtral transcription. Streaming transcription and managed voice sessions are available on the native MistralProvider. |
 | `moonshotai` | Moonshot Kimi and moonshot-v1 chat models through Moonshot's Chat Completions API, with structured output, thinking and reasoning-effort controls, prompt caching and image or video input. |
 | `open-responses.responses` | Connects to any server that implements the Open Responses specification (an open version of the OpenAI Responses API) at a URL you provide. No environment variables are read; pass an API key or headers in settings. |
-| `openai` | OpenAI Responses and Chat Completions language models with hosted tools, plus embeddings, images, speech, transcription, Decisions, extraction, files, skills, batch and Live realtime sessions. languageModel uses the Responses API; use chatModel for Chat Completions. |
+| `openai` | OpenAI Responses and Chat Completions, embeddings, images, speech and transcription, realtime speech translation, Decisions, extraction, files, skills and batch. |
 | `openai-compatible` | Connects to any server that implements OpenAI's Chat Completions, Completions, Embeddings and Images endpoints, using a name and base URL you supply. No environment variables are read; pass an API key or headers when creating the provider. |
 | `perplexity` | Perplexity web-grounded language models through the Agent API and the Sonar Chat Completions API, plus quantized embeddings and native Decisions. `languageModel` uses the Agent API; use `sonarModel` for Sonar. |
 | `prodia` | Prodia image, video and image-capable language jobs submitted to the Prodia v2 job API. Model IDs are Prodia job types such as `inference.flux-fast.schnell.txt2img.v2`. |
@@ -148,6 +150,7 @@ Legend:
 | `scaledown` | ScaleDown classification decisions (Choice, Boolean and Score) and text extraction over text, JSON and one JPEG, PNG, TIFF or PDF document. Extraction supports text fields and lists of text only. |
 | `tencent` | Tencent TokenHub chat models and Kling video generation, plus Tencent Cloud VOD video generation with TC3-signed requests. Both backends expose resumable video jobs, and each backend loads its own credentials only when used. |
 | `liquid` | Liquid native Decision V4 handles choice, score, boolean and box questions with text, JSON, image and audio evidence. Returns full-precision probabilities, confidence, score legends, token usage and cost. |
+| `subquadratic` | SubQ Savant chat and structured output, plus native SubQ Snap Decision V4 for choice, score and boolean questions with text, JSON and JPEG, PNG or WebP evidence. |
 
 ## Reality Gates
 

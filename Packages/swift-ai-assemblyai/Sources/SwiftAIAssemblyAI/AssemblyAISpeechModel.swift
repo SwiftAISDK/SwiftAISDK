@@ -52,7 +52,7 @@ public final class AssemblyAISpeechModel: SpeechModel, Sendable {
             format = supportedFormat
         } else {
             format = OutputFormat(encoding: .mp3)
-            warnings.append(.init(type: "unsupported", feature: "outputFormat", message: "Unknown output format \"\(outputFormat)\". Falling back to mp3. Use providerOptions.assemblyai to configure encoding, container, and sampleRate directly."))
+            warnings.append(.init(type: "unsupported", feature: "outputFormat", message: "Unknown output format \"\(escapeWarningValue(outputFormat))\". Falling back to mp3. Use providerOptions.assemblyai to configure encoding, container, and sampleRate directly."))
         }
 
         let encoding = options.encoding ?? format.encoding
@@ -118,7 +118,7 @@ private func speechLanguage(_ language: String?, warnings: inout [AIWarning]) ->
         message = "AssemblyAI text-to-speech does not detect the language. The voice speaks its own language."
     } else {
         let supported = assemblyAISpeechLanguages.keys.sorted().joined(separator: ", ")
-        message = "AssemblyAI text-to-speech does not support language \"\(language)\" (supported: \(supported)). The language option was ignored."
+        message = "AssemblyAI text-to-speech does not support language \"\(escapeWarningValue(language))\" (supported: \(supported)). The language option was ignored."
     }
     warnings.append(.init(type: "unsupported", feature: "language", message: message))
     return nil

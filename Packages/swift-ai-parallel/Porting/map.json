@@ -18,7 +18,8 @@
       "Packages/swift-ai-parallel/Sources/SwiftAIParallel/DecisionParallelModel.swift",
       "Packages/swift-ai-parallel/Sources/SwiftAIParallel/ParallelOptions.swift",
       "Packages/swift-ai-parallel/Sources/SwiftAIParallel/ParallelProvider.swift",
-      "Packages/swift-ai-parallel/Sources/SwiftAIParallel/ParallelResponse.swift"
+      "Packages/swift-ai-parallel/Sources/SwiftAIParallel/ParallelResponse.swift",
+      "Packages/swift-ai-parallel/Sources/SwiftAIParallel/PublishedModelCapabilities.swift"
     ],
     "tests": [
       "Packages/swift-ai-parallel/Tests/SwiftAIParallelTests/ParallelNativeTests.swift",

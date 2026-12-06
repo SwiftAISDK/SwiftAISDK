@@ -104,10 +104,13 @@ let result = try await model.generateText(
 - `enableThinking` (Boolean) and `thinkingBudget` (positive number) are sent as
   `enable_thinking` and `thinking_budget`. When set, they take precedence over the
   portable `reasoning` option.
-- Portable `reasoning` maps to a thinking budget: `"none"` disables thinking;
-  `minimal`, `low`, `medium`, `high`, `xhigh` and `max` use 2, 10, 30, 60, 90 and
-  95 percent of a 16,384-token budget (minimum 1,024). Other values produce an
-  unsupported warning.
+- `reasoningEffort` sends a provider level as `reasoning_effort`. A portable
+  `reasoning` level follows the model's supported levels and warns when it maps
+  to another effort. For example, Qwen 3.7 maps `max` to `xhigh` and GLM 5.3
+  accepts `low`, `high` and `max`.
+- Older Qwen models use `enable_thinking` and a token budget. `none` disables
+  thinking on these models. `minimal` through `max` use 2, 10, 30, 60, 90 and
+  95 percent of 16,384 tokens with a 1,024 token minimum.
 - `preserveThinking` (Boolean) replays assistant reasoning from earlier turns.
   It defaults to on for Qwen 3.6, 3.7 and 3.8 models such as `qwen3.8-flash`;
   otherwise only reasoning after the last user message is sent, and
@@ -115,8 +118,14 @@ let result = try await model.generateText(
 - Invalid option types throw `AIError.invalidArgument` before the request.
 
 Usage reports cache reads and writes from `prompt_tokens_details`.
+When present, raw usage also includes the separate five-minute and one-hour
+cache write counts.
 
 ## Prompt caching
+
+Set `promptCacheOptions.mode` to `implicit` for an automatic breakpoint or
+`explicit` for message and part cache markers. `promptCacheOptions.ttl` accepts
+`5m` and `1h`.
 
 Mark explicit cache breakpoints with `cacheControl` under the `alibaba` provider
 metadata of a message or content part:

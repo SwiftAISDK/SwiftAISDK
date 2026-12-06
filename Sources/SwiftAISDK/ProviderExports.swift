@@ -49,6 +49,7 @@
 @_exported import SwiftAIReplicate
 @_exported import SwiftAIRevAI
 @_exported import SwiftAIScaleDown
+@_exported import SwiftAISubquadratic
 @_exported import SwiftAITencent
 @_exported import SwiftAITogetherAI
 @_exported import SwiftAITopaz

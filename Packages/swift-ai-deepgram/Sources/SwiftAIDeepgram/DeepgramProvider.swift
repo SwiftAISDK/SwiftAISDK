@@ -42,7 +42,7 @@ public final class DeepgramProvider: AIProvider, Sendable {
         }
         var headers = normalizeHeaders(configuration.headers)
         headers["authorization"] = headers["authorization"] ?? "Token \(key)"
-        headers = withUserAgentSuffix(headers, "ai-sdk-deepgram/3.1.57")
+        headers = withUserAgentSuffix(headers, "ai-sdk-deepgram/3.1.61")
         let baseURL = withoutTrailingSlash(configuration.baseURL ?? "https://api.deepgram.com")
         http = AIProviderHTTPClient(providerID: "deepgram", headers: headers, transport: configuration.transport, credentialResolver: credential,
             url: { _, path in try providerURL("\(baseURL)\(path)", queryParams: configuration.queryParams) })
@@ -71,7 +71,11 @@ public final class DeepgramProvider: AIProvider, Sendable {
     public func streamingTranscription(_ modelID: String) throws -> any StreamingTranscriptionModel { try streamingTranscriptionModel(modelID) }
 
     public func speechModel(_ modelID: String) throws -> any SpeechModel {
-        DeepgramSpeechModel(modelID: modelID, http: http)
+        DeepgramSpeechModel(modelID: modelID, http: http, webSocketTransport: webSocketTransport)
+    }
+
+    public func streamingSpeechModel(_ modelID: String) -> any StreamingSpeechModel {
+        DeepgramSpeechModel(modelID: modelID, http: http, webSocketTransport: webSocketTransport)
     }
 
     public func videoModel(_ modelID: String) throws -> any VideoModel {

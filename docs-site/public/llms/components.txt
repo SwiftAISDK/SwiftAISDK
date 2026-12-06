@@ -10,15 +10,15 @@ SwiftAISDK groups public APIs into component areas so you can browse exact types
 
 | Component | Public symbols |
 | --- | --- |
-| [Audio](https://swiftaisdk.github.io/SwiftAISDK/components/audio/) | 323 |
+| [Audio](https://swiftaisdk.github.io/SwiftAISDK/components/audio/) | 407 |
 | [Chat and UI messages](https://swiftaisdk.github.io/SwiftAISDK/components/chat-and-ui-messages/) | 240 |
-| [Core runtime](https://swiftaisdk.github.io/SwiftAISDK/components/core-runtime/) | 2300 |
+| [Core runtime](https://swiftaisdk.github.io/SwiftAISDK/components/core-runtime/) | 2337 |
 | [Errors](https://swiftaisdk.github.io/SwiftAISDK/components/errors/) | 120 |
 | [MCP](https://swiftaisdk.github.io/SwiftAISDK/components/mcp/) | 659 |
-| [Media](https://swiftaisdk.github.io/SwiftAISDK/components/media/) | 129 |
+| [Media](https://swiftaisdk.github.io/SwiftAISDK/components/media/) | 134 |
 | [Middleware](https://swiftaisdk.github.io/SwiftAISDK/components/middleware/) | 110 |
-| [Provider models](https://swiftaisdk.github.io/SwiftAISDK/components/provider-models/) | 1778 |
-| [Providers](https://swiftaisdk.github.io/SwiftAISDK/components/providers/) | 2272 |
+| [Provider models](https://swiftaisdk.github.io/SwiftAISDK/components/provider-models/) | 1863 |
+| [Providers](https://swiftaisdk.github.io/SwiftAISDK/components/providers/) | 2326 |
 | [Structured output](https://swiftaisdk.github.io/SwiftAISDK/components/structured-output/) | 304 |
 | [Telemetry](https://swiftaisdk.github.io/SwiftAISDK/components/telemetry/) | 215 |
 | [Tools](https://swiftaisdk.github.io/SwiftAISDK/components/tools/) | 301 |

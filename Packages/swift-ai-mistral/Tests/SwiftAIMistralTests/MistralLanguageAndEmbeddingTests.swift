@@ -314,10 +314,7 @@ import Testing
     #expect(messages[4]["tool_call_id"]?.stringValue == "call_denied")
     #expect(messages[4]["content"]?.stringValue == "Tool call execution denied.")
 
-    let content = try #require(messages[2]["content"]?.stringValue)
-    let contentJSON = try decodeJSONBody(Data(content.utf8))
-    #expect(contentJSON[0]?["text"]?.stringValue == "Sunny in Paris")
-    #expect(contentJSON[0]?["raw"] == nil)
+    #expect(messages[2]["content"] == [["type": "text", "text": "Sunny in Paris"]])
 }
 @Test func mistralToolResultExecutionDeniedUsesUpstreamDefaultMessage() async throws {
     let transport = RecordingTransport(response: jsonResponse("""
@@ -560,7 +557,7 @@ import Testing
     let request = try #require(await transport.requests().first)
     #expect(request.url.absoluteString == "https://api.mistral.ai/v1/audio/speech")
     #expect(request.headers["authorization"] == "Bearer mistral-key")
-    #expect(request.headers["user-agent"] == "ai-sdk-mistral/4.0.91")
+    #expect(request.headers["user-agent"] == "ai-sdk-mistral/4.0.95")
     let body = try decodeJSONBody(try #require(request.body))
     #expect(body["model"]?.stringValue == "voxtral-mini-tts-2603")
     #expect(body["input"]?.stringValue == "Hello")

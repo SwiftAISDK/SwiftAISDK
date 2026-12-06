@@ -1,6 +1,6 @@
 # Core V7 Parity
 
-Snapshot date: 2026-11-22
+Snapshot date: 2026-12-06
 
 This document tracks SwiftAISDK against the current AI SDK Core and Errors
 reference. It is intentionally high-level: product status belongs in
@@ -9,7 +9,7 @@ and provider behavior belongs in focused tests.
 The current snapshot versions below are generated from `Porting/upstream-lock.json`;
 parity explanations remain hand-authored.
 Implementation-sensitive UI/chat items are also checked against npm source
-snapshots, currently `ai@7.0.184`, `@ai-sdk/provider@4.0.39`, `@ai-sdk/provider-utils@5.0.85`, and `@ai-sdk/react@4.0.189`.
+snapshots, currently `ai@7.1.1`, `@ai-sdk/provider@4.0.40`, `@ai-sdk/provider-utils@5.0.88`, and `@ai-sdk/react@4.0.196`.
 
 References:
 
@@ -43,7 +43,8 @@ Dated core deltas and package diff notes from earlier passes are archived in
 | `experimental_extract` | `covered` | `AI.experimentalExtract`, `AIExtractionModelV4`, `AIExtractionModelReference`, `AIExtractionStartEvent`, `AIExtractionEndEvent` | Typed field requests and answers, model aliases and registry routing, empty answer normalization, and redacted native telemetry. Gateway exposes native Extraction V4. |
 | `generateImage` | `covered` | `AI.generateImage`, `ImageGenerationRequest`, `ImageGenerationResult.calls` | Includes files, masks, provider options, aggregate metadata, per-call results, warnings, retries, and aborts. True request splitting and provider-specific cost aggregation across multiple calls remain deferred. |
 | `transcribe` | `covered` | `AI.transcribe`, `AudioTranscriptionRequest`, `detectMediaType` | Upstream now documents `transcribe`; older experimental naming is intentionally not mirrored. Shared media detection recognizes MP4/M4A from the ISO-BMFF `ftyp` box in an audio context and bounds ID3 scanning. |
-| `StreamingTranscriptionModel` | `covered` | `StreamingTranscriptionModel`, `AIStreamingAudioInput`, `StreamingTranscriptionPart`, `CartesiaStreamingTranscriptionModel`, `GatewayTranscriptionModel` | Provider-neutral duplex transcription lifecycle with Cartesia Ink 2 and Gateway adapters. Gateway adds a short-lived route-bound token factory; ElevenLabs realtime STT remains deferred. |
+| `streamTranscription` | `swift-native` | `AI.streamTranscription`, `StreamTranscriptionResult`, `StreamingTranscriptionModel`, `AIStreamingAudioInput` | One consumer reads live transcript parts or drains the stream for final metadata. Provider errors are attached to empty transcript failures. Native adapters include AssemblyAI, Cartesia, Deepgram, Gateway, Gemini, OpenAI and Azure MAI. |
+| `streamSpeechTranslation` | `swift-native` | `AI.streamSpeechTranslation`, `StreamingSpeechTranslationResult`, `SpeechTranslationModel` | OpenAI Realtime and Gemini Live stream translated audio and text. Final source and translation text, usage and provider metadata share the same stream consumer. |
 | `generateSpeech` | `covered` | `AI.generateSpeech`, `SpeechRequest` | Native model family exists. |
 | `experimental_generateVideo` | `covered` | `AI.generateVideo`, `AI.startVideo`, `AI.getVideoStatus`, `VideoGenerationRequest`, `AsyncVideoModel`, `VideoGenerationPollOptions` | Stable Swift naming preserves unary generation and adds directly persistable V4 start/status, polling, webhook waiting, cancellation, metadata merging, logical-start idempotency, and count splitting. BFL, Fal, ByteDance, and Gateway are vertical adapters; Fal and Gateway support native callback URLs while BFL and ByteDance fall back to polling with a warning. |
 | `startTextBatch` / `getBatchStatus` / `getBatchResults` | `covered` | `AI.startTextBatch`, `AI.getBatchStatus`, `AI.getBatchResults`, `BatchLanguageModel` | Durable text batches expose persistable references, optional completion webhooks, normalized status/counts, full result content, and complete per-item terminal streams through Anthropic Messages Batch, OpenAI Responses Batch, Gateway Batch V4, and xAI Responses Batch. Gateway forwards webhooks; the direct providers warn that they are unsupported. |

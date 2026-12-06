@@ -145,7 +145,7 @@ public final class GoogleVertexProvider: AIProvider, @unchecked Sendable {
         }
 
         endpointBaseURL = settings.baseURL == nil ? googleVertexEndpointBaseURL(from: baseURL) : baseURL
-        let headers = withUserAgentSuffix(settings.headers, "ai-sdk-google-vertex/5.0.149")
+        let headers = withUserAgentSuffix(settings.headers, "ai-sdk-google-vertex/5.0.155")
         config = GoogleVertexConfig(
             providerID: providerID,
             baseURL: baseURL,

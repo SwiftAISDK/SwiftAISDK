@@ -32,11 +32,13 @@
       "Packages/swift-ai-alibaba/Sources/SwiftAIAlibaba/AlibabaProvider.swift",
       "Packages/swift-ai-alibaba/Sources/SwiftAIAlibaba/AlibabaRequestPreparation.swift",
       "Packages/swift-ai-alibaba/Sources/SwiftAIAlibaba/AlibabaTools.swift",
-      "Packages/swift-ai-alibaba/Sources/SwiftAIAlibaba/AlibabaVideoModels.swift"
+      "Packages/swift-ai-alibaba/Sources/SwiftAIAlibaba/AlibabaVideoModels.swift",
+      "Packages/swift-ai-alibaba/Sources/SwiftAIAlibaba/PublishedModelCapabilities.swift"
     ],
     "tests": [
       "Packages/swift-ai-alibaba/Tests/SwiftAIAlibabaTests/AlibabaProviderLanguageAndVideoTests.swift",
       "Packages/swift-ai-alibaba/Tests/SwiftAIAlibabaTests/AlibabaProviderTests.swift",
+      "Packages/swift-ai-alibaba/Tests/SwiftAIAlibabaTests/AlibabaReasoningAndCacheUpstreamTests.swift",
       "Packages/swift-ai-alibaba/Tests/SwiftAIAlibabaTests/AlibabaUpstreamParityTests.swift",
       "Packages/swift-ai-alibaba/Tests/SwiftAIAlibabaTests/FixtureDownloadTransport.swift",
       "Packages/swift-ai-alibaba/Tests/SwiftAIAlibabaTests/TestSupport.swift",

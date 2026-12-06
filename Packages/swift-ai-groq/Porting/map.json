@@ -26,7 +26,8 @@
       "Packages/swift-ai-groq/Sources/SwiftAIGroq/GroqModels.swift",
       "Packages/swift-ai-groq/Sources/SwiftAIGroq/GroqProvider.swift",
       "Packages/swift-ai-groq/Sources/SwiftAIGroq/GroqProviderOptions.swift",
-      "Packages/swift-ai-groq/Sources/SwiftAIGroq/GroqTranscriptionModel.swift"
+      "Packages/swift-ai-groq/Sources/SwiftAIGroq/GroqTranscriptionModel.swift",
+      "Packages/swift-ai-groq/Sources/SwiftAIGroq/PublishedModelCapabilities.swift"
     ],
     "tests": [
       "Packages/swift-ai-groq/Tests/SwiftAIGroqTests/FixtureDownloadTransport.swift",

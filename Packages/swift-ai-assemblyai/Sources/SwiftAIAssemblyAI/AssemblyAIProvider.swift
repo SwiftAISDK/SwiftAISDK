@@ -11,6 +11,9 @@ public struct AssemblyAIProviderSettings: Sendable {
     public var baseURL: String?
     /// Overrides the speech generation API origin.
     public var speechBaseURL: String?
+    /// Overrides the WebSocket origin for streaming transcription.
+    public var streamingBaseURL: String? = nil
+    public var webSocketTransport: any AIDuplexWebSocketTransport = URLSessionDuplexWebSocketTransport.shared
     public var headers: [String: String]
     public var queryParams: [String: String]
     public var transport: any AITransport
@@ -41,27 +44,24 @@ public final class AssemblyAIProvider: AIProvider, Sendable {
     private let speechHTTP: AIProviderHTTPClient
 
     public init(configuration: AssemblyAIProviderSettings = .init()) throws {
-        var resolvedSettings = configuration
-        if let supplier = resolvedSettings.apiKeyProvider {
-            let credential = AIAsyncCredential(supplier)
-            resolvedSettings.apiKey = credential.placeholder
-            resolvedSettings.transport = credential.resolvingTransport(resolvedSettings.transport)
-        }
-        let configuration = resolvedSettings
+        let credential = configuration.apiKeyProvider.map(AIAsyncCredential.init)
         let names = ["ASSEMBLYAI_API_KEY"]
-        guard let key = configuration.apiKey ?? environmentValue(names) else {
+        guard let key = credential?.placeholder ?? configuration.apiKey ?? environmentValue(names) else {
             throw AIError.missingAPIKey(provider: "assemblyai", environmentVariables: names)
         }
         var headers = normalizeHeaders(configuration.headers)
         headers["authorization"] = headers["authorization"] ?? "\(key)"
-        let requestHeaders = withUserAgentSuffix(headers, "ai-sdk-assemblyai/3.0.88")
+        let requestHeaders = withUserAgentSuffix(headers, "ai-sdk-assemblyai/3.0.92")
         let baseURL = withoutTrailingSlash(configuration.baseURL ?? "https://api.assemblyai.com")
         let speechBaseURL = withoutTrailingSlash(configuration.speechBaseURL ?? "https://tts.us.assemblyai.com")
         func http(baseURL: String) -> AIProviderHTTPClient {
-            AIProviderHTTPClient(providerID: "assemblyai", headers: requestHeaders, transport: configuration.transport,
+            AIProviderHTTPClient(providerID: "assemblyai", headers: requestHeaders, transport: configuration.transport, credentialResolver: credential,
                 url: { _, path in try providerURL("\(baseURL)\(path)", queryParams: configuration.queryParams) })
         }
-        transcriptionConfig = AssemblyAIModelConfiguration(http: http(baseURL: baseURL), baseURL: baseURL)
+        var transcription = AssemblyAIModelConfiguration(http: http(baseURL: baseURL), baseURL: baseURL)
+        transcription.streamingBaseURL = configuration.streamingBaseURL ?? "wss://streaming.assemblyai.com"
+        transcription.webSocketTransport = configuration.webSocketTransport
+        transcriptionConfig = transcription
         speechHTTP = http(baseURL: speechBaseURL)
     }
 
@@ -78,6 +78,10 @@ public final class AssemblyAIProvider: AIProvider, Sendable {
     }
 
     public func transcriptionModel(_ modelID: String) throws -> any TranscriptionModel {
+        AssemblyAITranscriptionModel(modelID: modelID, config: transcriptionConfig)
+    }
+
+    public func streamingTranscriptionModel(_ modelID: String) -> any StreamingTranscriptionModel {
         AssemblyAITranscriptionModel(modelID: modelID, config: transcriptionConfig)
     }
 
@@ -109,6 +113,8 @@ public extension AIProviders {
 public struct AssemblyAIModelConfiguration: AIProviderHTTPConfiguration {
     public var http: AIProviderHTTPClient
     public var baseURL: String
+    public var streamingBaseURL = "wss://streaming.assemblyai.com"
+    public var webSocketTransport: any AIDuplexWebSocketTransport = URLSessionDuplexWebSocketTransport.shared
     public init(http: AIProviderHTTPClient, baseURL: String) {
         self.http = http; self.baseURL = withoutTrailingSlash(baseURL)
     }

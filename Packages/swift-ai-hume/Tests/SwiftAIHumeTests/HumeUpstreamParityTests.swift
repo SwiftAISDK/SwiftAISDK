@@ -50,7 +50,7 @@ struct HumeUpstreamSpeechTests {
         #expect(headers["content-type"] == "application/json")
         #expect(headers["custom-provider-header"] == "provider-header-value")
         #expect(headers["custom-request-header"] == "request-header-value")
-        #expect(headers["user-agent"]?.contains("ai-sdk-hume/3.0.85") == true)
+        #expect(headers["user-agent"]?.contains("ai-sdk-hume/3.0.88") == true)
     }
 
     @Test func settingsHeaderOverridesTheAPIKeyHeaderInAnyCase() async throws {

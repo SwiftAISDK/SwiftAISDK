@@ -21,7 +21,8 @@
       "Packages/swift-ai-deepinfra/Sources/SwiftAIDeepInfra/DeepInfraProvider.swift",
       "Packages/swift-ai-deepinfra/Sources/SwiftAIDeepInfra/DeepInfraRouting.swift",
       "Packages/swift-ai-deepinfra/Sources/SwiftAIDeepInfra/DeepInfraUsage.swift",
-      "Packages/swift-ai-deepinfra/Sources/SwiftAIDeepInfra/ImageInputCapabilities.swift"
+      "Packages/swift-ai-deepinfra/Sources/SwiftAIDeepInfra/ImageInputCapabilities.swift",
+      "Packages/swift-ai-deepinfra/Sources/SwiftAIDeepInfra/PublishedModelCapabilities.swift"
     ],
     "tests": [
       "Packages/swift-ai-deepinfra/Tests/SwiftAIDeepInfraTests/DeepInfraProviderTests.swift",

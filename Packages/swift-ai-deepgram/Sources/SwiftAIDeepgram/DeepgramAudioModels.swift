@@ -16,14 +16,21 @@ public final class DeepgramTranscriptionModel: TranscriptionModel, @unchecked Se
     }
 
     public func transcribe(_ request: AudioTranscriptionRequest) async throws -> TranscriptionResult {
+        guard !modelID.hasPrefix("flux") else {
+            throw AIError.invalidArgument(argument: "modelID", message: "Deepgram Flux models are streaming-only. Use streamTranscription.")
+        }
         let options = try deepgramProviderOptions(from: request)
         var query: [String: String] = [
             "model": modelID
         ]
-        query.merge(deepgramTranscriptionQuery(from: options)) { _, new in new }
+        var mapped = options
+        let redactions = mapped["redact"]?.arrayValue?.compactMap(\.stringValue)
+        if redactions != nil { mapped["redact"] = nil }
+        query.merge(deepgramTranscriptionQuery(from: mapped)) { _, new in new }
+        let queryParts = [queryString(query)] + (redactions ?? []).map { "redact=\(urlQueryEncode($0))" }
 
         let response = try await config.transport.send(config.rawRequest(
-            path: "/v1/listen?\(queryString(query))",
+            path: "/v1/listen?\(queryParts.joined(separator: "&"))",
             modelID: modelID,
             body: request.audio,
             contentType: request.mimeType,
@@ -49,27 +56,34 @@ public final class DeepgramTranscriptionModel: TranscriptionModel, @unchecked Se
     }
 }
 
-public final class DeepgramSpeechModel: SpeechModel, @unchecked Sendable {
+public final class DeepgramSpeechModel: StreamingSpeechModel, Sendable {
     public let providerID: String
     public let modelID: String
     private let config: DeepgramHTTPConfiguration
+    private let webSocketTransport: any AIDuplexWebSocketTransport
 
-    public init(modelID: String, http: AIProviderHTTPClient) {
+    public convenience init(modelID: String, http: AIProviderHTTPClient) {
+        self.init(modelID: modelID, http: http, webSocketTransport: URLSessionDuplexWebSocketTransport.shared)
+    }
+
+    public init(modelID: String, http: AIProviderHTTPClient, webSocketTransport: any AIDuplexWebSocketTransport) {
         self.providerID = "deepgram.speech"
         self.modelID = modelID
         self.config = DeepgramHTTPConfiguration(http: http)
+        self.webSocketTransport = webSocketTransport
     }
 
     public func speak(_ request: SpeechRequest) async throws -> SpeechResult {
         let options = try deepgramProviderOptions(from: request)
-        var query = deepgramSpeechQuery(for: request.format)
+        let flux = isDeepgramFluxSpeechModel(modelID)
+        var query = deepgramSpeechQuery(for: request.format, flux: flux)
         query["model"] = modelID
         let prepared = try deepgramSpeechOptions(from: options, current: query, request: request, modelID: modelID)
         query = prepared.query
         query["model"] = prepared.upstreamModelID
 
         let response = try await config.transport.send(config.request(
-            path: "/v1/speak?\(queryString(query))",
+            path: "/\(flux ? "v2" : "v1")/speak?\(queryString(query))",
             modelID: modelID,
             body: .object(["text": .string(request.text)]),
             headers: request.headers,
@@ -88,6 +102,10 @@ public final class DeepgramSpeechModel: SpeechModel, @unchecked Sendable {
             usage: deepgramSpeechProviderMetadata(from: response.headers)["deepgram"]?["charCount"]?.doubleValue.map { ["characters": .number($0)] }
         )
     }
+
+    public func stream(_ request: StreamingSpeechRequest) async throws -> StreamingSpeechModelResult {
+        try await streamDeepgramSpeech(request, modelID: modelID, http: config.http, webSocketTransport: webSocketTransport)
+    }
 }
 
 private func deepgramTranscriptionQuery(from extraBody: [String: JSONValue]) -> [String: String] {
@@ -105,6 +123,8 @@ private func deepgramTranscriptionQuery(from extraBody: [String: JSONValue]) -> 
             mappedKey = "smart_format"
         case "uttSplit":
             mappedKey = "utt_split"
+        case "mipOptOut":
+            mappedKey = "mip_opt_out"
         case "language", "punctuate", "paragraphs", "summarize", "topics", "intents", "sentiment", "redact", "replace", "search", "keyterm", "diarize", "utterances":
             mappedKey = key
         default:
@@ -168,12 +188,16 @@ func deepgramValidateTranscriptionProviderOptions(_ options: [String: JSONValue]
         case "streaming":
             guard let streaming = value.objectValue else { throw AIError.invalidArgument(argument: "providerOptions.deepgram.streaming", message: "Deepgram streaming must be an object.") }
             var validated: [String: JSONValue] = [:]
-            for (name, item) in streaming where ["interimResults", "endpointing", "channels", "multichannel", "vadEvents", "utteranceEndMs"].contains(name) {
+            for (name, item) in streaming where deepgramStreamingOptionKeys.contains(name) {
                 let valid: Bool
                 switch name {
                 case "interimResults", "multichannel", "vadEvents": valid = item.boolValue != nil
                 case "endpointing": valid = item == .bool(false) || (item.doubleValue.map { $0.isFinite && $0 >= 0 && $0.rounded() == $0 } ?? false)
                 case "channels": valid = item.doubleValue.map { $0.isFinite && $0 > 0 && $0.rounded() == $0 } ?? false
+                case "eotThreshold": valid = item.doubleValue.map { (0.5...1).contains($0) } ?? false
+                case "eagerEotThreshold": valid = item.doubleValue.map { (0.3...0.9).contains($0) } ?? false
+                case "eotTimeoutMs": valid = item.doubleValue.map { (500...60_000).contains($0) && $0.rounded() == $0 } ?? false
+                case "languageHints": valid = item.arrayValue.map { $0.allSatisfy { $0.stringValue?.isEmpty == false } } ?? false
                 default: valid = item.doubleValue.map { $0.isFinite && $0 >= 1000 && $0.rounded() == $0 } ?? false
                 }
                 guard valid else { throw AIError.invalidArgument(argument: "providerOptions.deepgram.streaming.\(name)", message: "Invalid Deepgram streaming \(name).") }
@@ -183,7 +207,7 @@ func deepgramValidateTranscriptionProviderOptions(_ options: [String: JSONValue]
             continue
         case "language", "replace", "search", "keyterm":
             try deepgramRequireString(value, argument: "providerOptions.deepgram.\(key)", message: "Deepgram \(key) must be a string.")
-        case "detectLanguage", "smartFormat", "punctuate", "paragraphs", "topics", "intents", "sentiment", "detectEntities", "diarize", "utterances", "fillerWords":
+        case "detectLanguage", "smartFormat", "punctuate", "paragraphs", "topics", "intents", "sentiment", "detectEntities", "diarize", "utterances", "fillerWords", "mipOptOut":
             try deepgramRequireBoolean(value, argument: "providerOptions.deepgram.\(key)", message: "Deepgram \(key) must be a boolean.")
         case "summarize":
             guard value == .bool(false) || value.stringValue == "v2" else {
@@ -203,7 +227,7 @@ func deepgramValidateTranscriptionProviderOptions(_ options: [String: JSONValue]
     return output
 }
 
-private func deepgramValidateSpeechProviderOptions(_ options: [String: JSONValue]) throws -> [String: JSONValue] {
+func deepgramValidateSpeechProviderOptions(_ options: [String: JSONValue]) throws -> [String: JSONValue] {
     var output: [String: JSONValue] = [:]
     for (key, value) in options where deepgramSpeechProviderOptionKeys.contains(key) {
         if value == .null {
@@ -231,6 +255,10 @@ private func deepgramValidateSpeechProviderOptions(_ options: [String: JSONValue
             }
         case "mipOptOut":
             try deepgramRequireBoolean(value, argument: "providerOptions.deepgram.mipOptOut", message: "Deepgram mipOptOut must be a boolean.")
+        case "expressivity":
+            guard let level = value.doubleValue, (-2...2).contains(level), level.rounded() == level else {
+                throw AIError.invalidArgument(argument: "providerOptions.deepgram.expressivity", message: "Deepgram expressivity must be an integer from -2 to 2.")
+            }
         case "tag":
             try deepgramRequireStringOrStringArray(value, argument: "providerOptions.deepgram.tag", message: "Deepgram tag must be a string or an array of strings.")
         default:
@@ -261,10 +289,12 @@ let deepgramTranscriptionProviderOptionOrder: [String] = [
     "utterances",
     "uttSplit",
     "fillerWords",
+    "mipOptOut",
     "streaming"
 ]
 
 let deepgramTranscriptionProviderOptionKeys = Set(deepgramTranscriptionProviderOptionOrder)
+let deepgramStreamingOptionKeys: Set<String> = ["interimResults", "endpointing", "channels", "multichannel", "vadEvents", "utteranceEndMs", "eotThreshold", "eagerEotThreshold", "eotTimeoutMs", "languageHints"]
 
 private let deepgramSpeechProviderOptionKeys: Set<String> = [
     "bitRate",
@@ -274,7 +304,8 @@ private let deepgramSpeechProviderOptionKeys: Set<String> = [
     "callback",
     "callbackMethod",
     "mipOptOut",
-    "tag"
+    "tag",
+    "expressivity"
 ]
 
 private struct DeepgramPreparedSpeechOptions {
@@ -283,12 +314,44 @@ private struct DeepgramPreparedSpeechOptions {
     var upstreamModelID: String
 }
 
-private let deepgramVoiceFamilyIDs: Set<String> = ["aura", "aura-2"]
+private let deepgramVoiceFamilyIDs: Set<String> = ["aura", "aura-2", "flux"]
+
+func isDeepgramFluxSpeechModel(_ modelID: String) -> Bool { modelID == "flux" || modelID.hasPrefix("flux-") }
+
+func deepgramComposeVoice(_ modelID: String, voice: String?, language: String?, warnings: inout [AIWarning]) throws -> String {
+    guard deepgramVoiceFamilyIDs.contains(modelID) else { return modelID }
+    let voice = voice?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+    guard !voice.isEmpty else {
+        let example = modelID == "flux" ? "haley" : "thalia"
+        throw AIError.invalidArgument(argument: "voice", message: "Deepgram speech model \"\(modelID)\" requires a `voice` to be set (e.g. voice: '\(example)').")
+    }
+    if language == "auto" {
+        warnings.append(.init(type: "compatibility", feature: "language", message: "Deepgram TTS models do not support automatic language detection. Language \"en\" was used instead."))
+    }
+    let language = language.flatMap { $0 == "auto" || $0.isEmpty ? nil : $0 } ?? "en"
+    return "\(modelID)-\(voice)-\(language)"
+}
+
+func deepgramIgnoredVoiceWarning(modelID: String, composed: String, voice: String?) -> AIWarning? {
+    guard modelID == composed, let voice, !voice.isEmpty, voice != modelID else { return nil }
+    return .init(type: "unsupported", feature: "voice", message: "Deepgram TTS models embed the voice in the model ID. The voice parameter \"\(deepgramWarningValue(voice))\" was ignored. Use the model ID to select a voice (e.g., \"aura-2-helena-en\").")
+}
+
+func deepgramIgnoredLanguageWarning(modelID: String, composed: String, language: String?) -> AIWarning? {
+    guard modelID == composed, let language, !language.isEmpty else { return nil }
+    return .init(type: "unsupported", feature: "language", message: "Deepgram TTS models are language-specific via the model ID. Language parameter \"\(deepgramWarningValue(language))\" was ignored. Select a model with the appropriate language suffix (e.g., \"-en\" for English).")
+}
+
+func deepgramWarningValue(_ value: String) -> String { escapeWarningValue(value, useNamedEscapes: true) }
+
+func deepgramExpressivityWarning(_ modelID: String) -> AIWarning {
+    .init(type: "unsupported", feature: "providerOptions.deepgram.expressivity", message: "Expressivity is only supported by Flux TTS models and was ignored for \"\(deepgramWarningValue(modelID))\".")
+}
 
 private func deepgramSpeechOptions(from extraBody: [String: JSONValue], current: [String: String], request: SpeechRequest, modelID: String) throws -> DeepgramPreparedSpeechOptions {
     var query = current
     var warnings: [AIWarning] = []
-    var upstreamModelID = modelID
+    let flux = isDeepgramFluxSpeechModel(modelID)
     if let callback = extraBody["callback"], callback != .null {
         throw AIError.invalidArgument(
             argument: "providerOptions.deepgram.callback",
@@ -303,25 +366,7 @@ private func deepgramSpeechOptions(from extraBody: [String: JSONValue], current:
         ))
     }
 
-    if deepgramVoiceFamilyIDs.contains(modelID) {
-        let voice = request.voice?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
-        guard !voice.isEmpty else {
-            throw AIError.invalidArgument(
-                argument: "voice",
-                message: "Deepgram speech model \"\(modelID)\" requires a `voice` to be set (e.g. voice: 'thalia')."
-            )
-        }
-        var language = request.language
-        if language == "auto" {
-            warnings.append(AIWarning(
-                type: "compatibility",
-                feature: "language",
-                message: "Deepgram TTS models do not support automatic language detection. Language \"en\" was used instead."
-            ))
-            language = "en"
-        }
-        upstreamModelID = "\(modelID)-\(voice)-\((language?.isEmpty == false ? language : nil) ?? "en")"
-    }
+    let upstreamModelID = try deepgramComposeVoice(modelID, voice: request.voice, language: request.language, warnings: &warnings)
 
     for (key, value) in extraBody {
         switch key {
@@ -331,6 +376,11 @@ private func deepgramSpeechOptions(from extraBody: [String: JSONValue], current:
             continue
         case "mipOptOut":
             if let scalar = deepgramQueryValue(value) { query["mip_opt_out"] = scalar }
+        case "expressivity":
+            if let scalar = deepgramQueryValue(value) {
+                if flux { query["expressivity"] = scalar }
+                else { warnings.append(deepgramExpressivityWarning(modelID)) }
+            }
         case "sampleRate":
             continue
         case "container":
@@ -390,30 +440,18 @@ private func deepgramSpeechOptions(from extraBody: [String: JSONValue], current:
     }
 
     if let sampleRate = extraBody["sampleRate"]?.doubleValue {
-        deepgramApplySampleRate(sampleRate, query: &query, warnings: &warnings)
+        deepgramApplySampleRate(sampleRate, flux: flux, query: &query, warnings: &warnings)
     }
     if let bitRateValue = extraBody["bitRate"],
        let bitRate = deepgramQueryValue(bitRateValue) {
-        deepgramApplyBitRate(bitRate, query: &query, warnings: &warnings)
+        deepgramApplyBitRate(bitRate, flux: flux, query: &query, warnings: &warnings)
     }
 
-    if upstreamModelID == modelID, let voice = request.voice, !voice.isEmpty, voice != modelID {
-        warnings.append(AIWarning(
-            type: "unsupported",
-            feature: "voice",
-            message: "Deepgram TTS models embed the voice in the model ID. The voice parameter \"\(voice)\" was ignored. Use the model ID to select a voice (e.g., \"aura-2-helena-en\")."
-        ))
-    }
+    if let warning = deepgramIgnoredVoiceWarning(modelID: modelID, composed: upstreamModelID, voice: request.voice) { warnings.append(warning) }
     if let speed = request.speed {
         query["speed"] = deepgramQueryValue(.number(speed))
     }
-    if upstreamModelID == modelID, let language = request.language, !language.isEmpty {
-        warnings.append(AIWarning(
-            type: "unsupported",
-            feature: "language",
-            message: "Deepgram TTS models are language-specific via the model ID. Language parameter \"\(language)\" was ignored. Select a model with the appropriate language suffix (e.g., \"-en\" for English)."
-        ))
-    }
+    if let warning = deepgramIgnoredLanguageWarning(modelID: modelID, composed: upstreamModelID, language: request.language) { warnings.append(warning) }
     if let instructions = request.instructions, !instructions.isEmpty {
         warnings.append(AIWarning(
             type: "unsupported",
@@ -512,12 +550,13 @@ private func deepgramApplyContainer(_ originalContainer: String, for encoding: S
     }
 }
 
-private func deepgramApplySampleRate(_ sampleRate: Double, query: inout [String: String], warnings: inout [AIWarning]) {
+private func deepgramApplySampleRate(_ sampleRate: Double, flux: Bool, query: inout [String: String], warnings: inout [AIWarning]) {
     let encoding = query["encoding"]?.lowercased() ?? ""
     let rate = deepgramNumberString(sampleRate)
     if encoding == "linear16" {
-        guard [8000, 16000, 24000, 32000, 48000].contains(sampleRate) else {
-            warnings.append(AIWarning(type: "unsupported", feature: "providerOptions", message: "Encoding \"linear16\" only supports sample rates: 8000, 16000, 24000, 32000, 48000. Sample rate \(rate) was ignored."))
+        let rates = deepgramLinear16Rates(flux: flux)
+        guard rates.contains(where: { Double($0) == sampleRate }) else {
+            warnings.append(AIWarning(type: "unsupported", feature: "providerOptions", message: "Encoding \"linear16\" only supports sample rates: \(rates.map(String.init).joined(separator: ", ")). Sample rate \(rate) was ignored."))
             return
         }
         query["sample_rate"] = rate
@@ -544,15 +583,16 @@ private func deepgramApplySampleRate(_ sampleRate: Double, query: inout [String:
     }
 }
 
-private func deepgramApplyBitRate(_ bitRate: String, query: inout [String: String], warnings: inout [AIWarning]) {
+private func deepgramApplyBitRate(_ bitRate: String, flux: Bool, query: inout [String: String], warnings: inout [AIWarning]) {
     let encoding = query["encoding"]?.lowercased() ?? ""
     // JavaScript `Number(bitRate)` semantics: blank strings are 0 and
     // unparsable strings are NaN, which passes the opus/aac range checks.
     let trimmed = bitRate.trimmingCharacters(in: .whitespacesAndNewlines)
     let bitRateNumber = trimmed.isEmpty ? 0 : (Double(trimmed) ?? .nan)
     if encoding == "mp3" {
-        guard [32000, 48000].contains(bitRateNumber) else {
-            warnings.append(AIWarning(type: "unsupported", feature: "providerOptions", message: "Encoding \"mp3\" only supports bit rates: 32000, 48000. Bit rate \(bitRate) was ignored."))
+        let rates = flux ? [8000, 16000, 24000, 32000, 40000, 48000] : [32000, 48000]
+        guard rates.contains(where: { Double($0) == bitRateNumber }) else {
+            warnings.append(AIWarning(type: "unsupported", feature: "providerOptions", message: "Encoding \"mp3\" only supports bit rates: \(rates.map(String.init).joined(separator: ", ")). Bit rate \(deepgramWarningValue(bitRate)) was ignored."))
             return
         }
         query["bit_rate"] = bitRate
@@ -622,7 +662,9 @@ private func deepgramIsURL(_ value: String) -> Bool {
     return components.scheme != nil && components.host != nil
 }
 
-private func deepgramSpeechQuery(for outputFormat: String?) -> [String: String] {
+func deepgramLinear16Rates(flux: Bool) -> [Int] { flux ? [8000, 16000, 24000, 32000, 44100, 48000] : [8000, 16000, 24000, 32000, 48000] }
+
+private func deepgramSpeechQuery(for outputFormat: String?, flux: Bool) -> [String: String] {
     let lowercased = (outputFormat ?? "mp3").lowercased()
     switch lowercased {
     case "mp3":
@@ -655,7 +697,7 @@ private func deepgramSpeechQuery(for outputFormat: String?) -> [String: String] 
         }
         if first == "linear16" {
             var query = ["encoding": "linear16", "container": "wav"]
-            if let sampleRate = Int(parts[1]), [8000, 16000, 24000, 32000, 48000].contains(sampleRate) {
+            if let sampleRate = Int(parts[1]), deepgramLinear16Rates(flux: flux).contains(sampleRate) {
                 query["sample_rate"] = String(sampleRate)
             }
             return query

@@ -5,9 +5,10 @@ import SwiftAIProviderUtilities
 import SwiftAI
 import SwiftAIAssemblyAI
 import SwiftAIHeyGen
+import struct SwiftAIOpenAI.OpenAISpeechTranslationModel
 
 
-public final class OpenAICompatibleProvider: AIProvider, AIEvaluationProvider, AIDecisionProvider, AIExtractionProvider, @unchecked Sendable {
+public final class OpenAICompatibleProvider: AIProvider, AIEvaluationProvider, AIDecisionProvider, AIExtractionProvider, AISpeechTranslationProvider, @unchecked Sendable {
     public let providerID: String
     public let supportedCapabilities: Set<ModelCapability>
     private let config: ModelHTTPConfig
@@ -54,7 +55,7 @@ public final class OpenAICompatibleProvider: AIProvider, AIEvaluationProvider, A
     ) throws {
         self.providerID = providerID
         self.supportedCapabilities = routesLikeOpenAI || providerID == "openai"
-            ? supportedCapabilities.union([.evaluation, .decision, .extraction])
+            ? supportedCapabilities.union([.evaluation, .decision, .extraction, .speechTranslation])
             : supportedCapabilities
         self.routesLikeOpenAI = routesLikeOpenAI
         self.usesOpenAICompatibleSurfaceIDs = usesOpenAICompatibleSurfaceIDs
@@ -108,7 +109,7 @@ public final class OpenAICompatibleProvider: AIProvider, AIEvaluationProvider, A
     init(providerID: String, supportedCapabilities: Set<ModelCapability>, config: ModelHTTPConfig, routesLikeOpenAI: Bool = false) {
         self.providerID = providerID
         self.supportedCapabilities = routesLikeOpenAI || providerID == "openai"
-            ? supportedCapabilities.union([.evaluation, .decision, .extraction])
+            ? supportedCapabilities.union([.evaluation, .decision, .extraction, .speechTranslation])
             : supportedCapabilities
         self.config = config
         self.routesLikeOpenAI = routesLikeOpenAI
@@ -354,6 +355,22 @@ public final class OpenAICompatibleProvider: AIProvider, AIEvaluationProvider, A
             throw AIError.unsupportedModel(provider: providerID, capability: .extraction, modelID: modelID)
         }
         return AIExtractionLanguageModel(model: try languageModel(modelID), providerID: "\(providerID).extraction")
+    }
+
+    public func speechTranslationModel(_ modelID: String) throws -> any SpeechTranslationModel {
+        try speechTranslation(modelID)
+    }
+
+    public func speechTranslation(
+        _ modelID: String,
+        webSocketTransport: any AIDuplexWebSocketTransport = URLSessionDuplexWebSocketTransport.shared
+    ) throws -> OpenAISpeechTranslationModel {
+        guard routesLikeOpenAI || providerID == "openai" else {
+            throw AIError.unsupportedModel(provider: providerID, capability: .speechTranslation, modelID: modelID)
+        }
+        var configuration = config.withProviderID("\(providerID).speech-translation").openAIConfiguration
+        configuration.webSocketTransport = webSocketTransport
+        return OpenAISpeechTranslationModel(modelID: modelID, config: configuration)
     }
 
     /// Uses Mistral's Conversations endpoint and hosted tools.
@@ -794,95 +811,95 @@ public final class OpenAICompatibleProvider: AIProvider, AIEvaluationProvider, A
             return withUserAgentSuffix(headers, userAgentSuffix)
         }
         if providerID == "anthropic" {
-            return withUserAgentSuffix(headers, "ai-sdk-anthropic/4.0.111")
+            return withUserAgentSuffix(headers, "ai-sdk-anthropic/4.0.115")
         }
         if providerID == "google.generative-ai" {
-            return withUserAgentSuffix(headers, "ai-sdk-google/4.0.128")
+            return withUserAgentSuffix(headers, "ai-sdk-google/4.0.133")
         }
         if providerID == "moonshotai" {
-            return withUserAgentSuffix(headers, "ai-sdk-moonshotai/3.0.97")
+            return withUserAgentSuffix(headers, "ai-sdk-moonshotai/3.0.100")
         }
         if providerID == "cerebras" {
-            return withUserAgentSuffix(headers, "ai-sdk-cerebras/3.0.97")
+            return withUserAgentSuffix(headers, "ai-sdk-cerebras/3.0.101")
         }
         if providerID == "deepseek" {
-            return withUserAgentSuffix(headers, "ai-sdk-deepseek/3.0.91")
+            return withUserAgentSuffix(headers, "ai-sdk-deepseek/3.0.94")
         }
         if providerID == "baseten" {
-            return withUserAgentSuffix(headers, "ai-sdk-baseten/2.1.76")
+            return withUserAgentSuffix(headers, "ai-sdk-baseten/2.1.81")
         }
         if providerID == "groq" {
-            return withUserAgentSuffix(headers, "ai-sdk-groq/4.0.88")
+            return withUserAgentSuffix(headers, "ai-sdk-groq/4.0.91")
         }
         if providerID == "mistral" {
-            return withUserAgentSuffix(headers, "ai-sdk-mistral/4.0.91")
+            return withUserAgentSuffix(headers, "ai-sdk-mistral/4.0.95")
         }
         if providerID == "cohere" {
-            return withUserAgentSuffix(headers, "ai-sdk-cohere/4.0.88")
+            return withUserAgentSuffix(headers, "ai-sdk-cohere/4.0.91")
         }
         if providerID == "elevenlabs" {
-            return withUserAgentSuffix(headers, "ai-sdk-elevenlabs/3.0.90")
+            return withUserAgentSuffix(headers, "ai-sdk-elevenlabs/3.0.93")
         }
         if providerID == "assemblyai" {
-            return withUserAgentSuffix(headers, "ai-sdk-assemblyai/3.0.88")
+            return withUserAgentSuffix(headers, "ai-sdk-assemblyai/3.0.92")
         }
         if providerID == "deepgram" {
-            return withUserAgentSuffix(headers, "ai-sdk-deepgram/3.1.57")
+            return withUserAgentSuffix(headers, "ai-sdk-deepgram/3.1.61")
         }
         if providerID == "lmnt" {
             return withUserAgentSuffix(headers, "ai-sdk/lmnt/3.0.36")
         }
         if providerID == "hume" {
-            return withUserAgentSuffix(headers, "ai-sdk-hume/3.0.85")
+            return withUserAgentSuffix(headers, "ai-sdk-hume/3.0.88")
         }
         if providerID == "revai" {
-            return withUserAgentSuffix(headers, "ai-sdk-revai/3.0.85")
+            return withUserAgentSuffix(headers, "ai-sdk-revai/3.0.88")
         }
         if providerID == "gladia" {
-            return withUserAgentSuffix(headers, "ai-sdk-gladia/3.0.86")
+            return withUserAgentSuffix(headers, "ai-sdk-gladia/3.0.89")
         }
         if providerID == "fal" {
-            return withUserAgentSuffix(headers, "ai-sdk-fal/3.0.88")
+            return withUserAgentSuffix(headers, "ai-sdk-fal/3.0.91")
         }
         if providerID == "bytedance" {
             // @ai-sdk/bytedance 2.0.86 (and the native package) send no user-agent suffix.
             return normalizeHeaders(headers)
         }
         if providerID == "voyage" {
-            return withUserAgentSuffix(headers, "ai-sdk-voyage/2.0.87")
+            return withUserAgentSuffix(headers, "ai-sdk-voyage/2.0.90")
         }
         if providerID == "alibaba" {
-            return withUserAgentSuffix(headers, "ai-sdk-alibaba/2.0.95")
+            return withUserAgentSuffix(headers, "ai-sdk-alibaba/2.0.99")
         }
         if providerID == "luma" {
-            return withUserAgentSuffix(headers, "ai-sdk-luma/3.0.88")
+            return withUserAgentSuffix(headers, "ai-sdk-luma/3.0.91")
         }
         if providerID == "klingai" {
-            return withUserAgentSuffix(headers, "ai-sdk-klingai/4.0.89")
+            return withUserAgentSuffix(headers, "ai-sdk-klingai/4.0.92")
         }
         if providerID == "replicate" {
-            return withUserAgentSuffix(headers, "ai-sdk-replicate/3.0.88")
+            return withUserAgentSuffix(headers, "ai-sdk-replicate/3.0.91")
         }
         if providerID == "black-forest-labs" {
-            return withUserAgentSuffix(headers, "ai-sdk-black-forest-labs/2.0.89")
+            return withUserAgentSuffix(headers, "ai-sdk-black-forest-labs/2.0.92")
         }
         if providerID == "prodia" {
-            return withUserAgentSuffix(headers, "ai-sdk-prodia/2.0.88")
+            return withUserAgentSuffix(headers, "ai-sdk-prodia/2.0.91")
         }
         if providerID == "quiverai" {
-            return withUserAgentSuffix(headers, "ai-sdk-quiverai/2.0.87")
+            return withUserAgentSuffix(headers, "ai-sdk-quiverai/2.0.90")
         }
         if providerID == "togetherai" {
-            return withUserAgentSuffix(headers, "ai-sdk-togetherai/3.0.98")
+            return withUserAgentSuffix(headers, "ai-sdk-togetherai/3.0.103")
         }
         if providerID == "fireworks" {
-            return withUserAgentSuffix(headers, "ai-sdk-fireworks/3.0.100")
+            return withUserAgentSuffix(headers, "ai-sdk-fireworks/3.0.104")
         }
         if providerID == "deepinfra" {
-            return withUserAgentSuffix(headers, "ai-sdk-deepinfra/3.0.97")
+            return withUserAgentSuffix(headers, "ai-sdk-deepinfra/3.0.102")
         }
         if providerID == "xai" {
-            return withUserAgentSuffix(headers, "ai-sdk-xai/5.0.52")
+            return withUserAgentSuffix(headers, "ai-sdk-xai/5.0.57")
         }
         headers["user-agent"] = headers["user-agent"] ?? userAgent(providerID)
         return headers

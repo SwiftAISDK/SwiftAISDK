@@ -1,6 +1,6 @@
 # Porting Status
 
-Snapshot date: 2026-11-29
+Snapshot date: 2026-12-06
 
 SwiftAISDK ports the provider-facing parts of Vercel AI SDK into SwiftPM
 packages: a Swift-native facade, provider registry, provider implementations,
@@ -15,14 +15,15 @@ them only when investigating an earlier pass.
 
 ## Release State
 
-- The canonical catalog tracks 58 npm packages across 56 independent Swift
-  packages, including core, 53 provider adapters, MCP and UI. All 56 Swift
-  packages are published.
+- The catalog tracks 59 npm packages across 57 Swift packages,
+  including the initial Subquadratic provider. The published fleet contains
+  56 standalone Swift packages.
 - SwiftAISDK 3.8.0 is the current optional compatibility umbrella. Its tested
   dependency selection is `Releases/umbrella/3.8.0.json`, with the public tag
   checks in [UmbrellaConsumerVerification20261129.json](Archive/UmbrellaConsumerVerification20261129.json).
-- The latest source review is in
-  [WeeklyUpstreamAudit20261129.md](Archive/WeeklyUpstreamAudit20261129.md).
+- The December 6 source audit and reviewed Swift release selection are in
+  [WeeklyUpstreamAudit20261206.md](Archive/WeeklyUpstreamAudit20261206.md).
+  Its outstanding checks are tracked there.
   The latest published refs, CI and consumer checks are in
   [ReleaseVerification20261129.json](Archive/ReleaseVerification20261129.json).
 - The later `parity-repairs-20261115` set (`Releases/sets/parity-repairs-20261115.json`)
@@ -44,14 +45,15 @@ them only when investigating an earlier pass.
 
 - The `AI` facade covers text, streaming text, durable text batches, structured
   output, typed text batch output, pre-output steering interrupts, embeddings, images,
-  unary and asynchronous video, unary and streaming speech, batch and
-  streaming transcription, reranking, Files V4 operations, skill uploads,
+  unary and asynchronous video, unary and streaming speech, streaming speech
+  translation, batch and streaming transcription, reranking, Files V4 operations,
+  skill uploads,
   middleware, telemetry, warnings, setup and in-band stream retries, aborts,
   tools, approvals, MCP tools, UI messages, chat sessions, agent helpers, and
   provider-neutral realtime sessions.
 - Experimental Decision V4 is available through `AI.experimentalDecide` with
   ordered text/JSON/file evidence, typed questions/answers/refusals, optional token
-  budgets/reasoning controls, native Perplexity, Liquid and Baseten decisions, provider/registry routing,
+  budgets/reasoning controls, native Perplexity, Liquid, Baseten and Subquadratic decisions, provider/registry routing,
   and native telemetry. Existing Evaluation V4 is available through `AI.experimentalEvaluate`
   with Choice, Score, Boolean, and TypeSafe Box questions, provider/default-registry model
   resolution, a native TypeSafe AI provider, and OpenAI, Anthropic, Google, and
@@ -91,18 +93,18 @@ them only when investigating an earlier pass.
 | Provider capabilities | `Porting/packages.json`, generated into `Docs/ProviderCapabilityMatrix.md` |
 | Core AI SDK parity | `Docs/CoreV6Parity.md` |
 | Upstream test inventory | `Docs/UpstreamTestInventory.md` |
-| Latest pass dispositions and retained gaps | `Docs/Archive/WeeklyUpstreamAudit20261129.md` |
+| Latest pass dispositions and retained gaps | `Docs/Archive/WeeklyUpstreamAudit20261206.md` |
 
 ## Active Product Gaps
 
 | Priority | Gap | Next action |
 | --- | --- | --- |
-| P1 | Standalone Google transcription/speech translation and Open Responses extension codecs remain absent native products. Vertex Gemini unary/Live transcription is implemented. | Design and port each remaining complete request/stream/replay surface before advertising parity. |
+| P1 | Open Responses extension codecs remain outside the native provider surface. | Port the request, streaming and replay contracts together. |
 | P0 | Completion evidence can drift as npm packages and upstream tests change. | Before release, rerun package discovery, regenerate upstream inventory, compare ledgers, run `node Scripts/test-packages.mjs`, and record the audit in `Docs/Archive/`. |
 | P0 | Live verification is representative, not exhaustive. | Add opt-in live smoke only for distinct transport families or concrete production risks. Keep it disabled by default. |
 | P2 | Native Anthropic Messages ends and cancels its body at the first message_stop; the JS codec can consume multiple messages in one body. | Keep the existing single-response cancellation contract. A future multi-message session needs an explicit lifecycle/EOF mode and independent cleanup tests. |
 | P2 | The URLSession byte adapter is now demand-driven, but still produces one Data value per byte; Foundation and higher-level parser/tool-loop buffers do not have a whole-facade memory bound. | Use the offline memory probe before a separate chunked-delegate or low-memory API design; retain injected-session compatibility and cancellation behavior. |
-| P1 | xAI, OpenAI Live, Google and Gateway native WebSocket sessions are represented. Browser WebRTC/client permissions, provider-backed Responses delegation, non-Live OpenAI Realtime, ElevenLabs realtime STT and streaming translation remain deferred. | Extend `AIRealtimeModelV4` one complete transport/provider vertical at a time; do not advertise browser or delegation modes until their native lifecycle is implemented and tested. |
+| P1 | xAI, OpenAI Live, Google and Gateway native WebSocket sessions are represented. Browser WebRTC, client permissions, provider-backed Responses delegation, non-Live OpenAI Realtime and ElevenLabs realtime STT remain deferred. | Extend `AIRealtimeModelV4` one complete transport and provider at a time. |
 | P1 | Batch V4 has Anthropic, OpenAI Responses, Gateway, Google, and xAI adapters. Async Video V4 has Black Forest Labs, Fal, ByteDance, Gateway, Topaz and HeyGen adapters, but other capable providers still use unary or internal-polling paths. | Migrate additional batch/video providers incrementally when persisted operation state, native webhook behavior, and provider-specific cancellation semantics can be translated with focused tests. |
 | P1 | Browser HTTP/WebSocket chat framing, Node stream-response helpers, tracing-channel/workflow codecs and legacy EventSource SSE are not native adapters. | Add a complete native public adapter only after lifecycle, replay, auth and serialization behavior are designed and tested. |
 | P1 | Upstream preserves repeated tool-call IDs across explicit UI stream steps; Swift stream parts do not expose step boundaries. | Add a public step-boundary representation, then scope reducer tool-part identity to the active step with backwards lookup for late results. |

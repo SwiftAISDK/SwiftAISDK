@@ -157,6 +157,13 @@ Standard models accept up to 250 values per call. `gemini-embedding-2` and
 Options: `taskType`, `title`, `outputDimensionality` (overrides `dimensions`) and
 `autoTruncate`.
 
+Give each value its optional media parts in
+`providerOptions["googleVertex"]["content"]`. Use `null` for a text-only
+value and keep the content array aligned with the input values.
+`gemini-embedding-2` merges images, documents, audio and video with text.
+Look for per-modality counts in `providerMetadata["googleVertex"]["usageMetadata"]`.
+Predict endpoints warn and send the text value alone.
+
 ## Images
 
 IDs that start with `gemini-` (for example `gemini-nano-banana-2.1`) use

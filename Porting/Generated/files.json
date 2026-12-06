@@ -51,6 +51,7 @@
   "Packages/swift-ai-replicate/Package.swift",
   "Packages/swift-ai-revai/Package.swift",
   "Packages/swift-ai-scaledown/Package.swift",
+  "Packages/swift-ai-subquadratic/Package.swift",
   "Packages/swift-ai-tencent/Package.swift",
   "Packages/swift-ai-togetherai/Package.swift",
   "Packages/swift-ai-topaz/Package.swift",

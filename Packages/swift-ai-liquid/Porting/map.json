@@ -20,7 +20,8 @@
       "Packages/swift-ai-liquid/Sources/SwiftAILiquid/DecisionLiquidModel.swift",
       "Packages/swift-ai-liquid/Sources/SwiftAILiquid/LiquidDecisionInput.swift",
       "Packages/swift-ai-liquid/Sources/SwiftAILiquid/LiquidDecisionResponse.swift",
-      "Packages/swift-ai-liquid/Sources/SwiftAILiquid/LiquidProvider.swift"
+      "Packages/swift-ai-liquid/Sources/SwiftAILiquid/LiquidProvider.swift",
+      "Packages/swift-ai-liquid/Sources/SwiftAILiquid/PublishedModelCapabilities.swift"
     ],
     "tests": [
       "Packages/swift-ai-liquid/Tests/SwiftAILiquidTests/LiquidProviderUpstreamTests.swift",

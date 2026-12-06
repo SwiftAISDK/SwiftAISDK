@@ -92,6 +92,11 @@ uses native JSON output, and older models or forced tool choice use an internal
 response tool whose arguments become the JSON text. Your real tool calls are kept
 either way. Strict forced or named tools use `ANY` mode.
 
+The published model catalog controls whether Gemini can mix your function tools
+with Google tools. For models such as `gemini-3-pro-image-preview` and
+`gemini-3.1-flash-image-preview`, a mixed request sends the Google tools and
+reports a warning.
+
 `GoogleTools` creates Gemini built-in tools:
 
 ```swift
@@ -200,6 +205,13 @@ Tool results are sent as top-level `function_result` steps. Their ordered
 `result` content can include documents and audio along with text, images, and
 video when the model supports those inputs.
 
+On supported models such as `gemini-4-carbon`, a system message following
+conversation history becomes a `system_input` step before the next user turn.
+Set `providerMetadata["google"]["systemInput"]` to `true` to emit an explicit
+update before the first local user message in a stateful request. Use
+`addedTools` and `removedTools` for active registered functions. A function
+with `providerOptions["google"]["omitFromRequestTools"]` starts deferred.
+
 Pass `GoogleTools.mcpServer(name:url:headers:allowedTools:)` in a request's tools
 to connect a remote MCP server from an Interactions model. Gemini sends these
 headers to the connector, and SDK telemetry masks each connector header value.
@@ -226,6 +238,19 @@ Boolean questions; Box and provider file references are rejected). Other IDs
 passed to `decisionModel(_:)` use a Gemini structured-generation adapter, which
 also supports Box. Use `nativeDecisionModel(_:)` to send any other ID to the native
 endpoint.
+
+## Transcription and speech translation
+
+Use `transcriptionModel("gemini-3.5-transcribe")` to transcribe recorded audio
+through Interactions. `providerOptions["google"]` accepts `languageCodes`,
+`customVocabulary`, `mode`, `diarization` and `wordTimestamp`.
+`streamingTranscriptionModel("gemini-3.5-transcribe-live")` accepts 16 kHz
+PCM16 and returns partial and final segments across a Gemini Live connection.
+
+Use `speechTranslation("gemini-3.5-live-translate-preview")` with
+`AI.streamSpeechTranslation` to translate 16 kHz PCM16 into 24 kHz PCM16 and
+text. Supply a target language and use the `echoTargetLanguage` Google option
+when needed. The model detects the source language.
 
 ## Realtime
 

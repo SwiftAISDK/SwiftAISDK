@@ -1,0 +1,338 @@
+{
+  "schemaVersion": 1,
+  "id": "weekly-upstream-20261206",
+  "status": "reviewed",
+  "summary": "Port Subquadratic, streaming speech translation, provider catalog lookups and reviewed upstream wire behavior. See Docs/Archive/WeeklyUpstreamAudit20261206.md for compatibility and validation evidence.",
+  "packages": [
+    {
+      "package": "swift-ai-alibaba",
+      "bump": "minor",
+      "notes": "Send model-specific reasoning effort or token budgets, forward cache TTL and video content, and normalize supported video resolution tiers. Upstream evidence reviewed against @ai-sdk/alibaba 2.0.99.",
+      "compatibility": "Additive Swift interfaces and model capabilities with a compatible dependency range. Minimums increase for swift-ai-core 1.6.0 to 1.9.0."
+    },
+    {
+      "package": "swift-ai-amazon-bedrock",
+      "bump": "minor",
+      "notes": "Map Amazon Ergo Converse reasoning and sampling settings for US, global and ARN inference profiles. Upstream evidence reviewed against @ai-sdk/amazon-bedrock 5.0.155.",
+      "compatibility": "Additive Swift interfaces and model capabilities with a compatible dependency range."
+    },
+    {
+      "package": "swift-ai-anthropic",
+      "bump": "minor",
+      "notes": "Replay provider tool calls, web search results and sources from resumed Messages content. Keep original raw events. Upstream evidence reviewed against @ai-sdk/anthropic 4.0.115.",
+      "compatibility": "Additive Swift interfaces and model capabilities with a compatible dependency range. Minimums increase for swift-ai-core 1.4.0 to 1.9.0."
+    },
+    {
+      "package": "swift-ai-anthropic-aws",
+      "bump": "minor",
+      "notes": "Expose the published model capability lookup and align the native npm request identity. Upstream evidence reviewed against @ai-sdk/anthropic-aws 2.0.108.",
+      "compatibility": "Additive Swift interfaces and model capabilities with a compatible dependency range. Minimums increase for swift-ai-core 1.2.0 to 1.9.0."
+    },
+    {
+      "package": "swift-ai-assemblyai",
+      "bump": "minor",
+      "notes": "Add native realtime transcription, raw audio framing, finalized turns, options and usage. Escape provider warning values. Upstream evidence reviewed against @ai-sdk/assemblyai 3.0.92.",
+      "compatibility": "Additive Swift interfaces and model capabilities with a compatible dependency range. Minimums increase for swift-ai-core 1.2.0 to 1.9.0."
+    },
+    {
+      "package": "swift-ai-azure",
+      "bump": "patch",
+      "notes": "Align the native request identity and keep the existing Azure MAI and OpenAI transcription routing under the stable Swift stream API. Upstream evidence reviewed against @ai-sdk/azure 4.0.138.",
+      "compatibility": "Correctness and wire metadata update within the existing public Swift API."
+    },
+    {
+      "package": "swift-ai-baseten",
+      "bump": "minor",
+      "notes": "Expose the published model capability lookup and align the native npm request identity. Upstream evidence reviewed against @ai-sdk/baseten 2.1.81.",
+      "compatibility": "Additive Swift interfaces and model capabilities with a compatible dependency range. Minimums increase for swift-ai-core 1.2.0 to 1.9.0, swift-ai-openai-compatible 1.2.0 to 1.4.0."
+    },
+    {
+      "package": "swift-ai-black-forest-labs",
+      "bump": "minor",
+      "notes": "Distinguish FLUX 3.1 Image and Klein, including dimensions, resolution presets, mode, seed and steps. Upstream evidence reviewed against @ai-sdk/black-forest-labs 2.0.92.",
+      "compatibility": "Additive Swift interfaces and model capabilities with a compatible dependency range. Minimums increase for swift-ai-core 1.2.0 to 1.9.0. Use a Klein model ID for seed and steps."
+    },
+    {
+      "package": "swift-ai-bytedance",
+      "bump": "minor",
+      "notes": "Expose model capability descriptions and retain ByteDance’s own Swift request identity. Upstream evidence reviewed against @ai-sdk/bytedance 2.0.93.",
+      "compatibility": "Additive Swift interfaces and model capabilities with a compatible dependency range. Minimums increase for swift-ai-core 1.1.0 to 1.9.0."
+    },
+    {
+      "package": "swift-ai-cartesia",
+      "bump": "minor",
+      "notes": "Expose the published model capability lookup and align the native npm request identity. Upstream evidence reviewed against @ai-sdk/cartesia 3.0.83.",
+      "compatibility": "Additive Swift interfaces and model capabilities with a compatible dependency range. Minimums increase for swift-ai-core 1.2.0 to 1.9.0."
+    },
+    {
+      "package": "swift-ai-cerebras",
+      "bump": "minor",
+      "notes": "Expose the published model capability lookup and align the native npm request identity. Upstream evidence reviewed against @ai-sdk/cerebras 3.0.101.",
+      "compatibility": "Additive Swift interfaces and model capabilities with a compatible dependency range. Minimums increase for swift-ai-core 1.6.0 to 1.9.0."
+    },
+    {
+      "package": "swift-ai-cohere",
+      "bump": "minor",
+      "notes": "Expose the published model capability lookup and align the native npm request identity. Upstream evidence reviewed against @ai-sdk/cohere 4.0.91.",
+      "compatibility": "Additive Swift interfaces and model capabilities with a compatible dependency range. Minimums increase for swift-ai-core 1.6.0 to 1.9.0."
+    },
+    {
+      "package": "swift-ai-core",
+      "bump": "minor",
+      "notes": "Map the stable upstream transcription types to the existing Swift protocol and stable core entry point. Review binary WebSocket routing, model capability lookup and transcription envelope contracts against native Data transport and catalog decoding. Expose the stable streaming transcription selector and streaming speech translation, preserve provider errors on empty results, add agent settings, preserve chat state on invalid regeneration and honor provider or callback-directed stream retry timing, and finalize realtime shutdown after transport closure. Upstream evidence reviewed against @ai-sdk/provider 4.0.40, @ai-sdk/provider-utils 5.0.88, ai 7.1.1.",
+      "compatibility": "Additive Swift interfaces and model capabilities with a compatible dependency range."
+    },
+    {
+      "package": "swift-ai-deepgram",
+      "bump": "minor",
+      "notes": "Add Flux speech recognition and Aura and Flux streaming speech. Match repeated redaction and MIP opt-out on batch requests and escape warning values. Upstream evidence reviewed against @ai-sdk/deepgram 3.1.61.",
+      "compatibility": "Additive Swift interfaces and model capabilities with a compatible dependency range. Minimums increase for swift-ai-core 1.3.0 to 1.9.0."
+    },
+    {
+      "package": "swift-ai-deepinfra",
+      "bump": "minor",
+      "notes": "Expose the published model capability lookup and align the native npm request identity. Upstream evidence reviewed against @ai-sdk/deepinfra 3.0.102.",
+      "compatibility": "Additive Swift interfaces and model capabilities with a compatible dependency range. Minimums increase for swift-ai-core 1.2.0 to 1.9.0, swift-ai-openai-compatible 1.2.0 to 1.4.0."
+    },
+    {
+      "package": "swift-ai-deepseek",
+      "bump": "minor",
+      "notes": "Expose the published model capability lookup and align the native npm request identity. Upstream evidence reviewed against @ai-sdk/deepseek 3.0.94.",
+      "compatibility": "Additive Swift interfaces and model capabilities with a compatible dependency range. Minimums increase for swift-ai-core 1.6.0 to 1.9.0."
+    },
+    {
+      "package": "swift-ai-elevenlabs",
+      "bump": "minor",
+      "notes": "Expose the published model capability lookup and align the native npm request identity. Upstream evidence reviewed against @ai-sdk/elevenlabs 3.0.93.",
+      "compatibility": "Additive Swift interfaces and model capabilities with a compatible dependency range. Minimums increase for swift-ai-core 1.2.0 to 1.9.0."
+    },
+    {
+      "package": "swift-ai-fal",
+      "bump": "minor",
+      "notes": "Expose the published model capability lookup and align the native npm request identity. Upstream evidence reviewed against @ai-sdk/fal 3.0.91.",
+      "compatibility": "Additive Swift interfaces and model capabilities with a compatible dependency range. Minimums increase for swift-ai-core 1.2.0 to 1.9.0."
+    },
+    {
+      "package": "swift-ai-fireworks",
+      "bump": "minor",
+      "notes": "Expose the published model capability lookup and align the native npm request identity. Upstream evidence reviewed against @ai-sdk/fireworks 3.0.104.",
+      "compatibility": "Additive Swift interfaces and model capabilities with a compatible dependency range. Minimums increase for swift-ai-core 1.2.0 to 1.9.0, swift-ai-openai-compatible 1.3.0 to 1.4.0."
+    },
+    {
+      "package": "swift-ai-fish-audio",
+      "bump": "minor",
+      "notes": "Expose the published model capability lookup and align the native npm request identity. Upstream evidence reviewed against @ai-sdk/fish-audio 3.0.66.",
+      "compatibility": "Additive Swift interfaces and model capabilities with a compatible dependency range. Minimums increase for swift-ai-core 1.2.0 to 1.9.0."
+    },
+    {
+      "package": "swift-ai-gateway",
+      "bump": "minor",
+      "notes": "Add the server-executed Tako Contents tool with configuration, request serialization, input schema and output validation. Upstream evidence reviewed against @ai-sdk/gateway 4.0.163.",
+      "compatibility": "Additive Swift interfaces and model capabilities with a compatible dependency range."
+    },
+    {
+      "package": "swift-ai-gladia",
+      "bump": "minor",
+      "notes": "Expose the published model capability lookup and align the native npm request identity. Upstream evidence reviewed against @ai-sdk/gladia 3.0.89.",
+      "compatibility": "Additive Swift interfaces and model capabilities with a compatible dependency range. Minimums increase for swift-ai-core 1.3.0 to 1.9.0."
+    },
+    {
+      "package": "swift-ai-gmicloud",
+      "bump": "minor",
+      "notes": "Expose the published model capability lookup and align the native npm request identity. Upstream evidence reviewed against @ai-sdk/gmicloud 3.0.73.",
+      "compatibility": "Additive Swift interfaces and model capabilities with a compatible dependency range. Minimums increase for swift-ai-core 1.2.0 to 1.9.0, swift-ai-openai-compatible 1.2.0 to 1.4.0."
+    },
+    {
+      "package": "swift-ai-google",
+      "bump": "minor",
+      "notes": "Add Gemini unary and Live transcription and streaming speech translation. Preserve Interactions system and tool updates, keep exact server tool IDs, and use the published tool-mixing capabilities. Upstream evidence reviewed against @ai-sdk/google 4.0.133.",
+      "compatibility": "Additive Swift interfaces and model capabilities with a compatible dependency range. Minimums increase for swift-ai-core 1.7.0 to 1.9.0. Gemini Interactions requires an eligible model and a following user turn for a later system update."
+    },
+    {
+      "package": "swift-ai-google-vertex",
+      "bump": "minor",
+      "notes": "Add multimodal embedding input, automatic per-value option slicing and per-modality usage. Reuse the Gemini Live transcription transport state machine. Upstream evidence reviewed against @ai-sdk/google-vertex 5.0.155.",
+      "compatibility": "Additive Swift interfaces and model capabilities with a compatible dependency range. Minimums increase for swift-ai-google 1.6.0 to 1.7.0."
+    },
+    {
+      "package": "swift-ai-groq",
+      "bump": "minor",
+      "notes": "Expose the published model capability lookup and align the native npm request identity. Upstream evidence reviewed against @ai-sdk/groq 4.0.91.",
+      "compatibility": "Additive Swift interfaces and model capabilities with a compatible dependency range. Minimums increase for swift-ai-core 1.6.0 to 1.9.0."
+    },
+    {
+      "package": "swift-ai-heygen",
+      "bump": "minor",
+      "notes": "Expose the published model capability lookup and align the native npm request identity. Upstream evidence reviewed against @ai-sdk/heygen 3.0.32.",
+      "compatibility": "Additive Swift interfaces and model capabilities with a compatible dependency range. Minimums increase for swift-ai-core 1.4.0 to 1.9.0."
+    },
+    {
+      "package": "swift-ai-huggingface",
+      "bump": "minor",
+      "notes": "Expose model capability descriptions and retain Hugging Face’s own Swift request identity. Upstream evidence reviewed against @ai-sdk/huggingface 2.0.102.",
+      "compatibility": "Additive Swift interfaces and model capabilities with a compatible dependency range. Minimums increase for swift-ai-core 1.6.0 to 1.9.0."
+    },
+    {
+      "package": "swift-ai-hume",
+      "bump": "minor",
+      "notes": "Expose the published model capability lookup and align the native npm request identity. Upstream evidence reviewed against @ai-sdk/hume 3.0.88.",
+      "compatibility": "Additive Swift interfaces and model capabilities with a compatible dependency range. Minimums increase for swift-ai-core 1.2.0 to 1.9.0."
+    },
+    {
+      "package": "swift-ai-klingai",
+      "bump": "minor",
+      "notes": "Expose the published model capability lookup and align the native npm request identity. Upstream evidence reviewed against @ai-sdk/klingai 4.0.92.",
+      "compatibility": "Additive Swift interfaces and model capabilities with a compatible dependency range. Minimums increase for swift-ai-core 1.2.0 to 1.9.0."
+    },
+    {
+      "package": "swift-ai-liquid",
+      "bump": "minor",
+      "notes": "Expose the published model capability lookup and align the native npm request identity. Upstream evidence reviewed against @ai-sdk/liquid 3.0.6.",
+      "compatibility": "Additive Swift interfaces and model capabilities with a compatible dependency range. Minimums increase for swift-ai-core 1.6.0 to 1.9.0."
+    },
+    {
+      "package": "swift-ai-luma",
+      "bump": "minor",
+      "notes": "Expose the published model capability lookup and align the native npm request identity. Upstream evidence reviewed against @ai-sdk/luma 3.0.91.",
+      "compatibility": "Additive Swift interfaces and model capabilities with a compatible dependency range. Minimums increase for swift-ai-core 1.2.0 to 1.9.0."
+    },
+    {
+      "package": "swift-ai-mcp",
+      "bump": "patch",
+      "notes": "Forward error results with their error text or error JSON shape and preserve ordinary domain objects. Upstream evidence reviewed against @ai-sdk/mcp 2.0.110.",
+      "compatibility": "Correctness and wire metadata update within the existing public Swift API."
+    },
+    {
+      "package": "swift-ai-minimax",
+      "bump": "minor",
+      "notes": "Expose the published model capability lookup and align the native npm request identity. Upstream evidence reviewed against @ai-sdk/minimax 3.0.92.",
+      "compatibility": "Additive Swift interfaces and model capabilities with a compatible dependency range. Minimums increase for swift-ai-core 1.2.0 to 1.9.0."
+    },
+    {
+      "package": "swift-ai-mistral",
+      "bump": "minor",
+      "notes": "Send text, images and PDF content in Chat Completions tool results and preserve serialized content in Conversations. Preserve advertised model availability. Upstream evidence reviewed against @ai-sdk/mistral 4.0.95.",
+      "compatibility": "Additive Swift interfaces and model capabilities with a compatible dependency range. Minimums increase for swift-ai-core 1.6.0 to 1.9.0. Chat Completions sends structured tool content as native text and file parts."
+    },
+    {
+      "package": "swift-ai-moonshotai",
+      "bump": "minor",
+      "notes": "Expose the published model capability lookup and align the native npm request identity. Upstream evidence reviewed against @ai-sdk/moonshotai 3.0.100.",
+      "compatibility": "Additive Swift interfaces and model capabilities with a compatible dependency range. Minimums increase for swift-ai-core 1.6.0 to 1.9.0."
+    },
+    {
+      "package": "swift-ai-open-responses",
+      "bump": "minor",
+      "notes": "Review declaration and dependency changes and align the native request identity. Resolve through OpenAI 1.5.0 so Core selects an OpenAI Compatible release with the public image model conformance. Upstream evidence reviewed against @ai-sdk/open-responses 2.0.94.",
+      "compatibility": "Existing public Swift API with an updated dependency range that builds with the current Core image model protocol. Minimums increase for swift-ai-core 1.2.0 to 1.6.0, swift-ai-openai 1.1.0 to 1.5.0."
+    },
+    {
+      "package": "swift-ai-openai",
+      "bump": "minor",
+      "notes": "Add PCM streaming speech translation through the Realtime translations endpoint and expose model endpoint descriptions. Upstream evidence reviewed against @ai-sdk/openai 4.0.130.",
+      "compatibility": "Additive Swift interfaces and model capabilities with a compatible dependency range. Minimums increase for swift-ai-core 1.8.0 to 1.9.0."
+    },
+    {
+      "package": "swift-ai-openai-compatible",
+      "bump": "patch",
+      "notes": "Expose cache-write counts and exclude cache reads and writes from uncached input usage. Upstream evidence reviewed against @ai-sdk/openai-compatible 3.0.100.",
+      "compatibility": "Correctness and wire metadata update within the existing public Swift API."
+    },
+    {
+      "package": "swift-ai-parallel",
+      "bump": "minor",
+      "notes": "Expose the published model capability lookup and align the native npm request identity. Upstream evidence reviewed against @ai-sdk/parallel 3.0.16.",
+      "compatibility": "Additive Swift interfaces and model capabilities with a compatible dependency range. Minimums increase for swift-ai-core 1.4.0 to 1.9.0."
+    },
+    {
+      "package": "swift-ai-perplexity",
+      "bump": "minor",
+      "notes": "Expose the published model capability lookup and align the native npm request identity. Upstream evidence reviewed against @ai-sdk/perplexity 5.0.42.",
+      "compatibility": "Additive Swift interfaces and model capabilities with a compatible dependency range. Minimums increase for swift-ai-core 1.6.0 to 1.9.0."
+    },
+    {
+      "package": "swift-ai-prodia",
+      "bump": "minor",
+      "notes": "Expose the published model capability lookup and align the native npm request identity. Upstream evidence reviewed against @ai-sdk/prodia 2.0.91.",
+      "compatibility": "Additive Swift interfaces and model capabilities with a compatible dependency range. Minimums increase for swift-ai-core 1.2.0 to 1.9.0."
+    },
+    {
+      "package": "swift-ai-quiverai",
+      "bump": "minor",
+      "notes": "Expose the published model capability lookup and align the native npm request identity. Require Open Responses 1.2.0 for a compatible minimum Swift dependency graph. Upstream evidence reviewed against @ai-sdk/quiverai 2.0.90.",
+      "compatibility": "Additive Swift interfaces and model capabilities with a compatible dependency range. Minimums increase for swift-ai-core 1.2.0 to 1.9.0, swift-ai-open-responses 1.1.0 to 1.2.0."
+    },
+    {
+      "package": "swift-ai-replicate",
+      "bump": "minor",
+      "notes": "Expose the published model capability lookup and align the native npm request identity. Upstream evidence reviewed against @ai-sdk/replicate 3.0.91.",
+      "compatibility": "Additive Swift interfaces and model capabilities with a compatible dependency range. Minimums increase for swift-ai-core 1.2.0 to 1.9.0."
+    },
+    {
+      "package": "swift-ai-revai",
+      "bump": "minor",
+      "notes": "Expose the published model capability lookup and align the native npm request identity. Upstream evidence reviewed against @ai-sdk/revai 3.0.88.",
+      "compatibility": "Additive Swift interfaces and model capabilities with a compatible dependency range. Minimums increase for swift-ai-core 1.2.0 to 1.9.0."
+    },
+    {
+      "package": "swift-ai-scaledown",
+      "bump": "minor",
+      "notes": "Expose the published model capability lookup and align the native npm request identity. Upstream evidence reviewed against @ai-sdk/scaledown 3.0.8.",
+      "compatibility": "Additive Swift interfaces and model capabilities with a compatible dependency range. Minimums increase for swift-ai-core 1.7.0 to 1.9.0."
+    },
+    {
+      "package": "swift-ai-subquadratic",
+      "bump": "initial",
+      "notes": "Port initial Chat Completions and native System One Decision V4 with release fixtures, factory and catalog entries. Upstream evidence reviewed against @ai-sdk/subquadratic 3.0.2.",
+      "compatibility": "Initial standalone public package with native provider, typed Decision V4 and model capability lookup."
+    },
+    {
+      "package": "swift-ai-tencent",
+      "bump": "minor",
+      "notes": "Expose the published model capability lookup and align the native npm request identity. Upstream evidence reviewed against @ai-sdk/tencent 3.0.11.",
+      "compatibility": "Additive Swift interfaces and model capabilities with a compatible dependency range. Minimums increase for swift-ai-core 1.5.0 to 1.9.0, swift-ai-openai-compatible 1.2.1 to 1.4.0."
+    },
+    {
+      "package": "swift-ai-togetherai",
+      "bump": "minor",
+      "notes": "Expose the published model capability lookup and align the native npm request identity. Upstream evidence reviewed against @ai-sdk/togetherai 3.0.103.",
+      "compatibility": "Additive Swift interfaces and model capabilities with a compatible dependency range. Minimums increase for swift-ai-core 1.2.0 to 1.9.0, swift-ai-openai-compatible 1.2.0 to 1.4.0."
+    },
+    {
+      "package": "swift-ai-topaz",
+      "bump": "minor",
+      "notes": "Expose the published model capability lookup and align the native npm request identity. Upstream evidence reviewed against @ai-sdk/topaz 3.0.35.",
+      "compatibility": "Additive Swift interfaces and model capabilities with a compatible dependency range. Minimums increase for swift-ai-core 1.2.0 to 1.9.0."
+    },
+    {
+      "package": "swift-ai-typesafe-ai",
+      "bump": "minor",
+      "notes": "Expose the published model capability lookup and align the native npm request identity. Upstream evidence reviewed against @ai-sdk/typesafe-ai 3.0.47.",
+      "compatibility": "Additive Swift interfaces and model capabilities with a compatible dependency range. Minimums increase for swift-ai-core 1.3.0 to 1.9.0."
+    },
+    {
+      "package": "swift-ai-ui",
+      "bump": "patch",
+      "notes": "Review the React-only useObject control flow and verify the existing SwiftUI edit and regenerate ordering through native queue tests. Expose the stable streaming transcription selector and streaming speech translation, preserve provider errors on empty results, add agent settings, preserve chat state on invalid regeneration and honor provider or callback-directed stream retry timing, and finalize realtime shutdown after transport closure. Upstream evidence reviewed against @ai-sdk/react 4.0.196, ai 7.1.1.",
+      "compatibility": "Correctness and wire metadata update within the existing public Swift API."
+    },
+    {
+      "package": "swift-ai-voyage",
+      "bump": "minor",
+      "notes": "Expose the published model capability lookup and align the native npm request identity. Upstream evidence reviewed against @ai-sdk/voyage 2.0.90.",
+      "compatibility": "Additive Swift interfaces and model capabilities with a compatible dependency range. Minimums increase for swift-ai-core 1.2.0 to 1.9.0."
+    },
+    {
+      "package": "swift-ai-xai",
+      "bump": "minor",
+      "notes": "Support URL image responses, xAI Files storage, per-image file metadata and warnings for unsupported batch storage or URL requests. Upstream evidence reviewed against @ai-sdk/xai 5.0.57.",
+      "compatibility": "Additive Swift interfaces and model capabilities with a compatible dependency range. Minimums increase for swift-ai-core 1.6.0 to 1.9.0."
+    },
+    {
+      "package": "swift-ai-zai",
+      "bump": "minor",
+      "notes": "Expose the published model capability lookup and align the native npm request identity. Upstream evidence reviewed against @ai-sdk/zai 3.0.64.",
+      "compatibility": "Additive Swift interfaces and model capabilities with a compatible dependency range. Minimums increase for swift-ai-core 1.2.0 to 1.9.0, swift-ai-openai-compatible 1.2.0 to 1.4.0."
+    }
+  ]
+}

@@ -264,7 +264,7 @@ import Testing
 }
 @Test func googleGenerateContentParsesProviderExecutedCodeAndServerTools() async throws {
     let transport = RecordingTransport(response: jsonResponse("""
-    {"candidates":[{"content":{"parts":[{"executableCode":{"language":"PYTHON","code":"print('hi')"}},{"codeExecutionResult":{"outcome":"OUTCOME_OK","output":"hi\\n"}},{"codeExecutionResult":{"outcome":"OUTCOME_FAILED","output":"later failure\\n"}},{"toolCall":{"toolType":"google_search","id":"search-1","args":{"query":"swift"}},"thoughtSignature":"sig-server"},{"toolResponse":{"toolType":"google_search","response":{"results":[{"title":"Swift"}]}}}],"role":"model"},"finishReason":"STOP"}]}
+    {"candidates":[{"content":{"parts":[{"executableCode":{"language":"PYTHON","code":"print('hi')"}},{"codeExecutionResult":{"outcome":"OUTCOME_OK","output":"hi\\n"}},{"codeExecutionResult":{"outcome":"OUTCOME_FAILED","output":"later failure\\n"}},{"toolCall":{"toolType":"google_search","id":"search-1","args":{"query":"swift"}},"thoughtSignature":"sig-server"},{"toolResponse":{"toolType":"google_search","id":"search-1","response":{"results":[{"title":"Swift"}]}}}],"role":"model"},"finishReason":"STOP"}]}
     """))
     let provider = try AIProviders.google(settings: ProviderSettings(apiKey: "gemini-key", transport: transport))
     let model = try provider.languageModel("gemini-3-pro")
@@ -285,7 +285,7 @@ import Testing
     #expect(result.toolCalls[1].dynamic == true)
     #expect(result.toolCalls[1].providerMetadata["google"]?["serverToolType"]?.stringValue == "google_search")
     #expect(result.toolCalls[1].providerMetadata["google"]?["thoughtSignature"]?.stringValue == "sig-server")
-    #expect(result.toolResults.count == 3)
+    try #require(result.toolResults.count == 3)
     #expect(result.toolResults[0].toolCallID == "google-code-execution-0")
     #expect(result.toolResults[0].result["outcome"]?.stringValue == "OUTCOME_OK")
     #expect(result.toolResults[0].result["output"]?.stringValue == "hi\n")
@@ -298,7 +298,7 @@ import Testing
 }
 @Test func googleGenerateContentStreamsProviderExecutedToolsAndInlineData() async throws {
     let transport = RecordingTransport(response: sseResponse("""
-    data: {"candidates":[{"content":{"parts":[{"inlineData":{"mimeType":"image/png","data":"aW1hZ2U="},"thoughtSignature":"sig-file"},{"executableCode":{"language":"PYTHON","code":"print('hi')"}},{"codeExecutionResult":{"outcome":"OUTCOME_OK","output":"hi\\n"}},{"codeExecutionResult":{"outcome":"OUTCOME_FAILED","output":"later failure\\n"}},{"toolCall":{"toolType":"google_search","id":"search-1","args":{"query":"swift"}}},{"toolResponse":{"toolType":"google_search","response":{"results":[{"title":"Swift"}]}}}],"role":"model"},"finishReason":"STOP","index":0}],"usageMetadata":{"promptTokenCount":1,"candidatesTokenCount":2,"totalTokenCount":3}}
+    data: {"candidates":[{"content":{"parts":[{"inlineData":{"mimeType":"image/png","data":"aW1hZ2U="},"thoughtSignature":"sig-file"},{"executableCode":{"language":"PYTHON","code":"print('hi')"}},{"codeExecutionResult":{"outcome":"OUTCOME_OK","output":"hi\\n"}},{"codeExecutionResult":{"outcome":"OUTCOME_FAILED","output":"later failure\\n"}},{"toolCall":{"toolType":"google_search","id":"search-1","args":{"query":"swift"}}},{"toolResponse":{"toolType":"google_search","id":"search-1","response":{"results":[{"title":"Swift"}]}}}],"role":"model"},"finishReason":"STOP","index":0}],"usageMetadata":{"promptTokenCount":1,"candidatesTokenCount":2,"totalTokenCount":3}}
 
     """))
     let provider = try AIProviders.google(settings: ProviderSettings(apiKey: "gemini-key", transport: transport))
@@ -556,7 +556,7 @@ import Testing
     let request = try #require(await transport.requests().first)
     #expect(request.url.absoluteString == "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent")
     #expect(request.headers["x-goog-api-key"] == "gemini-key")
-    #expect(request.headers["user-agent"] == "ai-sdk-google/4.0.128")
+    #expect(request.headers["user-agent"] == "ai-sdk-google/4.0.133")
     let body = try decodeJSONBody(try #require(request.body))
     #expect(body["contents"]?[0]?["role"]?.stringValue == "user")
     #expect(body["contents"]?[0]?["parts"]?[0]?["text"]?.stringValue == "Hello from SwiftAISDK!")

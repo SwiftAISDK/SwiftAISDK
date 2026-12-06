@@ -10,9 +10,13 @@
       ],
       "tests": [
         "packages/deepgram/src/deepgram-error.test.ts",
+        "packages/deepgram/src/deepgram-flux-streaming-transcription.test.ts",
+        "packages/deepgram/src/deepgram-model-catalog.test.ts",
         "packages/deepgram/src/deepgram-speech-model.test.ts",
+        "packages/deepgram/src/deepgram-speech-stream.test.ts",
         "packages/deepgram/src/deepgram-streaming-transcription.test.ts",
         "packages/deepgram/src/deepgram-transcription-model.test.ts",
+        "packages/deepgram/src/deepgram-warning-text.test.ts",
         "packages/deepgram/src/lazy-schemas.test.ts"
       ]
     }
@@ -21,11 +25,16 @@
     "sources": [
       "Packages/swift-ai-deepgram/Sources/SwiftAIDeepgram/DeepgramAudioModels.swift",
       "Packages/swift-ai-deepgram/Sources/SwiftAIDeepgram/DeepgramProvider.swift",
+      "Packages/swift-ai-deepgram/Sources/SwiftAIDeepgram/DeepgramStreamingSpeech.swift",
       "Packages/swift-ai-deepgram/Sources/SwiftAIDeepgram/DeepgramStreamingTranscriptionModel.swift",
-      "Packages/swift-ai-deepgram/Sources/SwiftAIDeepgram/DeepgramTranscriptionParsing.swift"
+      "Packages/swift-ai-deepgram/Sources/SwiftAIDeepgram/DeepgramTranscriptionParsing.swift",
+      "Packages/swift-ai-deepgram/Sources/SwiftAIDeepgram/PublishedModelCapabilities.swift"
     ],
     "tests": [
+      "Packages/swift-ai-deepgram/Tests/SwiftAIDeepgramTests/DeepgramFluxUpstreamTests.swift",
       "Packages/swift-ai-deepgram/Tests/SwiftAIDeepgramTests/DeepgramProviderTests.swift",
+      "Packages/swift-ai-deepgram/Tests/SwiftAIDeepgramTests/DeepgramSpeechOptionsUpstreamTests.swift",
+      "Packages/swift-ai-deepgram/Tests/SwiftAIDeepgramTests/DeepgramSpeechStreamingUpstreamTests.swift",
       "Packages/swift-ai-deepgram/Tests/SwiftAIDeepgramTests/DeepgramUpstreamParityTests.swift",
       "Packages/swift-ai-deepgram/Tests/SwiftAIDeepgramTests/FixtureDownloadTransport.swift",
       "Packages/swift-ai-deepgram/Tests/SwiftAIDeepgramTests/TestSupport.swift",

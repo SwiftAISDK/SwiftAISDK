@@ -4,11 +4,11 @@ import Testing
 @Suite("Weekly20261114 legacy provider package header identities")
 struct Weekly20261114LegacyHeaderTests {
     @Test(arguments: [
-        ("assemblyai", "3.0.88"),
-        ("revai", "3.0.85"),
-        ("deepseek", "3.0.91"),
-        ("elevenlabs", "3.0.90"),
-        ("klingai", "4.0.89")
+        ("assemblyai", "3.0.92"),
+        ("revai", "3.0.88"),
+        ("deepseek", "3.0.94"),
+        ("elevenlabs", "3.0.93"),
+        ("klingai", "4.0.92")
     ])
     func packageVersionMatchesItsOwningProvider(_ providerID: String, _ version: String) throws {
         let headers = try OpenAICompatibleProvider.buildHeaders(

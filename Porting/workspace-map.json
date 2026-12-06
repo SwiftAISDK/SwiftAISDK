@@ -290,6 +290,7 @@
     "Tests/SwiftAISDKTests/ProviderRegistryVercelTests.swift",
     "Tests/SwiftAISDKTests/ProviderStreamErrorParity20260831Tests.swift",
     "Tests/SwiftAISDKTests/ProviderUtilsUpstreamParityTests.swift",
+    "Tests/SwiftAISDKTests/PublishedModelCapabilityUpstreamTests.swift",
     "Tests/SwiftAISDKTests/RawChunkStreamTests.swift",
     "Tests/SwiftAISDKTests/ResponsesEndpointOpenResponsesAndPerplexityTests.swift",
     "Tests/SwiftAISDKTests/ResponsesEndpointTests.swift",

@@ -4,13 +4,17 @@ import SwiftAITransport
 import SwiftAIProviderUtilities
 
 
-func mistralMessagesJSON(_ messages: [AIMessage]) throws -> [JSONValue] {
-    try messages.enumerated().flatMap { index, message in
-        try mistralMessageJSONs(message, isLastMessage: index == messages.count - 1)
+func mistralMessagesJSON(_ messages: [AIMessage]) throws -> (messages: [JSONValue], warnings: [AIWarning]) {
+    var warnings: [AIWarning] = []
+    let messagesJSON = try messages.enumerated().flatMap { index, message in
+        try mistralMessageJSONs(message, isLastMessage: index == messages.count - 1, warnings: &warnings)
     }
+    return (messagesJSON, warnings)
 }
 
-func mistralMessageJSONs(_ message: AIMessage, isLastMessage: Bool) throws -> [JSONValue] {
+private func mistralMessageJSONs(
+    _ message: AIMessage, isLastMessage: Bool, warnings: inout [AIWarning]
+) throws -> [JSONValue] {
     switch message.role {
     case .system:
         return [.object(["role": .string("system"), "content": .string(message.combinedText)])]
@@ -35,7 +39,7 @@ func mistralMessageJSONs(_ message: AIMessage, isLastMessage: Bool) throws -> [J
         return [.object(output)]
     case .tool:
         // Upstream maps tool results only; approval responses produce no message.
-        return message.content.compactMap(mistralToolMessageJSON)
+        return message.content.compactMap { mistralToolMessageJSON($0, warnings: &warnings) }
     case .user:
         return [.object([
             "role": .string("user"),
@@ -85,14 +89,63 @@ func mistralAssistantToolCallJSON(_ part: AIContentPart) -> JSONValue? {
     ])
 }
 
-func mistralToolMessageJSON(_ part: AIContentPart) -> JSONValue? {
+private func mistralToolMessageJSON(_ part: AIContentPart, warnings: inout [AIWarning]) -> JSONValue? {
     guard case let .toolResult(result) = part else { return nil }
+    let output = result.modelOutput ?? result.result
+    let content: JSONValue
+    if output["type"] == "content", let parts = output["value"]?.arrayValue {
+        content = .array(parts.compactMap { mistralToolContentPart($0, warnings: &warnings) })
+    } else {
+        content = .string(mistralToolResultContent(result))
+    }
     return .object([
         "role": .string("tool"),
         "name": .string(result.toolName),
         "tool_call_id": .string(result.toolCallID),
-        "content": .string(mistralToolResultContent(result))
+        "content": content
     ])
+}
+
+private func mistralToolContentPart(_ part: JSONValue, warnings: inout [AIWarning]) -> JSONValue? {
+    let type = part["type"]?.stringValue ?? "unknown"
+    switch type {
+    case "text": return ["type": "text", "text": part["text"] ?? ""]
+    case "custom":
+        warnings.append(AIWarning(type: "other", message: "unsupported custom tool content part"))
+    case "file":
+        let mediaType = part["mediaType"]?.stringValue ?? ""
+        let data = part["data"]
+        let dataType = data?["type"]?.stringValue ?? "unknown"
+        if dataType == "url", let url = data?["url"]?.stringValue,
+           let content = mistralToolMediaURL(mediaType: mediaType, url: url) {
+            return content
+        }
+        if dataType == "data" {
+            let input = data?["data"]
+            let raw = input?.arrayValue
+            let bytes = raw?.compactMap { $0.intValue.flatMap(UInt8.init(exactly:)) }
+            let base64 = input?.stringValue ?? bytes.flatMap { bytes in
+                bytes.count == raw?.count ? Data(bytes).base64EncodedString() : nil
+            }
+            if let base64 {
+                let resolved = (try? resolveFullMediaType(mediaType: mediaType, data: Data(base64Encoded: base64) ?? Data())) ?? mediaType
+                if let content = mistralToolMediaURL(mediaType: resolved, url: "data:\(resolved);base64,\(base64)") {
+                    return content
+                }
+            }
+        }
+        let problem = ["url", "data"].contains(dataType) ? "media type: \(mediaType)" : "data type: \(dataType)"
+        warnings.append(AIWarning(type: "other", message: "unsupported tool content part type: file with \(problem)"))
+    default:
+        warnings.append(AIWarning(type: "other", message: "unsupported tool content part type: \(type)"))
+    }
+    return nil
+}
+
+private func mistralToolMediaURL(mediaType: String, url: String) -> JSONValue? {
+    if topLevelMediaType(mediaType) == "image" { return ["type": "image_url", "image_url": .string(url)] }
+    if mediaType == "application/pdf" { return ["type": "document_url", "document_url": .string(url)] }
+    return nil
 }
 
 func mistralToolResultContent(_ result: AIToolResult) -> String {

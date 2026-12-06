@@ -241,7 +241,7 @@ public final class XAIImageModel: ImageModel, @unchecked Sendable {
         var body: [String: JSONValue] = [
             "model": .string(modelID),
             "prompt": .string(request.prompt),
-            "response_format": .string("b64_json")
+            "response_format": options["responseFormat"] ?? .string("b64_json")
         ]
         if let count = request.count { body["n"] = .number(Double(count)) }
         if let aspectRatio = request.aspectRatio {
@@ -259,12 +259,19 @@ public final class XAIImageModel: ImageModel, @unchecked Sendable {
             throw AIError.invalidResponse(provider: providerID, message: "Image generation was blocked due to a content policy violation.")
         }
         let urls = data.compactMap { $0["url"]?.stringValue }
-        let base64Images: [String]
-        let inlineImages = data.compactMap { $0["b64_json"]?.stringValue }
-        if inlineImages.count == data.count {
-            base64Images = inlineImages
-        } else {
-            base64Images = try await downloadXAIImages(urls: urls, abortSignal: request.abortSignal)
+        var base64Images: [String] = []
+        for item in data {
+            if let inline = item["b64_json"]?.stringValue {
+                base64Images.append(inline)
+            } else if let url = item["url"]?.stringValue {
+                let response = try await downloadURL(url, transport: config.transport, abortSignal: request.abortSignal)
+                guard (200..<300).contains(response.statusCode) else {
+                    throw apiCallError(provider: providerID, response: response)
+                }
+                base64Images.append(response.body.base64EncodedString())
+            } else {
+                throw AIError.invalidResponse(provider: providerID, message: "xAI image response contained no image data or URL.")
+            }
         }
         return ImageGenerationResult(
             urls: urls,
@@ -277,17 +284,6 @@ public final class XAIImageModel: ImageModel, @unchecked Sendable {
         )
     }
 
-    private func downloadXAIImages(urls: [String], abortSignal: AIAbortSignal?) async throws -> [String] {
-        var images: [String] = []
-        for url in urls {
-            let response = try await downloadURL(url, transport: config.transport, abortSignal: abortSignal)
-            guard (200..<300).contains(response.statusCode) else {
-                throw apiCallError(provider: providerID, response: response)
-            }
-            images.append(response.body.base64EncodedString())
-        }
-        return images
-    }
 }
 
 public final class XAIVideoModel: VideoModel, @unchecked Sendable {
@@ -919,16 +915,16 @@ private func xaiTranscriptionSegments(from raw: JSONValue) -> [TranscriptionSegm
     transcriptionSegments(from: raw["words"])
 }
 
-private func xaiValidateImageProviderOptions(_ options: [String: JSONValue]) throws -> [String: JSONValue] {
+func xaiValidateImageProviderOptions(_ options: [String: JSONValue]) throws -> [String: JSONValue] {
     var output: [String: JSONValue] = [:]
     for (key, value) in options {
         switch key {
-        case "aspect_ratio", "output_format", "user":
+        case "aspectRatio", "aspect_ratio", "outputFormat", "output_format", "user":
             guard value.stringValue != nil else {
                 throw AIError.invalidArgument(argument: "providerOptions.xai.\(key)", message: "xAI \(key) must be a string.")
             }
             output[key] = value
-        case "sync_mode":
+        case "syncMode", "sync_mode":
             guard value.boolValue != nil else {
                 throw AIError.invalidArgument(argument: "providerOptions.xai.sync_mode", message: "xAI sync_mode must be a boolean.")
             }
@@ -943,11 +939,44 @@ private func xaiValidateImageProviderOptions(_ options: [String: JSONValue]) thr
                 throw AIError.invalidArgument(argument: "providerOptions.xai.quality", message: "xAI quality must be low, medium, high, or auto.")
             }
             output[key] = value
+        case "responseFormat":
+            guard value == "url" || value == "b64_json" else {
+                throw AIError.invalidArgument(argument: "providerOptions.xai.responseFormat", message: "Expected url or b64_json.")
+            }
+            output[key] = value
+        case "storageOptions":
+            output[key] = try xaiImageStorageOptions(value)
         default:
             break
         }
     }
     return output
+}
+
+private func xaiImageStorageOptions(_ value: JSONValue) throws -> JSONValue {
+    guard let options = value.objectValue, let filename = options["filename"]?.stringValue, !filename.isEmpty else {
+        throw AIError.invalidArgument(argument: "providerOptions.xai.storageOptions.filename", message: "Expected a nonempty filename.")
+    }
+    func checkedExpiration(_ value: JSONValue?, field: String) throws -> JSONValue? {
+        if let value {
+            guard let seconds = value.intValue, value.doubleValue == Double(seconds), (3_600...2_592_000).contains(seconds) else {
+                throw AIError.invalidArgument(argument: field, message: "Expected a whole number of seconds between 3600 and 2592000.")
+            }
+        }
+        return value
+    }
+    var storage: [String: JSONValue] = ["filename": .string(filename)]
+    storage["expires_after"] = try checkedExpiration(options["expiresAfter"], field: "storageOptions.expiresAfter")
+    if let publicURL = options["publicUrl"] {
+        if publicURL.boolValue != nil {
+            storage["public_url"] = publicURL
+        } else if let config = publicURL.objectValue {
+            storage["public_url"] = .object(["expires_after": try checkedExpiration(config["expiresAfter"], field: "storageOptions.publicUrl.expiresAfter")])
+        } else {
+            throw AIError.invalidArgument(argument: "storageOptions.publicUrl", message: "Expected a boolean or public URL settings.")
+        }
+    }
+    return .object(storage)
 }
 
 private func xaiValidateVideoProviderOptions(_ options: [String: JSONValue]) throws -> [String: JSONValue] {
@@ -1116,6 +1145,7 @@ private func xaiImageOptions(from options: [String: JSONValue]) -> [String: JSON
     if let resolution = options["resolution"] { output["resolution"] = resolution }
     if let quality = options["quality"] { output["quality"] = quality }
     if let user = options["user"] { output["user"] = user }
+    if let storage = options["storageOptions"] { output["storage_options"] = storage }
     return output
 }
 
@@ -1243,6 +1273,17 @@ private func xaiImageProviderMetadata(from raw: JSONValue) -> [String: JSONValue
             // Upstream only includes a non-empty revised prompt.
             if let revisedPrompt = item["revised_prompt"]?.stringValue, !revisedPrompt.isEmpty {
                 image["revisedPrompt"] = .string(revisedPrompt)
+            }
+            image["url"] = item["url"]?.stringValue.map(JSONValue.string)
+            image["storageError"] = item["storage_error"]?.stringValue.map(JSONValue.string)
+            if let file = item["file_output"], file != .null {
+                var output: [String: JSONValue] = [:]
+                for (key, wire) in [("fileId", "file_id"), ("filename", "filename"), ("expiresAt", "expires_at"),
+                                    ("publicUrl", "public_url"), ("publicUrlError", "public_url_error"),
+                                    ("publicUrlExpiresAt", "public_url_expires_at")] {
+                    if let value = file[wire], value != .null { output[key] = value }
+                }
+                image["fileOutput"] = .object(output)
             }
             return .object(image)
         })

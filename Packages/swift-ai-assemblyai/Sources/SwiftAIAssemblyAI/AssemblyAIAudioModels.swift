@@ -4,7 +4,7 @@ import SwiftAITransport
 import SwiftAIProviderUtilities
 
 
-public final class AssemblyAITranscriptionModel: TranscriptionModel, @unchecked Sendable {
+public final class AssemblyAITranscriptionModel: TranscriptionModel, StreamingTranscriptionModel, @unchecked Sendable {
     public let providerID: String
     public let modelID: String
     private let config: AssemblyAIModelConfiguration
@@ -22,6 +22,9 @@ public final class AssemblyAITranscriptionModel: TranscriptionModel, @unchecked 
     }
 
     public func transcribe(_ request: AudioTranscriptionRequest) async throws -> TranscriptionResult {
+        guard !assemblyAIStreamingModels.contains(modelID) else {
+            throw AIError.invalidArgument(argument: "modelID", message: "\(modelID) requires streaming transcription.")
+        }
         let timestamp = currentDate()
         let options = try assemblyAIProviderOptions(from: request)
         let warnings = assemblyAITranscriptionWarnings(modelID: modelID, options: options)
@@ -84,6 +87,10 @@ public final class AssemblyAITranscriptionModel: TranscriptionModel, @unchecked 
             // Upstream reports the call timestamp and selected model, not the transcript ID.
             responseMetadata: AIResponseMetadata(timestamp: timestamp, modelID: modelID, headers: finalResponse.response.headers, body: raw)
         )
+    }
+
+    public func stream(_ request: StreamingTranscriptionRequest) async throws -> StreamingTranscriptionResult {
+        try await streamAssemblyAITranscription(request, modelID: modelID, config: config, timestamp: currentDate())
     }
 
     private func pollAssemblyAITranscriptResponse(id: String, request: AudioTranscriptionRequest) async throws -> (json: JSONValue, response: AIHTTPResponse) {
@@ -265,7 +272,7 @@ private func assemblyAIProviderOptions(extraBody: [String: JSONValue], providerO
     return output
 }
 
-private func assemblyAIValidateTranscriptionProviderOptions(_ options: [String: JSONValue]) throws -> [String: JSONValue] {
+func assemblyAIValidateTranscriptionProviderOptions(_ options: [String: JSONValue]) throws -> [String: JSONValue] {
     var output: [String: JSONValue] = [:]
     for (key, value) in options where assemblyAITranscriptionProviderOptionKeys.contains(key) {
         guard value != .null else { continue }

@@ -361,8 +361,9 @@ private func alibabaVideoBuildRequest(
     }
     if let resolution = request.resolution ?? options["resolution"]?.stringValue {
         if mode == "i2v" || tieredProtocol {
-            let tier = alibabaResolution(resolution)
             let supportedTiers = wan3 ? ["480P", "720P", "1080P"] : ["720P", "1080P"]
+            let requestedTier = alibabaResolution(resolution)
+            let tier = supportedTiers.first { $0.caseInsensitiveCompare(requestedTier) == .orderedSame } ?? requestedTier
             if tieredProtocol, !supportedTiers.contains(tier) {
                 warnings.append(AIWarning(
                     type: "unsupported",

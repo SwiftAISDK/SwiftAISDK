@@ -645,7 +645,14 @@ public final class XAIBatchProvider: AIBatchProvider, @unchecked Sendable {
             "n": .number(Double(request.count ?? 1)),
             "response_format": .string("b64_json")
         ]
-        let options = request.providerOptions["xai"]?.objectValue ?? [:]
+        let options = try xaiValidateImageProviderOptions(request.providerOptions["xai"]?.objectValue ?? [:])
+        if options["responseFormat"] == "url" {
+            warnings.append(AIWarning(type: "unsupported", feature: "providerOptions.xai.responseFormat",
+                                      message: "Batch image requests always use `b64_json`."))
+        }
+        if options["storageOptions"] != nil {
+            warnings.append(AIWarning(type: "unsupported", feature: "providerOptions.xai.storageOptions"))
+        }
         if let aspectRatio = request.aspectRatio.map(JSONValue.string)
             ?? options["aspectRatio"] ?? options["aspect_ratio"] {
             body["aspect_ratio"] = aspectRatio

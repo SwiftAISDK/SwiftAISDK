@@ -23,12 +23,15 @@
       "Packages/swift-ai-assemblyai/Sources/SwiftAIAssemblyAI/AssemblyAIProvider.swift",
       "Packages/swift-ai-assemblyai/Sources/SwiftAIAssemblyAI/AssemblyAISpeechModel.swift",
       "Packages/swift-ai-assemblyai/Sources/SwiftAIAssemblyAI/AssemblyAISpeechModelOptions.swift",
-      "Packages/swift-ai-assemblyai/Sources/SwiftAIAssemblyAI/AssemblyAITranscriptionParsing.swift"
+      "Packages/swift-ai-assemblyai/Sources/SwiftAIAssemblyAI/AssemblyAIStreamingTranscription.swift",
+      "Packages/swift-ai-assemblyai/Sources/SwiftAIAssemblyAI/AssemblyAITranscriptionParsing.swift",
+      "Packages/swift-ai-assemblyai/Sources/SwiftAIAssemblyAI/PublishedModelCapabilities.swift"
     ],
     "tests": [
       "Packages/swift-ai-assemblyai/Tests/SwiftAIAssemblyAITests/AssemblyAIErrorParityTests.swift",
       "Packages/swift-ai-assemblyai/Tests/SwiftAIAssemblyAITests/AssemblyAIProviderTests.swift",
       "Packages/swift-ai-assemblyai/Tests/SwiftAIAssemblyAITests/AssemblyAISpeechModelTests.swift",
+      "Packages/swift-ai-assemblyai/Tests/SwiftAIAssemblyAITests/AssemblyAIStreamingUpstreamTests.swift",
       "Packages/swift-ai-assemblyai/Tests/SwiftAIAssemblyAITests/AssemblyAIUpstreamParityTests.swift",
       "Packages/swift-ai-assemblyai/Tests/SwiftAIAssemblyAITests/FixtureDownloadTransport.swift",
       "Packages/swift-ai-assemblyai/Tests/SwiftAIAssemblyAITests/TestSupport.swift",

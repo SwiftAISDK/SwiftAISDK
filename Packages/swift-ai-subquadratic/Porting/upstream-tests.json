@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "package": "swift-ai-subquadratic",
+  "upstream": "@ai-sdk/subquadratic",
+  "version": "3.0.2",
+  "testRef": "768cd3ac4d4940cfe989a32d48dd3701d2ab835e",
+  "archiveIntegrity": "sha512-IsAbylVj1tXPxwIEHOXxG7mMH7KTiCRFr/RVLHZYMgDuDAb11Oaadh5vjtYhxa2AfEZh/3qA7PNvWxPSm8JG2w==",
+  "archiveSHA256": "d9a67f54d264904dc273d7b19e5b4f84a96a6c40ed369deab780f043df29f849",
+  "testDispositions": [
+    {
+      "path": "packages/subquadratic/src/lazy-schemas.test.ts",
+      "sha256": "f1265b53073264403687829fc33bbfa39799c777fa2b9f96e1744b303719f1cc",
+      "disposition": "out-of-scope",
+      "swiftTests": [],
+      "exclusion": "Checks import-time Zod construction through a JavaScript module mock. Swift uses compiled native response decoding."
+    },
+    {
+      "path": "packages/subquadratic/src/subquadratic-chat-language-model.test.ts",
+      "sha256": "8679a12102c5e159cf17a897a9eb87eba5e6d5476b4289512738c189d8a71129",
+      "disposition": "ported-with-platform-exclusion",
+      "swiftTests": [
+        "Packages/swift-ai-subquadratic/Tests/SwiftAISubquadraticTests/SubquadraticChatUpstreamTests.swift"
+      ],
+      "exclusion": "JavaScript Workflow symbol serialization of functions and global fetch has no native Swift interface."
+    },
+    {
+      "path": "packages/subquadratic/src/subquadratic-decision-model.test.ts",
+      "sha256": "aceb8855340a885d3d8053112e8c670d2ec21ba8616242db35b9d031f1a06e06",
+      "disposition": "ported-with-platform-exclusion",
+      "swiftTests": [
+        "Packages/swift-ai-subquadratic/Tests/SwiftAISubquadraticTests/SubquadraticDecisionUpstreamTests.swift"
+      ],
+      "exclusion": "JavaScript Workflow symbol serialization of functions and global fetch has no native Swift interface."
+    },
+    {
+      "path": "packages/subquadratic/src/subquadratic-provider.test.ts",
+      "sha256": "b4940180156d56265d3d243a0963911a967b30c0e97e2f3d608c30c17ef411ff",
+      "disposition": "ported",
+      "swiftTests": [
+        "Packages/swift-ai-subquadratic/Tests/SwiftAISubquadraticTests/SubquadraticProviderUpstreamTests.swift"
+      ]
+    }
+  ],
+  "fixtures": [
+    "Packages/swift-ai-subquadratic/Tests/SwiftAISubquadraticTests/Fixtures/chat-completion-encrypted-reasoning-stream.txt",
+    "Packages/swift-ai-subquadratic/Tests/SwiftAISubquadraticTests/Fixtures/chat-completion-encrypted-reasoning.json",
+    "Packages/swift-ai-subquadratic/Tests/SwiftAISubquadraticTests/Fixtures/chat-completion-stream.txt",
+    "Packages/swift-ai-subquadratic/Tests/SwiftAISubquadraticTests/Fixtures/chat-completion.json",
+    "Packages/swift-ai-subquadratic/Tests/SwiftAISubquadraticTests/Fixtures/decisions-image.json",
+    "Packages/swift-ai-subquadratic/Tests/SwiftAISubquadraticTests/Fixtures/decisions.json"
+  ]
+}

@@ -83,12 +83,17 @@ With a family ID, `voice` is required and the model becomes
   directly if you need asynchronous callbacks.
 
 Usage is reported in characters (`result.usage?["characters"]`).
+Flux TTS uses `/v2/speak` and supports the `expressivity` option.
+Use `streamingSpeechModel(_:)` with `flux` and a voice or with an Aura voice
+ID to receive audio as text arrives. Set the raw encoding and rate with
+`StreamingSpeechRequest.outputFormat`.
 
 ## Streaming transcription
 
-The native provider streams over the v1 `/listen` WebSocket. Send raw PCM16
+Nova streams over the v1 `/listen` WebSocket. Send raw PCM16
 (`audio/pcm`), μ-law (`audio/pcmu`) or A-law (`audio/pcma`) with a positive sample
-rate. Flux models use a different protocol and are rejected.
+rate. Flux transcription models such as `flux-general-en` use `/v2/listen`
+with turn-aware transcript events. Use Flux through the streaming selector.
 
 ```swift
 import SwiftAI
@@ -112,7 +117,9 @@ Feed audio through `audioPipe.writer` and read `result.stream` as shown in
 [Transcribe](../../core/transcribe/). Streaming options live under
 `deepgram.streaming`: `interimResults`, `endpointing` (non-negative integer or
 `false`), `channels`, `multichannel`, `vadEvents` and `utteranceEndMs` (at least
-1000). Batch transcription ignores `streaming` with a warning.
+1000) on Nova. Flux accepts turn settings such as `eotThreshold`,
+`eagerEotThreshold` and `eotTimeoutMs`. Batch transcription ignores
+`streaming` with a warning.
 
 Credentials resolve once per connection, keepalive runs while input is open, and
 finishing the input sends `CloseStream`. Cancelling the consumer closes the socket.

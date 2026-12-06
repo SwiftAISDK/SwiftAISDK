@@ -95,7 +95,7 @@ import Testing
     expectDistinctGeneratedToolCallIDs(result.toolCalls)
 }
 
-@Test func googleGenerateContentPairsEmptyServerToolIDsWithGeneratedFallback() async throws {
+@Test func googleGenerateContentPreservesEmptyServerToolIDs() async throws {
     let transport = RecordingTransport(response: jsonResponse("""
     {
       "candidates":[{
@@ -115,8 +115,10 @@ import Testing
 
     let call = try #require(result.toolCalls.first)
     let toolResult = try #require(result.toolResults.first)
-    #expect(!call.id.isEmpty)
+    #expect(call.id == "")
     #expect(toolResult.toolCallID == call.id)
+    #expect(call.providerMetadata["google"]?["serverToolCallId"]?.stringValue == "")
+    #expect(toolResult.providerMetadata["google"]?["serverToolCallId"]?.stringValue == "")
 }
 
 @Test func sharedOpenAIChatPathsGenerateDistinctIDsForEmptyProviderIDs() async throws {

@@ -9,7 +9,7 @@ import Testing
 
 @Test func googleVertexLanguageSharesGenerateContentRichToolMapping() async throws {
     let transport = RecordingTransport(response: jsonResponse("""
-    {"candidates":[{"content":{"parts":[{"toolCall":{"toolType":"vertex_rag_store","id":"rag-1","args":{"query":"swift"}}},{"toolResponse":{"toolType":"vertex_rag_store","response":{"documents":[{"title":"Swift Docs"}]}}}],"role":"model"},"finishReason":"STOP"}]}
+    {"candidates":[{"content":{"parts":[{"toolCall":{"toolType":"vertex_rag_store","id":"rag-1","args":{"query":"swift"}}},{"toolResponse":{"toolType":"vertex_rag_store","id":"rag-1","response":{"documents":[{"title":"Swift Docs"}]}}}],"role":"model"},"finishReason":"STOP"}]}
     """))
     let provider = try AIProviders.googleVertex(configuration: GoogleVertexProviderSettings(
         project: "test-project",
@@ -73,7 +73,7 @@ import Testing
     let request = try #require(await transport.requests().first)
     #expect(request.url.absoluteString == "https://aiplatform.googleapis.com/v1/publishers/google/models/text-embedding-005:predict")
     #expect(request.headers["x-goog-api-key"] == "vertex-key")
-    #expect(request.headers["user-agent"] == "ai-sdk-google-vertex/5.0.149")
+    #expect(request.headers["user-agent"] == "ai-sdk-google-vertex/5.0.155")
     let body = try decodeJSONBody(try #require(request.body))
     #expect(body["instances"]?[0]?["content"]?.stringValue == "hello")
     #expect(body["instances"]?[0]?["task_type"]?.stringValue == "RETRIEVAL_DOCUMENT")
@@ -117,6 +117,48 @@ import Testing
     await #expect(throws: AITooManyEmbeddingValuesForCallError.self) {
         _ = try await model.embed(EmbeddingRequest(values: ["one", "two"]))
     }
+}
+
+@Test(arguments: ["a red ball", ""])
+func googleVertexMultimodalEmbeddingMergesPartsAndReturnsModalityUsage(_ value: String) async throws {
+    let transport = RecordingTransport(response: jsonResponse(
+        #"{"embedding":{"values":[0.1,0.2,0.3]},"usageMetadata":{"promptTokenCount":261,"promptTokensDetails":[{"modality":"IMAGE","tokenCount":258},{"modality":"TEXT","tokenCount":3}]}}"#
+    ))
+    let model = try AIProviders.googleVertex(configuration: .init(apiKey: "vertex-key", transport: transport))
+        .embeddingModel("gemini-embedding-2")
+    let image: JSONValue = ["inlineData": ["mimeType": "image/png", "data": "aW1hZ2U="]]
+    let result = try await model.embed(.init(values: [value], providerOptions: ["vertex": ["content": [[image]]]]))
+    let sent = try #require(await transport.requests().first)
+    let body = try decodeJSONBody(try #require(sent.body))
+    let parts: [JSONValue] = (value.isEmpty ? [] : [["text": .string(value)]]) + [image]
+    #expect(body["content"] == ["parts": .array(parts)])
+    #expect(result.usage?.totalTokens == 261)
+    let usage: JSONValue = ["promptTokenCount": 261, "promptTokensDetails": [
+        ["modality": "IMAGE", "tokenCount": 258], ["modality": "TEXT", "tokenCount": 3]
+    ]]
+    #expect(result.providerMetadata == ["googleVertex": ["usageMetadata": usage], "vertex": ["usageMetadata": usage]])
+    let transform = try #require(model.providerOptionsTransformer)
+    let transformed = try await transform(.init(
+        providerOptions: ["googleVertex": ["outputDimensionality": 128, "content": [[["text": "context 0"]], .null, [image]]]],
+        values: ["value 0", "value 1", "value 2"], startIndex: 2, endIndex: 3
+    ))
+    #expect(transformed == ["googleVertex": ["outputDimensionality": 128, "content": [[image]]]])
+}
+
+@Test func googleVertexPredictWarnsAndSendsTextOnly() async throws {
+    let transport = RecordingTransport(response: jsonResponse(
+        #"{"predictions":[{"embeddings":{"values":[0.1],"statistics":{"token_count":4}}}]}"#
+    ))
+    let model = try AIProviders.googleVertex(configuration: .init(apiKey: "vertex-key", transport: transport))
+        .embeddingModel("text-embedding-004")
+    let result = try await model.embed(.init(values: ["value 0"], providerOptions: [
+        "googleVertex": ["content": [[["inlineData": ["mimeType": "image/png", "data": "aW1hZ2U="]]]]]
+    ]))
+    let sent = try #require(await transport.requests().first)
+    let body = try decodeJSONBody(try #require(sent.body))
+    #expect(body["instances"] == [["content": "value 0"]])
+    #expect(result.warnings == [.init(type: "unsupported", feature: "content",
+        message: "Multimodal content is only supported by embedding models that use the embedContent endpoint, such as gemini-embedding-2.")])
 }
 
 @Test func googleVertexTunedEndpointModelUsesLocationScopedBaseURLLikeUpstream() async throws {
@@ -167,7 +209,7 @@ import Testing
     let request = try #require(await transport.requests().first)
     #expect(request.url.absoluteString == "https://aiplatform.googleapis.com/v1beta1/projects/test-project/locations/global/publishers/google/models/gemini-2.5-flash-tts:generateContent")
     #expect(request.headers["Authorization"] == "Bearer token")
-    #expect(request.headers["user-agent"] == "ai-sdk-google-vertex/5.0.149")
+    #expect(request.headers["user-agent"] == "ai-sdk-google-vertex/5.0.155")
     let body = try decodeJSONBody(try #require(request.body))
     #expect(body["contents"]?[0]?["parts"]?[0]?["text"]?.stringValue == "Say cheerfully: Hello there")
     #expect(body["generationConfig"]?["responseModalities"]?[0]?.stringValue == "AUDIO")
@@ -366,7 +408,7 @@ import Testing
 
     let request = try #require(await transport.requests().first)
     #expect(request.headers["x-goog-api-key"] == "vertex-key")
-    #expect(request.headers["user-agent"] == "CustomApp/1.0 ai-sdk-google-vertex/5.0.149")
+    #expect(request.headers["user-agent"] == "CustomApp/1.0 ai-sdk-google-vertex/5.0.155")
 }
 @Test func googleVertexImageAndVideoUsePredictEndpoints() async throws {
     let imageTransport = RecordingTransport(response: jsonResponse("""

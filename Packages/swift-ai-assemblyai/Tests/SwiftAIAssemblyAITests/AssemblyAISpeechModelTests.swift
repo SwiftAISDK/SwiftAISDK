@@ -34,7 +34,7 @@ struct AssemblyAISpeechModelTests {
         #expect(headers["content-type"] == "application/json")
         #expect(headers["custom-provider-header"] == "provider-header-value")
         #expect(headers["custom-request-header"] == "request-header-value")
-        #expect(headers["user-agent"]?.contains("ai-sdk-assemblyai/3.0.88") == true)
+        #expect(headers["user-agent"]?.contains("ai-sdk-assemblyai/3.0.92") == true)
     }
 
     @Test func sendsVoiceAndTranslatesLanguageCode() async throws {
@@ -49,6 +49,16 @@ struct AssemblyAISpeechModelTests {
         let fixture = try SpeechFixture()
         _ = try await fixture.model.speak(.init(text: "Bonjour", language: "French"))
         #expect(try await fixture.body()["language"] == "french")
+    }
+
+    @Test func escapesControlCharactersInWarningValues() async throws {
+        let fixture = try SpeechFixture()
+        let result = try await fixture.model.speak(.init(text: "Hello, world!",
+            format: "opus\nAI SDK Warning: forged speech option line", language: "ja\nAI SDK Warning: forged speech option line"))
+        #expect(result.warnings.compactMap(\.message) == [
+            #"Unknown output format "opus\u000aAI SDK Warning: forged speech option line". Falling back to mp3. Use providerOptions.assemblyai to configure encoding, container, and sampleRate directly."#,
+            #"AssemblyAI text-to-speech does not support language "ja\u000aAI SDK Warning: forged speech option line" (supported: de, en, es, fr, it, pt). The language option was ignored."#,
+        ])
     }
 
     @Test(arguments: [

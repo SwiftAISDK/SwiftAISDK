@@ -24,7 +24,11 @@ private actor DeepgramTestWebSockets: AIDuplexWebSocketTransport {
     let socket: DeepgramTestSocket
     var requests: [AIDuplexWebSocketRequest] = []
     init(_ socket: DeepgramTestSocket = .init()) { self.socket = socket }
-    func connect(_ request: AIDuplexWebSocketRequest) async throws -> any AIDuplexWebSocketConnection { requests.append(request); return socket }
+    func connect(_ request: AIDuplexWebSocketRequest) async throws -> any AIDuplexWebSocketConnection {
+        let connection = requests.isEmpty ? socket : DeepgramTestSocket()
+        requests.append(request)
+        return connection
+    }
 }
 private func deepgramWait(_ predicate: () async -> Bool) async throws {
     let deadline = ContinuousClock.now.advanced(by: .seconds(3))

@@ -61,7 +61,7 @@ func alibabaPreparedCall(
     if let responseFormat = resolvedResponseFormat.value {
         body["response_format"] = responseFormat
     }
-    alibabaApplyThinking(request: request, options: &options, body: &body, warnings: &warnings)
+    alibabaApplyThinking(request: request, modelID: modelID, options: &options, body: &body, warnings: &warnings)
     if explicitPreserveThinking != nil || alibabaSupportsPreservedThinking(modelID) {
         body["preserve_thinking"] = .bool(preserveThinking)
     }
@@ -150,7 +150,8 @@ private func alibabaSupportsPreservedThinking(_ modelID: String) -> Bool {
         "qwen3.7-plus-2026-05-26",
         "qwen3.8-flash",
         "qwen3.8-max",
-        "qwen3.8-max-0902"
+        "qwen3.8-max-0902",
+        "qwen4-max"
     ]
     return models.contains(modelID)
 }
@@ -270,14 +271,18 @@ func alibabaUserContentParts(
         case let .imageURL(url, _):
             object = ["type": .string("image_url"), "image_url": .object(["url": .string(url)])]
         case let .data(mimeType, data, _), let .file(mimeType, data, _, _):
-            guard topLevelMediaType(mimeType) == "image" else {
-                throw alibabaUnsupportedFunctionality("Only image file parts are supported")
+            let topLevel = topLevelMediaType(mimeType)
+            guard topLevel == "image" || topLevel == "video" else {
+                throw alibabaUnsupportedFunctionality("Only image and video file parts are supported")
             }
             let mediaType = try resolveFullMediaType(mediaType: mimeType, data: data)
+            let kind = topLevel + "_url"
             object = [
-                "type": .string("image_url"),
-                "image_url": .object(["url": .string("data:\(mediaType);base64,\(data.base64EncodedString())")])
+                "type": .string(kind),
+                kind: .object(["url": .string("data:\(mediaType);base64,\(data.base64EncodedString())")])
             ]
+        case let .providerReference(mimeType, reference, _, _) where topLevelMediaType(mimeType) == "video" && reference["openaiCompatible"] != nil:
+            object = ["type": "video_url", "video_url": ["url": .string(reference["openaiCompatible"] ?? "")]]
         case .providerReference:
             throw alibabaUnsupportedFunctionality("file parts with provider references")
         case .reasoning, .reasoningFile, .custom, .toolCall, .toolResult, .toolApprovalRequest, .toolApprovalResponse:

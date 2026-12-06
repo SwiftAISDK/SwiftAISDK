@@ -59,6 +59,9 @@ import Testing
     #expect(openAIRow.supportedCapabilities == openAI.supportedCapabilities)
     #expect(openAIRow.supportsFileUpload)
     #expect(openAIRow.supportsSkillUpload)
+    let translation = try AI.resolveSpeechTranslationModel("gpt-realtime-translate", provider: openAI)
+    #expect(translation.providerID == "openai.speech-translation")
+    #expect(translation.modelID == "gpt-realtime-translate")
 
     let anthropicRow = try #require(AIProviderCapabilities.row(providerID: "anthropic"))
     #expect(anthropicRow.supports(.language))

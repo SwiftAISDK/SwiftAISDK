@@ -104,6 +104,7 @@ Every page is also available as Markdown: replace the trailing slash of a page U
 - [Replicate](https://swiftaisdk.github.io/SwiftAISDK/llms/providers/replicate.txt): Install and use Replicate (@ai-sdk/replicate) from Swift.
 - [Rev.ai](https://swiftaisdk.github.io/SwiftAISDK/llms/providers/revai.txt): Install and use Rev.ai (@ai-sdk/revai) from Swift.
 - [ScaleDown](https://swiftaisdk.github.io/SwiftAISDK/llms/providers/scaledown.txt): Install and use ScaleDown (@ai-sdk/scaledown) from Swift.
+- [Subquadratic](https://swiftaisdk.github.io/SwiftAISDK/llms/providers/subquadratic.txt): Install and use Subquadratic (@ai-sdk/subquadratic) from Swift.
 - [Tencent (TokenHub and Cloud VOD)](https://swiftaisdk.github.io/SwiftAISDK/llms/providers/tencent.txt): Install and use Tencent (TokenHub and Cloud VOD) (@ai-sdk/tencent) from Swift.
 - [Together AI](https://swiftaisdk.github.io/SwiftAISDK/llms/providers/togetherai.txt): Install and use Together AI (@ai-sdk/togetherai) from Swift.
 - [Topaz Labs](https://swiftaisdk.github.io/SwiftAISDK/llms/providers/topaz.txt): Install and use Topaz Labs (@ai-sdk/topaz) from Swift.

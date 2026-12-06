@@ -18,7 +18,8 @@
   "swift": {
     "sources": [
       "Packages/swift-ai-gmicloud/Sources/SwiftAIGMICloud/GMICloudProvider.swift",
-      "Packages/swift-ai-gmicloud/Sources/SwiftAIGMICloud/GMICloudProviderSettings.swift"
+      "Packages/swift-ai-gmicloud/Sources/SwiftAIGMICloud/GMICloudProviderSettings.swift",
+      "Packages/swift-ai-gmicloud/Sources/SwiftAIGMICloud/PublishedModelCapabilities.swift"
     ],
     "tests": [
       "Packages/swift-ai-gmicloud/Tests/SwiftAIGMICloudTests/FixtureDownloadTransport.swift",

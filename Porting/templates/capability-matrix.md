@@ -14,6 +14,7 @@ Legend:
 - `I`: image
 - `T`: transcription
 - `S`: speech
+- `ST`: streaming speech translation
 - `AG`: audio generation
 - `AT`: audio transformation
 - `D`: dubbing

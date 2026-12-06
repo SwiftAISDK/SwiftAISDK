@@ -22,7 +22,8 @@
       "Packages/swift-ai-fish-audio/Sources/SwiftAIFishAudio/FishAudioHTTPConfiguration.swift",
       "Packages/swift-ai-fish-audio/Sources/SwiftAIFishAudio/FishAudioModels.swift",
       "Packages/swift-ai-fish-audio/Sources/SwiftAIFishAudio/FishAudioProvider.swift",
-      "Packages/swift-ai-fish-audio/Sources/SwiftAIFishAudio/FishAudioProviderSettings.swift"
+      "Packages/swift-ai-fish-audio/Sources/SwiftAIFishAudio/FishAudioProviderSettings.swift",
+      "Packages/swift-ai-fish-audio/Sources/SwiftAIFishAudio/PublishedModelCapabilities.swift"
     ],
     "tests": [
       "Packages/swift-ai-fish-audio/Tests/SwiftAIFishAudioTests/FishAudioProviderTests.swift",

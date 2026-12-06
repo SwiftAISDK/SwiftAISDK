@@ -18,6 +18,7 @@
   ],
   "swift": {
     "sources": [
+      "Packages/swift-ai-topaz/Sources/SwiftAITopaz/PublishedModelCapabilities.swift",
       "Packages/swift-ai-topaz/Sources/SwiftAITopaz/TopazImageModel.swift",
       "Packages/swift-ai-topaz/Sources/SwiftAITopaz/TopazProvider.swift",
       "Packages/swift-ai-topaz/Sources/SwiftAITopaz/TopazShared.swift",

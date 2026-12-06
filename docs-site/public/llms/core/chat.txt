@@ -71,7 +71,8 @@ Other controls:
 - `stop()` cancels the current response; `await stopAndWait()` also waits for it
 to settle.
 - `regenerate()` replaces the last assistant response; pass `messageID:` to
-regenerate from a specific message.
+regenerate from a specific message. A missing ID reports a validation error
+while preserving the current status and transcript.
 - `sendMessage(_:replacingMessageID:)` edits an earlier user message and
 discards everything after it.
 - `setMessages(_:)` restores a saved transcript.

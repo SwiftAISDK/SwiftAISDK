@@ -129,6 +129,13 @@ images are returned per call. `providerOptions["xai"]` accepts `resolution` (`1k
 and `user`. Moderated results throw. Revised prompts and cost are under
 `providerMetadata["xai"]`.
 
+`responseFormat` accepts `b64_json` or `url`. The SDK downloads URL responses
+and returns the source URL in each image's provider metadata. Set
+`storageOptions.filename` to store an image in xAI Files. Configure
+`expiresAfter` and `publicUrl` when needed. Read the file ID, expiration and
+public URL from `providerMetadata["xai"]["images"]`. Batch generation always
+uses base64 and warns if URL response or file storage is requested.
+
 ## Videos
 
 ```swift

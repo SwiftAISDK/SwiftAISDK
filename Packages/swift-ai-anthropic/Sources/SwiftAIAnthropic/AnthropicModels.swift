@@ -607,6 +607,9 @@ public final class AnthropicLanguageModel: LanguageModel, @unchecked Sendable {
                             }
                             emit(part)
                         }
+                        if raw["type"] == "message_start", let reason = raw["message"]?["stop_reason"]?.stringValue {
+                            finishReason = anthropicFinishReason(reason, toolCallCount: realToolCallCount)
+                        }
                         for part in contentBlocks.apply(event: raw, citationDocuments: streamingSources.citationDocuments) {
                             emit(part)
                         }

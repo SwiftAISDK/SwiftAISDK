@@ -24,7 +24,8 @@
       "Packages/swift-ai-cartesia/Sources/SwiftAICartesia/CartesiaRealtimeModel.swift",
       "Packages/swift-ai-cartesia/Sources/SwiftAICartesia/CartesiaSpeechModel.swift",
       "Packages/swift-ai-cartesia/Sources/SwiftAICartesia/CartesiaStreamingTranscriptionModel.swift",
-      "Packages/swift-ai-cartesia/Sources/SwiftAICartesia/CartesiaTranscriptionModel.swift"
+      "Packages/swift-ai-cartesia/Sources/SwiftAICartesia/CartesiaTranscriptionModel.swift",
+      "Packages/swift-ai-cartesia/Sources/SwiftAICartesia/PublishedModelCapabilities.swift"
     ],
     "tests": [
       "Packages/swift-ai-cartesia/Tests/SwiftAICartesiaTests/CartesiaProviderTests.swift",

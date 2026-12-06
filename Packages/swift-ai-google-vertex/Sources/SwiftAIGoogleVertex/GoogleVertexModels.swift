@@ -209,6 +209,21 @@ public final class GoogleVertexEmbeddingModel: EmbeddingModel, @unchecked Sendab
     public let providerID: String
     public let modelID: String
     public var maxEmbeddingsPerCall: Int? { googleVertexUsesEmbedContentEndpoint(modelID) ? 1 : 250 }
+    public var providerOptionsTransformer: AIEmbeddingProviderOptionsTransformer? {
+        { context in
+            var options = context.providerOptions
+            for namespace in googleVertexEmbeddingNamespaces {
+                guard var fields = options[namespace]?.objectValue, let content = fields["content"]?.arrayValue else { continue }
+                try validateVertexEmbeddingContentCount(content, values: context.values, namespace: namespace)
+                guard context.startIndex >= 0, context.endIndex >= context.startIndex, context.endIndex <= content.count else {
+                    throw AIError.invalidArgument(argument: "providerOptions.\(namespace).content", message: "The automatic embedding batch range is outside the content array.")
+                }
+                fields["content"] = .array(Array(content[context.startIndex..<context.endIndex]))
+                options[namespace] = .object(fields)
+            }
+            return options
+        }
+    }
     private let config: GoogleVertexConfig
 
     init(modelID: String, config: GoogleVertexConfig) {
@@ -228,6 +243,8 @@ public final class GoogleVertexEmbeddingModel: EmbeddingModel, @unchecked Sendab
             )
         }
         let options = googleVertexEmbeddingProviderOptions(from: request)
+        let namespace = googleVertexEmbeddingNamespaces.first { request.providerOptions[$0]?.objectValue != nil } ?? "googleVertex"
+        let content = try vertexEmbeddingContent(options["content"], values: request.values, namespace: namespace)
         var parameters: [String: JSONValue] = [:]
         if let dimensions = request.dimensions {
             parameters["outputDimensionality"] = .number(Double(dimensions))
@@ -246,7 +263,7 @@ public final class GoogleVertexEmbeddingModel: EmbeddingModel, @unchecked Sendab
             if let title { embedContentConfig["title"] = title }
             let body: [String: JSONValue] = [
                 "content": .object([
-                    "parts": .array([.object(["text": .string(request.values.first ?? "")])])
+                    "parts": .array(googleEmbeddingParts(text: request.values.first ?? "", content: content?.first))
                 ]),
                 "embedContentConfig": .object(embedContentConfig)
             ]
@@ -259,6 +276,7 @@ public final class GoogleVertexEmbeddingModel: EmbeddingModel, @unchecked Sendab
                 embeddings: [embedding],
                 usage: raw["usageMetadata"]?["promptTokenCount"]?.intValue.map { TokenUsage(inputTokens: $0, totalTokens: $0, rawValue: raw["usageMetadata"]) },
                 rawValue: raw,
+                providerMetadata: raw["usageMetadata"].flatMap { $0 == .null ? nil : $0 }.map { ["googleVertex": ["usageMetadata": $0], "vertex": ["usageMetadata": $0]] } ?? [:],
                 requestMetadata: AIRequestMetadata(body: .object(body), headers: request.headers),
                 responseMetadata: aiResponseMetadata(from: raw, response: response.response, modelID: modelID)
             )
@@ -285,9 +303,39 @@ public final class GoogleVertexEmbeddingModel: EmbeddingModel, @unchecked Sendab
             embeddings: embeddings,
             usage: totalTokens.map { TokenUsage(totalTokens: $0) },
             rawValue: raw,
+            warnings: content == nil ? [] : [.init(type: "unsupported", feature: "content", message: "Multimodal content is only supported by embedding models that use the embedContent endpoint, such as gemini-embedding-2.")],
             requestMetadata: AIRequestMetadata(body: .object(body), headers: request.headers),
             responseMetadata: aiResponseMetadata(from: raw, response: response.response, modelID: modelID)
         )
+    }
+}
+
+private let googleVertexEmbeddingNamespaces = ["googleVertex", "vertex", "google"]
+
+private func validateVertexEmbeddingContentCount(_ content: [JSONValue], values: [String], namespace: String) throws {
+    guard content.count == values.count else {
+        throw AIError.invalidArgument(argument: "providerOptions.\(namespace).content",
+            message: "The number of multimodal content entries (\(content.count)) must match the number of values (\(values.count)).")
+    }
+}
+
+private func vertexEmbeddingContent(_ content: JSONValue?, values: [String], namespace: String) throws -> [JSONValue]? {
+    guard let content else { return nil }
+    let invalid = AIError.invalidArgument(argument: "providerOptions.\(namespace).content", message: "Expected per-value nonempty arrays of text, inlineData or fileData parts, or null for text-only values.")
+    guard let entries = content.arrayValue else { throw invalid }
+    try validateVertexEmbeddingContentCount(entries, values: values, namespace: namespace)
+    return try entries.map { entry in
+        if entry == .null { return .null }
+        guard let parts = entry.arrayValue, !parts.isEmpty else { throw invalid }
+        return .array(try parts.map { part in
+            if let text = part["text"]?.stringValue { return ["text": .string(text)] }
+            for (kind, field) in [("inlineData", "data"), ("fileData", "fileUri")] {
+                if let mediaType = part[kind]?["mimeType"]?.stringValue, let value = part[kind]?[field]?.stringValue {
+                    return .object([kind: .object(["mimeType": .string(mediaType), field: .string(value)])])
+                }
+            }
+            throw invalid
+        })
     }
 }
 

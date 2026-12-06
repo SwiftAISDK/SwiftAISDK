@@ -21,6 +21,7 @@
   "swift": {
     "sources": [
       "Packages/swift-ai-quiverai/Sources/SwiftAIQuiverAI/ImageInputCapabilities.swift",
+      "Packages/swift-ai-quiverai/Sources/SwiftAIQuiverAI/PublishedModelCapabilities.swift",
       "Packages/swift-ai-quiverai/Sources/SwiftAIQuiverAI/QuiverAIErrors.swift",
       "Packages/swift-ai-quiverai/Sources/SwiftAIQuiverAI/QuiverAIModels.swift",
       "Packages/swift-ai-quiverai/Sources/SwiftAIQuiverAI/QuiverAIProvider.swift"

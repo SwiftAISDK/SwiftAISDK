@@ -62,8 +62,9 @@ let svg = Data(base64Encoded: result.base64Images[0]).map { String(decoding: $0,
 
 For the modular packages, use `import SwiftAI` and `import SwiftAIQuiverAI`, then
 `try AIProviders.quiverAI(configuration: QuiverAIProviderSettings(...))`. The native
-factory requires a configuration argument; `QuiverAIProviderSettings()` reads the
-environment.
+factory requires a configuration argument. `QuiverAIProviderSettings()` reads the
+environment. The standalone package requires SwiftAI Core 1.9.0 and SwiftAI Open
+Responses 1.2.0 or later within their 1.x ranges.
 
 Image models produce SVG documents. Each entry in `base64Images` is the base64-encoded
 SVG markup. Known models are `arrow-1`, `arrow-1.1`, `arrow-1.1-max`, `arrow-2` and

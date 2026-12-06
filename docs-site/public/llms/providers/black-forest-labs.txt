@@ -90,10 +90,18 @@ Model IDs pick the request protocol:
 `1.5k`, `2k`, `4k`), `grounding`, `version` (`"latest"`) and `safetyTolerance`
 (0–7). `size` can derive an aspect ratio; an explicit `aspectRatio` wins. Seed
 and legacy fields are omitted with warnings; masks fail before submission.
-- **`flux-3-image-klein` and unknown future IDs**: the latest image API with up to
+- **`flux-3-image-klein` and its variants**: up to
 ten references, seed, PNG/JPEG output, `steps` (1–16) and `safetyTolerance`
 (0–7). `size` sends exact dimensions; `width`/`height` must be given together,
 each 64–6256, with at most 16,822,272 pixels. Masks are unsupported.
+- **`flux-3.1-image` and unlisted IDs**: `mode` accepts `fast` or `quality`.
+Select `1k`, `2k`, `4k`, `1MP`–`16MP` at supported tiers, `hd`, `fhd`,
+`qhd`, `uhd`, `match_first_image`, or `auto`. Exact dimensions supersede
+resolution and aspect ratio. The allowed area is 250,000–16,822,272 pixels.
+Seed and steps produce warnings for this request protocol.
+
+Use `blackForestLabsModelCapabilities(_:)` to inspect the published model and
+option descriptions before creating an authenticated provider.
 
 `pollIntervalMillis` and `pollTimeoutMillis` tune polling; the timeout is a
 wall-clock deadline that aborts a hung request. Submission cost is returned in the

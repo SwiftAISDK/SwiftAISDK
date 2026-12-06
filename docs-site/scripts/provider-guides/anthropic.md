@@ -170,6 +170,10 @@ the cached prefix and uses one breakpoint.
 
 ## Streaming
 
+When a resumed Messages response includes completed tool calls and web search
+results in `message_start`, the stream emits those calls, results and sources.
+Raw streaming still exposes the provider's original events.
+
 - `includePings: true` emits keepalive `.ping` stream parts; it defaults to false
   and is never sent in the request body.
 - A `.custom` part whose value has `"kind": "anthropic.message_start"` carries the

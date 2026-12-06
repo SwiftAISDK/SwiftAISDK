@@ -20,7 +20,8 @@
       "Packages/swift-ai-cerebras/Sources/SwiftAICerebras/CerebrasParsing.swift",
       "Packages/swift-ai-cerebras/Sources/SwiftAICerebras/CerebrasProvider.swift",
       "Packages/swift-ai-cerebras/Sources/SwiftAICerebras/CerebrasRequestOptions.swift",
-      "Packages/swift-ai-cerebras/Sources/SwiftAICerebras/CerebrasToolsAndMessages.swift"
+      "Packages/swift-ai-cerebras/Sources/SwiftAICerebras/CerebrasToolsAndMessages.swift",
+      "Packages/swift-ai-cerebras/Sources/SwiftAICerebras/PublishedModelCapabilities.swift"
     ],
     "tests": [
       "Packages/swift-ai-cerebras/Tests/SwiftAICerebrasTests/CerebrasProviderTests.swift",

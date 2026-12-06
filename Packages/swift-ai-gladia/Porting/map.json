@@ -20,7 +20,8 @@
     "sources": [
       "Packages/swift-ai-gladia/Sources/SwiftAIGladia/GladiaAudioModels.swift",
       "Packages/swift-ai-gladia/Sources/SwiftAIGladia/GladiaProvider.swift",
-      "Packages/swift-ai-gladia/Sources/SwiftAIGladia/GladiaTranscriptionParsing.swift"
+      "Packages/swift-ai-gladia/Sources/SwiftAIGladia/GladiaTranscriptionParsing.swift",
+      "Packages/swift-ai-gladia/Sources/SwiftAIGladia/PublishedModelCapabilities.swift"
     ],
     "tests": [
       "Packages/swift-ai-gladia/Tests/SwiftAIGladiaTests/FixtureDownloadTransport.swift",

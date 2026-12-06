@@ -257,7 +257,7 @@ private func speechTransport(headers: [String: String] = [:]) -> RecordingTransp
 
 // MARK: - Streaming transcription
 
-private actor ParitySocket: AIDuplexWebSocketConnection {
+actor ParitySocket: AIDuplexWebSocketConnection {
     nonisolated let events: AsyncThrowingStream<AIDuplexWebSocketEvent, Error>
     nonisolated let continuation: AsyncThrowingStream<AIDuplexWebSocketEvent, Error>.Continuation
     var sent: [AIDuplexWebSocketMessage] = []
@@ -267,16 +267,17 @@ private actor ParitySocket: AIDuplexWebSocketConnection {
     func close(code: Int, reason: Data?) async { closes += 1 }
     nonisolated func open() { continuation.yield(.opened(protocol: nil)) }
     nonisolated func message(_ raw: String) { continuation.yield(.message(.text(raw))) }
+    nonisolated func audio(_ data: Data) { continuation.yield(.message(.binary(data))) }
     nonisolated func serverClose(_ code: Int = 1000, reason: String? = nil) { continuation.yield(.closed(.init(code: code, reason: reason))) }
 }
 
-private actor ParitySockets: AIDuplexWebSocketTransport {
+actor ParitySockets: AIDuplexWebSocketTransport {
     let socket = ParitySocket()
     var requests: [AIDuplexWebSocketRequest] = []
     func connect(_ request: AIDuplexWebSocketRequest) async throws -> any AIDuplexWebSocketConnection { requests.append(request); return socket }
 }
 
-private func parityWait(_ predicate: () async -> Bool) async throws {
+func parityWait(_ predicate: () async -> Bool) async throws {
     let deadline = ContinuousClock.now.advanced(by: .seconds(3))
     while !(await predicate()) {
         guard ContinuousClock.now < deadline else { throw AIError.timeout(durationNanoseconds: 3_000_000_000) }
@@ -418,15 +419,11 @@ func deepgramParityStreamingRejectsUnsupportedRawFormats(_ format: AIStreamingAu
     #expect(await sockets.requests.isEmpty)
 }
 
-@Test func deepgramParityStreamingRejectsFluxModels() async throws {
+@Test func deepgramParityStreamingRoutesFluxModelsToTurnBasedListen() async throws {
     let sockets = ParitySockets()
-    do {
-        _ = try await parityStream(sockets, model: "flux-general-en")
-        Issue.record("Expected Flux rejection")
-    } catch {
-        #expect(String(describing: error).contains("Flux"))
-    }
-    #expect(await sockets.requests.isEmpty)
+    let result = try await parityStream(sockets, model: "flux-general-en")
+    #expect(await sockets.requests.first?.url.path == "/v2/listen")
+    result.cancel()
 }
 
 @Test func deepgramParityStreamingPreservesCloseCodesAndProviderErrors() async throws {

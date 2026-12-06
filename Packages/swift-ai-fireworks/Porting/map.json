@@ -20,7 +20,8 @@
       "Packages/swift-ai-fireworks/Sources/SwiftAIFireworks/FireworksModels.swift",
       "Packages/swift-ai-fireworks/Sources/SwiftAIFireworks/FireworksProvider.swift",
       "Packages/swift-ai-fireworks/Sources/SwiftAIFireworks/ImageInputCapabilities.swift",
-      "Packages/swift-ai-fireworks/Sources/SwiftAIFireworks/OpenAICompatibleChatFireworks.swift"
+      "Packages/swift-ai-fireworks/Sources/SwiftAIFireworks/OpenAICompatibleChatFireworks.swift",
+      "Packages/swift-ai-fireworks/Sources/SwiftAIFireworks/PublishedModelCapabilities.swift"
     ],
     "tests": [
       "Packages/swift-ai-fireworks/Tests/SwiftAIFireworksTests/FireworksProviderTests.swift",

@@ -364,15 +364,16 @@ func openAICompatibleUpstreamChatUsage(_ usage: JSONValue?) -> TokenUsage? {
     let promptTokens = usage["prompt_tokens"]?.intValue ?? 0
     let completionTokens = usage["completion_tokens"]?.intValue ?? 0
     let cacheReadTokens = usage["prompt_tokens_details"]?["cached_tokens"]?.intValue ?? 0
+    let cacheWriteTokens = usage["prompt_tokens_details"]?["cache_write_tokens"]?.intValue
     let reasoningTokens = usage["completion_tokens_details"]?["reasoning_tokens"]?.intValue ?? 0
     return TokenUsage(
         inputTokens: promptTokens,
         outputTokens: completionTokens,
         // Native field: the reported total when present, else input plus output as the AI SDK core computes it.
         totalTokens: usage["total_tokens"]?.intValue ?? promptTokens + completionTokens,
-        inputTokensNoCache: promptTokens - cacheReadTokens,
+        inputTokensNoCache: promptTokens - cacheReadTokens - (cacheWriteTokens ?? 0),
         inputTokensCacheRead: cacheReadTokens,
-        inputTokensCacheWrite: nil,
+        inputTokensCacheWrite: cacheWriteTokens,
         outputTextTokens: max(0, completionTokens - reasoningTokens),
         outputReasoningTokens: reasoningTokens,
         rawValue: usage

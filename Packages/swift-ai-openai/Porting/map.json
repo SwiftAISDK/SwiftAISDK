@@ -84,10 +84,12 @@
       "Packages/swift-ai-openai/Sources/SwiftAIOpenAI/OpenAIResponsesTextFormat.swift",
       "Packages/swift-ai-openai/Sources/SwiftAIOpenAI/OpenAIResponsesTools.swift",
       "Packages/swift-ai-openai/Sources/SwiftAIOpenAI/OpenAISkills.swift",
+      "Packages/swift-ai-openai/Sources/SwiftAIOpenAI/OpenAISpeechTranslationModel.swift",
       "Packages/swift-ai-openai/Sources/SwiftAIOpenAI/OpenAIStreamErrors.swift",
       "Packages/swift-ai-openai/Sources/SwiftAIOpenAI/OpenAIStreamingTranscription.swift",
       "Packages/swift-ai-openai/Sources/SwiftAIOpenAI/OpenAITelemetryRedaction.swift",
       "Packages/swift-ai-openai/Sources/SwiftAIOpenAI/OpenAITools.swift",
+      "Packages/swift-ai-openai/Sources/SwiftAIOpenAI/PublishedModelCapabilities.swift",
       "Sources/SwiftAISDK/Models/OpenAICompatibleConfig.swift"
     ],
     "tests": [
@@ -133,6 +135,7 @@
       "Packages/swift-ai-openai/Tests/SwiftAIOpenAITests/OpenAIResponsesToolPreparationTests.swift",
       "Packages/swift-ai-openai/Tests/SwiftAIOpenAITests/OpenAIResponsesToolResultContentConversionTests.swift",
       "Packages/swift-ai-openai/Tests/SwiftAIOpenAITests/OpenAIResponsesToolSearchConversionTests.swift",
+      "Packages/swift-ai-openai/Tests/SwiftAIOpenAITests/OpenAISpeechTranslationUpstreamTests.swift",
       "Packages/swift-ai-openai/Tests/SwiftAIOpenAITests/ParityOpenAIChatTests.swift",
       "Packages/swift-ai-openai/Tests/SwiftAIOpenAITests/ParityOpenAIResponsesTests.swift",
       "Packages/swift-ai-openai/Tests/SwiftAIOpenAITests/ProviderStreamingRetryTests.swift",
@@ -175,6 +178,7 @@
       "Packages/swift-ai-openai/Tests/SwiftAIOpenAITests/Fixtures/OpenAIResponses/openai-shell-tool.1.chunks.txt",
       "Packages/swift-ai-openai/Tests/SwiftAIOpenAITests/Fixtures/OpenAIResponses/openai-tool-search.1.chunks.txt",
       "Packages/swift-ai-openai/Tests/SwiftAIOpenAITests/Fixtures/OpenAIResponses/openai-web-search-tool.1.chunks.txt",
+      "Packages/swift-ai-openai/Tests/SwiftAIOpenAITests/Fixtures/openai-realtime-speech-translation.chunks.txt",
       "Tests/SwiftAISDKTests/Fixtures/OpenAIResponses/openai-apply-patch-tool-delete.1.chunks.txt",
       "Tests/SwiftAISDKTests/Fixtures/OpenAIResponses/openai-apply-patch-tool.1.chunks.txt",
       "Tests/SwiftAISDKTests/Fixtures/OpenAIResponses/openai-client-tool-search.1.chunks.txt",

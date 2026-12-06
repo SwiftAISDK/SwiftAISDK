@@ -84,6 +84,27 @@ Audio-intelligence output is returned under `providerMetadata["assemblyai"]`:
 `iabCategoriesResult` and `autoHighlightsResult`. A transcript that finishes with
 status `error` throws `AIError.invalidResponse` with AssemblyAI's message.
 
+## Streaming transcription
+
+Use `streamingTranscriptionModel(_:)` with `assemblyai-stt-3-7-realtime`,
+`assemblyai-stt-3-7-realtime-agent`, or `universal-3-6-pro`.
+`AI.streamTranscription` accepts raw PCM16 or μ-law audio through
+`AIStreamingAudioInput`. The SDK sends 20–100 ms frames and reports partial
+and final turns. `providerOptions["assemblyai"]["streaming"]` configures turn
+detection, prompting, speaker labels and inactivity.
+
+```swift
+let model = assemblyAI.streamingTranscriptionModel("assemblyai-stt-3-7-realtime")
+let result = AI.streamTranscription(
+    model: model,
+    request: .init(audio: audioPipe.input, inputAudioFormat: .init(mediaType: "audio/pcm", sampleRate: 16_000))
+)
+```
+
+Read `try result.fullStream` for live transcripts and await `result.usage`
+for the finalized usage. Set `streamingBaseURL` and
+`webSocketTransport` in AssemblyAI settings to use a custom socket transport.
+
 ## Speech generation
 
 Use `assemblyai-tts-1` to synthesize speech. The provider sends a buffered

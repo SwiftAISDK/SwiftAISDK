@@ -17,6 +17,7 @@
   ],
   "swift": {
     "sources": [
+      "Packages/swift-ai-zai/Sources/SwiftAIZAI/PublishedModelCapabilities.swift",
       "Packages/swift-ai-zai/Sources/SwiftAIZAI/ZAILanguageModel.swift",
       "Packages/swift-ai-zai/Sources/SwiftAIZAI/ZAIProvider.swift",
       "Packages/swift-ai-zai/Sources/SwiftAIZAI/ZAIProviderSettings.swift"

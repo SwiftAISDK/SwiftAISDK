@@ -17,6 +17,7 @@
   ],
   "swift": {
     "sources": [
+      "Packages/swift-ai-revai/Sources/SwiftAIRevAI/PublishedModelCapabilities.swift",
       "Packages/swift-ai-revai/Sources/SwiftAIRevAI/RevAIAudioModels.swift",
       "Packages/swift-ai-revai/Sources/SwiftAIRevAI/RevAIProvider.swift",
       "Packages/swift-ai-revai/Sources/SwiftAIRevAI/RevAITranscriptionParsing.swift"

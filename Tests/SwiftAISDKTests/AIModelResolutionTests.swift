@@ -130,6 +130,25 @@ import Testing
     #expect(request.messages[1] == .user("Return an object."))
 }
 
+@Test func aiResolvesSpeechTranslationThroughTheClassProviderAndRegistry() throws {
+    let native = try OpenAIProvider(configuration: OpenAIProviderSettings(apiKey: "fixture", name: "class-based-provider"))
+    let modelID = "gpt-realtime-translate"
+    let model = try AIDefaultProvider.withProvider(native) {
+        try AI.resolveSpeechTranslationModel(modelID)
+    }
+    #expect(model.modelID == modelID)
+    #expect(model.providerID == "class-based-provider.speech-translation")
+    let registry = createProviderRegistry(["voice": native])
+    let routed = try AI.resolveSpeechTranslationModel("voice:\(modelID)", provider: registry)
+    #expect(routed.modelID == modelID)
+    #expect(routed.providerID == model.providerID)
+
+    let unsupported = customProvider(providerID: "unsupported")
+    #expect(throws: AIError.unsupportedModel(provider: "unsupported", capability: .speechTranslation, modelID: modelID)) {
+        try AI.resolveSpeechTranslationModel(modelID, provider: unsupported)
+    }
+}
+
 @Test func aiStreamTextReturnsResolutionErrorsAsFailingStreams() async throws {
     let registry = createProviderRegistry([:])
     var iterator = AI.streamText(

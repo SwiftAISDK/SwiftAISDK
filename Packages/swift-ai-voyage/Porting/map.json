@@ -18,6 +18,7 @@
   ],
   "swift": {
     "sources": [
+      "Packages/swift-ai-voyage/Sources/SwiftAIVoyage/PublishedModelCapabilities.swift",
       "Packages/swift-ai-voyage/Sources/SwiftAIVoyage/VoyageModels.swift",
       "Packages/swift-ai-voyage/Sources/SwiftAIVoyage/VoyageProvider.swift"
     ],

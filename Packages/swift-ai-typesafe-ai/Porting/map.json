@@ -17,6 +17,7 @@
   ],
   "swift": {
     "sources": [
+      "Packages/swift-ai-typesafe-ai/Sources/SwiftAITypeSafeAI/PublishedModelCapabilities.swift",
       "Packages/swift-ai-typesafe-ai/Sources/SwiftAITypeSafeAI/TypeSafeAIProviderSettings.swift",
       "Packages/swift-ai-typesafe-ai/Sources/SwiftAITypeSafeAI/TypesafeAIDecisionModel.swift",
       "Packages/swift-ai-typesafe-ai/Sources/SwiftAITypeSafeAI/TypesafeAIDecisionOptions.swift",

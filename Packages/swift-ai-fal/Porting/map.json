@@ -24,7 +24,8 @@
       "Packages/swift-ai-fal/Sources/SwiftAIFal/FalAudioModels.swift",
       "Packages/swift-ai-fal/Sources/SwiftAIFal/FalMediaModels.swift",
       "Packages/swift-ai-fal/Sources/SwiftAIFal/FalProvider.swift",
-      "Packages/swift-ai-fal/Sources/SwiftAIFal/ImageInputCapabilities.swift"
+      "Packages/swift-ai-fal/Sources/SwiftAIFal/ImageInputCapabilities.swift",
+      "Packages/swift-ai-fal/Sources/SwiftAIFal/PublishedModelCapabilities.swift"
     ],
     "tests": [
       "Packages/swift-ai-fal/Tests/SwiftAIFalTests/FalMediaProviderTests.swift",

@@ -39,11 +39,11 @@ import Testing
 
     #expect(result.text == "hello world")
     let request = try #require(await transport.requests().first)
-    #expect(request.url.absoluteString == "https://api.deepgram.com/v1/listen?detect_entities=true&detect_language=false&filler_words=true&model=nova-3&redact=ssn%2Cpci&search=Codex&smart_format=true&summarize=v2&topics=true&utt_split=0.8&utterances=true")
+    #expect(request.url.absoluteString == "https://api.deepgram.com/v1/listen?detect_entities=true&detect_language=false&filler_words=true&model=nova-3&search=Codex&smart_format=true&summarize=v2&topics=true&utt_split=0.8&utterances=true&redact=ssn&redact=pci")
     #expect(request.headers["authorization"] == "Token deepgram-key")
     #expect(request.headers["custom-provider-header"] == "provider-header-value")
     #expect(request.headers["Custom-Request-Header"] == "request-header-value")
-    #expect(request.headers["user-agent"] == "ai-sdk-deepgram/3.1.57")
+    #expect(request.headers["user-agent"] == "ai-sdk-deepgram/3.1.61")
     #expect(request.headers["content-type"] == "audio/wav")
     #expect(request.body == Data("wav".utf8))
 }
@@ -291,7 +291,7 @@ import Testing
     let request = try #require(await transport.requests().first)
     #expect(request.url.absoluteString == "https://api.deepgram.com/v1/speak?container=wav&encoding=linear16&mip_opt_out=true&model=aura-2-helena-en&sample_rate=24000&tag=test%2Cswift")
     #expect(request.headers["authorization"] == "Token deepgram-key")
-    #expect(request.headers["user-agent"] == "ai-sdk-deepgram/3.1.57")
+    #expect(request.headers["user-agent"] == "ai-sdk-deepgram/3.1.61")
     let body = try decodeJSONBody(try #require(request.body))
     #expect(body["text"]?.stringValue == "Hello")
 }
@@ -402,7 +402,7 @@ import Testing
     #expect(request.headers["content-type"] == "application/json")
     #expect(request.headers["custom-provider-header"] == "provider-header-value")
     #expect(request.headers["Custom-Request-Header"] == "request-header-value")
-    #expect(request.headers["user-agent"] == "ai-sdk-deepgram/3.1.57")
+    #expect(request.headers["user-agent"] == "ai-sdk-deepgram/3.1.61")
 }
 
 @Test func deepgramSpeechParsesOutputFormatSampleRatesLikeUpstream() async throws {

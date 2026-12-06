@@ -3,7 +3,7 @@ import SwiftAIProvider
 import SwiftAITransport
 
 /// Published upstream release used by the Liquid wire adapter.
-public let liquidProviderVersion = "3.0.3"
+public let liquidProviderVersion = "3.0.6"
 
 /// Accepts the published `d1.2` and `d1.2-ultra` IDs and custom IDs.
 public typealias LiquidDecisionModelID = String

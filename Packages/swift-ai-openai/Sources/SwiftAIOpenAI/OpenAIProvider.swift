@@ -4,9 +4,9 @@ import SwiftAITransport
 import SwiftAIProviderUtilities
 import SwiftAIOpenAICompatible
 
-public final class OpenAIProvider: AIProvider, AIEvaluationProvider, AIDecisionProvider, AIExtractionProvider, Sendable {
+public final class OpenAIProvider: AIProvider, AIEvaluationProvider, AIDecisionProvider, AIExtractionProvider, AISpeechTranslationProvider, Sendable {
     public let providerID: String
-    public let supportedCapabilities: Set<ModelCapability> = [.language, .completion, .embedding, .image, .transcription, .speech, .evaluation, .decision, .extraction]
+    public let supportedCapabilities: Set<ModelCapability> = [.language, .completion, .embedding, .image, .transcription, .speech, .speechTranslation, .evaluation, .decision, .extraction]
     private let config: OpenAIModelConfiguration
     private let settings: OpenAIProviderSettings
 
@@ -21,7 +21,7 @@ public final class OpenAIProvider: AIProvider, AIEvaluationProvider, AIDecisionP
         headers["authorization"] = headers["authorization"] ?? "Bearer \(key)"
         if let organization = settings.organization { headers["openai-organization"] = headers["openai-organization"] ?? organization }
         if let project = settings.project { headers["openai-project"] = headers["openai-project"] ?? project }
-        headers = withUserAgentSuffix(headers, "ai-sdk-openai/4.0.125")
+        headers = withUserAgentSuffix(headers, "ai-sdk-openai/4.0.130")
         let baseURL = withoutTrailingSlash(settings.baseURL ?? settings.environmentValue(["OPENAI_BASE_URL"]) ?? "https://api.openai.com/v1")
         var config = OpenAIModelConfiguration(http: AIProviderHTTPClient(providerID: providerID, headers: headers, transport: settings.transport, credentialResolver: credential,
             url: { _, path in try providerURL("\(baseURL)\(path)", queryParams: settings.queryParams) }), baseURL: baseURL, openAIBackedProviderRoot: providerID)
@@ -47,6 +47,12 @@ public final class OpenAIProvider: AIProvider, AIEvaluationProvider, AIDecisionP
     public func imageModel(_ modelID: String) throws -> any ImageModel { OpenAICompatibleImageModel(modelID: modelID, config: wire("image")) }
     public func transcriptionModel(_ modelID: String) throws -> any TranscriptionModel { OpenAICompatibleTranscriptionModel(modelID: modelID, config: config.withProviderID("\(providerID).transcription")) }
     public func streamingTranscriptionModel(_ modelID: String) -> any StreamingTranscriptionModel { OpenAICompatibleTranscriptionModel(modelID: modelID, config: config.withProviderID("\(providerID).transcription")) }
+    public func speechTranslation(_ modelID: String) -> OpenAISpeechTranslationModel {
+        OpenAISpeechTranslationModel(modelID: modelID, config: config.withProviderID("\(providerID).speech-translation"))
+    }
+    public func speechTranslationModel(_ modelID: String) throws -> any SpeechTranslationModel { speechTranslation(modelID) }
+    @available(*, deprecated, renamed: "speechTranslation(_:)")
+    public func translation(_ modelID: String) -> OpenAISpeechTranslationModel { speechTranslation(modelID) }
     public func speechModel(_ modelID: String) throws -> any SpeechModel { OpenAICompatibleSpeechModel(modelID: modelID, config: config.withProviderID("\(providerID).speech")) }
     public func extractionModel(_ modelID: String) throws -> any AIExtractionModelV4 {
         AIExtractionLanguageModel(model: try languageModel(modelID), providerID: "\(providerID).extraction")
