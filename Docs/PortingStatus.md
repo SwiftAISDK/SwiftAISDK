@@ -15,17 +15,15 @@ them only when investigating an earlier pass.
 
 ## Release State
 
-- The catalog tracks 59 npm packages across 57 Swift packages,
-  including the initial Subquadratic provider. The published fleet contains
-  56 standalone Swift packages.
+- The catalog tracks 59 npm packages across 57 published standalone Swift
+  packages. The current modular release set includes Subquadratic 1.0.0.
 - SwiftAISDK 3.8.0 is the current optional compatibility umbrella. Its tested
   dependency selection is `Releases/umbrella/3.8.0.json`, with the public tag
   checks in [UmbrellaConsumerVerification20261129.json](Archive/UmbrellaConsumerVerification20261129.json).
-- The December 6 source audit and reviewed Swift release selection are in
-  [WeeklyUpstreamAudit20261206.md](Archive/WeeklyUpstreamAudit20261206.md).
-  Its outstanding checks are tracked there.
-  The latest published refs, CI and consumer checks are in
-  [ReleaseVerification20261129.json](Archive/ReleaseVerification20261129.json).
+- The [current source audit](Archive/WeeklyUpstreamAudit20261206.md) and
+  [modular release set](../Releases/sets/weekly-upstream-20261206.json)
+  link to the verified [public refs and CI](Archive/ReleaseVerification20261206.json)
+  and [SwiftPM consumer checks](Archive/PublicConsumerVerification20261206.json).
 - The later `parity-repairs-20261115` set (`Releases/sets/parity-repairs-20261115.json`)
   publishes Prodia, Rev.ai and Together AI 1.2.0 with their reviewed upstream
   tests translated; its public consumer evidence is

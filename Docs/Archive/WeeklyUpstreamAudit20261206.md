@@ -1,6 +1,6 @@
 # Weekly upstream audit, 2026-12-06
 
-Canonical source base `8cc76d688567b0fc73f7490d35741b06533e4d6b` on `main`. Local source and distribution checks passed. Hosted CI and publication acceptance are pending.
+Canonical source base `8cc76d688567b0fc73f7490d35741b06533e4d6b` on `main`. Canonical implementation `dc8154cc9d43964f83fbcb91c9378b3be992c0f9` passed hosted CI, modular publication, and public consumer verification.
 
 The exact npm prefix returned 98 packages and npm search returned 79. The combined inventory contains 99 published packages and 4 repository placeholders.
 
@@ -10,7 +10,7 @@ The audit verified 114 release archives and 1809 matching tracked and initial-pr
 
 ## New provider and seeds
 
-- `@ai-sdk/subquadratic@3.0.2` has native Chat Completions and System One Decision V4 in the working tree.
+- `@ai-sdk/subquadratic@3.0.2` is published in Swift as Subquadratic 1.0.0 with native Chat Completions and System One Decision V4.
 - Version-zero seeds with no portable implementation include `@ai-sdk/inception`, `@ai-sdk/spacexai`, `@ai-sdk/specification`, `@ai-sdk/tools`.
 
 ## Tracked npm packages
@@ -144,6 +144,11 @@ The audit verified 114 release archives and 1809 matching tracked and initial-pr
 - Astro reported zero errors and warnings and built 109 pages.
 - Distribution-preview-6 reproduced all 57 exports and passed all 287 checks. It covered 57 standalone test suites, 57 minimum-version and 57 latest-version consumers, one mixed-version consumer, and one compatibility umbrella consumer.
 - The QuiverAI failure in distribution-preview-5 selected OpenAI Compatible 1.1.0 on Core 1.9.0. The corrected minimum graph uses Open Responses 1.2.0, OpenAI 1.5.0, and OpenAI Compatible 1.4.0. The full rerun tested that graph.
-- GitHub CI for the exact canonical commit, publication, public tag consumers, and hosted documentation are pending.
+- Canonical Swift 6.3.3 CI run 47611139457 passed on dc8154cc9d43964f83fbcb91c9378b3be992c0f9. The M3 test job passed 5,777 Swift tests, the iOS compile and the example builds. The source Pages deployment succeeded.
+- Two production exports matched across 55 release units and 1,797 files. The publisher and independent checks verified 55 public annotated tags, Release targets, provenance hashes and standalone Swift CI runs.
+- All 64 current public-tag consumers and 57 exact minimum-version consumers passed. The release set and its consumer evidence are recorded in Releases/sets/weekly-upstream-20261206.json and PublicConsumerVerification20261206.json.
+- The SwiftAISDK 3.9.0 candidate manifest passed the CompleteConsumer check with 57 exact published dependency minima. The separate umbrella CI, tag, public consumers and final documentation readback are pending.
+
+Published ref and CI evidence is in [the release verification](ReleaseVerification20261206.json). See [the public consumer report](PublicConsumerVerification20261206.json) for the resolved versions and commits.
 
 Paid live tests were skipped.

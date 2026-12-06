@@ -1,0 +1,885 @@
+{
+  "schemaVersion": 1,
+  "id": "weekly-upstream-20261206",
+  "status": "published",
+  "sourceCommit": "dc8154cc9d43964f83fbcb91c9378b3be992c0f9",
+  "changeIDs": [
+    "weekly-upstream-20261206"
+  ],
+  "packages": [
+    {
+      "package": "swift-ai-core",
+      "version": "1.9.0",
+      "sourceCommit": "dc8154cc9d43964f83fbcb91c9378b3be992c0f9",
+      "exportSHA256": "45f3f4b5e5d59c9ddead016dc294405ce13f44fca2724328aea207e89fe1111f",
+      "exportCommit": "99fb484919956fde09c086530627e89c9d3db0f8",
+      "tagObject": "847ce6f91780be8e957b94324542e65c3d2e9240",
+      "dependencies": []
+    },
+    {
+      "package": "swift-ai-alibaba",
+      "version": "1.3.0",
+      "sourceCommit": "dc8154cc9d43964f83fbcb91c9378b3be992c0f9",
+      "exportSHA256": "d6ac8041a4afed961b63993ba4b1795dec14defc678ac4227adb8ffab903c116",
+      "exportCommit": "6113118a0187b3c9b0043c69147031450bf7bdf9",
+      "tagObject": "aada10ace63ee38a15848610206a50e29ecc27c3",
+      "dependencies": [
+        {
+          "package": "swift-ai-core",
+          "from": "1.9.0"
+        }
+      ]
+    },
+    {
+      "package": "swift-ai-anthropic",
+      "version": "1.7.0",
+      "sourceCommit": "dc8154cc9d43964f83fbcb91c9378b3be992c0f9",
+      "exportSHA256": "2e31b1431855bbeca1983a507357842cd99d344750f99a840688470bde2e3a51",
+      "exportCommit": "d3f0828dd2cb079b1fcd476c73fb378ee353197d",
+      "tagObject": "f725774b38c3c49937e70b1ad412319868dbef4c",
+      "dependencies": [
+        {
+          "package": "swift-ai-core",
+          "from": "1.9.0"
+        }
+      ]
+    },
+    {
+      "package": "swift-ai-openai-compatible",
+      "version": "1.4.3",
+      "sourceCommit": "dc8154cc9d43964f83fbcb91c9378b3be992c0f9",
+      "exportSHA256": "467ed07719c1d230a2dd7bf908362527870b80a4b0648404599c94b71f7d5a0d",
+      "exportCommit": "2b43c5710c8e82bc365801fa880abd1d41a284f6",
+      "tagObject": "899dfc4900282412a7a2ae0681618d7dfc0745e4",
+      "dependencies": [
+        {
+          "package": "swift-ai-core",
+          "from": "1.6.0"
+        }
+      ]
+    },
+    {
+      "package": "swift-ai-openai",
+      "version": "1.7.0",
+      "sourceCommit": "dc8154cc9d43964f83fbcb91c9378b3be992c0f9",
+      "exportSHA256": "4db5aca11e802db432fbe1858365713d29e343d254a0dcc61439379461c8ec8b",
+      "exportCommit": "1833473b5d7eea163c80290e54d92e0a009abb41",
+      "tagObject": "8ed61a456731b7580d51aa2257f829a93504b9dc",
+      "dependencies": [
+        {
+          "package": "swift-ai-core",
+          "from": "1.9.0"
+        },
+        {
+          "package": "swift-ai-openai-compatible",
+          "from": "1.4.0"
+        }
+      ]
+    },
+    {
+      "package": "swift-ai-amazon-bedrock",
+      "version": "1.5.0",
+      "sourceCommit": "dc8154cc9d43964f83fbcb91c9378b3be992c0f9",
+      "exportSHA256": "175c6af46ccd5b20016a7fbef4d64ef6e397e0dda42d6d239b0fc45d9fccbc85",
+      "exportCommit": "2535fff08ea40d2e207f627a21c5b45a49d411a7",
+      "tagObject": "a9f2f2efd9b80c3ee0ea31d10940a48aa1944811",
+      "dependencies": [
+        {
+          "package": "swift-ai-core",
+          "from": "1.6.0"
+        },
+        {
+          "package": "swift-ai-anthropic",
+          "from": "1.6.0"
+        },
+        {
+          "package": "swift-ai-openai",
+          "from": "1.2.0"
+        },
+        {
+          "package": "swift-ai-openai-compatible",
+          "from": "1.4.0"
+        }
+      ]
+    },
+    {
+      "package": "swift-ai-anthropic-aws",
+      "version": "1.5.0",
+      "sourceCommit": "dc8154cc9d43964f83fbcb91c9378b3be992c0f9",
+      "exportSHA256": "57d7fbb98d890adb6c320d0de1b9b98dd89251403c05cf264ae19e762a9ad64e",
+      "exportCommit": "d0de1daa8bfa3b551e2891a8e5571dcf4b7087c5",
+      "tagObject": "f27f9cff32a1489a0ca0b9da7504e9415e3acbf7",
+      "dependencies": [
+        {
+          "package": "swift-ai-core",
+          "from": "1.9.0"
+        },
+        {
+          "package": "swift-ai-anthropic",
+          "from": "1.6.0"
+        }
+      ]
+    },
+    {
+      "package": "swift-ai-assemblyai",
+      "version": "1.4.0",
+      "sourceCommit": "dc8154cc9d43964f83fbcb91c9378b3be992c0f9",
+      "exportSHA256": "59c4e149c91c47d50614744e37bb3ee05daa373e42e95b5c60648146c5b42c8e",
+      "exportCommit": "cb6d996cba99f618282169f86e5d74126a97e1a9",
+      "tagObject": "b69d218185d980de05b896b393d59c4028318c7e",
+      "dependencies": [
+        {
+          "package": "swift-ai-core",
+          "from": "1.9.0"
+        }
+      ]
+    },
+    {
+      "package": "swift-ai-deepseek",
+      "version": "1.4.0",
+      "sourceCommit": "dc8154cc9d43964f83fbcb91c9378b3be992c0f9",
+      "exportSHA256": "d0adeaab1c0c1a9cac782b3c54bd29c4f413e8f635c3301a422c8cde871f2423",
+      "exportCommit": "7f495580e6cba063fa92beca8a3ef2dd208d0aa5",
+      "tagObject": "0a8d31bbe71f0ac896bd7dc717a9fd3f21ae8e9b",
+      "dependencies": [
+        {
+          "package": "swift-ai-core",
+          "from": "1.9.0"
+        }
+      ]
+    },
+    {
+      "package": "swift-ai-azure",
+      "version": "1.5.1",
+      "sourceCommit": "dc8154cc9d43964f83fbcb91c9378b3be992c0f9",
+      "exportSHA256": "9fb0258ea21aedd796bf256327a2d4a6bb4824e4bf9adcba3729e5035313e273",
+      "exportCommit": "de3e0f49306166c3d8038fda7686769aa6cc6b2c",
+      "tagObject": "549e3ad70c936ba866e454e7421a6e0dc239694c",
+      "dependencies": [
+        {
+          "package": "swift-ai-core",
+          "from": "1.3.0"
+        },
+        {
+          "package": "swift-ai-openai",
+          "from": "1.6.0"
+        },
+        {
+          "package": "swift-ai-openai-compatible",
+          "from": "1.2.0"
+        },
+        {
+          "package": "swift-ai-deepseek",
+          "from": "1.1.1"
+        }
+      ]
+    },
+    {
+      "package": "swift-ai-baseten",
+      "version": "1.4.0",
+      "sourceCommit": "dc8154cc9d43964f83fbcb91c9378b3be992c0f9",
+      "exportSHA256": "4bbbb0a944cc148f7bb485e2c0e032c93e275f815773abff00ee1ad9b1a99a5a",
+      "exportCommit": "8d7b257234c48e422289255ffa3a45136e05e47a",
+      "tagObject": "17ccb5fcbd7097590bd286e77c4102a66fa5ff26",
+      "dependencies": [
+        {
+          "package": "swift-ai-core",
+          "from": "1.9.0"
+        },
+        {
+          "package": "swift-ai-openai-compatible",
+          "from": "1.4.0"
+        }
+      ]
+    },
+    {
+      "package": "swift-ai-black-forest-labs",
+      "version": "1.3.0",
+      "sourceCommit": "dc8154cc9d43964f83fbcb91c9378b3be992c0f9",
+      "exportSHA256": "cf925b9d82b0a103393af625be8d440d38b1843d00e065ad8f84b1f3eab83a49",
+      "exportCommit": "56c028daa94283566fca47d741e3dcccc74a3a5a",
+      "tagObject": "a8533fa425d4387a8419a1583e6950aecc08390a",
+      "dependencies": [
+        {
+          "package": "swift-ai-core",
+          "from": "1.9.0"
+        }
+      ]
+    },
+    {
+      "package": "swift-ai-bytedance",
+      "version": "1.2.0",
+      "sourceCommit": "dc8154cc9d43964f83fbcb91c9378b3be992c0f9",
+      "exportSHA256": "4788dc6adb66e916d0a24e41ef265a6abab70b8e651a829333f0ef3ed4d4d0bc",
+      "exportCommit": "9d685e6ffa6c4bd8acfa073adcd7dbf74fa3abe7",
+      "tagObject": "5808a4b49a36d995944c402ec2c5cef022306b15",
+      "dependencies": [
+        {
+          "package": "swift-ai-core",
+          "from": "1.9.0"
+        }
+      ]
+    },
+    {
+      "package": "swift-ai-cartesia",
+      "version": "1.4.0",
+      "sourceCommit": "dc8154cc9d43964f83fbcb91c9378b3be992c0f9",
+      "exportSHA256": "040f8b372a25e3ef54a65f48dd9d62752c232e4418c7a7b2e36234fada092e70",
+      "exportCommit": "2814d6ca360e2966b190ca97f40513ea907977ab",
+      "tagObject": "aee3bfcd55055139d6c38242750758c32deb8801",
+      "dependencies": [
+        {
+          "package": "swift-ai-core",
+          "from": "1.9.0"
+        }
+      ]
+    },
+    {
+      "package": "swift-ai-cerebras",
+      "version": "1.5.0",
+      "sourceCommit": "dc8154cc9d43964f83fbcb91c9378b3be992c0f9",
+      "exportSHA256": "488a2f9d323121c71301e3598a26dee6415bd739900237ecff7cb738abc52b95",
+      "exportCommit": "88c9824008bca2e6aa2a36e4eb2dc9216a69d402",
+      "tagObject": "d5b66318088dc016c830963b2ca4a5a147cb5875",
+      "dependencies": [
+        {
+          "package": "swift-ai-core",
+          "from": "1.9.0"
+        },
+        {
+          "package": "swift-ai-openai-compatible",
+          "from": "1.4.0"
+        }
+      ]
+    },
+    {
+      "package": "swift-ai-cohere",
+      "version": "1.4.0",
+      "sourceCommit": "dc8154cc9d43964f83fbcb91c9378b3be992c0f9",
+      "exportSHA256": "3c63157c50750a623b02f433052fa716527a66b049c7cacb2ca13d850ff6c890",
+      "exportCommit": "01746fe9371785c1c0edee0aa6d1a40e1dc6e271",
+      "tagObject": "83c77c56960cfa6eef5d784f41696a8a42aa5fd4",
+      "dependencies": [
+        {
+          "package": "swift-ai-core",
+          "from": "1.9.0"
+        }
+      ]
+    },
+    {
+      "package": "swift-ai-deepgram",
+      "version": "1.4.0",
+      "sourceCommit": "dc8154cc9d43964f83fbcb91c9378b3be992c0f9",
+      "exportSHA256": "c34217529df1089eaf8689a589f14c19c7d061f9a81524e0f1fa7669b049b04e",
+      "exportCommit": "3b719122a383737299f7317df6d3d1daa0d428e9",
+      "tagObject": "6db876ba000e608091e8c0341dc96e93fc550f04",
+      "dependencies": [
+        {
+          "package": "swift-ai-core",
+          "from": "1.9.0"
+        }
+      ]
+    },
+    {
+      "package": "swift-ai-deepinfra",
+      "version": "1.3.0",
+      "sourceCommit": "dc8154cc9d43964f83fbcb91c9378b3be992c0f9",
+      "exportSHA256": "4dc4eb413911b8742f99c9a512beb22572b19017362eca24c105e882dc55efd5",
+      "exportCommit": "f183bb76a6868063f51857e61b3c73910c6e86dd",
+      "tagObject": "95d83586cc5005376785ee2eadd85df9ea64aafd",
+      "dependencies": [
+        {
+          "package": "swift-ai-core",
+          "from": "1.9.0"
+        },
+        {
+          "package": "swift-ai-openai-compatible",
+          "from": "1.4.0"
+        }
+      ]
+    },
+    {
+      "package": "swift-ai-elevenlabs",
+      "version": "1.4.0",
+      "sourceCommit": "dc8154cc9d43964f83fbcb91c9378b3be992c0f9",
+      "exportSHA256": "429a79ddbdbf42e8208dc46562fdf4ffe02f7c079fe4711c4d3815f2fbb9ee81",
+      "exportCommit": "9f5b706434f6db994038bb50cbae65d15bc66846",
+      "tagObject": "c4f45f853a988292817e89167df24e7e3809e410",
+      "dependencies": [
+        {
+          "package": "swift-ai-core",
+          "from": "1.9.0"
+        }
+      ]
+    },
+    {
+      "package": "swift-ai-fal",
+      "version": "1.3.0",
+      "sourceCommit": "dc8154cc9d43964f83fbcb91c9378b3be992c0f9",
+      "exportSHA256": "336c3fceee201d706e0053fd4c46dc115bb37cf629ad889fd68189d7899a7194",
+      "exportCommit": "5e113cf8f25fcf2c0a2df47536caa365a1ea0473",
+      "tagObject": "45ad03e2f43218a398ad9676a3db330ea94029d5",
+      "dependencies": [
+        {
+          "package": "swift-ai-core",
+          "from": "1.9.0"
+        }
+      ]
+    },
+    {
+      "package": "swift-ai-fireworks",
+      "version": "1.3.0",
+      "sourceCommit": "dc8154cc9d43964f83fbcb91c9378b3be992c0f9",
+      "exportSHA256": "c2a95cf4040a18b1df6be38a409a332735aabdac63b94f278de0df2d77eaf5b2",
+      "exportCommit": "7074f99e19c0530402351d6dffbcbf1e7b7a9bbe",
+      "tagObject": "f42a7679b6907f74c14a465d70d159a2f2c796f3",
+      "dependencies": [
+        {
+          "package": "swift-ai-core",
+          "from": "1.9.0"
+        },
+        {
+          "package": "swift-ai-openai-compatible",
+          "from": "1.4.0"
+        }
+      ]
+    },
+    {
+      "package": "swift-ai-fish-audio",
+      "version": "1.2.0",
+      "sourceCommit": "dc8154cc9d43964f83fbcb91c9378b3be992c0f9",
+      "exportSHA256": "dc0bf62d49be7618caad834ba3492698164f372a1b87df7a1cca247027da16a5",
+      "exportCommit": "22db0864cede7dd657d906413d9e523df7205535",
+      "tagObject": "c1d2baf9eb3eed6b994fc6585cf4bce8657bf990",
+      "dependencies": [
+        {
+          "package": "swift-ai-core",
+          "from": "1.9.0"
+        }
+      ]
+    },
+    {
+      "package": "swift-ai-gateway",
+      "version": "1.7.0",
+      "sourceCommit": "dc8154cc9d43964f83fbcb91c9378b3be992c0f9",
+      "exportSHA256": "705e3650c677f6c6f2a86efc70cb1c63ea3c603028c2034f77f20d0b847e318f",
+      "exportCommit": "0f5147abf83591d3fbca84d7b2bf1bfbf43453b7",
+      "tagObject": "df7a783de640cfcf5b07a0163ef45ea9d08b25dd",
+      "dependencies": [
+        {
+          "package": "swift-ai-core",
+          "from": "1.8.0"
+        }
+      ]
+    },
+    {
+      "package": "swift-ai-gladia",
+      "version": "1.4.0",
+      "sourceCommit": "dc8154cc9d43964f83fbcb91c9378b3be992c0f9",
+      "exportSHA256": "a15e9e2fb83f30f1a755be72ccb25df9019f856f17b94e3e946ad13386314e0d",
+      "exportCommit": "2fa2ec64408d6887b85601a4781fdbff512b0f50",
+      "tagObject": "702ff3447e8cc8df5f1e2dd85dbd9b3f2249670f",
+      "dependencies": [
+        {
+          "package": "swift-ai-core",
+          "from": "1.9.0"
+        }
+      ]
+    },
+    {
+      "package": "swift-ai-gmicloud",
+      "version": "1.3.0",
+      "sourceCommit": "dc8154cc9d43964f83fbcb91c9378b3be992c0f9",
+      "exportSHA256": "1b6b894443d32de400262f83adf7fcc5e8f41e985a294864827d8aef09112dc3",
+      "exportCommit": "54e4c425327137e71783aab49fad2ad50b4319fe",
+      "tagObject": "171e081bb5166ea96761c2c4a982a0f8756eb937",
+      "dependencies": [
+        {
+          "package": "swift-ai-core",
+          "from": "1.9.0"
+        },
+        {
+          "package": "swift-ai-openai-compatible",
+          "from": "1.4.0"
+        }
+      ]
+    },
+    {
+      "package": "swift-ai-google",
+      "version": "1.7.0",
+      "sourceCommit": "dc8154cc9d43964f83fbcb91c9378b3be992c0f9",
+      "exportSHA256": "839d1822555fc9a1d38f18d410ed2baa30a681c114d7f49db2d6d3017317c220",
+      "exportCommit": "6a8718e0d15e2c2172353ac5efafd84f1de1b5db",
+      "tagObject": "cd224baf2011566169e3742e95f64a1fce48ad8b",
+      "dependencies": [
+        {
+          "package": "swift-ai-core",
+          "from": "1.9.0"
+        }
+      ]
+    },
+    {
+      "package": "swift-ai-google-vertex",
+      "version": "1.6.0",
+      "sourceCommit": "dc8154cc9d43964f83fbcb91c9378b3be992c0f9",
+      "exportSHA256": "0cf71c6948f554f935500ee2bf8233be480296779a39ddcd0987ca67bfcb4a33",
+      "exportCommit": "e3057a5d766a5af14470f7c1bee3c3f0297b72b8",
+      "tagObject": "967c4990a3eee997183c2e496bb822991556f0dd",
+      "dependencies": [
+        {
+          "package": "swift-ai-core",
+          "from": "1.4.0"
+        },
+        {
+          "package": "swift-ai-google",
+          "from": "1.7.0"
+        },
+        {
+          "package": "swift-ai-anthropic",
+          "from": "1.4.0"
+        },
+        {
+          "package": "swift-ai-openai-compatible",
+          "from": "1.4.0"
+        },
+        {
+          "package": "swift-ai-openai",
+          "from": "1.0.0"
+        }
+      ]
+    },
+    {
+      "package": "swift-ai-groq",
+      "version": "1.4.0",
+      "sourceCommit": "dc8154cc9d43964f83fbcb91c9378b3be992c0f9",
+      "exportSHA256": "f743a641a431a8235bd169646cb1e27a2a5b0a71feaa43dc73ff5c540d2aa73d",
+      "exportCommit": "c9cd248e1aa4b64c0bb8f34c05d03ca0d7818b21",
+      "tagObject": "7a40abc0f02b8764ade16f83f686e9001817a6b4",
+      "dependencies": [
+        {
+          "package": "swift-ai-core",
+          "from": "1.9.0"
+        }
+      ]
+    },
+    {
+      "package": "swift-ai-heygen",
+      "version": "1.3.0",
+      "sourceCommit": "dc8154cc9d43964f83fbcb91c9378b3be992c0f9",
+      "exportSHA256": "01ab574bbaa8cb030ccdab0985402228314b742840e80f967e634ca7309821c5",
+      "exportCommit": "1639100e4a530cde092d730f14a5828af2b3e1e2",
+      "tagObject": "e58f5fb9fc2eca05f01cb9a4cfad8bb5532bff2b",
+      "dependencies": [
+        {
+          "package": "swift-ai-core",
+          "from": "1.9.0"
+        }
+      ]
+    },
+    {
+      "package": "swift-ai-huggingface",
+      "version": "1.3.0",
+      "sourceCommit": "dc8154cc9d43964f83fbcb91c9378b3be992c0f9",
+      "exportSHA256": "331dff5fe2189dccb2c6c70e426a17f41702f07bc157a00e9a1cba3e1f5c3472",
+      "exportCommit": "b2c1f179dfe21eccf3d726e529ee620964a73cf0",
+      "tagObject": "d968d3b567bd8ae8d7bebc502e9b950b2dfd02aa",
+      "dependencies": [
+        {
+          "package": "swift-ai-core",
+          "from": "1.9.0"
+        }
+      ]
+    },
+    {
+      "package": "swift-ai-hume",
+      "version": "1.3.0",
+      "sourceCommit": "dc8154cc9d43964f83fbcb91c9378b3be992c0f9",
+      "exportSHA256": "afbf36c0f81572fbf54d5f19c6b9d2e100d1d402ed0f90419d27db72b8fa94d4",
+      "exportCommit": "065b5d2389ee89ee917f60e4e8fc60a9895d86d3",
+      "tagObject": "532f3db64514b70b983e14dae9e17cf358def7ce",
+      "dependencies": [
+        {
+          "package": "swift-ai-core",
+          "from": "1.9.0"
+        }
+      ]
+    },
+    {
+      "package": "swift-ai-klingai",
+      "version": "1.2.0",
+      "sourceCommit": "dc8154cc9d43964f83fbcb91c9378b3be992c0f9",
+      "exportSHA256": "08b79829f0b1c19bb8f26f1bccd949f57a6cd963ea8fd7ad9f033012b26eca1c",
+      "exportCommit": "76e5f9b242e51ebe8bf62d8b0882e47ee7d5c68a",
+      "tagObject": "34afd2cb570b9a589182ee4e736e2e0255bafc16",
+      "dependencies": [
+        {
+          "package": "swift-ai-core",
+          "from": "1.9.0"
+        }
+      ]
+    },
+    {
+      "package": "swift-ai-liquid",
+      "version": "1.1.0",
+      "sourceCommit": "dc8154cc9d43964f83fbcb91c9378b3be992c0f9",
+      "exportSHA256": "5a2a55355dc7ffed7d6330417717a0462cf44b5af30adb8e5dff883bc2de84e3",
+      "exportCommit": "ded77f5b4d7a822a89f6893c767472bbfd2c64a1",
+      "tagObject": "c3f0197e5d6afacabad70724c710c534ab147f55",
+      "dependencies": [
+        {
+          "package": "swift-ai-core",
+          "from": "1.9.0"
+        }
+      ]
+    },
+    {
+      "package": "swift-ai-luma",
+      "version": "1.2.0",
+      "sourceCommit": "dc8154cc9d43964f83fbcb91c9378b3be992c0f9",
+      "exportSHA256": "286ccb6dd7698c143362d0cdc7de8ba29af160119353d0ad566764493b4e23f3",
+      "exportCommit": "94e0bf8cfbadb0d0e5e1a3327782996196ca72d2",
+      "tagObject": "2a4308c08a512ae7fdb6778e8d48363e3e9efefa",
+      "dependencies": [
+        {
+          "package": "swift-ai-core",
+          "from": "1.9.0"
+        }
+      ]
+    },
+    {
+      "package": "swift-ai-mcp",
+      "version": "1.5.1",
+      "sourceCommit": "dc8154cc9d43964f83fbcb91c9378b3be992c0f9",
+      "exportSHA256": "53b905d5f22c03a012fc6f28e4853423edf76c872aa2ec76a9886978bace952a",
+      "exportCommit": "c73f58a4bf69796c8941eea4be72f223477596cd",
+      "tagObject": "21970929b95c186f1feb2a14dfb2d700d8235464",
+      "dependencies": [
+        {
+          "package": "swift-ai-core",
+          "from": "1.3.0"
+        }
+      ]
+    },
+    {
+      "package": "swift-ai-minimax",
+      "version": "1.5.0",
+      "sourceCommit": "dc8154cc9d43964f83fbcb91c9378b3be992c0f9",
+      "exportSHA256": "38db5686a920c9d31208b1a341f2e8760ba089a47a1556d239f9d971f25d0e10",
+      "exportCommit": "38231c7e7e8b74bf4e8c488c59199a9efbd18349",
+      "tagObject": "a2b85a0e8d356c7b96ff358c33faa6a36d151ceb",
+      "dependencies": [
+        {
+          "package": "swift-ai-core",
+          "from": "1.9.0"
+        },
+        {
+          "package": "swift-ai-anthropic",
+          "from": "1.3.0"
+        }
+      ]
+    },
+    {
+      "package": "swift-ai-mistral",
+      "version": "1.4.0",
+      "sourceCommit": "dc8154cc9d43964f83fbcb91c9378b3be992c0f9",
+      "exportSHA256": "e16057bc351721ec2c088fc303414c5246787c7b07c3efcfd6cfe09ada7332c5",
+      "exportCommit": "eab3a70e4dc7b9b0be0bd4f3717e57ccd089e50a",
+      "tagObject": "c3d6ef341081288f3cb563802c104bad3f1b80a9",
+      "dependencies": [
+        {
+          "package": "swift-ai-core",
+          "from": "1.9.0"
+        }
+      ]
+    },
+    {
+      "package": "swift-ai-moonshotai",
+      "version": "1.4.0",
+      "sourceCommit": "dc8154cc9d43964f83fbcb91c9378b3be992c0f9",
+      "exportSHA256": "46798f6b82bafcaf79bf89183c20d49faa9f404c14efbbe1b83d49235b8636eb",
+      "exportCommit": "0875b8daa14d874ff5bb40923c2cda70fdd60087",
+      "tagObject": "238c5a19ab84785a844352677ca2fa1d36d202d2",
+      "dependencies": [
+        {
+          "package": "swift-ai-core",
+          "from": "1.9.0"
+        },
+        {
+          "package": "swift-ai-openai-compatible",
+          "from": "1.4.0"
+        }
+      ]
+    },
+    {
+      "package": "swift-ai-open-responses",
+      "version": "1.2.0",
+      "sourceCommit": "dc8154cc9d43964f83fbcb91c9378b3be992c0f9",
+      "exportSHA256": "f4f801be816c1d615d5fbd03402f1c3627ddd7ebc5584de05d9f88224ccaaf3d",
+      "exportCommit": "ab6a7ab7d6219684312fa61c1de850803f4dac23",
+      "tagObject": "ef8903296e9eab708258b226dd4908923861a4df",
+      "dependencies": [
+        {
+          "package": "swift-ai-core",
+          "from": "1.6.0"
+        },
+        {
+          "package": "swift-ai-openai",
+          "from": "1.5.0"
+        }
+      ]
+    },
+    {
+      "package": "swift-ai-parallel",
+      "version": "1.1.0",
+      "sourceCommit": "dc8154cc9d43964f83fbcb91c9378b3be992c0f9",
+      "exportSHA256": "cb5c3bb297c2b9090a00ef8d55aa3672d8fd341ce56786d145dd2170171f8bcc",
+      "exportCommit": "c14498778a12039487be9ee02f338dc9357ac68e",
+      "tagObject": "fca87d5aa21e2f8da5a6f2f09ab4875f002942aa",
+      "dependencies": [
+        {
+          "package": "swift-ai-core",
+          "from": "1.9.0"
+        }
+      ]
+    },
+    {
+      "package": "swift-ai-perplexity",
+      "version": "1.4.0",
+      "sourceCommit": "dc8154cc9d43964f83fbcb91c9378b3be992c0f9",
+      "exportSHA256": "fce75597a8eb376d8bfce565f480450d2eac1abfe16b6b19a15778a4c8e0317e",
+      "exportCommit": "5a52b00704f282f03d470d0b87c86f6ddf18dc77",
+      "tagObject": "32f95ccf920ed019c5dd2f2c0a1c936ece088fe8",
+      "dependencies": [
+        {
+          "package": "swift-ai-core",
+          "from": "1.9.0"
+        }
+      ]
+    },
+    {
+      "package": "swift-ai-prodia",
+      "version": "1.3.0",
+      "sourceCommit": "dc8154cc9d43964f83fbcb91c9378b3be992c0f9",
+      "exportSHA256": "2c726d419a18fb4e5ab06e9cdfd841d148202443ec991dc03a2ee5417d10f742",
+      "exportCommit": "a9c561474b6f2d1dffb18bc5d2c2228d90fa35a4",
+      "tagObject": "8cd7c68334785b5b973ca931cc2fb4603e594bed",
+      "dependencies": [
+        {
+          "package": "swift-ai-core",
+          "from": "1.9.0"
+        }
+      ]
+    },
+    {
+      "package": "swift-ai-quiverai",
+      "version": "1.3.0",
+      "sourceCommit": "dc8154cc9d43964f83fbcb91c9378b3be992c0f9",
+      "exportSHA256": "20937278ec2c63f91cbf464299c4fd379c81ef79a803138bcae2eafcf84f3e65",
+      "exportCommit": "600be48c63865a4b7885a8f58f8a74217a74b2a7",
+      "tagObject": "733d9dd2c06bfb2781beb4010c7d0986bc7ea5c0",
+      "dependencies": [
+        {
+          "package": "swift-ai-core",
+          "from": "1.9.0"
+        },
+        {
+          "package": "swift-ai-open-responses",
+          "from": "1.2.0"
+        }
+      ]
+    },
+    {
+      "package": "swift-ai-replicate",
+      "version": "1.3.0",
+      "sourceCommit": "dc8154cc9d43964f83fbcb91c9378b3be992c0f9",
+      "exportSHA256": "e8f9fd7c7b3e12d8e3d68134a866750497b4df2d49e699fe27f5e829d9f9dfcd",
+      "exportCommit": "824e017ade900439e7f635f3e8942d142b5ef22e",
+      "tagObject": "139476ea0ade9410574351426f5ee498bd5f9bb2",
+      "dependencies": [
+        {
+          "package": "swift-ai-core",
+          "from": "1.9.0"
+        }
+      ]
+    },
+    {
+      "package": "swift-ai-revai",
+      "version": "1.3.0",
+      "sourceCommit": "dc8154cc9d43964f83fbcb91c9378b3be992c0f9",
+      "exportSHA256": "b9582f0f4b738e93bbbe87cc2a594c011700005aba7bc2be243bb0d8a47d6f16",
+      "exportCommit": "5857d07f2e84d97ba0d58458383f55d037ebfac7",
+      "tagObject": "ceff08d39635a89d86b2270ed20b823419b84e8a",
+      "dependencies": [
+        {
+          "package": "swift-ai-core",
+          "from": "1.9.0"
+        }
+      ]
+    },
+    {
+      "package": "swift-ai-scaledown",
+      "version": "1.2.0",
+      "sourceCommit": "dc8154cc9d43964f83fbcb91c9378b3be992c0f9",
+      "exportSHA256": "95309d5ee4f02a2ae8e29c14c63c7c37b57c3bd88a5ca6494869fd510ca21508",
+      "exportCommit": "358cb6d7fa7023b4295b3d49ad8c37d5d1a5e5fd",
+      "tagObject": "fcfca05393df4b3408413e0f97390c82087d338e",
+      "dependencies": [
+        {
+          "package": "swift-ai-core",
+          "from": "1.9.0"
+        }
+      ]
+    },
+    {
+      "package": "swift-ai-subquadratic",
+      "version": "1.0.0",
+      "sourceCommit": "dc8154cc9d43964f83fbcb91c9378b3be992c0f9",
+      "exportSHA256": "2795fee6615cf8ea2e9a309c49a7748eadae8ae362ba63506207f17a895394c4",
+      "exportCommit": "77ca8983cce99bb6b592c120baecba30f4411372",
+      "tagObject": "004b9e0e85a0e8eadf42098acdadd7c376be9e99",
+      "dependencies": [
+        {
+          "package": "swift-ai-core",
+          "from": "1.9.0"
+        },
+        {
+          "package": "swift-ai-openai-compatible",
+          "from": "1.4.0"
+        }
+      ]
+    },
+    {
+      "package": "swift-ai-tencent",
+      "version": "1.1.0",
+      "sourceCommit": "dc8154cc9d43964f83fbcb91c9378b3be992c0f9",
+      "exportSHA256": "5d23809ec2ed20c87953cf844359c2dfdba72572f3a4b770ab364440ced7e1d5",
+      "exportCommit": "13cea1d61d32f650c8c1c4810a99e54b837aa073",
+      "tagObject": "9a696f1b6f331021c36f767f5c55a1d88785cef2",
+      "dependencies": [
+        {
+          "package": "swift-ai-core",
+          "from": "1.9.0"
+        },
+        {
+          "package": "swift-ai-openai-compatible",
+          "from": "1.4.0"
+        }
+      ]
+    },
+    {
+      "package": "swift-ai-togetherai",
+      "version": "1.3.0",
+      "sourceCommit": "dc8154cc9d43964f83fbcb91c9378b3be992c0f9",
+      "exportSHA256": "9a8912e1d463ea3833c74d60b8d5271db79b791e926f21616b50cfa0801cd8fc",
+      "exportCommit": "f0e94fa20136c27bc3d9d86d09a5e3b1ec97b68c",
+      "tagObject": "ace2c4665f22a9e8b12707bb5296addbc1bb539e",
+      "dependencies": [
+        {
+          "package": "swift-ai-core",
+          "from": "1.9.0"
+        },
+        {
+          "package": "swift-ai-openai-compatible",
+          "from": "1.4.0"
+        }
+      ]
+    },
+    {
+      "package": "swift-ai-topaz",
+      "version": "1.3.0",
+      "sourceCommit": "dc8154cc9d43964f83fbcb91c9378b3be992c0f9",
+      "exportSHA256": "93579b3c0287dda9867b8e60948fe284ca4ca358e8da7369a33a01e4b5ba9b63",
+      "exportCommit": "bdc02b7a965bea0abfa1f00a4dc647aa35ce3070",
+      "tagObject": "ebf8daf117e711d562a40dd476eb42ca1a130606",
+      "dependencies": [
+        {
+          "package": "swift-ai-core",
+          "from": "1.9.0"
+        }
+      ]
+    },
+    {
+      "package": "swift-ai-typesafe-ai",
+      "version": "1.4.0",
+      "sourceCommit": "dc8154cc9d43964f83fbcb91c9378b3be992c0f9",
+      "exportSHA256": "7238f77107b21c2655a2b2adc91a989f28ba4c6bf865e1bba25373f36c5ee5f4",
+      "exportCommit": "239406b8f23df35ec9cd67fb065fd99bafed8aa8",
+      "tagObject": "56b477f78735c9931bb0d134d55e7011982209d5",
+      "dependencies": [
+        {
+          "package": "swift-ai-core",
+          "from": "1.9.0"
+        }
+      ]
+    },
+    {
+      "package": "swift-ai-ui",
+      "version": "1.3.2",
+      "sourceCommit": "dc8154cc9d43964f83fbcb91c9378b3be992c0f9",
+      "exportSHA256": "746f0fd277f4ccb1da526e76bc195f80c40eeac83ddf558e3d651cbcbaebefdc",
+      "exportCommit": "8a580bed071f6eca6105f12a173b8a92d0c5a0dc",
+      "tagObject": "a53ae8fb73147e93c9b77ed44e6576d9ffc98f37",
+      "dependencies": [
+        {
+          "package": "swift-ai-core",
+          "from": "1.3.0"
+        }
+      ]
+    },
+    {
+      "package": "swift-ai-voyage",
+      "version": "1.3.0",
+      "sourceCommit": "dc8154cc9d43964f83fbcb91c9378b3be992c0f9",
+      "exportSHA256": "9b5967555dd9f7817f2d03aff2e0f3946148c1714f49d5ac1ea34d27df5fbb19",
+      "exportCommit": "d8658f54122f8d53b8ac871f75548c7bd34ca5e6",
+      "tagObject": "ee6ed9eb8300878c9d01bceb819df77128347847",
+      "dependencies": [
+        {
+          "package": "swift-ai-core",
+          "from": "1.9.0"
+        }
+      ]
+    },
+    {
+      "package": "swift-ai-xai",
+      "version": "1.6.0",
+      "sourceCommit": "dc8154cc9d43964f83fbcb91c9378b3be992c0f9",
+      "exportSHA256": "55bb756484c72fb073851a059f779afe525d70496535666382957ccd2b99f450",
+      "exportCommit": "cb5d837b076767636b7398a072980ed647656d34",
+      "tagObject": "1de3f7ea322c714f81a57fd7d747e682da6c3867",
+      "dependencies": [
+        {
+          "package": "swift-ai-core",
+          "from": "1.9.0"
+        },
+        {
+          "package": "swift-ai-openai",
+          "from": "1.6.0"
+        },
+        {
+          "package": "swift-ai-openai-compatible",
+          "from": "1.4.0"
+        }
+      ]
+    },
+    {
+      "package": "swift-ai-zai",
+      "version": "1.3.0",
+      "sourceCommit": "dc8154cc9d43964f83fbcb91c9378b3be992c0f9",
+      "exportSHA256": "aa78ed12c604c425cd994af537b53ae5b82ce7d1b620907df9038baff6ff8327",
+      "exportCommit": "fa851b75e2c61144aaf1690c517c6ce9bb349804",
+      "tagObject": "9f4053a481c92abe7de99b8497b7118b6b371d82",
+      "dependencies": [
+        {
+          "package": "swift-ai-core",
+          "from": "1.9.0"
+        },
+        {
+          "package": "swift-ai-openai-compatible",
+          "from": "1.4.0"
+        }
+      ]
+    }
+  ],
+  "consumerVerificationSHA256": "3693b01ee3c3ab1aefb7d585bf657abaf830b2a1caa2fb8e38a15b3db19131b7"
+}

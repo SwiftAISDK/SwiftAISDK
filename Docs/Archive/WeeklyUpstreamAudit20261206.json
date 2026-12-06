@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-12-06",
-  "status": "local-acceptance-passed",
+  "status": "modular-acceptance-passed",
   "sourceStartCommit": "8cc76d688567b0fc73f7490d35741b06533e4d6b",
   "branch": "main",
   "upstreamInventoryRef": "768cd3ac4d4940cfe989a32d48dd3701d2ab835e",
@@ -29,7 +29,8 @@
       "package": "@ai-sdk/subquadratic",
       "version": "3.0.2",
       "swiftPackage": "swift-ai-subquadratic",
-      "status": "implemented-in-workspace"
+      "status": "published",
+      "swiftVersion": "1.0.0"
     }
   ],
   "seeds": [
@@ -26281,7 +26282,10 @@
     "Astro reported zero errors and warnings and built 109 pages.",
     "Distribution-preview-6 reproduced all 57 exports and passed all 287 checks. It covered 57 standalone test suites, 57 minimum-version and 57 latest-version consumers, one mixed-version consumer, and one compatibility umbrella consumer.",
     "The QuiverAI failure in distribution-preview-5 selected OpenAI Compatible 1.1.0 on Core 1.9.0. The corrected minimum graph uses Open Responses 1.2.0, OpenAI 1.5.0, and OpenAI Compatible 1.4.0. The full rerun tested that graph.",
-    "GitHub CI for the exact canonical commit, publication, public tag consumers, and hosted documentation are pending."
+    "Canonical Swift 6.3.3 CI run 47611139457 passed on dc8154cc9d43964f83fbcb91c9378b3be992c0f9. The M3 test job passed 5,777 Swift tests, the iOS compile and the example builds. The source Pages deployment succeeded.",
+    "Two production exports matched across 55 release units and 1,797 files. The publisher and independent checks verified 55 public annotated tags, Release targets, provenance hashes and standalone Swift CI runs.",
+    "All 64 current public-tag consumers and 57 exact minimum-version consumers passed. The release set and its consumer evidence are recorded in Releases/sets/weekly-upstream-20261206.json and PublicConsumerVerification20261206.json.",
+    "The SwiftAISDK 3.9.0 candidate manifest passed the CompleteConsumer check with 57 exact published dependency minima. The separate umbrella CI, tag, public consumers and final documentation readback are pending."
   ],
   "verification": {
     "affected-closure": {
@@ -26613,7 +26617,34 @@
       "umbrellaClients": 1,
       "totalChecks": 287,
       "log": "distribution-preview-6.log"
+    },
+    "canonicalCI": {
+      "id": 47611139457,
+      "testJobId": 145960902962,
+      "sourceCommit": "dc8154cc9d43964f83fbcb91c9378b3be992c0f9",
+      "swiftVersion": "6.3.3",
+      "tests": 5777,
+      "ios": "passed",
+      "examples": "passed"
+    },
+    "modularPublication": {
+      "releaseSet": "Releases/sets/weekly-upstream-20261206.json",
+      "readback": "Docs/Archive/ReleaseVerification20261206.json",
+      "readbackSHA256": "c58d96188ef3caad9c023f6eeebb9896716b7b9253147127018f254461e0f760",
+      "units": 55,
+      "standaloneJobs": 55,
+      "publicCurrentClients": 64,
+      "publicMinimumClients": 57,
+      "publicConsumersSHA256": "3693b01ee3c3ab1aefb7d585bf657abaf830b2a1caa2fb8e38a15b3db19131b7"
+    },
+    "umbrellaCandidate": {
+      "version": "3.9.0",
+      "publicDependencyMinimums": 57,
+      "status": "passed",
+      "manifestSHA256": "06898cb461a900a0c1ee8cf445e9a9da3454f9f2e3744b0e1e5212636cc5a2a9",
+      "reportSHA256": "87f5fa64dc1cbed8f612fb729f51c3a92532b1137e3b02b211ab4e9bc1a87d88"
     }
   },
-  "paidLiveTests": false
+  "paidLiveTests": false,
+  "canonicalImplementationSourceCommit": "dc8154cc9d43964f83fbcb91c9378b3be992c0f9"
 }

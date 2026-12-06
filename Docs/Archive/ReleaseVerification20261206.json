@@ -1,0 +1,4423 @@
+{
+  "schemaVersion": 1,
+  "status": "passed",
+  "kind": "github-modular-refs-provenance-and-standalone-ci",
+  "sourceCommit": "dc8154cc9d43964f83fbcb91c9378b3be992c0f9",
+  "checkedAtUTC": "2026-12-06T05:44:34.638452+00:00",
+  "canonicalCI": {
+    "runID": 47611139457,
+    "url": "https://github.com/SwiftAISDK/SwiftAISDK/actions/runs/47611139457",
+    "sourceCommit": "dc8154cc9d43964f83fbcb91c9378b3be992c0f9",
+    "testJobID": 145960902962
+  },
+  "deterministicManifestSHA256": "701474323a25c63d0b5d0ad39f64b1772053375358975839c4e0fcea0db2d5c0",
+  "packages": [
+    {
+      "package": "swift-ai-core",
+      "version": "1.9.0",
+      "exportCommit": "99fb484919956fde09c086530627e89c9d3db0f8",
+      "publicReadback": {
+        "refs": {
+          "refs/heads/main": "99fb484919956fde09c086530627e89c9d3db0f8",
+          "refs/tags/1.9.0": "847ce6f91780be8e957b94324542e65c3d2e9240",
+          "refs/tags/1.9.0^{}": "99fb484919956fde09c086530627e89c9d3db0f8"
+        },
+        "releaseID": 470921897,
+        "releaseURL": "https://github.com/SwiftAISDK/swift-ai-core/releases/tag/1.9.0",
+        "releaseTarget": "99fb484919956fde09c086530627e89c9d3db0f8",
+        "provenanceSHA256": "1dad95631391797e9a0c430d0846252ebaaf0b36bb3b82dc74669dd2ecd7af0e",
+        "exportSHA256": "45f3f4b5e5d59c9ddead016dc294405ce13f44fca2724328aea207e89fe1111f"
+      },
+      "standaloneCI": {
+        "status": "passed",
+        "verifiedRun": {
+          "runID": 47612321574,
+          "name": "Package CI",
+          "sha": "99fb484919956fde09c086530627e89c9d3db0f8",
+          "url": "https://github.com/SwiftAISDK/swift-ai-core/actions/runs/47612321574",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "testJobs": [
+            {
+              "id": 145964550733,
+              "name": "package / test",
+              "sha": "99fb484919956fde09c086530627e89c9d3db0f8",
+              "status": "completed",
+              "conclusion": "success",
+              "runner": "GitHub Actions 1000000496",
+              "steps": [
+                {
+                  "name": "Build and test package",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 3,
+                  "started_at": "2026-12-06T05:17:15Z",
+                  "completed_at": "2026-12-06T05:18:45Z"
+                }
+              ]
+            }
+          ]
+        },
+        "observedRuns": [
+          {
+            "runID": 47612321574,
+            "name": "Package CI",
+            "sha": "99fb484919956fde09c086530627e89c9d3db0f8",
+            "url": "https://github.com/SwiftAISDK/swift-ai-core/actions/runs/47612321574",
+            "event": "push",
+            "status": "completed",
+            "conclusion": "success",
+            "testJobs": [
+              {
+                "id": 145964550733,
+                "name": "package / test",
+                "sha": "99fb484919956fde09c086530627e89c9d3db0f8",
+                "status": "completed",
+                "conclusion": "success",
+                "runner": "GitHub Actions 1000000496",
+                "steps": [
+                  {
+                    "name": "Build and test package",
+                    "status": "completed",
+                    "conclusion": "success",
+                    "number": 3,
+                    "started_at": "2026-12-06T05:17:15Z",
+                    "completed_at": "2026-12-06T05:18:45Z"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "package": "swift-ai-alibaba",
+      "version": "1.3.0",
+      "exportCommit": "6113118a0187b3c9b0043c69147031450bf7bdf9",
+      "publicReadback": {
+        "refs": {
+          "refs/heads/main": "6113118a0187b3c9b0043c69147031450bf7bdf9",
+          "refs/tags/1.3.0": "aada10ace63ee38a15848610206a50e29ecc27c3",
+          "refs/tags/1.3.0^{}": "6113118a0187b3c9b0043c69147031450bf7bdf9"
+        },
+        "releaseID": 470922095,
+        "releaseURL": "https://github.com/SwiftAISDK/swift-ai-alibaba/releases/tag/1.3.0",
+        "releaseTarget": "6113118a0187b3c9b0043c69147031450bf7bdf9",
+        "provenanceSHA256": "80bf493010d635ebc90ed5c39dad944af36e1c2ccfad5ca29ac94c3461d17f2d",
+        "exportSHA256": "d6ac8041a4afed961b63993ba4b1795dec14defc678ac4227adb8ffab903c116"
+      },
+      "standaloneCI": {
+        "status": "passed",
+        "verifiedRun": {
+          "runID": 47612361885,
+          "name": "Package CI",
+          "sha": "6113118a0187b3c9b0043c69147031450bf7bdf9",
+          "url": "https://github.com/SwiftAISDK/swift-ai-alibaba/actions/runs/47612361885",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "testJobs": [
+            {
+              "id": 145964679588,
+              "name": "package / test",
+              "sha": "6113118a0187b3c9b0043c69147031450bf7bdf9",
+              "status": "completed",
+              "conclusion": "success",
+              "runner": "GitHub Actions 1000000497",
+              "steps": [
+                {
+                  "name": "Build and test package",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 3,
+                  "started_at": "2026-12-06T05:17:46Z",
+                  "completed_at": "2026-12-06T05:18:50Z"
+                }
+              ]
+            }
+          ]
+        },
+        "observedRuns": [
+          {
+            "runID": 47612361885,
+            "name": "Package CI",
+            "sha": "6113118a0187b3c9b0043c69147031450bf7bdf9",
+            "url": "https://github.com/SwiftAISDK/swift-ai-alibaba/actions/runs/47612361885",
+            "event": "push",
+            "status": "completed",
+            "conclusion": "success",
+            "testJobs": [
+              {
+                "id": 145964679588,
+                "name": "package / test",
+                "sha": "6113118a0187b3c9b0043c69147031450bf7bdf9",
+                "status": "completed",
+                "conclusion": "success",
+                "runner": "GitHub Actions 1000000497",
+                "steps": [
+                  {
+                    "name": "Build and test package",
+                    "status": "completed",
+                    "conclusion": "success",
+                    "number": 3,
+                    "started_at": "2026-12-06T05:17:46Z",
+                    "completed_at": "2026-12-06T05:18:50Z"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "package": "swift-ai-anthropic",
+      "version": "1.7.0",
+      "exportCommit": "d3f0828dd2cb079b1fcd476c73fb378ee353197d",
+      "publicReadback": {
+        "refs": {
+          "refs/heads/main": "d3f0828dd2cb079b1fcd476c73fb378ee353197d",
+          "refs/tags/1.7.0": "f725774b38c3c49937e70b1ad412319868dbef4c",
+          "refs/tags/1.7.0^{}": "d3f0828dd2cb079b1fcd476c73fb378ee353197d"
+        },
+        "releaseID": 470922282,
+        "releaseURL": "https://github.com/SwiftAISDK/swift-ai-anthropic/releases/tag/1.7.0",
+        "releaseTarget": "d3f0828dd2cb079b1fcd476c73fb378ee353197d",
+        "provenanceSHA256": "856955943e05174484236d80eb8335c8be97de370af4eae7394d93c51e117f89",
+        "exportSHA256": "2e31b1431855bbeca1983a507357842cd99d344750f99a840688470bde2e3a51"
+      },
+      "standaloneCI": {
+        "status": "passed",
+        "verifiedRun": {
+          "runID": 47612392318,
+          "name": "Package CI",
+          "sha": "d3f0828dd2cb079b1fcd476c73fb378ee353197d",
+          "url": "https://github.com/SwiftAISDK/swift-ai-anthropic/actions/runs/47612392318",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "testJobs": [
+            {
+              "id": 145964773102,
+              "name": "package / test",
+              "sha": "d3f0828dd2cb079b1fcd476c73fb378ee353197d",
+              "status": "completed",
+              "conclusion": "success",
+              "runner": "GitHub Actions 1000000498",
+              "steps": [
+                {
+                  "name": "Build and test package",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 3,
+                  "started_at": "2026-12-06T05:18:07Z",
+                  "completed_at": "2026-12-06T05:19:54Z"
+                }
+              ]
+            }
+          ]
+        },
+        "observedRuns": [
+          {
+            "runID": 47612392318,
+            "name": "Package CI",
+            "sha": "d3f0828dd2cb079b1fcd476c73fb378ee353197d",
+            "url": "https://github.com/SwiftAISDK/swift-ai-anthropic/actions/runs/47612392318",
+            "event": "push",
+            "status": "completed",
+            "conclusion": "success",
+            "testJobs": [
+              {
+                "id": 145964773102,
+                "name": "package / test",
+                "sha": "d3f0828dd2cb079b1fcd476c73fb378ee353197d",
+                "status": "completed",
+                "conclusion": "success",
+                "runner": "GitHub Actions 1000000498",
+                "steps": [
+                  {
+                    "name": "Build and test package",
+                    "status": "completed",
+                    "conclusion": "success",
+                    "number": 3,
+                    "started_at": "2026-12-06T05:18:07Z",
+                    "completed_at": "2026-12-06T05:19:54Z"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "package": "swift-ai-openai-compatible",
+      "version": "1.4.3",
+      "exportCommit": "2b43c5710c8e82bc365801fa880abd1d41a284f6",
+      "publicReadback": {
+        "refs": {
+          "refs/heads/main": "2b43c5710c8e82bc365801fa880abd1d41a284f6",
+          "refs/tags/1.4.3": "899dfc4900282412a7a2ae0681618d7dfc0745e4",
+          "refs/tags/1.4.3^{}": "2b43c5710c8e82bc365801fa880abd1d41a284f6"
+        },
+        "releaseID": 470922495,
+        "releaseURL": "https://github.com/SwiftAISDK/swift-ai-openai-compatible/releases/tag/1.4.3",
+        "releaseTarget": "2b43c5710c8e82bc365801fa880abd1d41a284f6",
+        "provenanceSHA256": "94b6df3f2b5f623ef08c48d2e319780411ad3d8f619276be692e0db997c641bf",
+        "exportSHA256": "467ed07719c1d230a2dd7bf908362527870b80a4b0648404599c94b71f7d5a0d"
+      },
+      "standaloneCI": {
+        "status": "passed",
+        "verifiedRun": {
+          "runID": 47612429455,
+          "name": "Package CI",
+          "sha": "2b43c5710c8e82bc365801fa880abd1d41a284f6",
+          "url": "https://github.com/SwiftAISDK/swift-ai-openai-compatible/actions/runs/47612429455",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "testJobs": [
+            {
+              "id": 145964888015,
+              "name": "package / test",
+              "sha": "2b43c5710c8e82bc365801fa880abd1d41a284f6",
+              "status": "completed",
+              "conclusion": "success",
+              "runner": "GitHub Actions 1000000499",
+              "steps": [
+                {
+                  "name": "Build and test package",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 3,
+                  "started_at": "2026-12-06T05:18:35Z",
+                  "completed_at": "2026-12-06T05:19:59Z"
+                }
+              ]
+            }
+          ]
+        },
+        "observedRuns": [
+          {
+            "runID": 47612429455,
+            "name": "Package CI",
+            "sha": "2b43c5710c8e82bc365801fa880abd1d41a284f6",
+            "url": "https://github.com/SwiftAISDK/swift-ai-openai-compatible/actions/runs/47612429455",
+            "event": "push",
+            "status": "completed",
+            "conclusion": "success",
+            "testJobs": [
+              {
+                "id": 145964888015,
+                "name": "package / test",
+                "sha": "2b43c5710c8e82bc365801fa880abd1d41a284f6",
+                "status": "completed",
+                "conclusion": "success",
+                "runner": "GitHub Actions 1000000499",
+                "steps": [
+                  {
+                    "name": "Build and test package",
+                    "status": "completed",
+                    "conclusion": "success",
+                    "number": 3,
+                    "started_at": "2026-12-06T05:18:35Z",
+                    "completed_at": "2026-12-06T05:19:59Z"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "package": "swift-ai-openai",
+      "version": "1.7.0",
+      "exportCommit": "1833473b5d7eea163c80290e54d92e0a009abb41",
+      "publicReadback": {
+        "refs": {
+          "refs/heads/main": "1833473b5d7eea163c80290e54d92e0a009abb41",
+          "refs/tags/1.7.0": "8ed61a456731b7580d51aa2257f829a93504b9dc",
+          "refs/tags/1.7.0^{}": "1833473b5d7eea163c80290e54d92e0a009abb41"
+        },
+        "releaseID": 470922758,
+        "releaseURL": "https://github.com/SwiftAISDK/swift-ai-openai/releases/tag/1.7.0",
+        "releaseTarget": "1833473b5d7eea163c80290e54d92e0a009abb41",
+        "provenanceSHA256": "446b0bc0923e3e8076b4a39ecb703364e98cf455593232d41aaacf9f74965539",
+        "exportSHA256": "4db5aca11e802db432fbe1858365713d29e343d254a0dcc61439379461c8ec8b"
+      },
+      "standaloneCI": {
+        "status": "passed",
+        "verifiedRun": {
+          "runID": 47612463671,
+          "name": "Package CI",
+          "sha": "1833473b5d7eea163c80290e54d92e0a009abb41",
+          "url": "https://github.com/SwiftAISDK/swift-ai-openai/actions/runs/47612463671",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "testJobs": [
+            {
+              "id": 145965004455,
+              "name": "package / test",
+              "sha": "1833473b5d7eea163c80290e54d92e0a009abb41",
+              "status": "completed",
+              "conclusion": "success",
+              "runner": "GitHub Actions 1000000500",
+              "steps": [
+                {
+                  "name": "Build and test package",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 3,
+                  "started_at": "2026-12-06T05:19:05Z",
+                  "completed_at": "2026-12-06T05:21:53Z"
+                }
+              ]
+            }
+          ]
+        },
+        "observedRuns": [
+          {
+            "runID": 47612463671,
+            "name": "Package CI",
+            "sha": "1833473b5d7eea163c80290e54d92e0a009abb41",
+            "url": "https://github.com/SwiftAISDK/swift-ai-openai/actions/runs/47612463671",
+            "event": "push",
+            "status": "completed",
+            "conclusion": "success",
+            "testJobs": [
+              {
+                "id": 145965004455,
+                "name": "package / test",
+                "sha": "1833473b5d7eea163c80290e54d92e0a009abb41",
+                "status": "completed",
+                "conclusion": "success",
+                "runner": "GitHub Actions 1000000500",
+                "steps": [
+                  {
+                    "name": "Build and test package",
+                    "status": "completed",
+                    "conclusion": "success",
+                    "number": 3,
+                    "started_at": "2026-12-06T05:19:05Z",
+                    "completed_at": "2026-12-06T05:21:53Z"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "package": "swift-ai-amazon-bedrock",
+      "version": "1.5.0",
+      "exportCommit": "2535fff08ea40d2e207f627a21c5b45a49d411a7",
+      "publicReadback": {
+        "refs": {
+          "refs/heads/main": "2535fff08ea40d2e207f627a21c5b45a49d411a7",
+          "refs/tags/1.5.0": "a9f2f2efd9b80c3ee0ea31d10940a48aa1944811",
+          "refs/tags/1.5.0^{}": "2535fff08ea40d2e207f627a21c5b45a49d411a7"
+        },
+        "releaseID": 470922997,
+        "releaseURL": "https://github.com/SwiftAISDK/swift-ai-amazon-bedrock/releases/tag/1.5.0",
+        "releaseTarget": "2535fff08ea40d2e207f627a21c5b45a49d411a7",
+        "provenanceSHA256": "6a15417b09959263e6619a0f95a7a696444dfac8bf6d0c15bbffbc70a1dfde1d",
+        "exportSHA256": "175c6af46ccd5b20016a7fbef4d64ef6e397e0dda42d6d239b0fc45d9fccbc85"
+      },
+      "standaloneCI": {
+        "status": "passed",
+        "verifiedRun": {
+          "runID": 47612510954,
+          "name": "Package CI",
+          "sha": "2535fff08ea40d2e207f627a21c5b45a49d411a7",
+          "url": "https://github.com/SwiftAISDK/swift-ai-amazon-bedrock/actions/runs/47612510954",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "testJobs": [
+            {
+              "id": 145965153023,
+              "name": "package / test",
+              "sha": "2535fff08ea40d2e207f627a21c5b45a49d411a7",
+              "status": "completed",
+              "conclusion": "success",
+              "runner": "GitHub Actions 1000000501",
+              "steps": [
+                {
+                  "name": "Build and test package",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 3,
+                  "started_at": "2026-12-06T05:19:40Z",
+                  "completed_at": "2026-12-06T05:20:58Z"
+                }
+              ]
+            }
+          ]
+        },
+        "observedRuns": [
+          {
+            "runID": 47612510954,
+            "name": "Package CI",
+            "sha": "2535fff08ea40d2e207f627a21c5b45a49d411a7",
+            "url": "https://github.com/SwiftAISDK/swift-ai-amazon-bedrock/actions/runs/47612510954",
+            "event": "push",
+            "status": "completed",
+            "conclusion": "success",
+            "testJobs": [
+              {
+                "id": 145965153023,
+                "name": "package / test",
+                "sha": "2535fff08ea40d2e207f627a21c5b45a49d411a7",
+                "status": "completed",
+                "conclusion": "success",
+                "runner": "GitHub Actions 1000000501",
+                "steps": [
+                  {
+                    "name": "Build and test package",
+                    "status": "completed",
+                    "conclusion": "success",
+                    "number": 3,
+                    "started_at": "2026-12-06T05:19:40Z",
+                    "completed_at": "2026-12-06T05:20:58Z"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "package": "swift-ai-anthropic-aws",
+      "version": "1.5.0",
+      "exportCommit": "d0de1daa8bfa3b551e2891a8e5571dcf4b7087c5",
+      "publicReadback": {
+        "refs": {
+          "refs/heads/main": "d0de1daa8bfa3b551e2891a8e5571dcf4b7087c5",
+          "refs/tags/1.5.0": "f27f9cff32a1489a0ca0b9da7504e9415e3acbf7",
+          "refs/tags/1.5.0^{}": "d0de1daa8bfa3b551e2891a8e5571dcf4b7087c5"
+        },
+        "releaseID": 470923165,
+        "releaseURL": "https://github.com/SwiftAISDK/swift-ai-anthropic-aws/releases/tag/1.5.0",
+        "releaseTarget": "d0de1daa8bfa3b551e2891a8e5571dcf4b7087c5",
+        "provenanceSHA256": "47213c3c2a7bfed20246d5565f025a46d7b79ba6e96503d0c6166d261c221660",
+        "exportSHA256": "57d7fbb98d890adb6c320d0de1b9b98dd89251403c05cf264ae19e762a9ad64e"
+      },
+      "standaloneCI": {
+        "status": "passed",
+        "verifiedRun": {
+          "runID": 47612541495,
+          "name": "Package CI",
+          "sha": "d0de1daa8bfa3b551e2891a8e5571dcf4b7087c5",
+          "url": "https://github.com/SwiftAISDK/swift-ai-anthropic-aws/actions/runs/47612541495",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "testJobs": [
+            {
+              "id": 145965249737,
+              "name": "package / test",
+              "sha": "d0de1daa8bfa3b551e2891a8e5571dcf4b7087c5",
+              "status": "completed",
+              "conclusion": "success",
+              "runner": "GitHub Actions 1000000502",
+              "steps": [
+                {
+                  "name": "Build and test package",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 3,
+                  "started_at": "2026-12-06T05:20:00Z",
+                  "completed_at": "2026-12-06T05:21:28Z"
+                }
+              ]
+            }
+          ]
+        },
+        "observedRuns": [
+          {
+            "runID": 47612541495,
+            "name": "Package CI",
+            "sha": "d0de1daa8bfa3b551e2891a8e5571dcf4b7087c5",
+            "url": "https://github.com/SwiftAISDK/swift-ai-anthropic-aws/actions/runs/47612541495",
+            "event": "push",
+            "status": "completed",
+            "conclusion": "success",
+            "testJobs": [
+              {
+                "id": 145965249737,
+                "name": "package / test",
+                "sha": "d0de1daa8bfa3b551e2891a8e5571dcf4b7087c5",
+                "status": "completed",
+                "conclusion": "success",
+                "runner": "GitHub Actions 1000000502",
+                "steps": [
+                  {
+                    "name": "Build and test package",
+                    "status": "completed",
+                    "conclusion": "success",
+                    "number": 3,
+                    "started_at": "2026-12-06T05:20:00Z",
+                    "completed_at": "2026-12-06T05:21:28Z"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "package": "swift-ai-assemblyai",
+      "version": "1.4.0",
+      "exportCommit": "cb6d996cba99f618282169f86e5d74126a97e1a9",
+      "publicReadback": {
+        "refs": {
+          "refs/heads/main": "cb6d996cba99f618282169f86e5d74126a97e1a9",
+          "refs/tags/1.4.0": "b69d218185d980de05b896b393d59c4028318c7e",
+          "refs/tags/1.4.0^{}": "cb6d996cba99f618282169f86e5d74126a97e1a9"
+        },
+        "releaseID": 470923424,
+        "releaseURL": "https://github.com/SwiftAISDK/swift-ai-assemblyai/releases/tag/1.4.0",
+        "releaseTarget": "cb6d996cba99f618282169f86e5d74126a97e1a9",
+        "provenanceSHA256": "7720c4532ae4b46497ad1512f6c6a88ae5919fab4ef734a7dfa3f00c137b0b25",
+        "exportSHA256": "59c4e149c91c47d50614744e37bb3ee05daa373e42e95b5c60648146c5b42c8e"
+      },
+      "standaloneCI": {
+        "status": "passed",
+        "verifiedRun": {
+          "runID": 47612578325,
+          "name": "Package CI",
+          "sha": "cb6d996cba99f618282169f86e5d74126a97e1a9",
+          "url": "https://github.com/SwiftAISDK/swift-ai-assemblyai/actions/runs/47612578325",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "testJobs": [
+            {
+              "id": 145965361198,
+              "name": "package / test",
+              "sha": "cb6d996cba99f618282169f86e5d74126a97e1a9",
+              "status": "completed",
+              "conclusion": "success",
+              "runner": "GitHub Actions 1000000503",
+              "steps": [
+                {
+                  "name": "Build and test package",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 3,
+                  "started_at": "2026-12-06T05:20:27Z",
+                  "completed_at": "2026-12-06T05:21:46Z"
+                }
+              ]
+            }
+          ]
+        },
+        "observedRuns": [
+          {
+            "runID": 47612578325,
+            "name": "Package CI",
+            "sha": "cb6d996cba99f618282169f86e5d74126a97e1a9",
+            "url": "https://github.com/SwiftAISDK/swift-ai-assemblyai/actions/runs/47612578325",
+            "event": "push",
+            "status": "completed",
+            "conclusion": "success",
+            "testJobs": [
+              {
+                "id": 145965361198,
+                "name": "package / test",
+                "sha": "cb6d996cba99f618282169f86e5d74126a97e1a9",
+                "status": "completed",
+                "conclusion": "success",
+                "runner": "GitHub Actions 1000000503",
+                "steps": [
+                  {
+                    "name": "Build and test package",
+                    "status": "completed",
+                    "conclusion": "success",
+                    "number": 3,
+                    "started_at": "2026-12-06T05:20:27Z",
+                    "completed_at": "2026-12-06T05:21:46Z"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "package": "swift-ai-deepseek",
+      "version": "1.4.0",
+      "exportCommit": "7f495580e6cba063fa92beca8a3ef2dd208d0aa5",
+      "publicReadback": {
+        "refs": {
+          "refs/heads/main": "7f495580e6cba063fa92beca8a3ef2dd208d0aa5",
+          "refs/tags/1.4.0": "0a8d31bbe71f0ac896bd7dc717a9fd3f21ae8e9b",
+          "refs/tags/1.4.0^{}": "7f495580e6cba063fa92beca8a3ef2dd208d0aa5"
+        },
+        "releaseID": 470923609,
+        "releaseURL": "https://github.com/SwiftAISDK/swift-ai-deepseek/releases/tag/1.4.0",
+        "releaseTarget": "7f495580e6cba063fa92beca8a3ef2dd208d0aa5",
+        "provenanceSHA256": "10d950fadfeb057640159269d8c55fb37a5f650eec95f8a1a204a9c414f85530",
+        "exportSHA256": "d0adeaab1c0c1a9cac782b3c54bd29c4f413e8f635c3301a422c8cde871f2423"
+      },
+      "standaloneCI": {
+        "status": "passed",
+        "verifiedRun": {
+          "runID": 47612616051,
+          "name": "Package CI",
+          "sha": "7f495580e6cba063fa92beca8a3ef2dd208d0aa5",
+          "url": "https://github.com/SwiftAISDK/swift-ai-deepseek/actions/runs/47612616051",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "testJobs": [
+            {
+              "id": 145965480205,
+              "name": "package / test",
+              "sha": "7f495580e6cba063fa92beca8a3ef2dd208d0aa5",
+              "status": "completed",
+              "conclusion": "success",
+              "runner": "GitHub Actions 1000000504",
+              "steps": [
+                {
+                  "name": "Build and test package",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 3,
+                  "started_at": "2026-12-06T05:20:54Z",
+                  "completed_at": "2026-12-06T05:22:03Z"
+                }
+              ]
+            }
+          ]
+        },
+        "observedRuns": [
+          {
+            "runID": 47612616051,
+            "name": "Package CI",
+            "sha": "7f495580e6cba063fa92beca8a3ef2dd208d0aa5",
+            "url": "https://github.com/SwiftAISDK/swift-ai-deepseek/actions/runs/47612616051",
+            "event": "push",
+            "status": "completed",
+            "conclusion": "success",
+            "testJobs": [
+              {
+                "id": 145965480205,
+                "name": "package / test",
+                "sha": "7f495580e6cba063fa92beca8a3ef2dd208d0aa5",
+                "status": "completed",
+                "conclusion": "success",
+                "runner": "GitHub Actions 1000000504",
+                "steps": [
+                  {
+                    "name": "Build and test package",
+                    "status": "completed",
+                    "conclusion": "success",
+                    "number": 3,
+                    "started_at": "2026-12-06T05:20:54Z",
+                    "completed_at": "2026-12-06T05:22:03Z"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "package": "swift-ai-azure",
+      "version": "1.5.1",
+      "exportCommit": "de3e0f49306166c3d8038fda7686769aa6cc6b2c",
+      "publicReadback": {
+        "refs": {
+          "refs/heads/main": "de3e0f49306166c3d8038fda7686769aa6cc6b2c",
+          "refs/tags/1.5.1": "549e3ad70c936ba866e454e7421a6e0dc239694c",
+          "refs/tags/1.5.1^{}": "de3e0f49306166c3d8038fda7686769aa6cc6b2c"
+        },
+        "releaseID": 470923837,
+        "releaseURL": "https://github.com/SwiftAISDK/swift-ai-azure/releases/tag/1.5.1",
+        "releaseTarget": "de3e0f49306166c3d8038fda7686769aa6cc6b2c",
+        "provenanceSHA256": "5c095c7b4b58f0d4ae9f2bb8d2d11d744f3bbeefaca3d3de930836517d3d88fe",
+        "exportSHA256": "9fb0258ea21aedd796bf256327a2d4a6bb4824e4bf9adcba3729e5035313e273"
+      },
+      "standaloneCI": {
+        "status": "passed",
+        "verifiedRun": {
+          "runID": 47612654473,
+          "name": "Package CI",
+          "sha": "de3e0f49306166c3d8038fda7686769aa6cc6b2c",
+          "url": "https://github.com/SwiftAISDK/swift-ai-azure/actions/runs/47612654473",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "testJobs": [
+            {
+              "id": 145965597587,
+              "name": "package / test",
+              "sha": "de3e0f49306166c3d8038fda7686769aa6cc6b2c",
+              "status": "completed",
+              "conclusion": "success",
+              "runner": "GitHub Actions 1000000505",
+              "steps": [
+                {
+                  "name": "Build and test package",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 3,
+                  "started_at": "2026-12-06T05:21:19Z",
+                  "completed_at": "2026-12-06T05:22:40Z"
+                }
+              ]
+            }
+          ]
+        },
+        "observedRuns": [
+          {
+            "runID": 47612654473,
+            "name": "Package CI",
+            "sha": "de3e0f49306166c3d8038fda7686769aa6cc6b2c",
+            "url": "https://github.com/SwiftAISDK/swift-ai-azure/actions/runs/47612654473",
+            "event": "push",
+            "status": "completed",
+            "conclusion": "success",
+            "testJobs": [
+              {
+                "id": 145965597587,
+                "name": "package / test",
+                "sha": "de3e0f49306166c3d8038fda7686769aa6cc6b2c",
+                "status": "completed",
+                "conclusion": "success",
+                "runner": "GitHub Actions 1000000505",
+                "steps": [
+                  {
+                    "name": "Build and test package",
+                    "status": "completed",
+                    "conclusion": "success",
+                    "number": 3,
+                    "started_at": "2026-12-06T05:21:19Z",
+                    "completed_at": "2026-12-06T05:22:40Z"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "package": "swift-ai-baseten",
+      "version": "1.4.0",
+      "exportCommit": "8d7b257234c48e422289255ffa3a45136e05e47a",
+      "publicReadback": {
+        "refs": {
+          "refs/heads/main": "8d7b257234c48e422289255ffa3a45136e05e47a",
+          "refs/tags/1.4.0": "17ccb5fcbd7097590bd286e77c4102a66fa5ff26",
+          "refs/tags/1.4.0^{}": "8d7b257234c48e422289255ffa3a45136e05e47a"
+        },
+        "releaseID": 470924208,
+        "releaseURL": "https://github.com/SwiftAISDK/swift-ai-baseten/releases/tag/1.4.0",
+        "releaseTarget": "8d7b257234c48e422289255ffa3a45136e05e47a",
+        "provenanceSHA256": "768ca227e6fd8cb480f41de2e47916e48688d896a9a05693da8f61c95c2dba8d",
+        "exportSHA256": "4bbbb0a944cc148f7bb485e2c0e032c93e275f815773abff00ee1ad9b1a99a5a"
+      },
+      "standaloneCI": {
+        "status": "passed",
+        "verifiedRun": {
+          "runID": 47612691610,
+          "name": "Package CI",
+          "sha": "8d7b257234c48e422289255ffa3a45136e05e47a",
+          "url": "https://github.com/SwiftAISDK/swift-ai-baseten/actions/runs/47612691610",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "testJobs": [
+            {
+              "id": 145965711225,
+              "name": "package / test",
+              "sha": "8d7b257234c48e422289255ffa3a45136e05e47a",
+              "status": "completed",
+              "conclusion": "success",
+              "runner": "GitHub Actions 1000000506",
+              "steps": [
+                {
+                  "name": "Build and test package",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 3,
+                  "started_at": "2026-12-06T05:21:45Z",
+                  "completed_at": "2026-12-06T05:22:56Z"
+                }
+              ]
+            }
+          ]
+        },
+        "observedRuns": [
+          {
+            "runID": 47612691610,
+            "name": "Package CI",
+            "sha": "8d7b257234c48e422289255ffa3a45136e05e47a",
+            "url": "https://github.com/SwiftAISDK/swift-ai-baseten/actions/runs/47612691610",
+            "event": "push",
+            "status": "completed",
+            "conclusion": "success",
+            "testJobs": [
+              {
+                "id": 145965711225,
+                "name": "package / test",
+                "sha": "8d7b257234c48e422289255ffa3a45136e05e47a",
+                "status": "completed",
+                "conclusion": "success",
+                "runner": "GitHub Actions 1000000506",
+                "steps": [
+                  {
+                    "name": "Build and test package",
+                    "status": "completed",
+                    "conclusion": "success",
+                    "number": 3,
+                    "started_at": "2026-12-06T05:21:45Z",
+                    "completed_at": "2026-12-06T05:22:56Z"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "package": "swift-ai-black-forest-labs",
+      "version": "1.3.0",
+      "exportCommit": "56c028daa94283566fca47d741e3dcccc74a3a5a",
+      "publicReadback": {
+        "refs": {
+          "refs/heads/main": "56c028daa94283566fca47d741e3dcccc74a3a5a",
+          "refs/tags/1.3.0": "a8533fa425d4387a8419a1583e6950aecc08390a",
+          "refs/tags/1.3.0^{}": "56c028daa94283566fca47d741e3dcccc74a3a5a"
+        },
+        "releaseID": 470924400,
+        "releaseURL": "https://github.com/SwiftAISDK/swift-ai-black-forest-labs/releases/tag/1.3.0",
+        "releaseTarget": "56c028daa94283566fca47d741e3dcccc74a3a5a",
+        "provenanceSHA256": "45794c154cb3f89e4676e8e6f051f31449e32b43433c28cf25458107d6fd9c46",
+        "exportSHA256": "cf925b9d82b0a103393af625be8d440d38b1843d00e065ad8f84b1f3eab83a49"
+      },
+      "standaloneCI": {
+        "status": "passed",
+        "verifiedRun": {
+          "runID": 47612729294,
+          "name": "Package CI",
+          "sha": "56c028daa94283566fca47d741e3dcccc74a3a5a",
+          "url": "https://github.com/SwiftAISDK/swift-ai-black-forest-labs/actions/runs/47612729294",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "testJobs": [
+            {
+              "id": 145965829888,
+              "name": "package / test",
+              "sha": "56c028daa94283566fca47d741e3dcccc74a3a5a",
+              "status": "completed",
+              "conclusion": "success",
+              "runner": "GitHub Actions 1000000507",
+              "steps": [
+                {
+                  "name": "Build and test package",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 3,
+                  "started_at": "2026-12-06T05:22:12Z",
+                  "completed_at": "2026-12-06T05:23:53Z"
+                }
+              ]
+            }
+          ]
+        },
+        "observedRuns": [
+          {
+            "runID": 47612729294,
+            "name": "Package CI",
+            "sha": "56c028daa94283566fca47d741e3dcccc74a3a5a",
+            "url": "https://github.com/SwiftAISDK/swift-ai-black-forest-labs/actions/runs/47612729294",
+            "event": "push",
+            "status": "completed",
+            "conclusion": "success",
+            "testJobs": [
+              {
+                "id": 145965829888,
+                "name": "package / test",
+                "sha": "56c028daa94283566fca47d741e3dcccc74a3a5a",
+                "status": "completed",
+                "conclusion": "success",
+                "runner": "GitHub Actions 1000000507",
+                "steps": [
+                  {
+                    "name": "Build and test package",
+                    "status": "completed",
+                    "conclusion": "success",
+                    "number": 3,
+                    "started_at": "2026-12-06T05:22:12Z",
+                    "completed_at": "2026-12-06T05:23:53Z"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "package": "swift-ai-bytedance",
+      "version": "1.2.0",
+      "exportCommit": "9d685e6ffa6c4bd8acfa073adcd7dbf74fa3abe7",
+      "publicReadback": {
+        "refs": {
+          "refs/heads/main": "9d685e6ffa6c4bd8acfa073adcd7dbf74fa3abe7",
+          "refs/tags/1.2.0": "5808a4b49a36d995944c402ec2c5cef022306b15",
+          "refs/tags/1.2.0^{}": "9d685e6ffa6c4bd8acfa073adcd7dbf74fa3abe7"
+        },
+        "releaseID": 470924721,
+        "releaseURL": "https://github.com/SwiftAISDK/swift-ai-bytedance/releases/tag/1.2.0",
+        "releaseTarget": "9d685e6ffa6c4bd8acfa073adcd7dbf74fa3abe7",
+        "provenanceSHA256": "b36e045ba239f1c2a7d60cf67622132778f3dc7f74de9a3d74b0c93f7ad7d9ac",
+        "exportSHA256": "4788dc6adb66e916d0a24e41ef265a6abab70b8e651a829333f0ef3ed4d4d0bc"
+      },
+      "standaloneCI": {
+        "status": "passed",
+        "verifiedRun": {
+          "runID": 47612763972,
+          "name": "Package CI",
+          "sha": "9d685e6ffa6c4bd8acfa073adcd7dbf74fa3abe7",
+          "url": "https://github.com/SwiftAISDK/swift-ai-bytedance/actions/runs/47612763972",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "testJobs": [
+            {
+              "id": 145965943560,
+              "name": "package / test",
+              "sha": "9d685e6ffa6c4bd8acfa073adcd7dbf74fa3abe7",
+              "status": "completed",
+              "conclusion": "success",
+              "runner": "GitHub Actions 1000000508",
+              "steps": [
+                {
+                  "name": "Build and test package",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 3,
+                  "started_at": "2026-12-06T05:22:36Z",
+                  "completed_at": "2026-12-06T05:24:15Z"
+                }
+              ]
+            }
+          ]
+        },
+        "observedRuns": [
+          {
+            "runID": 47612763972,
+            "name": "Package CI",
+            "sha": "9d685e6ffa6c4bd8acfa073adcd7dbf74fa3abe7",
+            "url": "https://github.com/SwiftAISDK/swift-ai-bytedance/actions/runs/47612763972",
+            "event": "push",
+            "status": "completed",
+            "conclusion": "success",
+            "testJobs": [
+              {
+                "id": 145965943560,
+                "name": "package / test",
+                "sha": "9d685e6ffa6c4bd8acfa073adcd7dbf74fa3abe7",
+                "status": "completed",
+                "conclusion": "success",
+                "runner": "GitHub Actions 1000000508",
+                "steps": [
+                  {
+                    "name": "Build and test package",
+                    "status": "completed",
+                    "conclusion": "success",
+                    "number": 3,
+                    "started_at": "2026-12-06T05:22:36Z",
+                    "completed_at": "2026-12-06T05:24:15Z"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "package": "swift-ai-cartesia",
+      "version": "1.4.0",
+      "exportCommit": "2814d6ca360e2966b190ca97f40513ea907977ab",
+      "publicReadback": {
+        "refs": {
+          "refs/heads/main": "2814d6ca360e2966b190ca97f40513ea907977ab",
+          "refs/tags/1.4.0": "aee3bfcd55055139d6c38242750758c32deb8801",
+          "refs/tags/1.4.0^{}": "2814d6ca360e2966b190ca97f40513ea907977ab"
+        },
+        "releaseID": 470925092,
+        "releaseURL": "https://github.com/SwiftAISDK/swift-ai-cartesia/releases/tag/1.4.0",
+        "releaseTarget": "2814d6ca360e2966b190ca97f40513ea907977ab",
+        "provenanceSHA256": "c1fc5eaf9c17ca594b4b10d758f91db3a33b76ad644e4205cc177eccabc0cc88",
+        "exportSHA256": "040f8b372a25e3ef54a65f48dd9d62752c232e4418c7a7b2e36234fada092e70"
+      },
+      "standaloneCI": {
+        "status": "passed",
+        "verifiedRun": {
+          "runID": 47612790596,
+          "name": "Package CI",
+          "sha": "2814d6ca360e2966b190ca97f40513ea907977ab",
+          "url": "https://github.com/SwiftAISDK/swift-ai-cartesia/actions/runs/47612790596",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "testJobs": [
+            {
+              "id": 145966031789,
+              "name": "package / test",
+              "sha": "2814d6ca360e2966b190ca97f40513ea907977ab",
+              "status": "completed",
+              "conclusion": "success",
+              "runner": "GitHub Actions 1000000509",
+              "steps": [
+                {
+                  "name": "Build and test package",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 3,
+                  "started_at": "2026-12-06T05:22:59Z",
+                  "completed_at": "2026-12-06T05:24:22Z"
+                }
+              ]
+            }
+          ]
+        },
+        "observedRuns": [
+          {
+            "runID": 47612790596,
+            "name": "Package CI",
+            "sha": "2814d6ca360e2966b190ca97f40513ea907977ab",
+            "url": "https://github.com/SwiftAISDK/swift-ai-cartesia/actions/runs/47612790596",
+            "event": "push",
+            "status": "completed",
+            "conclusion": "success",
+            "testJobs": [
+              {
+                "id": 145966031789,
+                "name": "package / test",
+                "sha": "2814d6ca360e2966b190ca97f40513ea907977ab",
+                "status": "completed",
+                "conclusion": "success",
+                "runner": "GitHub Actions 1000000509",
+                "steps": [
+                  {
+                    "name": "Build and test package",
+                    "status": "completed",
+                    "conclusion": "success",
+                    "number": 3,
+                    "started_at": "2026-12-06T05:22:59Z",
+                    "completed_at": "2026-12-06T05:24:22Z"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "package": "swift-ai-cerebras",
+      "version": "1.5.0",
+      "exportCommit": "88c9824008bca2e6aa2a36e4eb2dc9216a69d402",
+      "publicReadback": {
+        "refs": {
+          "refs/heads/main": "88c9824008bca2e6aa2a36e4eb2dc9216a69d402",
+          "refs/tags/1.5.0": "d5b66318088dc016c830963b2ca4a5a147cb5875",
+          "refs/tags/1.5.0^{}": "88c9824008bca2e6aa2a36e4eb2dc9216a69d402"
+        },
+        "releaseID": 470925889,
+        "releaseURL": "https://github.com/SwiftAISDK/swift-ai-cerebras/releases/tag/1.5.0",
+        "releaseTarget": "88c9824008bca2e6aa2a36e4eb2dc9216a69d402",
+        "provenanceSHA256": "d5b23a1638316701501cfad0fa71858995c0e5c950adcc9dd8b2f4010e457380",
+        "exportSHA256": "488a2f9d323121c71301e3598a26dee6415bd739900237ecff7cb738abc52b95"
+      },
+      "standaloneCI": {
+        "status": "passed",
+        "verifiedRun": {
+          "runID": 47612831819,
+          "name": "Package CI",
+          "sha": "88c9824008bca2e6aa2a36e4eb2dc9216a69d402",
+          "url": "https://github.com/SwiftAISDK/swift-ai-cerebras/actions/runs/47612831819",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "testJobs": [
+            {
+              "id": 145966150981,
+              "name": "package / test",
+              "sha": "88c9824008bca2e6aa2a36e4eb2dc9216a69d402",
+              "status": "completed",
+              "conclusion": "success",
+              "runner": "GitHub Actions 1000000510",
+              "steps": [
+                {
+                  "name": "Build and test package",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 3,
+                  "started_at": "2026-12-06T05:23:24Z",
+                  "completed_at": "2026-12-06T05:24:37Z"
+                }
+              ]
+            }
+          ]
+        },
+        "observedRuns": [
+          {
+            "runID": 47612831819,
+            "name": "Package CI",
+            "sha": "88c9824008bca2e6aa2a36e4eb2dc9216a69d402",
+            "url": "https://github.com/SwiftAISDK/swift-ai-cerebras/actions/runs/47612831819",
+            "event": "push",
+            "status": "completed",
+            "conclusion": "success",
+            "testJobs": [
+              {
+                "id": 145966150981,
+                "name": "package / test",
+                "sha": "88c9824008bca2e6aa2a36e4eb2dc9216a69d402",
+                "status": "completed",
+                "conclusion": "success",
+                "runner": "GitHub Actions 1000000510",
+                "steps": [
+                  {
+                    "name": "Build and test package",
+                    "status": "completed",
+                    "conclusion": "success",
+                    "number": 3,
+                    "started_at": "2026-12-06T05:23:24Z",
+                    "completed_at": "2026-12-06T05:24:37Z"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "package": "swift-ai-cohere",
+      "version": "1.4.0",
+      "exportCommit": "01746fe9371785c1c0edee0aa6d1a40e1dc6e271",
+      "publicReadback": {
+        "refs": {
+          "refs/heads/main": "01746fe9371785c1c0edee0aa6d1a40e1dc6e271",
+          "refs/tags/1.4.0": "83c77c56960cfa6eef5d784f41696a8a42aa5fd4",
+          "refs/tags/1.4.0^{}": "01746fe9371785c1c0edee0aa6d1a40e1dc6e271"
+        },
+        "releaseID": 470926085,
+        "releaseURL": "https://github.com/SwiftAISDK/swift-ai-cohere/releases/tag/1.4.0",
+        "releaseTarget": "01746fe9371785c1c0edee0aa6d1a40e1dc6e271",
+        "provenanceSHA256": "e8cad51f0a8f2e3ae44b643fc01fc241aea46075aba4940d69fd6d039bdc0055",
+        "exportSHA256": "3c63157c50750a623b02f433052fa716527a66b049c7cacb2ca13d850ff6c890"
+      },
+      "standaloneCI": {
+        "status": "passed",
+        "verifiedRun": {
+          "runID": 47612893064,
+          "name": "Package CI",
+          "sha": "01746fe9371785c1c0edee0aa6d1a40e1dc6e271",
+          "url": "https://github.com/SwiftAISDK/swift-ai-cohere/actions/runs/47612893064",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "testJobs": [
+            {
+              "id": 145966352287,
+              "name": "package / test",
+              "sha": "01746fe9371785c1c0edee0aa6d1a40e1dc6e271",
+              "status": "completed",
+              "conclusion": "success",
+              "runner": "GitHub Actions 1000000511",
+              "steps": [
+                {
+                  "name": "Build and test package",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 3,
+                  "started_at": "2026-12-06T05:24:08Z",
+                  "completed_at": "2026-12-06T05:25:03Z"
+                }
+              ]
+            }
+          ]
+        },
+        "observedRuns": [
+          {
+            "runID": 47612893064,
+            "name": "Package CI",
+            "sha": "01746fe9371785c1c0edee0aa6d1a40e1dc6e271",
+            "url": "https://github.com/SwiftAISDK/swift-ai-cohere/actions/runs/47612893064",
+            "event": "push",
+            "status": "completed",
+            "conclusion": "success",
+            "testJobs": [
+              {
+                "id": 145966352287,
+                "name": "package / test",
+                "sha": "01746fe9371785c1c0edee0aa6d1a40e1dc6e271",
+                "status": "completed",
+                "conclusion": "success",
+                "runner": "GitHub Actions 1000000511",
+                "steps": [
+                  {
+                    "name": "Build and test package",
+                    "status": "completed",
+                    "conclusion": "success",
+                    "number": 3,
+                    "started_at": "2026-12-06T05:24:08Z",
+                    "completed_at": "2026-12-06T05:25:03Z"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "package": "swift-ai-deepgram",
+      "version": "1.4.0",
+      "exportCommit": "3b719122a383737299f7317df6d3d1daa0d428e9",
+      "publicReadback": {
+        "refs": {
+          "refs/heads/main": "3b719122a383737299f7317df6d3d1daa0d428e9",
+          "refs/tags/1.4.0": "6db876ba000e608091e8c0341dc96e93fc550f04",
+          "refs/tags/1.4.0^{}": "3b719122a383737299f7317df6d3d1daa0d428e9"
+        },
+        "releaseID": 470926267,
+        "releaseURL": "https://github.com/SwiftAISDK/swift-ai-deepgram/releases/tag/1.4.0",
+        "releaseTarget": "3b719122a383737299f7317df6d3d1daa0d428e9",
+        "provenanceSHA256": "efae060b950d44deb85097464a8d8cfe6f7d9dbb0bee71d498671e7af2e1de95",
+        "exportSHA256": "c34217529df1089eaf8689a589f14c19c7d061f9a81524e0f1fa7669b049b04e"
+      },
+      "standaloneCI": {
+        "status": "passed",
+        "verifiedRun": {
+          "runID": 47612922589,
+          "name": "Package CI",
+          "sha": "3b719122a383737299f7317df6d3d1daa0d428e9",
+          "url": "https://github.com/SwiftAISDK/swift-ai-deepgram/actions/runs/47612922589",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "testJobs": [
+            {
+              "id": 145966445903,
+              "name": "package / test",
+              "sha": "3b719122a383737299f7317df6d3d1daa0d428e9",
+              "status": "completed",
+              "conclusion": "success",
+              "runner": "GitHub Actions 1000000512",
+              "steps": [
+                {
+                  "name": "Build and test package",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 3,
+                  "started_at": "2026-12-06T05:24:30Z",
+                  "completed_at": "2026-12-06T05:25:25Z"
+                }
+              ]
+            }
+          ]
+        },
+        "observedRuns": [
+          {
+            "runID": 47612922589,
+            "name": "Package CI",
+            "sha": "3b719122a383737299f7317df6d3d1daa0d428e9",
+            "url": "https://github.com/SwiftAISDK/swift-ai-deepgram/actions/runs/47612922589",
+            "event": "push",
+            "status": "completed",
+            "conclusion": "success",
+            "testJobs": [
+              {
+                "id": 145966445903,
+                "name": "package / test",
+                "sha": "3b719122a383737299f7317df6d3d1daa0d428e9",
+                "status": "completed",
+                "conclusion": "success",
+                "runner": "GitHub Actions 1000000512",
+                "steps": [
+                  {
+                    "name": "Build and test package",
+                    "status": "completed",
+                    "conclusion": "success",
+                    "number": 3,
+                    "started_at": "2026-12-06T05:24:30Z",
+                    "completed_at": "2026-12-06T05:25:25Z"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "package": "swift-ai-deepinfra",
+      "version": "1.3.0",
+      "exportCommit": "f183bb76a6868063f51857e61b3c73910c6e86dd",
+      "publicReadback": {
+        "refs": {
+          "refs/heads/main": "f183bb76a6868063f51857e61b3c73910c6e86dd",
+          "refs/tags/1.3.0": "95d83586cc5005376785ee2eadd85df9ea64aafd",
+          "refs/tags/1.3.0^{}": "f183bb76a6868063f51857e61b3c73910c6e86dd"
+        },
+        "releaseID": 470926471,
+        "releaseURL": "https://github.com/SwiftAISDK/swift-ai-deepinfra/releases/tag/1.3.0",
+        "releaseTarget": "f183bb76a6868063f51857e61b3c73910c6e86dd",
+        "provenanceSHA256": "621f1e6342279da08cf1d6f9df33a49a5deb779b24a8b759f39bc6059ef47c15",
+        "exportSHA256": "4dc4eb413911b8742f99c9a512beb22572b19017362eca24c105e882dc55efd5"
+      },
+      "standaloneCI": {
+        "status": "passed",
+        "verifiedRun": {
+          "runID": 47612960527,
+          "name": "Package CI",
+          "sha": "f183bb76a6868063f51857e61b3c73910c6e86dd",
+          "url": "https://github.com/SwiftAISDK/swift-ai-deepinfra/actions/runs/47612960527",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "testJobs": [
+            {
+              "id": 145966566674,
+              "name": "package / test",
+              "sha": "f183bb76a6868063f51857e61b3c73910c6e86dd",
+              "status": "completed",
+              "conclusion": "success",
+              "runner": "GitHub Actions 1000000513",
+              "steps": [
+                {
+                  "name": "Build and test package",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 3,
+                  "started_at": "2026-12-06T05:24:58Z",
+                  "completed_at": "2026-12-06T05:25:49Z"
+                }
+              ]
+            }
+          ]
+        },
+        "observedRuns": [
+          {
+            "runID": 47612960527,
+            "name": "Package CI",
+            "sha": "f183bb76a6868063f51857e61b3c73910c6e86dd",
+            "url": "https://github.com/SwiftAISDK/swift-ai-deepinfra/actions/runs/47612960527",
+            "event": "push",
+            "status": "completed",
+            "conclusion": "success",
+            "testJobs": [
+              {
+                "id": 145966566674,
+                "name": "package / test",
+                "sha": "f183bb76a6868063f51857e61b3c73910c6e86dd",
+                "status": "completed",
+                "conclusion": "success",
+                "runner": "GitHub Actions 1000000513",
+                "steps": [
+                  {
+                    "name": "Build and test package",
+                    "status": "completed",
+                    "conclusion": "success",
+                    "number": 3,
+                    "started_at": "2026-12-06T05:24:58Z",
+                    "completed_at": "2026-12-06T05:25:49Z"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "package": "swift-ai-elevenlabs",
+      "version": "1.4.0",
+      "exportCommit": "9f5b706434f6db994038bb50cbae65d15bc66846",
+      "publicReadback": {
+        "refs": {
+          "refs/heads/main": "9f5b706434f6db994038bb50cbae65d15bc66846",
+          "refs/tags/1.4.0": "c4f45f853a988292817e89167df24e7e3809e410",
+          "refs/tags/1.4.0^{}": "9f5b706434f6db994038bb50cbae65d15bc66846"
+        },
+        "releaseID": 470926659,
+        "releaseURL": "https://github.com/SwiftAISDK/swift-ai-elevenlabs/releases/tag/1.4.0",
+        "releaseTarget": "9f5b706434f6db994038bb50cbae65d15bc66846",
+        "provenanceSHA256": "10dc00b4f7676974c792f4d4c0277dfc1604fa478def6cab623fca7354157a9d",
+        "exportSHA256": "429a79ddbdbf42e8208dc46562fdf4ffe02f7c079fe4711c4d3815f2fbb9ee81"
+      },
+      "standaloneCI": {
+        "status": "passed",
+        "verifiedRun": {
+          "runID": 47613000253,
+          "name": "Package CI",
+          "sha": "9f5b706434f6db994038bb50cbae65d15bc66846",
+          "url": "https://github.com/SwiftAISDK/swift-ai-elevenlabs/actions/runs/47613000253",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "testJobs": [
+            {
+              "id": 145966687938,
+              "name": "package / test",
+              "sha": "9f5b706434f6db994038bb50cbae65d15bc66846",
+              "status": "completed",
+              "conclusion": "success",
+              "runner": "GitHub Actions 1000000514",
+              "steps": [
+                {
+                  "name": "Build and test package",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 3,
+                  "started_at": "2026-12-06T05:25:25Z",
+                  "completed_at": "2026-12-06T05:26:29Z"
+                }
+              ]
+            }
+          ]
+        },
+        "observedRuns": [
+          {
+            "runID": 47613000253,
+            "name": "Package CI",
+            "sha": "9f5b706434f6db994038bb50cbae65d15bc66846",
+            "url": "https://github.com/SwiftAISDK/swift-ai-elevenlabs/actions/runs/47613000253",
+            "event": "push",
+            "status": "completed",
+            "conclusion": "success",
+            "testJobs": [
+              {
+                "id": 145966687938,
+                "name": "package / test",
+                "sha": "9f5b706434f6db994038bb50cbae65d15bc66846",
+                "status": "completed",
+                "conclusion": "success",
+                "runner": "GitHub Actions 1000000514",
+                "steps": [
+                  {
+                    "name": "Build and test package",
+                    "status": "completed",
+                    "conclusion": "success",
+                    "number": 3,
+                    "started_at": "2026-12-06T05:25:25Z",
+                    "completed_at": "2026-12-06T05:26:29Z"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "package": "swift-ai-fal",
+      "version": "1.3.0",
+      "exportCommit": "5e113cf8f25fcf2c0a2df47536caa365a1ea0473",
+      "publicReadback": {
+        "refs": {
+          "refs/heads/main": "5e113cf8f25fcf2c0a2df47536caa365a1ea0473",
+          "refs/tags/1.3.0": "45ad03e2f43218a398ad9676a3db330ea94029d5",
+          "refs/tags/1.3.0^{}": "5e113cf8f25fcf2c0a2df47536caa365a1ea0473"
+        },
+        "releaseID": 470926855,
+        "releaseURL": "https://github.com/SwiftAISDK/swift-ai-fal/releases/tag/1.3.0",
+        "releaseTarget": "5e113cf8f25fcf2c0a2df47536caa365a1ea0473",
+        "provenanceSHA256": "5c6ce13eebb3131bd8f7abd706152fd4adad45a5261bc02cbc90f13fe70d688c",
+        "exportSHA256": "336c3fceee201d706e0053fd4c46dc115bb37cf629ad889fd68189d7899a7194"
+      },
+      "standaloneCI": {
+        "status": "passed",
+        "verifiedRun": {
+          "runID": 47613037215,
+          "name": "Package CI",
+          "sha": "5e113cf8f25fcf2c0a2df47536caa365a1ea0473",
+          "url": "https://github.com/SwiftAISDK/swift-ai-fal/actions/runs/47613037215",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "testJobs": [
+            {
+              "id": 145966802970,
+              "name": "package / test",
+              "sha": "5e113cf8f25fcf2c0a2df47536caa365a1ea0473",
+              "status": "completed",
+              "conclusion": "success",
+              "runner": "GitHub Actions 1000000515",
+              "steps": [
+                {
+                  "name": "Build and test package",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 3,
+                  "started_at": "2026-12-06T05:25:54Z",
+                  "completed_at": "2026-12-06T05:27:13Z"
+                }
+              ]
+            }
+          ]
+        },
+        "observedRuns": [
+          {
+            "runID": 47613037215,
+            "name": "Package CI",
+            "sha": "5e113cf8f25fcf2c0a2df47536caa365a1ea0473",
+            "url": "https://github.com/SwiftAISDK/swift-ai-fal/actions/runs/47613037215",
+            "event": "push",
+            "status": "completed",
+            "conclusion": "success",
+            "testJobs": [
+              {
+                "id": 145966802970,
+                "name": "package / test",
+                "sha": "5e113cf8f25fcf2c0a2df47536caa365a1ea0473",
+                "status": "completed",
+                "conclusion": "success",
+                "runner": "GitHub Actions 1000000515",
+                "steps": [
+                  {
+                    "name": "Build and test package",
+                    "status": "completed",
+                    "conclusion": "success",
+                    "number": 3,
+                    "started_at": "2026-12-06T05:25:54Z",
+                    "completed_at": "2026-12-06T05:27:13Z"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "package": "swift-ai-fireworks",
+      "version": "1.3.0",
+      "exportCommit": "7074f99e19c0530402351d6dffbcbf1e7b7a9bbe",
+      "publicReadback": {
+        "refs": {
+          "refs/heads/main": "7074f99e19c0530402351d6dffbcbf1e7b7a9bbe",
+          "refs/tags/1.3.0": "f42a7679b6907f74c14a465d70d159a2f2c796f3",
+          "refs/tags/1.3.0^{}": "7074f99e19c0530402351d6dffbcbf1e7b7a9bbe"
+        },
+        "releaseID": 470926988,
+        "releaseURL": "https://github.com/SwiftAISDK/swift-ai-fireworks/releases/tag/1.3.0",
+        "releaseTarget": "7074f99e19c0530402351d6dffbcbf1e7b7a9bbe",
+        "provenanceSHA256": "d21c878a869f9a151e15bb5d0fbfe458037af4ffff0f1e3e4016fefbb43752a7",
+        "exportSHA256": "c2a95cf4040a18b1df6be38a409a332735aabdac63b94f278de0df2d77eaf5b2"
+      },
+      "standaloneCI": {
+        "status": "passed",
+        "verifiedRun": {
+          "runID": 47613073233,
+          "name": "Package CI",
+          "sha": "7074f99e19c0530402351d6dffbcbf1e7b7a9bbe",
+          "url": "https://github.com/SwiftAISDK/swift-ai-fireworks/actions/runs/47613073233",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "testJobs": [
+            {
+              "id": 145966917671,
+              "name": "package / test",
+              "sha": "7074f99e19c0530402351d6dffbcbf1e7b7a9bbe",
+              "status": "completed",
+              "conclusion": "success",
+              "runner": "GitHub Actions 1000000516",
+              "steps": [
+                {
+                  "name": "Build and test package",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 3,
+                  "started_at": "2026-12-06T05:26:18Z",
+                  "completed_at": "2026-12-06T05:27:05Z"
+                }
+              ]
+            }
+          ]
+        },
+        "observedRuns": [
+          {
+            "runID": 47613073233,
+            "name": "Package CI",
+            "sha": "7074f99e19c0530402351d6dffbcbf1e7b7a9bbe",
+            "url": "https://github.com/SwiftAISDK/swift-ai-fireworks/actions/runs/47613073233",
+            "event": "push",
+            "status": "completed",
+            "conclusion": "success",
+            "testJobs": [
+              {
+                "id": 145966917671,
+                "name": "package / test",
+                "sha": "7074f99e19c0530402351d6dffbcbf1e7b7a9bbe",
+                "status": "completed",
+                "conclusion": "success",
+                "runner": "GitHub Actions 1000000516",
+                "steps": [
+                  {
+                    "name": "Build and test package",
+                    "status": "completed",
+                    "conclusion": "success",
+                    "number": 3,
+                    "started_at": "2026-12-06T05:26:18Z",
+                    "completed_at": "2026-12-06T05:27:05Z"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "package": "swift-ai-fish-audio",
+      "version": "1.2.0",
+      "exportCommit": "22db0864cede7dd657d906413d9e523df7205535",
+      "publicReadback": {
+        "refs": {
+          "refs/heads/main": "22db0864cede7dd657d906413d9e523df7205535",
+          "refs/tags/1.2.0": "c1d2baf9eb3eed6b994fc6585cf4bce8657bf990",
+          "refs/tags/1.2.0^{}": "22db0864cede7dd657d906413d9e523df7205535"
+        },
+        "releaseID": 470927312,
+        "releaseURL": "https://github.com/SwiftAISDK/swift-ai-fish-audio/releases/tag/1.2.0",
+        "releaseTarget": "22db0864cede7dd657d906413d9e523df7205535",
+        "provenanceSHA256": "628b13f1c4010d79fec0f9f2db633797c6c635d1c0e649f9c5cb5751d9943085",
+        "exportSHA256": "dc0bf62d49be7618caad834ba3492698164f372a1b87df7a1cca247027da16a5"
+      },
+      "standaloneCI": {
+        "status": "passed",
+        "verifiedRun": {
+          "runID": 47613099950,
+          "name": "Package CI",
+          "sha": "22db0864cede7dd657d906413d9e523df7205535",
+          "url": "https://github.com/SwiftAISDK/swift-ai-fish-audio/actions/runs/47613099950",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "testJobs": [
+            {
+              "id": 145967007372,
+              "name": "package / test",
+              "sha": "22db0864cede7dd657d906413d9e523df7205535",
+              "status": "completed",
+              "conclusion": "success",
+              "runner": "GitHub Actions 1000000517",
+              "steps": [
+                {
+                  "name": "Build and test package",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 3,
+                  "started_at": "2026-12-06T05:26:39Z",
+                  "completed_at": "2026-12-06T05:27:41Z"
+                }
+              ]
+            }
+          ]
+        },
+        "observedRuns": [
+          {
+            "runID": 47613099950,
+            "name": "Package CI",
+            "sha": "22db0864cede7dd657d906413d9e523df7205535",
+            "url": "https://github.com/SwiftAISDK/swift-ai-fish-audio/actions/runs/47613099950",
+            "event": "push",
+            "status": "completed",
+            "conclusion": "success",
+            "testJobs": [
+              {
+                "id": 145967007372,
+                "name": "package / test",
+                "sha": "22db0864cede7dd657d906413d9e523df7205535",
+                "status": "completed",
+                "conclusion": "success",
+                "runner": "GitHub Actions 1000000517",
+                "steps": [
+                  {
+                    "name": "Build and test package",
+                    "status": "completed",
+                    "conclusion": "success",
+                    "number": 3,
+                    "started_at": "2026-12-06T05:26:39Z",
+                    "completed_at": "2026-12-06T05:27:41Z"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "package": "swift-ai-gateway",
+      "version": "1.7.0",
+      "exportCommit": "0f5147abf83591d3fbca84d7b2bf1bfbf43453b7",
+      "publicReadback": {
+        "refs": {
+          "refs/heads/main": "0f5147abf83591d3fbca84d7b2bf1bfbf43453b7",
+          "refs/tags/1.7.0": "df7a783de640cfcf5b07a0163ef45ea9d08b25dd",
+          "refs/tags/1.7.0^{}": "0f5147abf83591d3fbca84d7b2bf1bfbf43453b7"
+        },
+        "releaseID": 470927533,
+        "releaseURL": "https://github.com/SwiftAISDK/swift-ai-gateway/releases/tag/1.7.0",
+        "releaseTarget": "0f5147abf83591d3fbca84d7b2bf1bfbf43453b7",
+        "provenanceSHA256": "7db9658a9c8646470c203b71ab4e6dad6957d315ba0f1e2978ae896dde0751cf",
+        "exportSHA256": "705e3650c677f6c6f2a86efc70cb1c63ea3c603028c2034f77f20d0b847e318f"
+      },
+      "standaloneCI": {
+        "status": "passed",
+        "verifiedRun": {
+          "runID": 47613131558,
+          "name": "Package CI",
+          "sha": "0f5147abf83591d3fbca84d7b2bf1bfbf43453b7",
+          "url": "https://github.com/SwiftAISDK/swift-ai-gateway/actions/runs/47613131558",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "testJobs": [
+            {
+              "id": 145967112376,
+              "name": "package / test",
+              "sha": "0f5147abf83591d3fbca84d7b2bf1bfbf43453b7",
+              "status": "completed",
+              "conclusion": "success",
+              "runner": "GitHub Actions 1000000518",
+              "steps": [
+                {
+                  "name": "Build and test package",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 3,
+                  "started_at": "2026-12-06T05:27:05Z",
+                  "completed_at": "2026-12-06T05:28:53Z"
+                }
+              ]
+            }
+          ]
+        },
+        "observedRuns": [
+          {
+            "runID": 47613131558,
+            "name": "Package CI",
+            "sha": "0f5147abf83591d3fbca84d7b2bf1bfbf43453b7",
+            "url": "https://github.com/SwiftAISDK/swift-ai-gateway/actions/runs/47613131558",
+            "event": "push",
+            "status": "completed",
+            "conclusion": "success",
+            "testJobs": [
+              {
+                "id": 145967112376,
+                "name": "package / test",
+                "sha": "0f5147abf83591d3fbca84d7b2bf1bfbf43453b7",
+                "status": "completed",
+                "conclusion": "success",
+                "runner": "GitHub Actions 1000000518",
+                "steps": [
+                  {
+                    "name": "Build and test package",
+                    "status": "completed",
+                    "conclusion": "success",
+                    "number": 3,
+                    "started_at": "2026-12-06T05:27:05Z",
+                    "completed_at": "2026-12-06T05:28:53Z"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "package": "swift-ai-gladia",
+      "version": "1.4.0",
+      "exportCommit": "2fa2ec64408d6887b85601a4781fdbff512b0f50",
+      "publicReadback": {
+        "refs": {
+          "refs/heads/main": "2fa2ec64408d6887b85601a4781fdbff512b0f50",
+          "refs/tags/1.4.0": "702ff3447e8cc8df5f1e2dd85dbd9b3f2249670f",
+          "refs/tags/1.4.0^{}": "2fa2ec64408d6887b85601a4781fdbff512b0f50"
+        },
+        "releaseID": 470927688,
+        "releaseURL": "https://github.com/SwiftAISDK/swift-ai-gladia/releases/tag/1.4.0",
+        "releaseTarget": "2fa2ec64408d6887b85601a4781fdbff512b0f50",
+        "provenanceSHA256": "519b19337fed90369340a9475bb13ae3982435268a1d648c3f4227895e6f3c67",
+        "exportSHA256": "a15e9e2fb83f30f1a755be72ccb25df9019f856f17b94e3e946ad13386314e0d"
+      },
+      "standaloneCI": {
+        "status": "passed",
+        "verifiedRun": {
+          "runID": 47613160051,
+          "name": "Package CI",
+          "sha": "2fa2ec64408d6887b85601a4781fdbff512b0f50",
+          "url": "https://github.com/SwiftAISDK/swift-ai-gladia/actions/runs/47613160051",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "testJobs": [
+            {
+              "id": 145967206398,
+              "name": "package / test",
+              "sha": "2fa2ec64408d6887b85601a4781fdbff512b0f50",
+              "status": "completed",
+              "conclusion": "success",
+              "runner": "GitHub Actions 1000000519",
+              "steps": [
+                {
+                  "name": "Build and test package",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 3,
+                  "started_at": "2026-12-06T05:27:29Z",
+                  "completed_at": "2026-12-06T05:29:03Z"
+                }
+              ]
+            }
+          ]
+        },
+        "observedRuns": [
+          {
+            "runID": 47613160051,
+            "name": "Package CI",
+            "sha": "2fa2ec64408d6887b85601a4781fdbff512b0f50",
+            "url": "https://github.com/SwiftAISDK/swift-ai-gladia/actions/runs/47613160051",
+            "event": "push",
+            "status": "completed",
+            "conclusion": "success",
+            "testJobs": [
+              {
+                "id": 145967206398,
+                "name": "package / test",
+                "sha": "2fa2ec64408d6887b85601a4781fdbff512b0f50",
+                "status": "completed",
+                "conclusion": "success",
+                "runner": "GitHub Actions 1000000519",
+                "steps": [
+                  {
+                    "name": "Build and test package",
+                    "status": "completed",
+                    "conclusion": "success",
+                    "number": 3,
+                    "started_at": "2026-12-06T05:27:29Z",
+                    "completed_at": "2026-12-06T05:29:03Z"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "package": "swift-ai-gmicloud",
+      "version": "1.3.0",
+      "exportCommit": "54e4c425327137e71783aab49fad2ad50b4319fe",
+      "publicReadback": {
+        "refs": {
+          "refs/heads/main": "54e4c425327137e71783aab49fad2ad50b4319fe",
+          "refs/tags/1.3.0": "171e081bb5166ea96761c2c4a982a0f8756eb937",
+          "refs/tags/1.3.0^{}": "54e4c425327137e71783aab49fad2ad50b4319fe"
+        },
+        "releaseID": 470927863,
+        "releaseURL": "https://github.com/SwiftAISDK/swift-ai-gmicloud/releases/tag/1.3.0",
+        "releaseTarget": "54e4c425327137e71783aab49fad2ad50b4319fe",
+        "provenanceSHA256": "2a0abea32ab6d02fcbe83e98f6788be1d832396635f79760d653775f8440c658",
+        "exportSHA256": "1b6b894443d32de400262f83adf7fcc5e8f41e985a294864827d8aef09112dc3"
+      },
+      "standaloneCI": {
+        "status": "passed",
+        "verifiedRun": {
+          "runID": 47613193682,
+          "name": "Package CI",
+          "sha": "54e4c425327137e71783aab49fad2ad50b4319fe",
+          "url": "https://github.com/SwiftAISDK/swift-ai-gmicloud/actions/runs/47613193682",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "testJobs": [
+            {
+              "id": 145967318908,
+              "name": "package / test",
+              "sha": "54e4c425327137e71783aab49fad2ad50b4319fe",
+              "status": "completed",
+              "conclusion": "success",
+              "runner": "GitHub Actions 1000000520",
+              "steps": [
+                {
+                  "name": "Build and test package",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 3,
+                  "started_at": "2026-12-06T05:27:57Z",
+                  "completed_at": "2026-12-06T05:29:34Z"
+                }
+              ]
+            }
+          ]
+        },
+        "observedRuns": [
+          {
+            "runID": 47613193682,
+            "name": "Package CI",
+            "sha": "54e4c425327137e71783aab49fad2ad50b4319fe",
+            "url": "https://github.com/SwiftAISDK/swift-ai-gmicloud/actions/runs/47613193682",
+            "event": "push",
+            "status": "completed",
+            "conclusion": "success",
+            "testJobs": [
+              {
+                "id": 145967318908,
+                "name": "package / test",
+                "sha": "54e4c425327137e71783aab49fad2ad50b4319fe",
+                "status": "completed",
+                "conclusion": "success",
+                "runner": "GitHub Actions 1000000520",
+                "steps": [
+                  {
+                    "name": "Build and test package",
+                    "status": "completed",
+                    "conclusion": "success",
+                    "number": 3,
+                    "started_at": "2026-12-06T05:27:57Z",
+                    "completed_at": "2026-12-06T05:29:34Z"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "package": "swift-ai-google",
+      "version": "1.7.0",
+      "exportCommit": "6a8718e0d15e2c2172353ac5efafd84f1de1b5db",
+      "publicReadback": {
+        "refs": {
+          "refs/heads/main": "6a8718e0d15e2c2172353ac5efafd84f1de1b5db",
+          "refs/tags/1.7.0": "cd224baf2011566169e3742e95f64a1fce48ad8b",
+          "refs/tags/1.7.0^{}": "6a8718e0d15e2c2172353ac5efafd84f1de1b5db"
+        },
+        "releaseID": 470928054,
+        "releaseURL": "https://github.com/SwiftAISDK/swift-ai-google/releases/tag/1.7.0",
+        "releaseTarget": "6a8718e0d15e2c2172353ac5efafd84f1de1b5db",
+        "provenanceSHA256": "df4f6c9e2eae1f9025f5d0151898469a0d00c31748bfe89ef276ad57830a3a76",
+        "exportSHA256": "839d1822555fc9a1d38f18d410ed2baa30a681c114d7f49db2d6d3017317c220"
+      },
+      "standaloneCI": {
+        "status": "passed",
+        "verifiedRun": {
+          "runID": 47613221580,
+          "name": "Package CI",
+          "sha": "6a8718e0d15e2c2172353ac5efafd84f1de1b5db",
+          "url": "https://github.com/SwiftAISDK/swift-ai-google/actions/runs/47613221580",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "testJobs": [
+            {
+              "id": 145967411366,
+              "name": "package / test",
+              "sha": "6a8718e0d15e2c2172353ac5efafd84f1de1b5db",
+              "status": "completed",
+              "conclusion": "success",
+              "runner": "GitHub Actions 1000000521",
+              "steps": [
+                {
+                  "name": "Build and test package",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 3,
+                  "started_at": "2026-12-06T05:28:19Z",
+                  "completed_at": "2026-12-06T05:29:57Z"
+                }
+              ]
+            }
+          ]
+        },
+        "observedRuns": [
+          {
+            "runID": 47613221580,
+            "name": "Package CI",
+            "sha": "6a8718e0d15e2c2172353ac5efafd84f1de1b5db",
+            "url": "https://github.com/SwiftAISDK/swift-ai-google/actions/runs/47613221580",
+            "event": "push",
+            "status": "completed",
+            "conclusion": "success",
+            "testJobs": [
+              {
+                "id": 145967411366,
+                "name": "package / test",
+                "sha": "6a8718e0d15e2c2172353ac5efafd84f1de1b5db",
+                "status": "completed",
+                "conclusion": "success",
+                "runner": "GitHub Actions 1000000521",
+                "steps": [
+                  {
+                    "name": "Build and test package",
+                    "status": "completed",
+                    "conclusion": "success",
+                    "number": 3,
+                    "started_at": "2026-12-06T05:28:19Z",
+                    "completed_at": "2026-12-06T05:29:57Z"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "package": "swift-ai-google-vertex",
+      "version": "1.6.0",
+      "exportCommit": "e3057a5d766a5af14470f7c1bee3c3f0297b72b8",
+      "publicReadback": {
+        "refs": {
+          "refs/heads/main": "e3057a5d766a5af14470f7c1bee3c3f0297b72b8",
+          "refs/tags/1.6.0": "967c4990a3eee997183c2e496bb822991556f0dd",
+          "refs/tags/1.6.0^{}": "e3057a5d766a5af14470f7c1bee3c3f0297b72b8"
+        },
+        "releaseID": 470928335,
+        "releaseURL": "https://github.com/SwiftAISDK/swift-ai-google-vertex/releases/tag/1.6.0",
+        "releaseTarget": "e3057a5d766a5af14470f7c1bee3c3f0297b72b8",
+        "provenanceSHA256": "64588125b2d32fcbffb6ac10b0d8e45c2195089c5a324aec7138d7b77c3f346b",
+        "exportSHA256": "0cf71c6948f554f935500ee2bf8233be480296779a39ddcd0987ca67bfcb4a33"
+      },
+      "standaloneCI": {
+        "status": "passed",
+        "verifiedRun": {
+          "runID": 47613267250,
+          "name": "Package CI",
+          "sha": "e3057a5d766a5af14470f7c1bee3c3f0297b72b8",
+          "url": "https://github.com/SwiftAISDK/swift-ai-google-vertex/actions/runs/47613267250",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "testJobs": [
+            {
+              "id": 145967567532,
+              "name": "package / test",
+              "sha": "e3057a5d766a5af14470f7c1bee3c3f0297b72b8",
+              "status": "completed",
+              "conclusion": "success",
+              "runner": "GitHub Actions 1000000522",
+              "steps": [
+                {
+                  "name": "Build and test package",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 3,
+                  "started_at": "2026-12-06T05:28:56Z",
+                  "completed_at": "2026-12-06T05:30:42Z"
+                }
+              ]
+            }
+          ]
+        },
+        "observedRuns": [
+          {
+            "runID": 47613267250,
+            "name": "Package CI",
+            "sha": "e3057a5d766a5af14470f7c1bee3c3f0297b72b8",
+            "url": "https://github.com/SwiftAISDK/swift-ai-google-vertex/actions/runs/47613267250",
+            "event": "push",
+            "status": "completed",
+            "conclusion": "success",
+            "testJobs": [
+              {
+                "id": 145967567532,
+                "name": "package / test",
+                "sha": "e3057a5d766a5af14470f7c1bee3c3f0297b72b8",
+                "status": "completed",
+                "conclusion": "success",
+                "runner": "GitHub Actions 1000000522",
+                "steps": [
+                  {
+                    "name": "Build and test package",
+                    "status": "completed",
+                    "conclusion": "success",
+                    "number": 3,
+                    "started_at": "2026-12-06T05:28:56Z",
+                    "completed_at": "2026-12-06T05:30:42Z"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "package": "swift-ai-groq",
+      "version": "1.4.0",
+      "exportCommit": "c9cd248e1aa4b64c0bb8f34c05d03ca0d7818b21",
+      "publicReadback": {
+        "refs": {
+          "refs/heads/main": "c9cd248e1aa4b64c0bb8f34c05d03ca0d7818b21",
+          "refs/tags/1.4.0": "7a40abc0f02b8764ade16f83f686e9001817a6b4",
+          "refs/tags/1.4.0^{}": "c9cd248e1aa4b64c0bb8f34c05d03ca0d7818b21"
+        },
+        "releaseID": 470928520,
+        "releaseURL": "https://github.com/SwiftAISDK/swift-ai-groq/releases/tag/1.4.0",
+        "releaseTarget": "c9cd248e1aa4b64c0bb8f34c05d03ca0d7818b21",
+        "provenanceSHA256": "9beeb5bcf8ceb040858f4d0ddf465d96e0dc2999be42234653e4eb1f6b0c85cb",
+        "exportSHA256": "f743a641a431a8235bd169646cb1e27a2a5b0a71feaa43dc73ff5c540d2aa73d"
+      },
+      "standaloneCI": {
+        "status": "passed",
+        "verifiedRun": {
+          "runID": 47613292558,
+          "name": "Package CI",
+          "sha": "c9cd248e1aa4b64c0bb8f34c05d03ca0d7818b21",
+          "url": "https://github.com/SwiftAISDK/swift-ai-groq/actions/runs/47613292558",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "testJobs": [
+            {
+              "id": 145967649744,
+              "name": "package / test",
+              "sha": "c9cd248e1aa4b64c0bb8f34c05d03ca0d7818b21",
+              "status": "completed",
+              "conclusion": "success",
+              "runner": "GitHub Actions 1000000523",
+              "steps": [
+                {
+                  "name": "Build and test package",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 3,
+                  "started_at": "2026-12-06T05:29:17Z",
+                  "completed_at": "2026-12-06T05:30:33Z"
+                }
+              ]
+            }
+          ]
+        },
+        "observedRuns": [
+          {
+            "runID": 47613292558,
+            "name": "Package CI",
+            "sha": "c9cd248e1aa4b64c0bb8f34c05d03ca0d7818b21",
+            "url": "https://github.com/SwiftAISDK/swift-ai-groq/actions/runs/47613292558",
+            "event": "push",
+            "status": "completed",
+            "conclusion": "success",
+            "testJobs": [
+              {
+                "id": 145967649744,
+                "name": "package / test",
+                "sha": "c9cd248e1aa4b64c0bb8f34c05d03ca0d7818b21",
+                "status": "completed",
+                "conclusion": "success",
+                "runner": "GitHub Actions 1000000523",
+                "steps": [
+                  {
+                    "name": "Build and test package",
+                    "status": "completed",
+                    "conclusion": "success",
+                    "number": 3,
+                    "started_at": "2026-12-06T05:29:17Z",
+                    "completed_at": "2026-12-06T05:30:33Z"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "package": "swift-ai-heygen",
+      "version": "1.3.0",
+      "exportCommit": "1639100e4a530cde092d730f14a5828af2b3e1e2",
+      "publicReadback": {
+        "refs": {
+          "refs/heads/main": "1639100e4a530cde092d730f14a5828af2b3e1e2",
+          "refs/tags/1.3.0": "e58f5fb9fc2eca05f01cb9a4cfad8bb5532bff2b",
+          "refs/tags/1.3.0^{}": "1639100e4a530cde092d730f14a5828af2b3e1e2"
+        },
+        "releaseID": 470928714,
+        "releaseURL": "https://github.com/SwiftAISDK/swift-ai-heygen/releases/tag/1.3.0",
+        "releaseTarget": "1639100e4a530cde092d730f14a5828af2b3e1e2",
+        "provenanceSHA256": "91dcdc54c1f502709f7e362f89c182762a77d45ef9179ea47501098c85c747a8",
+        "exportSHA256": "01ab574bbaa8cb030ccdab0985402228314b742840e80f967e634ca7309821c5"
+      },
+      "standaloneCI": {
+        "status": "passed",
+        "verifiedRun": {
+          "runID": 47613325819,
+          "name": "Package CI",
+          "sha": "1639100e4a530cde092d730f14a5828af2b3e1e2",
+          "url": "https://github.com/SwiftAISDK/swift-ai-heygen/actions/runs/47613325819",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "testJobs": [
+            {
+              "id": 145967758699,
+              "name": "package / test",
+              "sha": "1639100e4a530cde092d730f14a5828af2b3e1e2",
+              "status": "completed",
+              "conclusion": "success",
+              "runner": "GitHub Actions 1000000524",
+              "steps": [
+                {
+                  "name": "Build and test package",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 3,
+                  "started_at": "2026-12-06T05:29:43Z",
+                  "completed_at": "2026-12-06T05:30:41Z"
+                }
+              ]
+            }
+          ]
+        },
+        "observedRuns": [
+          {
+            "runID": 47613325819,
+            "name": "Package CI",
+            "sha": "1639100e4a530cde092d730f14a5828af2b3e1e2",
+            "url": "https://github.com/SwiftAISDK/swift-ai-heygen/actions/runs/47613325819",
+            "event": "push",
+            "status": "completed",
+            "conclusion": "success",
+            "testJobs": [
+              {
+                "id": 145967758699,
+                "name": "package / test",
+                "sha": "1639100e4a530cde092d730f14a5828af2b3e1e2",
+                "status": "completed",
+                "conclusion": "success",
+                "runner": "GitHub Actions 1000000524",
+                "steps": [
+                  {
+                    "name": "Build and test package",
+                    "status": "completed",
+                    "conclusion": "success",
+                    "number": 3,
+                    "started_at": "2026-12-06T05:29:43Z",
+                    "completed_at": "2026-12-06T05:30:41Z"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "package": "swift-ai-huggingface",
+      "version": "1.3.0",
+      "exportCommit": "b2c1f179dfe21eccf3d726e529ee620964a73cf0",
+      "publicReadback": {
+        "refs": {
+          "refs/heads/main": "b2c1f179dfe21eccf3d726e529ee620964a73cf0",
+          "refs/tags/1.3.0": "d968d3b567bd8ae8d7bebc502e9b950b2dfd02aa",
+          "refs/tags/1.3.0^{}": "b2c1f179dfe21eccf3d726e529ee620964a73cf0"
+        },
+        "releaseID": 470928908,
+        "releaseURL": "https://github.com/SwiftAISDK/swift-ai-huggingface/releases/tag/1.3.0",
+        "releaseTarget": "b2c1f179dfe21eccf3d726e529ee620964a73cf0",
+        "provenanceSHA256": "0766056652dfadc692cbe85c32bd3989193faac57b06774604ece51b915a17a6",
+        "exportSHA256": "331dff5fe2189dccb2c6c70e426a17f41702f07bc157a00e9a1cba3e1f5c3472"
+      },
+      "standaloneCI": {
+        "status": "passed",
+        "verifiedRun": {
+          "runID": 47613353592,
+          "name": "Package CI",
+          "sha": "b2c1f179dfe21eccf3d726e529ee620964a73cf0",
+          "url": "https://github.com/SwiftAISDK/swift-ai-huggingface/actions/runs/47613353592",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "testJobs": [
+            {
+              "id": 145967851052,
+              "name": "package / test",
+              "sha": "b2c1f179dfe21eccf3d726e529ee620964a73cf0",
+              "status": "completed",
+              "conclusion": "success",
+              "runner": "GitHub Actions 1000000525",
+              "steps": [
+                {
+                  "name": "Build and test package",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 3,
+                  "started_at": "2026-12-06T05:30:14Z",
+                  "completed_at": "2026-12-06T05:31:38Z"
+                }
+              ]
+            }
+          ]
+        },
+        "observedRuns": [
+          {
+            "runID": 47613353592,
+            "name": "Package CI",
+            "sha": "b2c1f179dfe21eccf3d726e529ee620964a73cf0",
+            "url": "https://github.com/SwiftAISDK/swift-ai-huggingface/actions/runs/47613353592",
+            "event": "push",
+            "status": "completed",
+            "conclusion": "success",
+            "testJobs": [
+              {
+                "id": 145967851052,
+                "name": "package / test",
+                "sha": "b2c1f179dfe21eccf3d726e529ee620964a73cf0",
+                "status": "completed",
+                "conclusion": "success",
+                "runner": "GitHub Actions 1000000525",
+                "steps": [
+                  {
+                    "name": "Build and test package",
+                    "status": "completed",
+                    "conclusion": "success",
+                    "number": 3,
+                    "started_at": "2026-12-06T05:30:14Z",
+                    "completed_at": "2026-12-06T05:31:38Z"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "package": "swift-ai-hume",
+      "version": "1.3.0",
+      "exportCommit": "065b5d2389ee89ee917f60e4e8fc60a9895d86d3",
+      "publicReadback": {
+        "refs": {
+          "refs/heads/main": "065b5d2389ee89ee917f60e4e8fc60a9895d86d3",
+          "refs/tags/1.3.0": "532f3db64514b70b983e14dae9e17cf358def7ce",
+          "refs/tags/1.3.0^{}": "065b5d2389ee89ee917f60e4e8fc60a9895d86d3"
+        },
+        "releaseID": 470929070,
+        "releaseURL": "https://github.com/SwiftAISDK/swift-ai-hume/releases/tag/1.3.0",
+        "releaseTarget": "065b5d2389ee89ee917f60e4e8fc60a9895d86d3",
+        "provenanceSHA256": "52e5747557cda5302f1d0f63243e5b854795301c67630a3b3ccd06ee4f100960",
+        "exportSHA256": "afbf36c0f81572fbf54d5f19c6b9d2e100d1d402ed0f90419d27db72b8fa94d4"
+      },
+      "standaloneCI": {
+        "status": "passed",
+        "verifiedRun": {
+          "runID": 47613392536,
+          "name": "Package CI",
+          "sha": "065b5d2389ee89ee917f60e4e8fc60a9895d86d3",
+          "url": "https://github.com/SwiftAISDK/swift-ai-hume/actions/runs/47613392536",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "testJobs": [
+            {
+              "id": 145967959517,
+              "name": "package / test",
+              "sha": "065b5d2389ee89ee917f60e4e8fc60a9895d86d3",
+              "status": "completed",
+              "conclusion": "success",
+              "runner": "GitHub Actions 1000000526",
+              "steps": [
+                {
+                  "name": "Build and test package",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 3,
+                  "started_at": "2026-12-06T05:30:32Z",
+                  "completed_at": "2026-12-06T05:31:58Z"
+                }
+              ]
+            }
+          ]
+        },
+        "observedRuns": [
+          {
+            "runID": 47613392536,
+            "name": "Package CI",
+            "sha": "065b5d2389ee89ee917f60e4e8fc60a9895d86d3",
+            "url": "https://github.com/SwiftAISDK/swift-ai-hume/actions/runs/47613392536",
+            "event": "push",
+            "status": "completed",
+            "conclusion": "success",
+            "testJobs": [
+              {
+                "id": 145967959517,
+                "name": "package / test",
+                "sha": "065b5d2389ee89ee917f60e4e8fc60a9895d86d3",
+                "status": "completed",
+                "conclusion": "success",
+                "runner": "GitHub Actions 1000000526",
+                "steps": [
+                  {
+                    "name": "Build and test package",
+                    "status": "completed",
+                    "conclusion": "success",
+                    "number": 3,
+                    "started_at": "2026-12-06T05:30:32Z",
+                    "completed_at": "2026-12-06T05:31:58Z"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "package": "swift-ai-klingai",
+      "version": "1.2.0",
+      "exportCommit": "76e5f9b242e51ebe8bf62d8b0882e47ee7d5c68a",
+      "publicReadback": {
+        "refs": {
+          "refs/heads/main": "76e5f9b242e51ebe8bf62d8b0882e47ee7d5c68a",
+          "refs/tags/1.2.0": "34afd2cb570b9a589182ee4e736e2e0255bafc16",
+          "refs/tags/1.2.0^{}": "76e5f9b242e51ebe8bf62d8b0882e47ee7d5c68a"
+        },
+        "releaseID": 470929286,
+        "releaseURL": "https://github.com/SwiftAISDK/swift-ai-klingai/releases/tag/1.2.0",
+        "releaseTarget": "76e5f9b242e51ebe8bf62d8b0882e47ee7d5c68a",
+        "provenanceSHA256": "0983430b9698d7cbb8d108ee960c32c4ff5813849031e07d73434312195a6917",
+        "exportSHA256": "08b79829f0b1c19bb8f26f1bccd949f57a6cd963ea8fd7ad9f033012b26eca1c"
+      },
+      "standaloneCI": {
+        "status": "passed",
+        "verifiedRun": {
+          "runID": 47613428889,
+          "name": "Package CI",
+          "sha": "76e5f9b242e51ebe8bf62d8b0882e47ee7d5c68a",
+          "url": "https://github.com/SwiftAISDK/swift-ai-klingai/actions/runs/47613428889",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "testJobs": [
+            {
+              "id": 145968064905,
+              "name": "package / test",
+              "sha": "76e5f9b242e51ebe8bf62d8b0882e47ee7d5c68a",
+              "status": "completed",
+              "conclusion": "success",
+              "runner": "GitHub Actions 1000000527",
+              "steps": [
+                {
+                  "name": "Build and test package",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 3,
+                  "started_at": "2026-12-06T05:30:56Z",
+                  "completed_at": "2026-12-06T05:32:21Z"
+                }
+              ]
+            }
+          ]
+        },
+        "observedRuns": [
+          {
+            "runID": 47613428889,
+            "name": "Package CI",
+            "sha": "76e5f9b242e51ebe8bf62d8b0882e47ee7d5c68a",
+            "url": "https://github.com/SwiftAISDK/swift-ai-klingai/actions/runs/47613428889",
+            "event": "push",
+            "status": "completed",
+            "conclusion": "success",
+            "testJobs": [
+              {
+                "id": 145968064905,
+                "name": "package / test",
+                "sha": "76e5f9b242e51ebe8bf62d8b0882e47ee7d5c68a",
+                "status": "completed",
+                "conclusion": "success",
+                "runner": "GitHub Actions 1000000527",
+                "steps": [
+                  {
+                    "name": "Build and test package",
+                    "status": "completed",
+                    "conclusion": "success",
+                    "number": 3,
+                    "started_at": "2026-12-06T05:30:56Z",
+                    "completed_at": "2026-12-06T05:32:21Z"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "package": "swift-ai-liquid",
+      "version": "1.1.0",
+      "exportCommit": "ded77f5b4d7a822a89f6893c767472bbfd2c64a1",
+      "publicReadback": {
+        "refs": {
+          "refs/heads/main": "ded77f5b4d7a822a89f6893c767472bbfd2c64a1",
+          "refs/tags/1.1.0": "c3f0197e5d6afacabad70724c710c534ab147f55",
+          "refs/tags/1.1.0^{}": "ded77f5b4d7a822a89f6893c767472bbfd2c64a1"
+        },
+        "releaseID": 470929460,
+        "releaseURL": "https://github.com/SwiftAISDK/swift-ai-liquid/releases/tag/1.1.0",
+        "releaseTarget": "ded77f5b4d7a822a89f6893c767472bbfd2c64a1",
+        "provenanceSHA256": "806a4a71983ba257eb8407615d1da54a237ca614c67523bf6cd1c5bd50f94915",
+        "exportSHA256": "5a2a55355dc7ffed7d6330417717a0462cf44b5af30adb8e5dff883bc2de84e3"
+      },
+      "standaloneCI": {
+        "status": "passed",
+        "verifiedRun": {
+          "runID": 47613461794,
+          "name": "Package CI",
+          "sha": "ded77f5b4d7a822a89f6893c767472bbfd2c64a1",
+          "url": "https://github.com/SwiftAISDK/swift-ai-liquid/actions/runs/47613461794",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "testJobs": [
+            {
+              "id": 145968163008,
+              "name": "package / test",
+              "sha": "ded77f5b4d7a822a89f6893c767472bbfd2c64a1",
+              "status": "completed",
+              "conclusion": "success",
+              "runner": "GitHub Actions 1000000528",
+              "steps": [
+                {
+                  "name": "Build and test package",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 3,
+                  "started_at": "2026-12-06T05:31:16Z",
+                  "completed_at": "2026-12-06T05:32:10Z"
+                }
+              ]
+            }
+          ]
+        },
+        "observedRuns": [
+          {
+            "runID": 47613461794,
+            "name": "Package CI",
+            "sha": "ded77f5b4d7a822a89f6893c767472bbfd2c64a1",
+            "url": "https://github.com/SwiftAISDK/swift-ai-liquid/actions/runs/47613461794",
+            "event": "push",
+            "status": "completed",
+            "conclusion": "success",
+            "testJobs": [
+              {
+                "id": 145968163008,
+                "name": "package / test",
+                "sha": "ded77f5b4d7a822a89f6893c767472bbfd2c64a1",
+                "status": "completed",
+                "conclusion": "success",
+                "runner": "GitHub Actions 1000000528",
+                "steps": [
+                  {
+                    "name": "Build and test package",
+                    "status": "completed",
+                    "conclusion": "success",
+                    "number": 3,
+                    "started_at": "2026-12-06T05:31:16Z",
+                    "completed_at": "2026-12-06T05:32:10Z"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "package": "swift-ai-luma",
+      "version": "1.2.0",
+      "exportCommit": "94e0bf8cfbadb0d0e5e1a3327782996196ca72d2",
+      "publicReadback": {
+        "refs": {
+          "refs/heads/main": "94e0bf8cfbadb0d0e5e1a3327782996196ca72d2",
+          "refs/tags/1.2.0": "2a4308c08a512ae7fdb6778e8d48363e3e9efefa",
+          "refs/tags/1.2.0^{}": "94e0bf8cfbadb0d0e5e1a3327782996196ca72d2"
+        },
+        "releaseID": 470929611,
+        "releaseURL": "https://github.com/SwiftAISDK/swift-ai-luma/releases/tag/1.2.0",
+        "releaseTarget": "94e0bf8cfbadb0d0e5e1a3327782996196ca72d2",
+        "provenanceSHA256": "00e598af867660f13302d0aeadb048f7a8d7823abf78c73a279907a5f312d03d",
+        "exportSHA256": "286ccb6dd7698c143362d0cdc7de8ba29af160119353d0ad566764493b4e23f3"
+      },
+      "standaloneCI": {
+        "status": "passed",
+        "verifiedRun": {
+          "runID": 47613491521,
+          "name": "Package CI",
+          "sha": "94e0bf8cfbadb0d0e5e1a3327782996196ca72d2",
+          "url": "https://github.com/SwiftAISDK/swift-ai-luma/actions/runs/47613491521",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "testJobs": [
+            {
+              "id": 145968256436,
+              "name": "package / test",
+              "sha": "94e0bf8cfbadb0d0e5e1a3327782996196ca72d2",
+              "status": "completed",
+              "conclusion": "success",
+              "runner": "GitHub Actions 1000000529",
+              "steps": [
+                {
+                  "name": "Build and test package",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 3,
+                  "started_at": "2026-12-06T05:31:37Z",
+                  "completed_at": "2026-12-06T05:32:45Z"
+                }
+              ]
+            }
+          ]
+        },
+        "observedRuns": [
+          {
+            "runID": 47613491521,
+            "name": "Package CI",
+            "sha": "94e0bf8cfbadb0d0e5e1a3327782996196ca72d2",
+            "url": "https://github.com/SwiftAISDK/swift-ai-luma/actions/runs/47613491521",
+            "event": "push",
+            "status": "completed",
+            "conclusion": "success",
+            "testJobs": [
+              {
+                "id": 145968256436,
+                "name": "package / test",
+                "sha": "94e0bf8cfbadb0d0e5e1a3327782996196ca72d2",
+                "status": "completed",
+                "conclusion": "success",
+                "runner": "GitHub Actions 1000000529",
+                "steps": [
+                  {
+                    "name": "Build and test package",
+                    "status": "completed",
+                    "conclusion": "success",
+                    "number": 3,
+                    "started_at": "2026-12-06T05:31:37Z",
+                    "completed_at": "2026-12-06T05:32:45Z"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "package": "swift-ai-mcp",
+      "version": "1.5.1",
+      "exportCommit": "c73f58a4bf69796c8941eea4be72f223477596cd",
+      "publicReadback": {
+        "refs": {
+          "refs/heads/main": "c73f58a4bf69796c8941eea4be72f223477596cd",
+          "refs/tags/1.5.1": "21970929b95c186f1feb2a14dfb2d700d8235464",
+          "refs/tags/1.5.1^{}": "c73f58a4bf69796c8941eea4be72f223477596cd"
+        },
+        "releaseID": 470929824,
+        "releaseURL": "https://github.com/SwiftAISDK/swift-ai-mcp/releases/tag/1.5.1",
+        "releaseTarget": "c73f58a4bf69796c8941eea4be72f223477596cd",
+        "provenanceSHA256": "1ae6a12ea9c33b7ea73379f31227b140cd221a76384b0ff7588ff2c33a46e9ef",
+        "exportSHA256": "53b905d5f22c03a012fc6f28e4853423edf76c872aa2ec76a9886978bace952a"
+      },
+      "standaloneCI": {
+        "status": "passed",
+        "verifiedRun": {
+          "runID": 47613526954,
+          "name": "Package CI",
+          "sha": "c73f58a4bf69796c8941eea4be72f223477596cd",
+          "url": "https://github.com/SwiftAISDK/swift-ai-mcp/actions/runs/47613526954",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "testJobs": [
+            {
+              "id": 145968372838,
+              "name": "package / test",
+              "sha": "c73f58a4bf69796c8941eea4be72f223477596cd",
+              "status": "completed",
+              "conclusion": "success",
+              "runner": "GitHub Actions 1000000530",
+              "steps": [
+                {
+                  "name": "Build and test package",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 3,
+                  "started_at": "2026-12-06T05:32:04Z",
+                  "completed_at": "2026-12-06T05:34:28Z"
+                }
+              ]
+            }
+          ]
+        },
+        "observedRuns": [
+          {
+            "runID": 47613526954,
+            "name": "Package CI",
+            "sha": "c73f58a4bf69796c8941eea4be72f223477596cd",
+            "url": "https://github.com/SwiftAISDK/swift-ai-mcp/actions/runs/47613526954",
+            "event": "push",
+            "status": "completed",
+            "conclusion": "success",
+            "testJobs": [
+              {
+                "id": 145968372838,
+                "name": "package / test",
+                "sha": "c73f58a4bf69796c8941eea4be72f223477596cd",
+                "status": "completed",
+                "conclusion": "success",
+                "runner": "GitHub Actions 1000000530",
+                "steps": [
+                  {
+                    "name": "Build and test package",
+                    "status": "completed",
+                    "conclusion": "success",
+                    "number": 3,
+                    "started_at": "2026-12-06T05:32:04Z",
+                    "completed_at": "2026-12-06T05:34:28Z"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "package": "swift-ai-minimax",
+      "version": "1.5.0",
+      "exportCommit": "38231c7e7e8b74bf4e8c488c59199a9efbd18349",
+      "publicReadback": {
+        "refs": {
+          "refs/heads/main": "38231c7e7e8b74bf4e8c488c59199a9efbd18349",
+          "refs/tags/1.5.0": "a2b85a0e8d356c7b96ff358c33faa6a36d151ceb",
+          "refs/tags/1.5.0^{}": "38231c7e7e8b74bf4e8c488c59199a9efbd18349"
+        },
+        "releaseID": 470929989,
+        "releaseURL": "https://github.com/SwiftAISDK/swift-ai-minimax/releases/tag/1.5.0",
+        "releaseTarget": "38231c7e7e8b74bf4e8c488c59199a9efbd18349",
+        "provenanceSHA256": "e7f16ee3b0353715af0a1d3e397734db7912439edb88c39cd34e6757223c3678",
+        "exportSHA256": "38db5686a920c9d31208b1a341f2e8760ba089a47a1556d239f9d971f25d0e10"
+      },
+      "standaloneCI": {
+        "status": "passed",
+        "verifiedRun": {
+          "runID": 47613559274,
+          "name": "Package CI",
+          "sha": "38231c7e7e8b74bf4e8c488c59199a9efbd18349",
+          "url": "https://github.com/SwiftAISDK/swift-ai-minimax/actions/runs/47613559274",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "testJobs": [
+            {
+              "id": 145968476136,
+              "name": "package / test",
+              "sha": "38231c7e7e8b74bf4e8c488c59199a9efbd18349",
+              "status": "completed",
+              "conclusion": "success",
+              "runner": "GitHub Actions 1000000531",
+              "steps": [
+                {
+                  "name": "Build and test package",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 3,
+                  "started_at": "2026-12-06T05:32:28Z",
+                  "completed_at": "2026-12-06T05:33:53Z"
+                }
+              ]
+            }
+          ]
+        },
+        "observedRuns": [
+          {
+            "runID": 47613559274,
+            "name": "Package CI",
+            "sha": "38231c7e7e8b74bf4e8c488c59199a9efbd18349",
+            "url": "https://github.com/SwiftAISDK/swift-ai-minimax/actions/runs/47613559274",
+            "event": "push",
+            "status": "completed",
+            "conclusion": "success",
+            "testJobs": [
+              {
+                "id": 145968476136,
+                "name": "package / test",
+                "sha": "38231c7e7e8b74bf4e8c488c59199a9efbd18349",
+                "status": "completed",
+                "conclusion": "success",
+                "runner": "GitHub Actions 1000000531",
+                "steps": [
+                  {
+                    "name": "Build and test package",
+                    "status": "completed",
+                    "conclusion": "success",
+                    "number": 3,
+                    "started_at": "2026-12-06T05:32:28Z",
+                    "completed_at": "2026-12-06T05:33:53Z"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "package": "swift-ai-mistral",
+      "version": "1.4.0",
+      "exportCommit": "eab3a70e4dc7b9b0be0bd4f3717e57ccd089e50a",
+      "publicReadback": {
+        "refs": {
+          "refs/heads/main": "eab3a70e4dc7b9b0be0bd4f3717e57ccd089e50a",
+          "refs/tags/1.4.0": "c3d6ef341081288f3cb563802c104bad3f1b80a9",
+          "refs/tags/1.4.0^{}": "eab3a70e4dc7b9b0be0bd4f3717e57ccd089e50a"
+        },
+        "releaseID": 470930179,
+        "releaseURL": "https://github.com/SwiftAISDK/swift-ai-mistral/releases/tag/1.4.0",
+        "releaseTarget": "eab3a70e4dc7b9b0be0bd4f3717e57ccd089e50a",
+        "provenanceSHA256": "6cfb55a95478f5a9eb75c1c72d5f2dd386dc103c168ee2e46d4b7e4b69ef04e3",
+        "exportSHA256": "e16057bc351721ec2c088fc303414c5246787c7b07c3efcfd6cfe09ada7332c5"
+      },
+      "standaloneCI": {
+        "status": "passed",
+        "verifiedRun": {
+          "runID": 47613592531,
+          "name": "Package CI",
+          "sha": "eab3a70e4dc7b9b0be0bd4f3717e57ccd089e50a",
+          "url": "https://github.com/SwiftAISDK/swift-ai-mistral/actions/runs/47613592531",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "testJobs": [
+            {
+              "id": 145968580348,
+              "name": "package / test",
+              "sha": "eab3a70e4dc7b9b0be0bd4f3717e57ccd089e50a",
+              "status": "completed",
+              "conclusion": "success",
+              "runner": "GitHub Actions 1000000532",
+              "steps": [
+                {
+                  "name": "Build and test package",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 3,
+                  "started_at": "2026-12-06T05:32:55Z",
+                  "completed_at": "2026-12-06T05:34:12Z"
+                }
+              ]
+            }
+          ]
+        },
+        "observedRuns": [
+          {
+            "runID": 47613592531,
+            "name": "Package CI",
+            "sha": "eab3a70e4dc7b9b0be0bd4f3717e57ccd089e50a",
+            "url": "https://github.com/SwiftAISDK/swift-ai-mistral/actions/runs/47613592531",
+            "event": "push",
+            "status": "completed",
+            "conclusion": "success",
+            "testJobs": [
+              {
+                "id": 145968580348,
+                "name": "package / test",
+                "sha": "eab3a70e4dc7b9b0be0bd4f3717e57ccd089e50a",
+                "status": "completed",
+                "conclusion": "success",
+                "runner": "GitHub Actions 1000000532",
+                "steps": [
+                  {
+                    "name": "Build and test package",
+                    "status": "completed",
+                    "conclusion": "success",
+                    "number": 3,
+                    "started_at": "2026-12-06T05:32:55Z",
+                    "completed_at": "2026-12-06T05:34:12Z"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "package": "swift-ai-moonshotai",
+      "version": "1.4.0",
+      "exportCommit": "0875b8daa14d874ff5bb40923c2cda70fdd60087",
+      "publicReadback": {
+        "refs": {
+          "refs/heads/main": "0875b8daa14d874ff5bb40923c2cda70fdd60087",
+          "refs/tags/1.4.0": "238c5a19ab84785a844352677ca2fa1d36d202d2",
+          "refs/tags/1.4.0^{}": "0875b8daa14d874ff5bb40923c2cda70fdd60087"
+        },
+        "releaseID": 470930343,
+        "releaseURL": "https://github.com/SwiftAISDK/swift-ai-moonshotai/releases/tag/1.4.0",
+        "releaseTarget": "0875b8daa14d874ff5bb40923c2cda70fdd60087",
+        "provenanceSHA256": "25d45b5dc41a32b3a1853ff2f7aab8f5d3f1e11b29b9a9cb4f96af2d749d07ba",
+        "exportSHA256": "46798f6b82bafcaf79bf89183c20d49faa9f404c14efbbe1b83d49235b8636eb"
+      },
+      "standaloneCI": {
+        "status": "passed",
+        "verifiedRun": {
+          "runID": 47613627068,
+          "name": "Package CI",
+          "sha": "0875b8daa14d874ff5bb40923c2cda70fdd60087",
+          "url": "https://github.com/SwiftAISDK/swift-ai-moonshotai/actions/runs/47613627068",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "testJobs": [
+            {
+              "id": 145968686998,
+              "name": "package / test",
+              "sha": "0875b8daa14d874ff5bb40923c2cda70fdd60087",
+              "status": "completed",
+              "conclusion": "success",
+              "runner": "GitHub Actions 1000000533",
+              "steps": [
+                {
+                  "name": "Build and test package",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 3,
+                  "started_at": "2026-12-06T05:33:17Z",
+                  "completed_at": "2026-12-06T05:34:52Z"
+                }
+              ]
+            }
+          ]
+        },
+        "observedRuns": [
+          {
+            "runID": 47613627068,
+            "name": "Package CI",
+            "sha": "0875b8daa14d874ff5bb40923c2cda70fdd60087",
+            "url": "https://github.com/SwiftAISDK/swift-ai-moonshotai/actions/runs/47613627068",
+            "event": "push",
+            "status": "completed",
+            "conclusion": "success",
+            "testJobs": [
+              {
+                "id": 145968686998,
+                "name": "package / test",
+                "sha": "0875b8daa14d874ff5bb40923c2cda70fdd60087",
+                "status": "completed",
+                "conclusion": "success",
+                "runner": "GitHub Actions 1000000533",
+                "steps": [
+                  {
+                    "name": "Build and test package",
+                    "status": "completed",
+                    "conclusion": "success",
+                    "number": 3,
+                    "started_at": "2026-12-06T05:33:17Z",
+                    "completed_at": "2026-12-06T05:34:52Z"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "package": "swift-ai-open-responses",
+      "version": "1.2.0",
+      "exportCommit": "ab6a7ab7d6219684312fa61c1de850803f4dac23",
+      "publicReadback": {
+        "refs": {
+          "refs/heads/main": "ab6a7ab7d6219684312fa61c1de850803f4dac23",
+          "refs/tags/1.2.0": "ef8903296e9eab708258b226dd4908923861a4df",
+          "refs/tags/1.2.0^{}": "ab6a7ab7d6219684312fa61c1de850803f4dac23"
+        },
+        "releaseID": 470930568,
+        "releaseURL": "https://github.com/SwiftAISDK/swift-ai-open-responses/releases/tag/1.2.0",
+        "releaseTarget": "ab6a7ab7d6219684312fa61c1de850803f4dac23",
+        "provenanceSHA256": "434410cc63870407a0bb4f352a0c2406366d101deafb0ea108677d66fd96080f",
+        "exportSHA256": "f4f801be816c1d615d5fbd03402f1c3627ddd7ebc5584de05d9f88224ccaaf3d"
+      },
+      "standaloneCI": {
+        "status": "passed",
+        "verifiedRun": {
+          "runID": 47613662351,
+          "name": "Package CI",
+          "sha": "ab6a7ab7d6219684312fa61c1de850803f4dac23",
+          "url": "https://github.com/SwiftAISDK/swift-ai-open-responses/actions/runs/47613662351",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "testJobs": [
+            {
+              "id": 145968798265,
+              "name": "package / test",
+              "sha": "ab6a7ab7d6219684312fa61c1de850803f4dac23",
+              "status": "completed",
+              "conclusion": "success",
+              "runner": "GitHub Actions 1000000534",
+              "steps": [
+                {
+                  "name": "Build and test package",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 3,
+                  "started_at": "2026-12-06T05:33:44Z",
+                  "completed_at": "2026-12-06T05:35:31Z"
+                }
+              ]
+            }
+          ]
+        },
+        "observedRuns": [
+          {
+            "runID": 47613662351,
+            "name": "Package CI",
+            "sha": "ab6a7ab7d6219684312fa61c1de850803f4dac23",
+            "url": "https://github.com/SwiftAISDK/swift-ai-open-responses/actions/runs/47613662351",
+            "event": "push",
+            "status": "completed",
+            "conclusion": "success",
+            "testJobs": [
+              {
+                "id": 145968798265,
+                "name": "package / test",
+                "sha": "ab6a7ab7d6219684312fa61c1de850803f4dac23",
+                "status": "completed",
+                "conclusion": "success",
+                "runner": "GitHub Actions 1000000534",
+                "steps": [
+                  {
+                    "name": "Build and test package",
+                    "status": "completed",
+                    "conclusion": "success",
+                    "number": 3,
+                    "started_at": "2026-12-06T05:33:44Z",
+                    "completed_at": "2026-12-06T05:35:31Z"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "package": "swift-ai-parallel",
+      "version": "1.1.0",
+      "exportCommit": "c14498778a12039487be9ee02f338dc9357ac68e",
+      "publicReadback": {
+        "refs": {
+          "refs/heads/main": "c14498778a12039487be9ee02f338dc9357ac68e",
+          "refs/tags/1.1.0": "fca87d5aa21e2f8da5a6f2f09ab4875f002942aa",
+          "refs/tags/1.1.0^{}": "c14498778a12039487be9ee02f338dc9357ac68e"
+        },
+        "releaseID": 470930727,
+        "releaseURL": "https://github.com/SwiftAISDK/swift-ai-parallel/releases/tag/1.1.0",
+        "releaseTarget": "c14498778a12039487be9ee02f338dc9357ac68e",
+        "provenanceSHA256": "d3b8d35170f44de8543c341d0d422a8d24e7f07c0a330235f89ed670ff204558",
+        "exportSHA256": "cb5c3bb297c2b9090a00ef8d55aa3672d8fd341ce56786d145dd2170171f8bcc"
+      },
+      "standaloneCI": {
+        "status": "passed",
+        "verifiedRun": {
+          "runID": 47613688715,
+          "name": "Package CI",
+          "sha": "c14498778a12039487be9ee02f338dc9357ac68e",
+          "url": "https://github.com/SwiftAISDK/swift-ai-parallel/actions/runs/47613688715",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "testJobs": [
+            {
+              "id": 145968887392,
+              "name": "package / test",
+              "sha": "c14498778a12039487be9ee02f338dc9357ac68e",
+              "status": "completed",
+              "conclusion": "success",
+              "runner": "GitHub Actions 1000000535",
+              "steps": [
+                {
+                  "name": "Build and test package",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 3,
+                  "started_at": "2026-12-06T05:34:07Z",
+                  "completed_at": "2026-12-06T05:35:09Z"
+                }
+              ]
+            }
+          ]
+        },
+        "observedRuns": [
+          {
+            "runID": 47613688715,
+            "name": "Package CI",
+            "sha": "c14498778a12039487be9ee02f338dc9357ac68e",
+            "url": "https://github.com/SwiftAISDK/swift-ai-parallel/actions/runs/47613688715",
+            "event": "push",
+            "status": "completed",
+            "conclusion": "success",
+            "testJobs": [
+              {
+                "id": 145968887392,
+                "name": "package / test",
+                "sha": "c14498778a12039487be9ee02f338dc9357ac68e",
+                "status": "completed",
+                "conclusion": "success",
+                "runner": "GitHub Actions 1000000535",
+                "steps": [
+                  {
+                    "name": "Build and test package",
+                    "status": "completed",
+                    "conclusion": "success",
+                    "number": 3,
+                    "started_at": "2026-12-06T05:34:07Z",
+                    "completed_at": "2026-12-06T05:35:09Z"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "package": "swift-ai-perplexity",
+      "version": "1.4.0",
+      "exportCommit": "5a52b00704f282f03d470d0b87c86f6ddf18dc77",
+      "publicReadback": {
+        "refs": {
+          "refs/heads/main": "5a52b00704f282f03d470d0b87c86f6ddf18dc77",
+          "refs/tags/1.4.0": "32f95ccf920ed019c5dd2f2c0a1c936ece088fe8",
+          "refs/tags/1.4.0^{}": "5a52b00704f282f03d470d0b87c86f6ddf18dc77"
+        },
+        "releaseID": 470930921,
+        "releaseURL": "https://github.com/SwiftAISDK/swift-ai-perplexity/releases/tag/1.4.0",
+        "releaseTarget": "5a52b00704f282f03d470d0b87c86f6ddf18dc77",
+        "provenanceSHA256": "c7206080131f89e40b17373b6a5ca63efa36b8d027ff05acd8ae8a1a0cb40e76",
+        "exportSHA256": "fce75597a8eb376d8bfce565f480450d2eac1abfe16b6b19a15778a4c8e0317e"
+      },
+      "standaloneCI": {
+        "status": "passed",
+        "verifiedRun": {
+          "runID": 47613720093,
+          "name": "Package CI",
+          "sha": "5a52b00704f282f03d470d0b87c86f6ddf18dc77",
+          "url": "https://github.com/SwiftAISDK/swift-ai-perplexity/actions/runs/47613720093",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "testJobs": [
+            {
+              "id": 145968986023,
+              "name": "package / test",
+              "sha": "5a52b00704f282f03d470d0b87c86f6ddf18dc77",
+              "status": "completed",
+              "conclusion": "success",
+              "runner": "GitHub Actions 1000000536",
+              "steps": [
+                {
+                  "name": "Build and test package",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 3,
+                  "started_at": "2026-12-06T05:34:28Z",
+                  "completed_at": "2026-12-06T05:35:37Z"
+                }
+              ]
+            }
+          ]
+        },
+        "observedRuns": [
+          {
+            "runID": 47613720093,
+            "name": "Package CI",
+            "sha": "5a52b00704f282f03d470d0b87c86f6ddf18dc77",
+            "url": "https://github.com/SwiftAISDK/swift-ai-perplexity/actions/runs/47613720093",
+            "event": "push",
+            "status": "completed",
+            "conclusion": "success",
+            "testJobs": [
+              {
+                "id": 145968986023,
+                "name": "package / test",
+                "sha": "5a52b00704f282f03d470d0b87c86f6ddf18dc77",
+                "status": "completed",
+                "conclusion": "success",
+                "runner": "GitHub Actions 1000000536",
+                "steps": [
+                  {
+                    "name": "Build and test package",
+                    "status": "completed",
+                    "conclusion": "success",
+                    "number": 3,
+                    "started_at": "2026-12-06T05:34:28Z",
+                    "completed_at": "2026-12-06T05:35:37Z"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "package": "swift-ai-prodia",
+      "version": "1.3.0",
+      "exportCommit": "a9c561474b6f2d1dffb18bc5d2c2228d90fa35a4",
+      "publicReadback": {
+        "refs": {
+          "refs/heads/main": "a9c561474b6f2d1dffb18bc5d2c2228d90fa35a4",
+          "refs/tags/1.3.0": "8cd7c68334785b5b973ca931cc2fb4603e594bed",
+          "refs/tags/1.3.0^{}": "a9c561474b6f2d1dffb18bc5d2c2228d90fa35a4"
+        },
+        "releaseID": 470931117,
+        "releaseURL": "https://github.com/SwiftAISDK/swift-ai-prodia/releases/tag/1.3.0",
+        "releaseTarget": "a9c561474b6f2d1dffb18bc5d2c2228d90fa35a4",
+        "provenanceSHA256": "43441166a8d839007dd0ad124bcc336e006c215fa81008adc0fe3cd89f8dcb97",
+        "exportSHA256": "2c726d419a18fb4e5ab06e9cdfd841d148202443ec991dc03a2ee5417d10f742"
+      },
+      "standaloneCI": {
+        "status": "passed",
+        "verifiedRun": {
+          "runID": 47613753514,
+          "name": "Package CI",
+          "sha": "a9c561474b6f2d1dffb18bc5d2c2228d90fa35a4",
+          "url": "https://github.com/SwiftAISDK/swift-ai-prodia/actions/runs/47613753514",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "testJobs": [
+            {
+              "id": 145969090044,
+              "name": "package / test",
+              "sha": "a9c561474b6f2d1dffb18bc5d2c2228d90fa35a4",
+              "status": "completed",
+              "conclusion": "success",
+              "runner": "GitHub Actions 1000000537",
+              "steps": [
+                {
+                  "name": "Build and test package",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 3,
+                  "started_at": "2026-12-06T05:34:56Z",
+                  "completed_at": "2026-12-06T05:36:41Z"
+                }
+              ]
+            }
+          ]
+        },
+        "observedRuns": [
+          {
+            "runID": 47613753514,
+            "name": "Package CI",
+            "sha": "a9c561474b6f2d1dffb18bc5d2c2228d90fa35a4",
+            "url": "https://github.com/SwiftAISDK/swift-ai-prodia/actions/runs/47613753514",
+            "event": "push",
+            "status": "completed",
+            "conclusion": "success",
+            "testJobs": [
+              {
+                "id": 145969090044,
+                "name": "package / test",
+                "sha": "a9c561474b6f2d1dffb18bc5d2c2228d90fa35a4",
+                "status": "completed",
+                "conclusion": "success",
+                "runner": "GitHub Actions 1000000537",
+                "steps": [
+                  {
+                    "name": "Build and test package",
+                    "status": "completed",
+                    "conclusion": "success",
+                    "number": 3,
+                    "started_at": "2026-12-06T05:34:56Z",
+                    "completed_at": "2026-12-06T05:36:41Z"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "package": "swift-ai-quiverai",
+      "version": "1.3.0",
+      "exportCommit": "600be48c63865a4b7885a8f58f8a74217a74b2a7",
+      "publicReadback": {
+        "refs": {
+          "refs/heads/main": "600be48c63865a4b7885a8f58f8a74217a74b2a7",
+          "refs/tags/1.3.0": "733d9dd2c06bfb2781beb4010c7d0986bc7ea5c0",
+          "refs/tags/1.3.0^{}": "600be48c63865a4b7885a8f58f8a74217a74b2a7"
+        },
+        "releaseID": 470931319,
+        "releaseURL": "https://github.com/SwiftAISDK/swift-ai-quiverai/releases/tag/1.3.0",
+        "releaseTarget": "600be48c63865a4b7885a8f58f8a74217a74b2a7",
+        "provenanceSHA256": "e30189258704479af1a330a5a81de207a5e56e77490b159818012cf21b4434ec",
+        "exportSHA256": "20937278ec2c63f91cbf464299c4fd379c81ef79a803138bcae2eafcf84f3e65"
+      },
+      "standaloneCI": {
+        "status": "passed",
+        "verifiedRun": {
+          "runID": 47613794827,
+          "name": "Package CI",
+          "sha": "600be48c63865a4b7885a8f58f8a74217a74b2a7",
+          "url": "https://github.com/SwiftAISDK/swift-ai-quiverai/actions/runs/47613794827",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "testJobs": [
+            {
+              "id": 145969210517,
+              "name": "package / test",
+              "sha": "600be48c63865a4b7885a8f58f8a74217a74b2a7",
+              "status": "completed",
+              "conclusion": "success",
+              "runner": "GitHub Actions 1000000538",
+              "steps": [
+                {
+                  "name": "Build and test package",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 3,
+                  "started_at": "2026-12-06T05:35:22Z",
+                  "completed_at": "2026-12-06T05:37:08Z"
+                }
+              ]
+            }
+          ]
+        },
+        "observedRuns": [
+          {
+            "runID": 47613794827,
+            "name": "Package CI",
+            "sha": "600be48c63865a4b7885a8f58f8a74217a74b2a7",
+            "url": "https://github.com/SwiftAISDK/swift-ai-quiverai/actions/runs/47613794827",
+            "event": "push",
+            "status": "completed",
+            "conclusion": "success",
+            "testJobs": [
+              {
+                "id": 145969210517,
+                "name": "package / test",
+                "sha": "600be48c63865a4b7885a8f58f8a74217a74b2a7",
+                "status": "completed",
+                "conclusion": "success",
+                "runner": "GitHub Actions 1000000538",
+                "steps": [
+                  {
+                    "name": "Build and test package",
+                    "status": "completed",
+                    "conclusion": "success",
+                    "number": 3,
+                    "started_at": "2026-12-06T05:35:22Z",
+                    "completed_at": "2026-12-06T05:37:08Z"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "package": "swift-ai-replicate",
+      "version": "1.3.0",
+      "exportCommit": "824e017ade900439e7f635f3e8942d142b5ef22e",
+      "publicReadback": {
+        "refs": {
+          "refs/heads/main": "824e017ade900439e7f635f3e8942d142b5ef22e",
+          "refs/tags/1.3.0": "139476ea0ade9410574351426f5ee498bd5f9bb2",
+          "refs/tags/1.3.0^{}": "824e017ade900439e7f635f3e8942d142b5ef22e"
+        },
+        "releaseID": 470931528,
+        "releaseURL": "https://github.com/SwiftAISDK/swift-ai-replicate/releases/tag/1.3.0",
+        "releaseTarget": "824e017ade900439e7f635f3e8942d142b5ef22e",
+        "provenanceSHA256": "b01c972759094d52c60558a4cb2f5bf064a92215f7d5ebff5b7094c77aaab0ea",
+        "exportSHA256": "e8f9fd7c7b3e12d8e3d68134a866750497b4df2d49e699fe27f5e829d9f9dfcd"
+      },
+      "standaloneCI": {
+        "status": "passed",
+        "verifiedRun": {
+          "runID": 47613827451,
+          "name": "Package CI",
+          "sha": "824e017ade900439e7f635f3e8942d142b5ef22e",
+          "url": "https://github.com/SwiftAISDK/swift-ai-replicate/actions/runs/47613827451",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "testJobs": [
+            {
+              "id": 145969311342,
+              "name": "package / test",
+              "sha": "824e017ade900439e7f635f3e8942d142b5ef22e",
+              "status": "completed",
+              "conclusion": "success",
+              "runner": "GitHub Actions 1000000539",
+              "steps": [
+                {
+                  "name": "Build and test package",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 3,
+                  "started_at": "2026-12-06T05:35:45Z",
+                  "completed_at": "2026-12-06T05:36:42Z"
+                }
+              ]
+            }
+          ]
+        },
+        "observedRuns": [
+          {
+            "runID": 47613827451,
+            "name": "Package CI",
+            "sha": "824e017ade900439e7f635f3e8942d142b5ef22e",
+            "url": "https://github.com/SwiftAISDK/swift-ai-replicate/actions/runs/47613827451",
+            "event": "push",
+            "status": "completed",
+            "conclusion": "success",
+            "testJobs": [
+              {
+                "id": 145969311342,
+                "name": "package / test",
+                "sha": "824e017ade900439e7f635f3e8942d142b5ef22e",
+                "status": "completed",
+                "conclusion": "success",
+                "runner": "GitHub Actions 1000000539",
+                "steps": [
+                  {
+                    "name": "Build and test package",
+                    "status": "completed",
+                    "conclusion": "success",
+                    "number": 3,
+                    "started_at": "2026-12-06T05:35:45Z",
+                    "completed_at": "2026-12-06T05:36:42Z"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "package": "swift-ai-revai",
+      "version": "1.3.0",
+      "exportCommit": "5857d07f2e84d97ba0d58458383f55d037ebfac7",
+      "publicReadback": {
+        "refs": {
+          "refs/heads/main": "5857d07f2e84d97ba0d58458383f55d037ebfac7",
+          "refs/tags/1.3.0": "ceff08d39635a89d86b2270ed20b823419b84e8a",
+          "refs/tags/1.3.0^{}": "5857d07f2e84d97ba0d58458383f55d037ebfac7"
+        },
+        "releaseID": 470931727,
+        "releaseURL": "https://github.com/SwiftAISDK/swift-ai-revai/releases/tag/1.3.0",
+        "releaseTarget": "5857d07f2e84d97ba0d58458383f55d037ebfac7",
+        "provenanceSHA256": "9afeed7577f52ea21087daa85b1ec066a3b9d8357a4d0df50b1ec773df58a2a3",
+        "exportSHA256": "b9582f0f4b738e93bbbe87cc2a594c011700005aba7bc2be243bb0d8a47d6f16"
+      },
+      "standaloneCI": {
+        "status": "passed",
+        "verifiedRun": {
+          "runID": 47613857525,
+          "name": "Package CI",
+          "sha": "5857d07f2e84d97ba0d58458383f55d037ebfac7",
+          "url": "https://github.com/SwiftAISDK/swift-ai-revai/actions/runs/47613857525",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "testJobs": [
+            {
+              "id": 145969411740,
+              "name": "package / test",
+              "sha": "5857d07f2e84d97ba0d58458383f55d037ebfac7",
+              "status": "completed",
+              "conclusion": "success",
+              "runner": "GitHub Actions 1000000540",
+              "steps": [
+                {
+                  "name": "Build and test package",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 3,
+                  "started_at": "2026-12-06T05:36:13Z",
+                  "completed_at": "2026-12-06T05:37:45Z"
+                }
+              ]
+            }
+          ]
+        },
+        "observedRuns": [
+          {
+            "runID": 47613857525,
+            "name": "Package CI",
+            "sha": "5857d07f2e84d97ba0d58458383f55d037ebfac7",
+            "url": "https://github.com/SwiftAISDK/swift-ai-revai/actions/runs/47613857525",
+            "event": "push",
+            "status": "completed",
+            "conclusion": "success",
+            "testJobs": [
+              {
+                "id": 145969411740,
+                "name": "package / test",
+                "sha": "5857d07f2e84d97ba0d58458383f55d037ebfac7",
+                "status": "completed",
+                "conclusion": "success",
+                "runner": "GitHub Actions 1000000540",
+                "steps": [
+                  {
+                    "name": "Build and test package",
+                    "status": "completed",
+                    "conclusion": "success",
+                    "number": 3,
+                    "started_at": "2026-12-06T05:36:13Z",
+                    "completed_at": "2026-12-06T05:37:45Z"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "package": "swift-ai-scaledown",
+      "version": "1.2.0",
+      "exportCommit": "358cb6d7fa7023b4295b3d49ad8c37d5d1a5e5fd",
+      "publicReadback": {
+        "refs": {
+          "refs/heads/main": "358cb6d7fa7023b4295b3d49ad8c37d5d1a5e5fd",
+          "refs/tags/1.2.0": "fcfca05393df4b3408413e0f97390c82087d338e",
+          "refs/tags/1.2.0^{}": "358cb6d7fa7023b4295b3d49ad8c37d5d1a5e5fd"
+        },
+        "releaseID": 470931909,
+        "releaseURL": "https://github.com/SwiftAISDK/swift-ai-scaledown/releases/tag/1.2.0",
+        "releaseTarget": "358cb6d7fa7023b4295b3d49ad8c37d5d1a5e5fd",
+        "provenanceSHA256": "aae060c3d92824d34c36c16ae04f0462e5447ba1204c459f47fc42bb2e1792d6",
+        "exportSHA256": "95309d5ee4f02a2ae8e29c14c63c7c37b57c3bd88a5ca6494869fd510ca21508"
+      },
+      "standaloneCI": {
+        "status": "passed",
+        "verifiedRun": {
+          "runID": 47613892447,
+          "name": "Package CI",
+          "sha": "358cb6d7fa7023b4295b3d49ad8c37d5d1a5e5fd",
+          "url": "https://github.com/SwiftAISDK/swift-ai-scaledown/actions/runs/47613892447",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "testJobs": [
+            {
+              "id": 145969521685,
+              "name": "package / test",
+              "sha": "358cb6d7fa7023b4295b3d49ad8c37d5d1a5e5fd",
+              "status": "completed",
+              "conclusion": "success",
+              "runner": "GitHub Actions 1000000541",
+              "steps": [
+                {
+                  "name": "Build and test package",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 3,
+                  "started_at": "2026-12-06T05:36:35Z",
+                  "completed_at": "2026-12-06T05:37:46Z"
+                }
+              ]
+            }
+          ]
+        },
+        "observedRuns": [
+          {
+            "runID": 47613892447,
+            "name": "Package CI",
+            "sha": "358cb6d7fa7023b4295b3d49ad8c37d5d1a5e5fd",
+            "url": "https://github.com/SwiftAISDK/swift-ai-scaledown/actions/runs/47613892447",
+            "event": "push",
+            "status": "completed",
+            "conclusion": "success",
+            "testJobs": [
+              {
+                "id": 145969521685,
+                "name": "package / test",
+                "sha": "358cb6d7fa7023b4295b3d49ad8c37d5d1a5e5fd",
+                "status": "completed",
+                "conclusion": "success",
+                "runner": "GitHub Actions 1000000541",
+                "steps": [
+                  {
+                    "name": "Build and test package",
+                    "status": "completed",
+                    "conclusion": "success",
+                    "number": 3,
+                    "started_at": "2026-12-06T05:36:35Z",
+                    "completed_at": "2026-12-06T05:37:46Z"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "package": "swift-ai-subquadratic",
+      "version": "1.0.0",
+      "exportCommit": "77ca8983cce99bb6b592c120baecba30f4411372",
+      "publicReadback": {
+        "refs": {
+          "refs/heads/main": "77ca8983cce99bb6b592c120baecba30f4411372",
+          "refs/tags/1.0.0": "004b9e0e85a0e8eadf42098acdadd7c376be9e99",
+          "refs/tags/1.0.0^{}": "77ca8983cce99bb6b592c120baecba30f4411372"
+        },
+        "releaseID": 470932062,
+        "releaseURL": "https://github.com/SwiftAISDK/swift-ai-subquadratic/releases/tag/1.0.0",
+        "releaseTarget": "77ca8983cce99bb6b592c120baecba30f4411372",
+        "provenanceSHA256": "1789e9d35feaa4a5caea1b23ab2f37d076b8028aa39ce3e5f1619d97042d3db4",
+        "exportSHA256": "2795fee6615cf8ea2e9a309c49a7748eadae8ae362ba63506207f17a895394c4"
+      },
+      "standaloneCI": {
+        "status": "passed",
+        "verifiedRun": {
+          "runID": 47613924555,
+          "name": "Package CI",
+          "sha": "77ca8983cce99bb6b592c120baecba30f4411372",
+          "url": "https://github.com/SwiftAISDK/swift-ai-subquadratic/actions/runs/47613924555",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "testJobs": [
+            {
+              "id": 145969618760,
+              "name": "package / test",
+              "sha": "77ca8983cce99bb6b592c120baecba30f4411372",
+              "status": "completed",
+              "conclusion": "success",
+              "runner": "GitHub Actions 1000000542",
+              "steps": [
+                {
+                  "name": "Build and test package",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 3,
+                  "started_at": "2026-12-06T05:36:57Z",
+                  "completed_at": "2026-12-06T05:37:55Z"
+                }
+              ]
+            }
+          ]
+        },
+        "observedRuns": [
+          {
+            "runID": 47613924555,
+            "name": "Package CI",
+            "sha": "77ca8983cce99bb6b592c120baecba30f4411372",
+            "url": "https://github.com/SwiftAISDK/swift-ai-subquadratic/actions/runs/47613924555",
+            "event": "push",
+            "status": "completed",
+            "conclusion": "success",
+            "testJobs": [
+              {
+                "id": 145969618760,
+                "name": "package / test",
+                "sha": "77ca8983cce99bb6b592c120baecba30f4411372",
+                "status": "completed",
+                "conclusion": "success",
+                "runner": "GitHub Actions 1000000542",
+                "steps": [
+                  {
+                    "name": "Build and test package",
+                    "status": "completed",
+                    "conclusion": "success",
+                    "number": 3,
+                    "started_at": "2026-12-06T05:36:57Z",
+                    "completed_at": "2026-12-06T05:37:55Z"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "package": "swift-ai-tencent",
+      "version": "1.1.0",
+      "exportCommit": "13cea1d61d32f650c8c1c4810a99e54b837aa073",
+      "publicReadback": {
+        "refs": {
+          "refs/heads/main": "13cea1d61d32f650c8c1c4810a99e54b837aa073",
+          "refs/tags/1.1.0": "9a696f1b6f331021c36f767f5c55a1d88785cef2",
+          "refs/tags/1.1.0^{}": "13cea1d61d32f650c8c1c4810a99e54b837aa073"
+        },
+        "releaseID": 470932261,
+        "releaseURL": "https://github.com/SwiftAISDK/swift-ai-tencent/releases/tag/1.1.0",
+        "releaseTarget": "13cea1d61d32f650c8c1c4810a99e54b837aa073",
+        "provenanceSHA256": "97a93ba353005eca110e9814549a512bfa8f66b76e32089adf23af9e8f7cd9b4",
+        "exportSHA256": "5d23809ec2ed20c87953cf844359c2dfdba72572f3a4b770ab364440ced7e1d5"
+      },
+      "standaloneCI": {
+        "status": "passed",
+        "verifiedRun": {
+          "runID": 47613955168,
+          "name": "Package CI",
+          "sha": "13cea1d61d32f650c8c1c4810a99e54b837aa073",
+          "url": "https://github.com/SwiftAISDK/swift-ai-tencent/actions/runs/47613955168",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "testJobs": [
+            {
+              "id": 145969712480,
+              "name": "package / test",
+              "sha": "13cea1d61d32f650c8c1c4810a99e54b837aa073",
+              "status": "completed",
+              "conclusion": "success",
+              "runner": "GitHub Actions 1000000543",
+              "steps": [
+                {
+                  "name": "Build and test package",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 3,
+                  "started_at": "2026-12-06T05:37:19Z",
+                  "completed_at": "2026-12-06T05:39:16Z"
+                }
+              ]
+            }
+          ]
+        },
+        "observedRuns": [
+          {
+            "runID": 47613955168,
+            "name": "Package CI",
+            "sha": "13cea1d61d32f650c8c1c4810a99e54b837aa073",
+            "url": "https://github.com/SwiftAISDK/swift-ai-tencent/actions/runs/47613955168",
+            "event": "push",
+            "status": "completed",
+            "conclusion": "success",
+            "testJobs": [
+              {
+                "id": 145969712480,
+                "name": "package / test",
+                "sha": "13cea1d61d32f650c8c1c4810a99e54b837aa073",
+                "status": "completed",
+                "conclusion": "success",
+                "runner": "GitHub Actions 1000000543",
+                "steps": [
+                  {
+                    "name": "Build and test package",
+                    "status": "completed",
+                    "conclusion": "success",
+                    "number": 3,
+                    "started_at": "2026-12-06T05:37:19Z",
+                    "completed_at": "2026-12-06T05:39:16Z"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "package": "swift-ai-togetherai",
+      "version": "1.3.0",
+      "exportCommit": "f0e94fa20136c27bc3d9d86d09a5e3b1ec97b68c",
+      "publicReadback": {
+        "refs": {
+          "refs/heads/main": "f0e94fa20136c27bc3d9d86d09a5e3b1ec97b68c",
+          "refs/tags/1.3.0": "ace2c4665f22a9e8b12707bb5296addbc1bb539e",
+          "refs/tags/1.3.0^{}": "f0e94fa20136c27bc3d9d86d09a5e3b1ec97b68c"
+        },
+        "releaseID": 470932489,
+        "releaseURL": "https://github.com/SwiftAISDK/swift-ai-togetherai/releases/tag/1.3.0",
+        "releaseTarget": "f0e94fa20136c27bc3d9d86d09a5e3b1ec97b68c",
+        "provenanceSHA256": "38c1f15f8db6cf7c080c356f9050612ee4788aaf1a1fd708a83dd28e0059073c",
+        "exportSHA256": "9a8912e1d463ea3833c74d60b8d5271db79b791e926f21616b50cfa0801cd8fc"
+      },
+      "standaloneCI": {
+        "status": "passed",
+        "verifiedRun": {
+          "runID": 47613987161,
+          "name": "Package CI",
+          "sha": "f0e94fa20136c27bc3d9d86d09a5e3b1ec97b68c",
+          "url": "https://github.com/SwiftAISDK/swift-ai-togetherai/actions/runs/47613987161",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "testJobs": [
+            {
+              "id": 145969815941,
+              "name": "package / test",
+              "sha": "f0e94fa20136c27bc3d9d86d09a5e3b1ec97b68c",
+              "status": "completed",
+              "conclusion": "success",
+              "runner": "GitHub Actions 1000000544",
+              "steps": [
+                {
+                  "name": "Build and test package",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 3,
+                  "started_at": "2026-12-06T05:37:49Z",
+                  "completed_at": "2026-12-06T05:38:54Z"
+                }
+              ]
+            }
+          ]
+        },
+        "observedRuns": [
+          {
+            "runID": 47613987161,
+            "name": "Package CI",
+            "sha": "f0e94fa20136c27bc3d9d86d09a5e3b1ec97b68c",
+            "url": "https://github.com/SwiftAISDK/swift-ai-togetherai/actions/runs/47613987161",
+            "event": "push",
+            "status": "completed",
+            "conclusion": "success",
+            "testJobs": [
+              {
+                "id": 145969815941,
+                "name": "package / test",
+                "sha": "f0e94fa20136c27bc3d9d86d09a5e3b1ec97b68c",
+                "status": "completed",
+                "conclusion": "success",
+                "runner": "GitHub Actions 1000000544",
+                "steps": [
+                  {
+                    "name": "Build and test package",
+                    "status": "completed",
+                    "conclusion": "success",
+                    "number": 3,
+                    "started_at": "2026-12-06T05:37:49Z",
+                    "completed_at": "2026-12-06T05:38:54Z"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "package": "swift-ai-topaz",
+      "version": "1.3.0",
+      "exportCommit": "bdc02b7a965bea0abfa1f00a4dc647aa35ce3070",
+      "publicReadback": {
+        "refs": {
+          "refs/heads/main": "bdc02b7a965bea0abfa1f00a4dc647aa35ce3070",
+          "refs/tags/1.3.0": "ebf8daf117e711d562a40dd476eb42ca1a130606",
+          "refs/tags/1.3.0^{}": "bdc02b7a965bea0abfa1f00a4dc647aa35ce3070"
+        },
+        "releaseID": 470932753,
+        "releaseURL": "https://github.com/SwiftAISDK/swift-ai-topaz/releases/tag/1.3.0",
+        "releaseTarget": "bdc02b7a965bea0abfa1f00a4dc647aa35ce3070",
+        "provenanceSHA256": "25be91f7eee099e688f42d088b8a880b2fae404dfefa1dd4632d2e2ebbf10206",
+        "exportSHA256": "93579b3c0287dda9867b8e60948fe284ca4ca358e8da7369a33a01e4b5ba9b63"
+      },
+      "standaloneCI": {
+        "status": "passed",
+        "verifiedRun": {
+          "runID": 47614018052,
+          "name": "Package CI",
+          "sha": "bdc02b7a965bea0abfa1f00a4dc647aa35ce3070",
+          "url": "https://github.com/SwiftAISDK/swift-ai-topaz/actions/runs/47614018052",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "testJobs": [
+            {
+              "id": 145969918956,
+              "name": "package / test",
+              "sha": "bdc02b7a965bea0abfa1f00a4dc647aa35ce3070",
+              "status": "completed",
+              "conclusion": "success",
+              "runner": "GitHub Actions 1000000545",
+              "steps": [
+                {
+                  "name": "Build and test package",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 3,
+                  "started_at": "2026-12-06T05:38:11Z",
+                  "completed_at": "2026-12-06T05:39:17Z"
+                }
+              ]
+            }
+          ]
+        },
+        "observedRuns": [
+          {
+            "runID": 47614018052,
+            "name": "Package CI",
+            "sha": "bdc02b7a965bea0abfa1f00a4dc647aa35ce3070",
+            "url": "https://github.com/SwiftAISDK/swift-ai-topaz/actions/runs/47614018052",
+            "event": "push",
+            "status": "completed",
+            "conclusion": "success",
+            "testJobs": [
+              {
+                "id": 145969918956,
+                "name": "package / test",
+                "sha": "bdc02b7a965bea0abfa1f00a4dc647aa35ce3070",
+                "status": "completed",
+                "conclusion": "success",
+                "runner": "GitHub Actions 1000000545",
+                "steps": [
+                  {
+                    "name": "Build and test package",
+                    "status": "completed",
+                    "conclusion": "success",
+                    "number": 3,
+                    "started_at": "2026-12-06T05:38:11Z",
+                    "completed_at": "2026-12-06T05:39:17Z"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "package": "swift-ai-typesafe-ai",
+      "version": "1.4.0",
+      "exportCommit": "239406b8f23df35ec9cd67fb065fd99bafed8aa8",
+      "publicReadback": {
+        "refs": {
+          "refs/heads/main": "239406b8f23df35ec9cd67fb065fd99bafed8aa8",
+          "refs/tags/1.4.0": "56b477f78735c9931bb0d134d55e7011982209d5",
+          "refs/tags/1.4.0^{}": "239406b8f23df35ec9cd67fb065fd99bafed8aa8"
+        },
+        "releaseID": 470932957,
+        "releaseURL": "https://github.com/SwiftAISDK/swift-ai-typesafe-ai/releases/tag/1.4.0",
+        "releaseTarget": "239406b8f23df35ec9cd67fb065fd99bafed8aa8",
+        "provenanceSHA256": "3c3151f2adc6e2714b0f70a96cf340cc0e8371b5fcd1b2ca1e11a0a09392460b",
+        "exportSHA256": "7238f77107b21c2655a2b2adc91a989f28ba4c6bf865e1bba25373f36c5ee5f4"
+      },
+      "standaloneCI": {
+        "status": "passed",
+        "verifiedRun": {
+          "runID": 47614052963,
+          "name": "Package CI",
+          "sha": "239406b8f23df35ec9cd67fb065fd99bafed8aa8",
+          "url": "https://github.com/SwiftAISDK/swift-ai-typesafe-ai/actions/runs/47614052963",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "testJobs": [
+            {
+              "id": 145970027535,
+              "name": "package / test",
+              "sha": "239406b8f23df35ec9cd67fb065fd99bafed8aa8",
+              "status": "completed",
+              "conclusion": "success",
+              "runner": "GitHub Actions 1000000546",
+              "steps": [
+                {
+                  "name": "Build and test package",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 3,
+                  "started_at": "2026-12-06T05:38:38Z",
+                  "completed_at": "2026-12-06T05:40:06Z"
+                }
+              ]
+            }
+          ]
+        },
+        "observedRuns": [
+          {
+            "runID": 47614052963,
+            "name": "Package CI",
+            "sha": "239406b8f23df35ec9cd67fb065fd99bafed8aa8",
+            "url": "https://github.com/SwiftAISDK/swift-ai-typesafe-ai/actions/runs/47614052963",
+            "event": "push",
+            "status": "completed",
+            "conclusion": "success",
+            "testJobs": [
+              {
+                "id": 145970027535,
+                "name": "package / test",
+                "sha": "239406b8f23df35ec9cd67fb065fd99bafed8aa8",
+                "status": "completed",
+                "conclusion": "success",
+                "runner": "GitHub Actions 1000000546",
+                "steps": [
+                  {
+                    "name": "Build and test package",
+                    "status": "completed",
+                    "conclusion": "success",
+                    "number": 3,
+                    "started_at": "2026-12-06T05:38:38Z",
+                    "completed_at": "2026-12-06T05:40:06Z"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "package": "swift-ai-ui",
+      "version": "1.3.2",
+      "exportCommit": "8a580bed071f6eca6105f12a173b8a92d0c5a0dc",
+      "publicReadback": {
+        "refs": {
+          "refs/heads/main": "8a580bed071f6eca6105f12a173b8a92d0c5a0dc",
+          "refs/tags/1.3.2": "a53ae8fb73147e93c9b77ed44e6576d9ffc98f37",
+          "refs/tags/1.3.2^{}": "8a580bed071f6eca6105f12a173b8a92d0c5a0dc"
+        },
+        "releaseID": 470933149,
+        "releaseURL": "https://github.com/SwiftAISDK/swift-ai-ui/releases/tag/1.3.2",
+        "releaseTarget": "8a580bed071f6eca6105f12a173b8a92d0c5a0dc",
+        "provenanceSHA256": "c4410de9bfbe92dd5456db64ef300bb4c430c68a14e34fdcaaba14a136ee602d",
+        "exportSHA256": "746f0fd277f4ccb1da526e76bc195f80c40eeac83ddf558e3d651cbcbaebefdc"
+      },
+      "standaloneCI": {
+        "status": "passed",
+        "verifiedRun": {
+          "runID": 47614081062,
+          "name": "Package CI",
+          "sha": "8a580bed071f6eca6105f12a173b8a92d0c5a0dc",
+          "url": "https://github.com/SwiftAISDK/swift-ai-ui/actions/runs/47614081062",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "testJobs": [
+            {
+              "id": 145970122984,
+              "name": "package / test",
+              "sha": "8a580bed071f6eca6105f12a173b8a92d0c5a0dc",
+              "status": "completed",
+              "conclusion": "success",
+              "runner": "GitHub Actions 1000000547",
+              "steps": [
+                {
+                  "name": "Build and test package",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 3,
+                  "started_at": "2026-12-06T05:39:03Z",
+                  "completed_at": "2026-12-06T05:40:21Z"
+                }
+              ]
+            }
+          ]
+        },
+        "observedRuns": [
+          {
+            "runID": 47614081062,
+            "name": "Package CI",
+            "sha": "8a580bed071f6eca6105f12a173b8a92d0c5a0dc",
+            "url": "https://github.com/SwiftAISDK/swift-ai-ui/actions/runs/47614081062",
+            "event": "push",
+            "status": "completed",
+            "conclusion": "success",
+            "testJobs": [
+              {
+                "id": 145970122984,
+                "name": "package / test",
+                "sha": "8a580bed071f6eca6105f12a173b8a92d0c5a0dc",
+                "status": "completed",
+                "conclusion": "success",
+                "runner": "GitHub Actions 1000000547",
+                "steps": [
+                  {
+                    "name": "Build and test package",
+                    "status": "completed",
+                    "conclusion": "success",
+                    "number": 3,
+                    "started_at": "2026-12-06T05:39:03Z",
+                    "completed_at": "2026-12-06T05:40:21Z"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "package": "swift-ai-voyage",
+      "version": "1.3.0",
+      "exportCommit": "d8658f54122f8d53b8ac871f75548c7bd34ca5e6",
+      "publicReadback": {
+        "refs": {
+          "refs/heads/main": "d8658f54122f8d53b8ac871f75548c7bd34ca5e6",
+          "refs/tags/1.3.0": "ee6ed9eb8300878c9d01bceb819df77128347847",
+          "refs/tags/1.3.0^{}": "d8658f54122f8d53b8ac871f75548c7bd34ca5e6"
+        },
+        "releaseID": 470933336,
+        "releaseURL": "https://github.com/SwiftAISDK/swift-ai-voyage/releases/tag/1.3.0",
+        "releaseTarget": "d8658f54122f8d53b8ac871f75548c7bd34ca5e6",
+        "provenanceSHA256": "4ca23193684852a59417abb9f98253bd4f75dcb06d6208737d40b84b6db90328",
+        "exportSHA256": "9b5967555dd9f7817f2d03aff2e0f3946148c1714f49d5ac1ea34d27df5fbb19"
+      },
+      "standaloneCI": {
+        "status": "passed",
+        "verifiedRun": {
+          "runID": 47614113399,
+          "name": "Package CI",
+          "sha": "d8658f54122f8d53b8ac871f75548c7bd34ca5e6",
+          "url": "https://github.com/SwiftAISDK/swift-ai-voyage/actions/runs/47614113399",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "testJobs": [
+            {
+              "id": 145970226842,
+              "name": "package / test",
+              "sha": "d8658f54122f8d53b8ac871f75548c7bd34ca5e6",
+              "status": "completed",
+              "conclusion": "success",
+              "runner": "GitHub Actions 1000000548",
+              "steps": [
+                {
+                  "name": "Build and test package",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 3,
+                  "started_at": "2026-12-06T05:39:29Z",
+                  "completed_at": "2026-12-06T05:40:18Z"
+                }
+              ]
+            }
+          ]
+        },
+        "observedRuns": [
+          {
+            "runID": 47614113399,
+            "name": "Package CI",
+            "sha": "d8658f54122f8d53b8ac871f75548c7bd34ca5e6",
+            "url": "https://github.com/SwiftAISDK/swift-ai-voyage/actions/runs/47614113399",
+            "event": "push",
+            "status": "completed",
+            "conclusion": "success",
+            "testJobs": [
+              {
+                "id": 145970226842,
+                "name": "package / test",
+                "sha": "d8658f54122f8d53b8ac871f75548c7bd34ca5e6",
+                "status": "completed",
+                "conclusion": "success",
+                "runner": "GitHub Actions 1000000548",
+                "steps": [
+                  {
+                    "name": "Build and test package",
+                    "status": "completed",
+                    "conclusion": "success",
+                    "number": 3,
+                    "started_at": "2026-12-06T05:39:29Z",
+                    "completed_at": "2026-12-06T05:40:18Z"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "package": "swift-ai-xai",
+      "version": "1.6.0",
+      "exportCommit": "cb5d837b076767636b7398a072980ed647656d34",
+      "publicReadback": {
+        "refs": {
+          "refs/heads/main": "cb5d837b076767636b7398a072980ed647656d34",
+          "refs/tags/1.6.0": "1de3f7ea322c714f81a57fd7d747e682da6c3867",
+          "refs/tags/1.6.0^{}": "cb5d837b076767636b7398a072980ed647656d34"
+        },
+        "releaseID": 470933532,
+        "releaseURL": "https://github.com/SwiftAISDK/swift-ai-xai/releases/tag/1.6.0",
+        "releaseTarget": "cb5d837b076767636b7398a072980ed647656d34",
+        "provenanceSHA256": "0131232e3e0d0e77211a1c97159a0793f64b2a11e2dd2d1bacd7f7018d38b829",
+        "exportSHA256": "55bb756484c72fb073851a059f779afe525d70496535666382957ccd2b99f450"
+      },
+      "standaloneCI": {
+        "status": "passed",
+        "verifiedRun": {
+          "runID": 47614149631,
+          "name": "Package CI",
+          "sha": "cb5d837b076767636b7398a072980ed647656d34",
+          "url": "https://github.com/SwiftAISDK/swift-ai-xai/actions/runs/47614149631",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "testJobs": [
+            {
+              "id": 145970344918,
+              "name": "package / test",
+              "sha": "cb5d837b076767636b7398a072980ed647656d34",
+              "status": "completed",
+              "conclusion": "success",
+              "runner": "GitHub Actions 1000000549",
+              "steps": [
+                {
+                  "name": "Build and test package",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 3,
+                  "started_at": "2026-12-06T05:39:58Z",
+                  "completed_at": "2026-12-06T05:41:24Z"
+                }
+              ]
+            }
+          ]
+        },
+        "observedRuns": [
+          {
+            "runID": 47614149631,
+            "name": "Package CI",
+            "sha": "cb5d837b076767636b7398a072980ed647656d34",
+            "url": "https://github.com/SwiftAISDK/swift-ai-xai/actions/runs/47614149631",
+            "event": "push",
+            "status": "completed",
+            "conclusion": "success",
+            "testJobs": [
+              {
+                "id": 145970344918,
+                "name": "package / test",
+                "sha": "cb5d837b076767636b7398a072980ed647656d34",
+                "status": "completed",
+                "conclusion": "success",
+                "runner": "GitHub Actions 1000000549",
+                "steps": [
+                  {
+                    "name": "Build and test package",
+                    "status": "completed",
+                    "conclusion": "success",
+                    "number": 3,
+                    "started_at": "2026-12-06T05:39:58Z",
+                    "completed_at": "2026-12-06T05:41:24Z"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "package": "swift-ai-zai",
+      "version": "1.3.0",
+      "exportCommit": "fa851b75e2c61144aaf1690c517c6ce9bb349804",
+      "publicReadback": {
+        "refs": {
+          "refs/heads/main": "fa851b75e2c61144aaf1690c517c6ce9bb349804",
+          "refs/tags/1.3.0": "9f4053a481c92abe7de99b8497b7118b6b371d82",
+          "refs/tags/1.3.0^{}": "fa851b75e2c61144aaf1690c517c6ce9bb349804"
+        },
+        "releaseID": 470933708,
+        "releaseURL": "https://github.com/SwiftAISDK/swift-ai-zai/releases/tag/1.3.0",
+        "releaseTarget": "fa851b75e2c61144aaf1690c517c6ce9bb349804",
+        "provenanceSHA256": "69e73fa134a530f240f327fdf11a2e1fc4902b7720404cf81eb3206b414c4e66",
+        "exportSHA256": "aa78ed12c604c425cd994af537b53ae5b82ce7d1b620907df9038baff6ff8327"
+      },
+      "standaloneCI": {
+        "status": "passed",
+        "verifiedRun": {
+          "runID": 47614185865,
+          "name": "Package CI",
+          "sha": "fa851b75e2c61144aaf1690c517c6ce9bb349804",
+          "url": "https://github.com/SwiftAISDK/swift-ai-zai/actions/runs/47614185865",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "testJobs": [
+            {
+              "id": 145970453654,
+              "name": "package / test",
+              "sha": "fa851b75e2c61144aaf1690c517c6ce9bb349804",
+              "status": "completed",
+              "conclusion": "success",
+              "runner": "GitHub Actions 1000000550",
+              "steps": [
+                {
+                  "name": "Build and test package",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 3,
+                  "started_at": "2026-12-06T05:40:25Z",
+                  "completed_at": "2026-12-06T05:41:40Z"
+                }
+              ]
+            }
+          ]
+        },
+        "observedRuns": [
+          {
+            "runID": 47614185865,
+            "name": "Package CI",
+            "sha": "fa851b75e2c61144aaf1690c517c6ce9bb349804",
+            "url": "https://github.com/SwiftAISDK/swift-ai-zai/actions/runs/47614185865",
+            "event": "push",
+            "status": "completed",
+            "conclusion": "success",
+            "testJobs": [
+              {
+                "id": 145970453654,
+                "name": "package / test",
+                "sha": "fa851b75e2c61144aaf1690c517c6ce9bb349804",
+                "status": "completed",
+                "conclusion": "success",
+                "runner": "GitHub Actions 1000000550",
+                "steps": [
+                  {
+                    "name": "Build and test package",
+                    "status": "completed",
+                    "conclusion": "success",
+                    "number": 3,
+                    "started_at": "2026-12-06T05:40:25Z",
+                    "completed_at": "2026-12-06T05:41:40Z"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "standaloneCI": {
+    "passed": 55
+  },
+  "rawReportsSHA256": {
+    "publicationJournal": "9f34024fd34ac22cddd1f0993234b5b5bf070b627e9bbedeb076c30036925993",
+    "publicReadback": "8a3bb70804017ce5c966500e0a38888c24e2799258f1828ae8b93491f6bb6b2b"
+  }
+}
