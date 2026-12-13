@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "package": "swift-ai-black-forest-labs",
+  "upstream": "@ai-sdk/black-forest-labs",
+  "version": "2.0.96",
+  "testRef": "2c6308e770ace7cbce9d83e953e123571b5119ba",
+  "archiveIntegrity": "sha512-yFv5HnASagB7NLhlljdQDsOTg6YJyloDuxvUWSVBjMX9IVA5OmMW9HVe8HQn+Fp7XwP8CqxFU0vYSS661E1mZg==",
+  "archiveSHA256": "e786f3797647fb3cf41d014e1c9781cd6017ec0436eba6da0b3c31362f0b8b37",
+  "testDispositions": [
+    {
+      "path": "packages/black-forest-labs/src/black-forest-labs-image-model.test.ts",
+      "sha256": "f72f181d5e7f3ad1ca2f3d73d353eccfd6ae493be934d67dcbf81e1331d8ff23",
+      "disposition": "existing-coverage-not-reaudited",
+      "swiftTests": [
+        "Packages/swift-ai-black-forest-labs/Tests/SwiftAIBlackForestLabsTests/BlackForestLabsProviderTests.swift",
+        "Packages/swift-ai-black-forest-labs/Tests/SwiftAIBlackForestLabsTests/BlackForestLabsFlux31UpstreamTests.swift"
+      ],
+      "exclusion": null
+    },
+    {
+      "path": "packages/black-forest-labs/src/black-forest-labs-provider.test.ts",
+      "sha256": "219b06e321edb0de54d56789dd75c4727ce3d5671e713734eeabd656a6bd9d66",
+      "disposition": "existing-coverage-not-reaudited",
+      "swiftTests": [
+        "Packages/swift-ai-black-forest-labs/Tests/SwiftAIBlackForestLabsTests/BlackForestLabsProviderTests.swift",
+        "Packages/swift-ai-black-forest-labs/Tests/SwiftAIBlackForestLabsTests/Weekly20261101CredentialsTests.swift"
+      ],
+      "exclusion": null
+    },
+    {
+      "path": "packages/black-forest-labs/src/black-forest-labs-video-model.test.ts",
+      "sha256": "d233694c327b350c90a7ed0cf3fd156768eec0cd852ab2ee637806d7ae3c7573",
+      "disposition": "ported-delta",
+      "swiftTests": [
+        "Packages/swift-ai-black-forest-labs/Tests/SwiftAIBlackForestLabsTests/Flux31VideoUpstreamTests.swift",
+        "Packages/swift-ai-black-forest-labs/Tests/SwiftAIBlackForestLabsTests/BlackForestLabsVideoModelTests.swift",
+        "Packages/swift-ai-black-forest-labs/Tests/SwiftAIBlackForestLabsTests/BlackForestLabsVideoOperationTests.swift"
+      ],
+      "exclusion": null
+    },
+    {
+      "path": "packages/black-forest-labs/src/lazy-schemas.test.ts",
+      "sha256": "7a7fa87fe469e35bc68c8e869ec35b70976a5664bffe500611d30e5e88f54d3a",
+      "disposition": "out-of-scope",
+      "swiftTests": [],
+      "exclusion": "Tests JavaScript Zod import timing."
+    }
+  ],
+  "fixtures": [
+    {
+      "upstream": "packages/black-forest-labs/src/black-forest-labs-video-model.test.ts",
+      "swift": "Packages/swift-ai-black-forest-labs/Tests/SwiftAIBlackForestLabsTests/Flux31VideoUpstreamTests.swift",
+      "sha256": "d13e48dae1134b475550ebb86b4e75df899f34a1d0aed56e59e1aab29065743a",
+      "detail": "Inline matching-release request bodies, submit response and ready result, with warning and invalid option assertions."
+    }
+  ]
+}

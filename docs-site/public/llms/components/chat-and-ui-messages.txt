@@ -6,6 +6,23 @@ Source URL: https://swiftaisdk.github.io/SwiftAISDK/components/chat-and-ui-messa
 These declarations follow the canonical repository's main branch. Match your installed versions to the published release documentation. See [Install](https://swiftaisdk.github.io/SwiftAISDK/getting-started/install/) for published packages and version-compatible examples.
 :::
 
+## Adapt a plain text stream
+
+Use `transformTextToUIMessageStream` to display an
+`AsyncThrowingStream<String, Error>` in the native UI stream reducer. The stream
+opens one text part, forwards deltas in order and closes it on success.
+The optional `textID` identifies that part. An input error propagates to the
+consumer.
+
+~~~swift
+let parts = transformTextToUIMessageStream(textDeltas, textID: "answer")
+var reducer = AIUIMessageStreamReducer()
+for try await part in parts {
+let message = try reducer.consume(part)
+// Render the updated message.
+}
+~~~
+
 ## Awaitable lifecycle and restored tools
 
 `await session.stopAndWait()` waits for active send/reconnect consumer tasks to settle;
@@ -73,7 +90,7 @@ its existing typed behavior.
 | Case | 27 |
 | Class | 1 |
 | Enumeration | 5 |
-| Function | 18 |
+| Function | 19 |
 | Initializer | 23 |
 | Instance Method | 25 |
 | Instance Property | 113 |
@@ -132,6 +149,7 @@ its existing typed behavior.
 | Function | `SwiftAIUI.safeValidateUIMessages(_:toolSchemas:)` | `func safeValidateUIMessages(_ messages: [AIUIMessage], toolSchemas: [String : AIUIMessageToolSchema]) -> AIUIMessageValidationResult` | [Packages/swift-ai-ui/Sources/SwiftAIUI/AIUIMessageValidation.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-ui/Sources/SwiftAIUI/AIUIMessageValidation.swift) |
 | Function | `SwiftAIUI.safeValidateUIMessages(_:toolSchemas:refineToolInput:)` | `func safeValidateUIMessages(_ messages: [AIUIMessage], toolSchemas: [String : AIUIMessageToolSchema], refineToolInput: [String : AIUIMessageToolInputRefiner]) async -> AIUIMessageValidationResult` | [Packages/swift-ai-ui/Sources/SwiftAIUI/AIUIMessageValidation.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-ui/Sources/SwiftAIUI/AIUIMessageValidation.swift) |
 | Function | `SwiftAIUI.toolOutputErrorUIPart(_:)` | `func toolOutputErrorUIPart(_ part: AIUIMessagePart) -> AIUIToolOutputErrorPart?` | [Packages/swift-ai-ui/Sources/SwiftAIUI/CoreUIMessages.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-ui/Sources/SwiftAIUI/CoreUIMessages.swift) |
+| Function | `SwiftAIUI.transformTextToUIMessageStream(_:textID:)` | `func transformTextToUIMessageStream(_ stream: AsyncThrowingStream<String, Error>, textID: String = "text-1") -> AsyncThrowingStream<LanguageStreamPart, Error>` | [Packages/swift-ai-ui/Sources/SwiftAIUI/PlainTextUIStream.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-ui/Sources/SwiftAIUI/PlainTextUIStream.swift) |
 | Function | `SwiftAIUI.validateUIMessages(_:)` | `@discardableResult func validateUIMessages(_ messages: [AIUIMessage]) throws -> [AIUIMessage]` | [Packages/swift-ai-ui/Sources/SwiftAIUI/AIUIMessageValidation.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-ui/Sources/SwiftAIUI/AIUIMessageValidation.swift) |
 | Function | `SwiftAIUI.validateUIMessages(_:toolSchemas:)` | `@discardableResult func validateUIMessages(_ messages: [AIUIMessage], toolSchemas: [String : AIUIMessageToolSchema]) throws -> [AIUIMessage]` | [Packages/swift-ai-ui/Sources/SwiftAIUI/AIUIMessageValidation.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-ui/Sources/SwiftAIUI/AIUIMessageValidation.swift) |
 | Function | `SwiftAIUI.validateUIMessages(_:toolSchemas:refineToolInput:)` | `@discardableResult func validateUIMessages(_ messages: [AIUIMessage], toolSchemas: [String : AIUIMessageToolSchema], refineToolInput: [String : AIUIMessageToolInputRefiner]) async throws -> [AIUIMessage]` | [Packages/swift-ai-ui/Sources/SwiftAIUI/AIUIMessageValidation.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-ui/Sources/SwiftAIUI/AIUIMessageValidation.swift) |

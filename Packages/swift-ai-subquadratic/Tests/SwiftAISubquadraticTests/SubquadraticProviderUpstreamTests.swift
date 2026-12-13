@@ -37,7 +37,7 @@ import Testing
         let request = try await transport.recordedRequest()
         #expect(request.url.absoluteString == "https://api.subq.ai/v1/systemone")
         #expect(request.headers["authorization"] == (explicit ? "Bearer explicit-key" : "Bearer env-key"))
-        #expect(request.headers["user-agent"]?.contains("ai-sdk-subquadratic/3.0.2") == true)
+        #expect(request.headers["user-agent"]?.contains("ai-sdk-subquadratic/3.0.7") == true)
         #expect(try await transport.requestBody()["model"] == "subq-snap-latest")
     }
 
@@ -52,7 +52,7 @@ import Testing
         let second = try #require(requests.last)
         #expect(second.headers["authorization"] == "Bearer test-key")
         #expect(second.headers["x-custom"] == "value")
-        #expect(second.headers["user-agent"]?.contains("ai-sdk-subquadratic/3.0.2") == true)
+        #expect(second.headers["user-agent"]?.contains("ai-sdk-subquadratic/3.0.7") == true)
     }
 
     @Test func defersFailedCredentialLookupUntilRequest() async throws {

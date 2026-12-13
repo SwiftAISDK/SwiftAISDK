@@ -1,6 +1,6 @@
 # Cohere for Swift
 
-`SwiftAICohere` adds Cohere to [SwiftAISDK](https://github.com/SwiftAISDK/SwiftAISDK), an independent Swift port of the Vercel AI SDK. It ports `@ai-sdk/cohere` and supports text generation, embeddings and reranking.
+`SwiftAICohere` adds Cohere to [SwiftAISDK](https://github.com/SwiftAISDK/SwiftAISDK), an independent Swift port of the Vercel AI SDK. It ports `@ai-sdk/cohere` and supports text generation, mixed text and image embeddings, reranking and batch transcription.
 
 Provider guide with models, options, streaming and errors:
 

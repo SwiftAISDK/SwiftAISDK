@@ -21,6 +21,7 @@
       "Packages/swift-ai-anthropic-aws/Sources/SwiftAIAnthropicAWS/PublishedModelCapabilities.swift"
     ],
     "tests": [
+      "Packages/swift-ai-anthropic-aws/Tests/SwiftAIAnthropicAWSTests/AnthropicAWSAdvisorTests.swift",
       "Packages/swift-ai-anthropic-aws/Tests/SwiftAIAnthropicAWSTests/AnthropicAWSParityAuditTests.swift",
       "Packages/swift-ai-anthropic-aws/Tests/SwiftAIAnthropicAWSTests/AnthropicAWSProviderTests.swift",
       "Packages/swift-ai-anthropic-aws/Tests/SwiftAIAnthropicAWSTests/FixtureDownloadTransport.swift",

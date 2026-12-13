@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "package": "swift-ai-gateway",
+  "upstream": "@ai-sdk/gateway",
+  "version": "4.0.167",
+  "testRef": "2c6308e770ace7cbce9d83e953e123571b5119ba",
+  "archiveIntegrity": "sha512-VonYPckLc/AtydRUcgEj0NbazkY65uHBcpp/V1KyIPpofIqL+HaP2hjf86qRq7GLPuhDQtoxQi0JUW3rtqipSg==",
+  "archiveSHA256": "cdb3b85da5563aeb7a14844de44b589a25ca5965611615081608cb1d631fa4f9",
+  "scope": "Changed release tests. See Docs/Archive/WeeklyUpstreamAudit20261213.json for unchanged files and previous coverage limits.",
+  "testDispositions": [
+    {
+      "path": "packages/gateway/src/errors/as-gateway-error.test.ts",
+      "sha256": "70ef38bc779fe0ac37144feca954ef97a0b684207d2ae28e707b94d9f5b1fb14",
+      "disposition": "typescript-only-delta",
+      "swiftTests": [],
+      "exclusion": "The release removes TypeScript casts, bindings, import or non-null assertions, or simplifies equivalent expressions. It introduces no changed Swift runtime expectation in this file."
+    },
+    {
+      "path": "packages/gateway/src/errors/extract-api-call-response.test.ts",
+      "sha256": "85d033684d6c7d85f771dcccbb33221e5fc7c0886e83974627a0de03f34bd085",
+      "disposition": "typescript-only-delta",
+      "swiftTests": [],
+      "exclusion": "The release removes TypeScript casts, bindings, import or non-null assertions, or simplifies equivalent expressions. It introduces no changed Swift runtime expectation in this file."
+    },
+    {
+      "path": "packages/gateway/src/gateway-batch.test.ts",
+      "sha256": "c291cd77abc589ecf39afdc0dbae9043e05416652dedc69c78e1dc9b2c925e8b",
+      "disposition": "typescript-only-delta",
+      "swiftTests": [],
+      "exclusion": "The release removes TypeScript casts, bindings, import or non-null assertions, or simplifies equivalent expressions. It introduces no changed Swift runtime expectation in this file."
+    },
+    {
+      "path": "packages/gateway/src/gateway-fetch-metadata.test.ts",
+      "sha256": "60ca50b1ddcf9676ada1b7dcc187c996e89711cfe8f44d55561a73930f03ccc5",
+      "disposition": "typescript-only-delta",
+      "swiftTests": [],
+      "exclusion": "The release removes TypeScript casts, bindings, import or non-null assertions, or simplifies equivalent expressions. It introduces no changed Swift runtime expectation in this file."
+    },
+    {
+      "path": "packages/gateway/src/gateway-provider.test.ts",
+      "sha256": "c8e0c0afa365bbd053def134ca43f4d8914e1e20d6a1aa55b89c3520a49c2be0",
+      "disposition": "typescript-only-delta",
+      "swiftTests": [],
+      "exclusion": "The release removes TypeScript casts, bindings, import or non-null assertions, or simplifies equivalent expressions. It introduces no changed Swift runtime expectation in this file."
+    },
+    {
+      "path": "packages/gateway/src/gateway-realtime-model-live.test.ts",
+      "sha256": "7b0f22a4445aaf2359666cfa9ba3b19be8d5e24b430f63d5b388a5a166dcc173",
+      "disposition": "ported-delta",
+      "swiftTests": [
+        "Packages/swift-ai-gateway/Tests/SwiftAIGatewayTests/GatewayLiveUpstreamTests.swift"
+      ],
+      "exclusion": "Swift optional properties are omitted at JSON object construction. Explicit null remains a JSON value."
+    },
+    {
+      "path": "packages/gateway/src/gateway-transcription-model.test.ts",
+      "sha256": "b632f4946114311853cc9e7a7947c8e28da4538736e52d62c8546c16345b0fe1",
+      "disposition": "typescript-only-delta",
+      "swiftTests": [],
+      "exclusion": "The release removes TypeScript casts, bindings, import or non-null assertions, or simplifies equivalent expressions. It introduces no changed Swift runtime expectation in this file."
+    },
+    {
+      "path": "packages/gateway/src/gateway-video-model.test.ts",
+      "sha256": "a279c7527cc66fbc437b173fb3fd1d904597ba6f5cf5c41e8f8ac5fd7ffec98a",
+      "disposition": "typescript-only-delta",
+      "swiftTests": [],
+      "exclusion": "The release removes TypeScript casts, bindings, import or non-null assertions, or simplifies equivalent expressions. It introduces no changed Swift runtime expectation in this file."
+    },
+    {
+      "path": "packages/gateway/src/lazy-schemas.test.ts",
+      "sha256": "f60fe5dd88141f2debef1b119e67573090f94b0d679ed2a3955cb681629c4f42",
+      "disposition": "out-of-scope",
+      "swiftTests": [],
+      "exclusion": "The release adds a JavaScript module import to the Zod initialization spy. Native option validation has no Zod module cache."
+    },
+    {
+      "path": "packages/gateway/src/vercel-environment.test.ts",
+      "sha256": "e180e1c55423c0c2d13692729ad6d6b47befb012fdb7fe49bf88fcad7cb8b7b4",
+      "disposition": "typescript-only-delta",
+      "swiftTests": [],
+      "exclusion": "The release removes TypeScript casts, bindings, import or non-null assertions, or simplifies equivalent expressions. It introduces no changed Swift runtime expectation in this file."
+    }
+  ],
+  "fixtures": []
+}

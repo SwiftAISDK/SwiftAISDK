@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "package": "swift-ai-mcp",
+  "upstream": "@ai-sdk/mcp",
+  "version": "2.0.115",
+  "testRef": "2c6308e770ace7cbce9d83e953e123571b5119ba",
+  "archiveIntegrity": "sha512-2U3geBPLuyzaWWYlxOqM+8grCxG4utAPnx2/D/ZCgVm1e0JaZPk1inkcTS4SODuhQqKoZSm3tppEFAsXPUT6BA==",
+  "archiveSHA256": "3f1d35204337c10968e0b8959579e2633bc61e9ab047c821c97920d94a115a74",
+  "scope": "Changed release tests. See Docs/Archive/WeeklyUpstreamAudit20261213.json for unchanged files and previous coverage limits.",
+  "testDispositions": [
+    {
+      "path": "packages/mcp/src/index.test-d.ts",
+      "sha256": "1b2996e372734ded407bffa95ce6b3bc344691d9d324496b704fb57a205c6e4c",
+      "disposition": "ported-delta",
+      "swiftTests": [
+        "Packages/swift-ai-mcp/Tests/SwiftAIMCPTests/MCPNotificationTests.swift"
+      ],
+      "exclusion": "Swift validates standard envelopes, filters, progress options, accepted filters and async subscription handles. Zod inference has no Swift equivalent."
+    },
+    {
+      "path": "packages/mcp/src/tool/mcp-client.test.ts",
+      "sha256": "79f18647204b7e282f2e52f1e0b5f44863671a1b20cc918f073894316e96f984",
+      "disposition": "ported-delta",
+      "swiftTests": [
+        "Packages/swift-ai-mcp/Tests/SwiftAIMCPTests/MCPNotificationTests.swift"
+      ],
+      "exclusion": "Ported the inline progress, notification, cancellation, pagination and subscriptions/listen exchanges. Unknown replies reach onUncaughtError on the asynchronous Swift transport. The bounded retention test advances a monotonic clock."
+    },
+    {
+      "path": "packages/mcp/src/tool/mcp-http-transport.test.ts",
+      "sha256": "431bba231bafceff8e92624059f34c8ecc11148c16ab20c64db90a6daf6af5b9",
+      "disposition": "ported-delta",
+      "swiftTests": [
+        "Packages/swift-ai-mcp/Tests/SwiftAIMCPTests/MCPReleaseTransportTests.swift"
+      ],
+      "exclusion": "Inline SSE comments, acknowledgment, change, terminal reply, reader abort and delayed JSON. The Swift request awaiting an aborted response throws AIAbortError."
+    },
+    {
+      "path": "packages/mcp/src/tool/mcp-sse-transport.test.ts",
+      "sha256": "10f7aefd6379dfa4e4205530da4f2cb8f7c0fdaf0879cc9374f0598619779118",
+      "disposition": "typescript-only-delta",
+      "swiftTests": [],
+      "exclusion": "The release removes TypeScript casts, bindings, import or non-null assertions, or simplifies equivalent expressions. It introduces no changed Swift runtime expectation in this file."
+    },
+    {
+      "path": "packages/mcp/src/tool/mcp-stdio/mcp-stdio-transport.test.ts",
+      "sha256": "c9c80f5a625441b67d4f0457cd973bd160c270c545dd1efdc9e430354635e48b",
+      "disposition": "ported-delta",
+      "swiftTests": [
+        "Packages/swift-ai-mcp/Tests/SwiftAIMCPTests/MCPReleaseTransportTests.swift"
+      ],
+      "exclusion": "Pre-abort suppresses the write and preserves the reason. Process transports are available on macOS and Linux."
+    },
+    {
+      "path": "packages/mcp/src/tool/oauth.test.ts",
+      "sha256": "7c19d9134779a9c6e9c62702e3044a525943c55d27a11dbdbb2dae70afaa5590",
+      "disposition": "typescript-only-delta",
+      "swiftTests": [],
+      "exclusion": "The release removes TypeScript casts, bindings, import or non-null assertions, or simplifies equivalent expressions. It introduces no changed Swift runtime expectation in this file."
+    },
+    {
+      "path": "packages/mcp/src/tool/webmcp-transport.test.ts",
+      "sha256": "0c7308a8a907943b3ac00a589de17769e98c92cbb8e78f5a044d1412586006de",
+      "disposition": "typescript-only-delta",
+      "swiftTests": [],
+      "exclusion": "The release removes TypeScript casts, bindings, import or non-null assertions, or simplifies equivalent expressions. It introduces no changed Swift runtime expectation in this file."
+    }
+  ],
+  "fixtures": []
+}

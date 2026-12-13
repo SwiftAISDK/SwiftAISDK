@@ -1,13 +1,13 @@
 import Foundation
 
-// Runtime request policies from @ai-sdk/openai@4.0.125's language model catalog.
+// Runtime request policies from @ai-sdk/openai@4.0.134's language model catalog.
 // Identical rows share a policy. Exact snapshots take precedence over aliases.
 let openAILanguageModelPolicies: [String: OpenAILanguageModelCapabilities] = {
     var policies: [String: OpenAILanguageModelCapabilities] = [:]
     func register(_ ids: [String], _ policy: OpenAILanguageModelCapabilities) {
         for id in ids { policies[id] = policy }
     }
-    register(["gpt-6.2-astra", "gpt-6.2-sol"], openAILanguageModelPolicy(
+    register(["gpt-6.3-astra", "gpt-6.2-astra", "gpt-6.2-sol"], openAILanguageModelPolicy(
         efforts: ["low", "medium", "high", "xhigh", "max"],
         supportsAsyncToolCalling: true,
         supportsPriorityProcessing: true,
@@ -180,7 +180,12 @@ private func openAILanguageModelPolicy(
 
 /// Returns the request capabilities of an exact model or its dated base alias.
 public func openAILanguageModelCapabilities(_ modelID: String) -> OpenAILanguageModelCapabilities {
-    if let policy = openAILanguageModelPolicies[modelID] { return policy }
+    if var policy = openAILanguageModelPolicies[modelID] {
+        // Dated aliases inherit sampling policy, but not the Responses media gates.
+        policy.supportsAudioUnderstanding = modelID == "gpt-6.3-astra"
+        policy.supportsVideoUnderstanding = modelID == "gpt-6.3-astra"
+        return policy
+    }
     let baseModelID = modelID.replacingOccurrences(
         of: #"-[0-9]{4}-[0-9]{2}-[0-9]{2}$"#, with: "", options: .regularExpression
     )

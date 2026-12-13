@@ -1,0 +1,538 @@
+{
+  "schemaVersion": 1,
+  "package": "swift-ai-core",
+  "upstream": "ai",
+  "version": "7.1.5",
+  "testRef": "2c6308e770ace7cbce9d83e953e123571b5119ba",
+  "archiveIntegrity": "sha512-6d/PNtC8xld2BgqLedvrjTfGuR3i8Blw3kWFdQzUb2cvYBgtujIqrE5qMG1uHdMZfLkUipUBHmGYdNLO4gKWyg==",
+  "archiveSHA256": "86f18d911d4b2ee826da36a881e51c2558f98da5d330c240e8556054f27bf594",
+  "scope": "Matching-release deltas. The dated audit lists unchanged file hashes, historical evidence boundaries and downstream Swift owners.",
+  "testDispositions": [
+    {
+      "path": "packages/ai/src/agent/tool-loop-agent.test-d.ts",
+      "sha256": "cb205ef3c4beb1d89f2e001c6d0480abe71d911e3cae618341e58537f9feac14",
+      "disposition": "typescript-only-delta",
+      "swiftTests": [],
+      "exclusion": "The changed declaration assertion concerns upstream TypeScript inference. Swift validates its distinct typed API at compile time."
+    },
+    {
+      "path": "packages/ai/src/agent/tool-loop-agent.test.ts",
+      "sha256": "35352d8a4b8a917d56e2912767d52ef58a926bbba8e763121e1ab3271a6057a2",
+      "disposition": "typescript-only-delta",
+      "swiftTests": [],
+      "exclusion": "Removes an unused capture of generate options. The model returns the same content and the callbacks make the same assertions."
+    },
+    {
+      "path": "packages/ai/src/embed/embed-many.test.ts",
+      "sha256": "e65d98ab85a1f23033983ca1fa0034396ce02601c0b1a529f7fcd8e76e2d22f1",
+      "disposition": "typescript-only-delta",
+      "swiftTests": [
+        "Tests/SwiftAISDKTests/AiEmbedUpstreamTests.swift"
+      ],
+      "exclusion": "Removes unused call-option captures from embed mocks. The embedding/chunking expectations are unchanged."
+    },
+    {
+      "path": "packages/ai/src/embed/embed.test.ts",
+      "sha256": "615587f714d2c9857d6e07c6e721e2c3d56dac4a8f66b9fb4c11a5af97672024",
+      "disposition": "typescript-only-delta",
+      "swiftTests": [
+        "Tests/SwiftAISDKTests/AiEmbedUpstreamTests.swift"
+      ],
+      "exclusion": "Removes unused option parameters from embedding mocks. The embedding and callback expectations are unchanged."
+    },
+    {
+      "path": "packages/ai/src/extract/extract.test.ts",
+      "sha256": "e8bf666d10ca2ccac584d0d046c6939d6d1ef294860d4d21c516c12bc3ad87ae",
+      "disposition": "typescript-only-delta",
+      "swiftTests": [
+        "Packages/swift-ai-core/Tests/SwiftAITests/Weekly20261114ExtractionTests.swift"
+      ],
+      "exclusion": "The test emits identical executable JavaScript at both release refs. Assertions and inputs are unchanged."
+    },
+    {
+      "path": "packages/ai/src/generate-object/generate-object.test-d.ts",
+      "sha256": "6b1496709525f013f36f9500199ca6c9132a36e5a070c4e2f565c3979da29f87",
+      "disposition": "typescript-only-delta",
+      "swiftTests": [],
+      "exclusion": "The changed declaration assertion concerns upstream TypeScript inference. Swift validates its distinct typed API at compile time."
+    },
+    {
+      "path": "packages/ai/src/generate-object/generate-object.test.ts",
+      "sha256": "9deb8f43f05badb723741a93c717814e185a15bb6876b14946a5fd3bbefeb9bd",
+      "disposition": "typescript-only-delta",
+      "swiftTests": [
+        "Tests/SwiftAISDKTests/AiGenerateObjectUpstreamTests.swift"
+      ],
+      "exclusion": "Removes unused stub parameters and assertions on types. URL availability uses the same regexp, inferred as a typed record."
+    },
+    {
+      "path": "packages/ai/src/generate-object/inject-json-instruction.test.ts",
+      "sha256": "e9d6fa164e6ef1ffbe2ca4a62b6a0ad35682ccb6f019afb7656027b65b6965b0",
+      "disposition": "typescript-only-delta",
+      "swiftTests": [],
+      "exclusion": "The test emits identical executable JavaScript at both release refs. Assertions and inputs are unchanged."
+    },
+    {
+      "path": "packages/ai/src/generate-object/output-strategy.test.ts",
+      "sha256": "cd9e87e89285780b3c8b08672806a58ea472f59b85d869bbb56a8610a44d3258",
+      "disposition": "typescript-only-delta",
+      "swiftTests": [],
+      "exclusion": "The test emits identical executable JavaScript at both release refs. Assertions and inputs are unchanged."
+    },
+    {
+      "path": "packages/ai/src/generate-object/stream-object.test-d.ts",
+      "sha256": "bcbe0d32dde5db95fabfeaf62a2db712454f23a90ae398ee26b9aa85eb90d9b1",
+      "disposition": "typescript-only-delta",
+      "swiftTests": [],
+      "exclusion": "The changed declaration assertion concerns upstream TypeScript inference. Swift validates its distinct typed API at compile time."
+    },
+    {
+      "path": "packages/ai/src/generate-object/stream-object.test.ts",
+      "sha256": "57aba8353c91c76eceb4c6e411fec764881a579a0578aea707e043570c9fbee1",
+      "disposition": "typescript-only-delta",
+      "swiftTests": [
+        "Tests/SwiftAISDKTests/AiStreamObjectCoreUpstreamTests.swift",
+        "Tests/SwiftAISDKTests/AiStreamObjectCallbacksUpstreamTests.swift"
+      ],
+      "exclusion": "Removes casts from callback results and rewrites the equivalent supported-URL fixture. Partial JSON and callback assertions are unchanged."
+    },
+    {
+      "path": "packages/ai/src/generate-text/execute-tool-call.test.ts",
+      "sha256": "8551575615fceb14ffb940979b4ab7fda89d7b50eeb9c8bed2ac8d6485bc7441",
+      "disposition": "typescript-only-delta",
+      "swiftTests": [
+        "Tests/SwiftAISDKTests/AiGenerateTextToolExecutionUpstreamTests.swift"
+      ],
+      "exclusion": "Removes unused captured return values. The tool execution requests and emitted event assertions remain the same."
+    },
+    {
+      "path": "packages/ai/src/generate-text/generate-text.test-d.ts",
+      "sha256": "0ccb4c9fc3f747ebabe967f7384e4cc4e0c7ed5cc3cc71dc5883a9c03dbd3b9e",
+      "disposition": "typescript-only-delta",
+      "swiftTests": [],
+      "exclusion": "The changed declaration assertion concerns upstream TypeScript inference. Swift validates its distinct typed API at compile time."
+    },
+    {
+      "path": "packages/ai/src/generate-text/generate-text.test.ts",
+      "sha256": "9088363676a8c3924624b84d8178097eaa8c8ecc88d2ab1e0983fd9efb08345b",
+      "disposition": "typescript-only-delta",
+      "swiftTests": [
+        "Tests/SwiftAISDKTests/AiGenerateTextCallOptionsAndCallbacksUpstreamTests.swift",
+        "Tests/SwiftAISDKTests/AiGenerateTextMetadataUpstreamTests.swift"
+      ],
+      "exclusion": "Removes unused call captures, casts and generic annotations. Model results, supported URLs, tool context and callback assertions are unchanged."
+    },
+    {
+      "path": "packages/ai/src/generate-text/generated-file.test.ts",
+      "sha256": "9c64035c3db24e4641091e4e36e3ecf46c87a07d509fd6752f7433fa060b0f1a",
+      "disposition": "out-of-scope",
+      "swiftTests": [],
+      "exclusion": "Cross-realm Uint8Array and ArrayBuffer fixtures exercise Node VM object identity. Swift media results carry Data without JavaScript realms."
+    },
+    {
+      "path": "packages/ai/src/generate-text/openai-text-format-update.test.ts",
+      "sha256": "5cc89c066b36286e9a0b9bef6e4419d32a51a101ac71cb181af2d7a67c139009",
+      "disposition": "typescript-only-delta",
+      "swiftTests": [
+        "Packages/swift-ai-openai/Tests/SwiftAIOpenAITests/Weekly20261114ResponsesTests.swift"
+      ],
+      "exclusion": "The test emits identical executable JavaScript at both release refs. Assertions and inputs are unchanged."
+    },
+    {
+      "path": "packages/ai/src/generate-text/output.test.ts",
+      "sha256": "94c590c96d0f4a89117a2a81ac2dfaee11246effbb30f5d97c0fa9a00ee4118d",
+      "disposition": "typescript-only-delta",
+      "swiftTests": [
+        "Tests/SwiftAISDKTests/Upstream/AI/GenerateText/AiOutputObjectUpstreamTests.swift",
+        "Tests/SwiftAISDKTests/Upstream/AI/GenerateText/AiOutputArrayUpstreamTests.swift",
+        "Tests/SwiftAISDKTests/Upstream/AI/GenerateText/AiOutputChoiceAndJSONUpstreamTests.swift"
+      ],
+      "exclusion": "The test emits identical executable JavaScript at both release refs. Assertions and inputs are unchanged."
+    },
+    {
+      "path": "packages/ai/src/generate-text/resolve-tool-approval.test.ts",
+      "sha256": "45c2f6cc5b255b05ca851dc248adf221d1ccc3b5d10b7d6f01231a9cd21241d6",
+      "disposition": "typescript-only-delta",
+      "swiftTests": [
+        "Tests/SwiftAISDKTests/AiGenerateTextToolApprovalMessageResumeUpstreamTests.swift",
+        "Tests/SwiftAISDKTests/AiGenerateTextToolApprovalValidationUpstreamTests.swift"
+      ],
+      "exclusion": "The test emits identical executable JavaScript at both release refs. Assertions and inputs are unchanged."
+    },
+    {
+      "path": "packages/ai/src/generate-text/restricted-telemetry-dispatcher.test-d.ts",
+      "sha256": "ab91de8625530c1a817d917ee777f8f288bbd9a305ed4f69f1d27eeab3787b0a",
+      "disposition": "typescript-only-delta",
+      "swiftTests": [],
+      "exclusion": "The changed declaration assertion concerns upstream TypeScript inference. Swift validates its distinct typed API at compile time."
+    },
+    {
+      "path": "packages/ai/src/generate-text/restricted-telemetry-dispatcher.test.ts",
+      "sha256": "d0c3d98c6dbba2a3deb2d30e75626fae4d2c37a03477465c2717ec942f88bd2b",
+      "disposition": "typescript-only-delta",
+      "swiftTests": [
+        "Tests/SwiftAISDKTests/AiRestrictedTelemetryDispatcherUpstreamTests.swift"
+      ],
+      "exclusion": "Removes an unused tool fixture and two callback argument casts. The telemetry payload checks are unchanged."
+    },
+    {
+      "path": "packages/ai/src/generate-text/smooth-stream.test.ts",
+      "sha256": "b1148916113e46495f2f7d368ee3326d9c936ffa67b355acbf5db8275b2df8d4",
+      "disposition": "typescript-only-delta",
+      "swiftTests": [
+        "Tests/SwiftAISDKTests/AiSmoothStreamUpstreamTests.swift"
+      ],
+      "exclusion": "The test emits identical executable JavaScript at both release refs. Assertions and inputs are unchanged."
+    },
+    {
+      "path": "packages/ai/src/generate-text/stream-provider-error.integration.test.ts",
+      "sha256": "71a67927e08e87568406b1d119a736b65c9b99ceb8d7f9ddd5b109a7547925fc",
+      "disposition": "ported-delta",
+      "swiftTests": [
+        "Tests/SwiftAISDKTests/ProviderStreamErrorParity20260831Tests.swift"
+      ],
+      "exclusion": "Run released OpenAI SSE sequences with a late overload and a late quota error after the accepted-response grace period. Assert attempts, partial output, callback and final result."
+    },
+    {
+      "path": "packages/ai/src/generate-text/stream-text.test-d.ts",
+      "sha256": "726f74fa1e3c0b8504b58f62e2b75257a7d7eaa84a1b726203426311d17d35ac",
+      "disposition": "typescript-only-delta",
+      "swiftTests": [],
+      "exclusion": "The changed declaration assertion concerns upstream TypeScript inference. Swift validates its distinct typed API at compile time."
+    },
+    {
+      "path": "packages/ai/src/generate-text/stream-text.test.ts",
+      "sha256": "d5a150860104351bae41209ac9643251d88875a216b9a3f9e79cad59f9a60b19",
+      "disposition": "ported-delta",
+      "swiftTests": [
+        "Packages/swift-ai-core/Tests/SwiftAITests/StreamEarlyRetryReleaseTests.swift",
+        "Tests/SwiftAISDKTests/Upstream/AI/GenerateText/AiOutputObjectUpstreamTests.swift"
+      ],
+      "exclusion": "Exercise opening errors, ordinary request failures, the shared request budget, backoff, header delays, default and disabled retries, callback and explicit stream retries, aborts, raw chunks and pings. Swift exposes structured telemetry and language parts."
+    },
+    {
+      "path": "packages/ai/src/generate-text/tool-execution-events.test-d.ts",
+      "sha256": "9d52f1e8ce61b4037ef4e7a74b320cad7ab5b92bb733ec66f384e32a621752e4",
+      "disposition": "typescript-only-delta",
+      "swiftTests": [],
+      "exclusion": "The changed declaration assertion concerns upstream TypeScript inference. Swift validates its distinct typed API at compile time."
+    },
+    {
+      "path": "packages/ai/src/generate-video/generate-video.test.ts",
+      "sha256": "629d73e08ff31f0290ff497043d009cadc5a6953fba99e7c8da040e152a707fd",
+      "disposition": "typescript-only-delta",
+      "swiftTests": [
+        "Tests/SwiftAISDKTests/AiGenerateVideoUpstreamTests.swift"
+      ],
+      "exclusion": "Removes an unused doStart options parameter. Both the fixture and observed video results are unchanged."
+    },
+    {
+      "path": "packages/ai/src/generate-video/start-video.test.ts",
+      "sha256": "b97c3090b0ecdb11d829b5cd38a5e60aca2818a097a870a5b800f050d00badc7",
+      "disposition": "typescript-only-delta",
+      "swiftTests": [
+        "Tests/SwiftAISDKTests/VideoGenerationOperationTests.swift"
+      ],
+      "exclusion": "The test emits identical executable JavaScript at both release refs. Assertions and inputs are unchanged."
+    },
+    {
+      "path": "packages/ai/src/logger/log-warnings.test.ts",
+      "sha256": "51987cf58e400fb5881a9fff12939e570c92438e00009127c0c8795b34a14969",
+      "disposition": "typescript-only-delta",
+      "swiftTests": [
+        "Tests/SwiftAISDKTests/WarningLoggingTests.swift",
+        "Packages/swift-ai-core/Tests/SwiftAITests/TextWarningsUpstreamTests.swift"
+      ],
+      "exclusion": "Improves type inference on warning fixtures. Their types, values and formatting assertions are the same."
+    },
+    {
+      "path": "packages/ai/src/messages/compaction-integration.test.ts",
+      "sha256": "6e97d5ac4bab8edf6046da9d73ba3611ec8b468d4245bd6e803873322e07e394",
+      "disposition": "ported-delta",
+      "swiftTests": [
+        "Packages/swift-ai-core/Tests/SwiftAITests/MessageHistoryReleaseTests.swift"
+      ],
+      "exclusion": "Run a real three-call facade loop with sequential tools, compact step history after results, validate it and inspect the final request."
+    },
+    {
+      "path": "packages/ai/src/messages/group-message-exchanges.test.ts",
+      "sha256": "7ba574b7075354d2877846b46357651b8de5e72f6ad4a5d9935ef05a5a9413b0",
+      "disposition": "ported-delta",
+      "swiftTests": [
+        "Packages/swift-ai-core/Tests/SwiftAITests/MessageHistoryReleaseTests.swift"
+      ],
+      "exclusion": "Check indexed exchanges with system and custom context, users, consecutive assistant/tool calls, deferred provider tools, approvals, the current turn and token budgets."
+    },
+    {
+      "path": "packages/ai/src/messages/map-tool-results.test.ts",
+      "sha256": "09ebcf9e0276d5b00a3ae3e0faaead16091644ae6efad6d9ffc1b582f812e2c5",
+      "disposition": "ported-delta",
+      "swiftTests": [
+        "Packages/swift-ai-core/Tests/SwiftAITests/MessageHistoryReleaseTests.swift"
+      ],
+      "exclusion": "Check selective result rewriting, order and callback coordinates while preserving the full original tool result."
+    },
+    {
+      "path": "packages/ai/src/messages/messages.test-d.ts",
+      "sha256": "3f06600204910b1e077dd5cf4460ab4ba287d2b59fe942f17392b79daa942195",
+      "disposition": "ported-delta",
+      "swiftTests": [
+        "Packages/swift-ai-core/Tests/SwiftAITests/MessageHistoryReleaseTests.swift",
+        "Packages/swift-ai-core/Tests/SwiftAIProviderUtilitiesTests/MessageSummaryReleaseTests.swift"
+      ],
+      "exclusion": "Use Swift typed message roles and content. Summary formation, persistence marker and inference through native types compile as part of the tests."
+    },
+    {
+      "path": "packages/ai/src/messages/summary-message.test.ts",
+      "sha256": "5c7cbda76a76f7277f7d036627b1630045bf755bc1747b3c17372f9b34b30e74",
+      "disposition": "ported-delta",
+      "swiftTests": [
+        "Packages/swift-ai-core/Tests/SwiftAITests/MessageHistoryReleaseTests.swift",
+        "Packages/swift-ai-core/Tests/SwiftAIProviderUtilitiesTests/MessageSummaryReleaseTests.swift"
+      ],
+      "exclusion": "Cover summary marking, flexible content, extraction, stable message order and removal of the history flag when preparing a provider request."
+    },
+    {
+      "path": "packages/ai/src/messages/token-usage.test.ts",
+      "sha256": "93d0cba731bc7ce6064fc2a459df059250cba67a46d99d25a115412f218666c7",
+      "disposition": "ported-delta",
+      "swiftTests": [
+        "Packages/swift-ai-core/Tests/SwiftAITests/MessageHistoryReleaseTests.swift"
+      ],
+      "exclusion": "Check per-step normalized totals with raw totals, cache reads and writes, reasoning, clearing and snapshot restoration."
+    },
+    {
+      "path": "packages/ai/src/messages/validate-model-messages.test.ts",
+      "sha256": "5808dad8ee7a0c0398c070ba2c378fbbfbd2577ef05941f64e3ce5bbddbe1fc7",
+      "disposition": "ported-delta",
+      "swiftTests": [
+        "Packages/swift-ai-core/Tests/SwiftAITests/MessageHistoryReleaseTests.swift"
+      ],
+      "exclusion": "Validate typed parts, result and approval pairing, system policy, previous open calls, empty rewrites and equivalent JSON inputs."
+    },
+    {
+      "path": "packages/ai/src/middleware/wrap-embedding-model.test.ts",
+      "sha256": "06f095aeea1313ec146d3013dd71d22ddc47537a5897fd3c5d7ab13bd08b74c4",
+      "disposition": "typescript-only-delta",
+      "swiftTests": [
+        "Tests/SwiftAISDKTests/AiWrapModelMiddlewareUpstreamTests.swift"
+      ],
+      "exclusion": "Replaces unused-argument mock spies with equivalent closures and infers wrapper context. Provider override and wrapping order assertions are unchanged."
+    },
+    {
+      "path": "packages/ai/src/middleware/wrap-image-model.test.ts",
+      "sha256": "cc89c611e40e5ecbeb3b97c130190b18bf1a92197186ea212c406c8f0327a79c",
+      "disposition": "typescript-only-delta",
+      "swiftTests": [
+        "Tests/SwiftAISDKTests/AiWrapModelMiddlewareUpstreamTests.swift"
+      ],
+      "exclusion": "Infers the override closures and uses explicit interpolation for equivalent wrapped output. Request data and call-order expectations are unchanged."
+    },
+    {
+      "path": "packages/ai/src/middleware/wrap-language-model.test.ts",
+      "sha256": "b6a2936ea309b92bcacbae2103c5f5db6ae192ab1d579de898acc1a22bee9d63",
+      "disposition": "typescript-only-delta",
+      "swiftTests": [
+        "Tests/SwiftAISDKTests/AiWrapModelMiddlewareUpstreamTests.swift"
+      ],
+      "exclusion": "Infers override closures and wrapper context without casts. Both middleware order and the model options being checked are unchanged."
+    },
+    {
+      "path": "packages/ai/src/model/as-image-model-v3.test.ts",
+      "sha256": "4f41653616a9db46b43135441c3a048a8144418d270c0f54a5eb13297fb3b487",
+      "disposition": "typescript-only-delta",
+      "swiftTests": [],
+      "exclusion": "Uses the same fixed maximum without an unused mock spy. This provider SDK TypeScript compatibility wrapper has no matching public Swift runtime selector."
+    },
+    {
+      "path": "packages/ai/src/model/as-language-model-v3.test.ts",
+      "sha256": "4098233373de0ee8ffbf8e87d2ce43811fd060e2486826fe6a4827115fc481b4",
+      "disposition": "typescript-only-delta",
+      "swiftTests": [],
+      "exclusion": "Removes an unused model argument. The released JS version bridge preserves the same result."
+    },
+    {
+      "path": "packages/ai/src/model/as-provider-v4.test.ts",
+      "sha256": "b6c1e70d0278d63912ff4470e4448853317843bb5b1e4625d513df1ed4066afd",
+      "disposition": "typescript-only-delta",
+      "swiftTests": [
+        "Tests/SwiftAISDKTests/ProviderRegistryVercelTests.swift"
+      ],
+      "exclusion": "The test emits identical executable JavaScript at both release refs. Assertions and inputs are unchanged."
+    },
+    {
+      "path": "packages/ai/src/model/resolve-model.test.ts",
+      "sha256": "edf21b36d53b3cf93830b987efc30036e7dfcb62cea4c8d8701349fd2d74e6b5",
+      "disposition": "typescript-only-delta",
+      "swiftTests": [
+        "Tests/SwiftAISDKTests/ProviderRegistryVercelTests.swift"
+      ],
+      "exclusion": "The test emits identical executable JavaScript at both release refs. Assertions and inputs are unchanged."
+    },
+    {
+      "path": "packages/ai/src/prompt/data-content.test.ts",
+      "sha256": "9cd30adaae85e0652556c95259208c0a2b0f8a20ae62cc6a83311f4a688bf3d0",
+      "disposition": "typescript-only-delta",
+      "swiftTests": [],
+      "exclusion": "The test emits identical executable JavaScript at both release refs. Assertions and inputs are unchanged."
+    },
+    {
+      "path": "packages/ai/src/prompt/file-part-data.test.ts",
+      "sha256": "6f5473b68e0b6ffa9f71169e2f77fbcb4e7e1e1eda0db3452d5b8d91e939f455",
+      "disposition": "typescript-only-delta",
+      "swiftTests": [
+        "Tests/SwiftAISDKTests/ImageModelFileDataURITests.swift"
+      ],
+      "exclusion": "The test emits identical executable JavaScript at both release refs. Assertions and inputs are unchanged."
+    },
+    {
+      "path": "packages/ai/src/prompt/prepare-tools.test.ts",
+      "sha256": "80f2bf1ed0dcf676faf01bc6b7a385bc5a348b6bf410b7228d8afafe07fb7d1b",
+      "disposition": "typescript-only-delta",
+      "swiftTests": [
+        "Packages/swift-ai-core/Tests/SwiftAIProviderUtilitiesTests/AiCoreUtilityUpstreamTests.swift"
+      ],
+      "exclusion": "The test emits identical executable JavaScript at both release refs. Assertions and inputs are unchanged."
+    },
+    {
+      "path": "packages/ai/src/registry/custom-provider.test.ts",
+      "sha256": "6898c3d11233e9c1aa608fac30eb940e05ac972c020514eab59b28046e36bc23",
+      "disposition": "ported-delta",
+      "swiftTests": [
+        "Tests/SwiftAISDKTests/CustomProviderTests.swift"
+      ],
+      "exclusion": "Check all seven model kinds for dictionary entries named like Object.prototype keys, typed missing-model errors and provider fallback."
+    },
+    {
+      "path": "packages/ai/src/registry/provider-registry.test-d.ts",
+      "sha256": "3e0e52d653ec58df87f214ec597a55ec981d4c4f57722987477d347985954ac5",
+      "disposition": "typescript-only-delta",
+      "swiftTests": [],
+      "exclusion": "The changed declaration assertion concerns upstream TypeScript inference. Swift validates its distinct typed API at compile time."
+    },
+    {
+      "path": "packages/ai/src/registry/provider-registry.test.ts",
+      "sha256": "3b0da90821be57146e8917163efb62d12e0af232f4766e6c1f78e5624fddd1ce",
+      "disposition": "typescript-only-delta",
+      "swiftTests": [
+        "Tests/SwiftAISDKTests/ProviderRegistryVercelTests.swift"
+      ],
+      "exclusion": "Makes unused dummy factory options explicit and removes mock casts. Model lookup and error expectations are unchanged."
+    },
+    {
+      "path": "packages/ai/src/telemetry/create-telemetry-dispatcher.test.ts",
+      "sha256": "f0d4676200b82cffdd3d3bb4972d14edfd0d109965ecc3dc206f3a7646983dd5",
+      "disposition": "typescript-only-delta",
+      "swiftTests": [
+        "Tests/SwiftAISDKTests/AiTelemetryDispatcherUpstreamTests.swift"
+      ],
+      "exclusion": "The test emits identical executable JavaScript at both release refs. Assertions and inputs are unchanged."
+    },
+    {
+      "path": "packages/ai/src/telemetry/gateway-byok-telemetry.test.ts",
+      "sha256": "639f24e7471f657cea71ff3cae540b3dae3f8a0bb1688798fb27b960c44a0eb4",
+      "disposition": "typescript-only-delta",
+      "swiftTests": [],
+      "exclusion": "The test emits identical executable JavaScript at both release refs. Assertions and inputs are unchanged."
+    },
+    {
+      "path": "packages/ai/src/telemetry/tracing-channel-publisher.test.ts",
+      "sha256": "06ac76a2a95b2ea9ad92f39c247100f70dbe348fc27e78f910394fa8a4de48c2",
+      "disposition": "out-of-scope",
+      "swiftTests": [],
+      "exclusion": "The file uses Node diagnostic tracing channels and callback stores. Native telemetry has separate events and integration tests."
+    },
+    {
+      "path": "packages/ai/src/telemetry/tracing-channel.test.ts",
+      "sha256": "735adda60345815913704ca41503254beacc03808af2c1e4d351ea4c6df2fa04",
+      "disposition": "out-of-scope",
+      "swiftTests": [],
+      "exclusion": "The file uses Node diagnostic tracing channels and AsyncLocalStorage. Swift does not provide a Node diagnostic channel adapter."
+    },
+    {
+      "path": "packages/ai/src/ui-message-stream/create-ui-message-stream.test.ts",
+      "sha256": "253c3fe78296afce907d28288449710f60eb885be55bcded7674f9ff21edfa5c",
+      "disposition": "typescript-only-delta",
+      "swiftTests": [
+        "Packages/swift-ai-ui/Tests/SwiftAIUITests/AiUIMessageStreamUpstreamTests.swift"
+      ],
+      "exclusion": "Tightens writer inference and drops an unused reader result field. Stream content expectations are unchanged."
+    },
+    {
+      "path": "packages/ai/src/ui-message-stream/ui-message-stream-cancellation.node.test.ts",
+      "sha256": "58c82ff62c4c4c4c568ed94816bd3adebf1781522598f5905a47e68a0ec83f85",
+      "disposition": "out-of-scope",
+      "swiftTests": [
+        "Packages/swift-ai-ui/Tests/SwiftAIUITests/AiUIMessageStreamUpstreamTests.swift"
+      ],
+      "exclusion": "The removed usage constant was unused. This suite exercises Node HTTP response disconnection. The native suite covers typed stream cancellation."
+    },
+    {
+      "path": "packages/ai/src/ui/chat.test.ts",
+      "sha256": "6fa7e3c00b129b3675115deab1935286e4ef8f5ee733cd48a4cf1f6bad342f5b",
+      "disposition": "out-of-scope",
+      "swiftTests": [
+        "Packages/swift-ai-ui/Tests/SwiftAIUITests/AIChatSessionTests.swift"
+      ],
+      "exclusion": "Recognizes Firefox Fetch body text Error in input stream for automatic browser reconnect. Swift exposes native error values and resumeStream on AIChatSession. The linked native tests verify manual reconnect and session state."
+    },
+    {
+      "path": "packages/ai/src/ui/direct-chat-transport.test.ts",
+      "sha256": "69024cb89835b7e2625e945d8856bcf30551cc54b2979d9f5f79f5391710018f",
+      "disposition": "typescript-only-delta",
+      "swiftTests": [
+        "Packages/swift-ai-ui/Tests/SwiftAIUITests/AIChatSessionTests.swift"
+      ],
+      "exclusion": "The test emits identical executable JavaScript at both release refs. Assertions and inputs are unchanged."
+    },
+    {
+      "path": "packages/ai/src/ui/http-chat-transport.test.ts",
+      "sha256": "6650a25d7c8a8408f599d23d61034ea7070a9648a5b764143a9b336487929196",
+      "disposition": "typescript-only-delta",
+      "swiftTests": [
+        "Packages/swift-ai-ui/Tests/SwiftAIUITests/AIChatSessionTests.swift"
+      ],
+      "exclusion": "Drops an unused stream argument from a mock subclass method. The native chat transport uses a typed request and stream result."
+    },
+    {
+      "path": "packages/ai/src/ui/process-ui-message-stream.test.ts",
+      "sha256": "25263c72cf2dff884e60f4d980bc0587703488dbe61f8cd2a8e2747b909b9916",
+      "disposition": "typescript-only-delta",
+      "swiftTests": [
+        "Packages/swift-ai-ui/Tests/SwiftAIUITests/AiUIMessageStreamUpstreamTests.swift"
+      ],
+      "exclusion": "The test emits identical executable JavaScript at both release refs. Assertions and inputs are unchanged."
+    },
+    {
+      "path": "packages/ai/src/ui/websocket-chat-transport.test-d.ts",
+      "sha256": "fd7a52a39195257fbf86d5fb7446f88f440379d733a9b428bf4fcb232f11ef78",
+      "disposition": "out-of-scope",
+      "swiftTests": [],
+      "exclusion": "Type assertion on the browser WebSocket chat frame union. SwiftUI separate native transports do not implement this browser protocol."
+    },
+    {
+      "path": "packages/ai/src/ui/websocket-chat-transport.test.ts",
+      "sha256": "246e31679718ad249f4d7f5766e2155fc41fce8b51cd4e310bf899fc06e215f8",
+      "disposition": "out-of-scope",
+      "swiftTests": [],
+      "exclusion": "Validates the browser WebSocket chat wire envelope and Web Streams reconnect contract. SwiftUI has no adapter for this wire protocol."
+    },
+    {
+      "path": "packages/ai/src/util/download/download.test.ts",
+      "sha256": "ae040556364f59c398ea6a1430fc693211c42f0e1e52ca579feec0ce7665ac89",
+      "disposition": "typescript-only-delta",
+      "swiftTests": [
+        "Tests/SwiftAISDKTests/AiDownloadUpstreamTests.swift"
+      ],
+      "exclusion": "The test emits identical executable JavaScript at both release refs. Assertions and inputs are unchanged."
+    },
+    {
+      "path": "packages/ai/src/util/write-to-server-response.test.ts",
+      "sha256": "d4d0c9de45cca94ce85e3ea7e8fb8b8632b2262c2be321d892ead16694e7c02e",
+      "disposition": "out-of-scope",
+      "swiftTests": [],
+      "exclusion": "Node HTTP response writer and Web Streams controller inference have no native Swift adapter."
+    }
+  ],
+  "fixtures": []
+}

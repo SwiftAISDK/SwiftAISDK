@@ -10,6 +10,7 @@ public final class OpenAICompatibleResponsesModel: LanguageModel, @unchecked Sen
     public let modelID: String
     public var telemetryRedactor: AITelemetryRedactor? { openAIRedactedTelemetry }
     private let config: OpenAIModelConfiguration
+    private var metadataProvider: String { config.providerOptionsName ?? providerID }
 
     public init(modelID: String, config: OpenAIModelConfiguration) {
         self.providerID = config.providerID
@@ -59,26 +60,29 @@ public final class OpenAICompatibleResponsesModel: LanguageModel, @unchecked Sen
                 ))
             }
         }
+        for item in raw["output"]?.arrayValue ?? [] {
+            try OpenAIVideoReplay.validateResponse(item, provider: providerID)
+        }
         let toolNameAliases = openAIResponsesProviderToolNameAliases(from: request.tools)
         let functionToolNames = openAIResponsesFunctionToolNames(from: request.tools)
         let shellProviderExecuted = openAIResponsesShellIsProviderExecuted(from: request.tools)
         let toolCalls = openAIResponsesToolCalls(
             from: raw,
-            providerID: providerID,
+            providerID: metadataProvider,
             toolNameAliases: toolNameAliases,
             functionToolNames: functionToolNames,
             shellProviderExecuted: shellProviderExecuted
         )
-        let toolResults = openAIResponsesToolResults(from: raw, providerID: providerID, toolNameAliases: toolNameAliases)
-        let toolApprovalRequests = openAIResponsesToolApprovalRequests(from: raw, providerID: providerID)
-        let sources = openAIResponsesSources(from: raw, providerID: providerID)
+        let toolResults = openAIResponsesToolResults(from: raw, providerID: metadataProvider, toolNameAliases: toolNameAliases)
+        let toolApprovalRequests = openAIResponsesToolApprovalRequests(from: raw, providerID: metadataProvider)
+        let sources = openAIResponsesSources(from: raw, providerID: metadataProvider)
         let content = openAIResponsesResultContent(
             from: raw,
             toolCalls: toolCalls,
             toolResults: toolResults,
             toolApprovalRequests: toolApprovalRequests,
             sources: sources,
-            providerID: providerID,
+            providerID: metadataProvider,
             mode: config.responsesRequestMode,
             toolNameAliases: toolNameAliases,
             functionToolNames: functionToolNames,
@@ -132,7 +136,7 @@ public final class OpenAICompatibleResponsesModel: LanguageModel, @unchecked Sen
             sources: sources,
             providerMetadata: try openAIResponsesProviderMetadata(
                 from: raw,
-                providerID: providerID,
+                providerID: metadataProvider,
                 includesInputTransformations: isOpenAIBackedProvider(providerID, config: config)
             ),
             rawValue: raw,
@@ -161,7 +165,7 @@ public final class OpenAICompatibleResponsesModel: LanguageModel, @unchecked Sen
                     let functionToolNames = openAIResponsesFunctionToolNames(from: request.tools)
                     let shellProviderExecuted = openAIResponsesShellIsProviderExecuted(from: request.tools)
                     var toolCallBuffers = OpenAIResponsesStreamingToolCalls(
-                        providerID: providerID,
+                        providerID: metadataProvider,
                         toolNameAliases: toolNameAliases,
                         functionToolNames: functionToolNames,
                         shellProviderExecuted: shellProviderExecuted
@@ -183,6 +187,8 @@ public final class OpenAICompatibleResponsesModel: LanguageModel, @unchecked Sen
                     var hasRefusal = false
                     var openResponsesHasToolCalls = false
                     var hasOutputStarted = false
+                    var latestAcceptedRead: UInt64?
+                    var acceptedGraceElapsed = false
                     var encounteredStreamError = false
                     var fallbackFinishReason: String? = "interrupted"
                     let isOpenAIBacked = isOpenAIBackedProvider(providerID, config: config)
@@ -197,7 +203,7 @@ public final class OpenAICompatibleResponsesModel: LanguageModel, @unchecked Sen
                             !($0["type"]?.stringValue == "url_citation" && hasWebSearchActionSources)
                                 && !($0["type"]?.stringValue == "file_citation" && hasFileSearchResults)
                         }
-                        for source in openAIResponsesSources(fromAnnotations: annotations, providerID: providerID, sourceCounter: &sourceCounter) {
+                        for source in openAIResponsesSources(fromAnnotations: annotations, providerID: metadataProvider, sourceCounter: &sourceCounter) {
                             continuation.yield(.source(source))
                         }
                         fallbackAnnotations = []
@@ -216,10 +222,16 @@ public final class OpenAICompatibleResponsesModel: LanguageModel, @unchecked Sen
                         ? 512 * 1_024 * 1_024 : ServerSentEventParser.defaultMaxEventSize
                     for try await event in serverSentEvents(from: response, maxEventSize: maxEventSize) {
                         if event.data == "[DONE]" { break }
+                        let now = DispatchTime.now().uptimeNanoseconds
+                        if let latestAcceptedRead, now - latestAcceptedRead >= 50_000_000 {
+                            acceptedGraceElapsed = true
+                        }
+                        if latestAcceptedRead != nil { latestAcceptedRead = now }
                         let raw: JSONValue
                         do {
                             raw = try decodeJSONBody(Data(event.data.utf8))
                         } catch {
+                            acceptedGraceElapsed = true
                             encounteredStreamError = true
                             fallbackFinishReason = "error"
                             continuation.yield(.error(message: error.localizedDescription))
@@ -234,14 +246,21 @@ public final class OpenAICompatibleResponsesModel: LanguageModel, @unchecked Sen
                             continue
                         }
                         if let validationMessage = openAIResponsesKnownStreamEventValidationMessage(raw) {
+                            acceptedGraceElapsed = true
                             encounteredStreamError = true
                             fallbackFinishReason = "error"
                             continuation.yield(.error(message: validationMessage, rawValue: raw))
                             continue
                         }
+                        if raw["type"]?.stringValue == "response.in_progress", latestAcceptedRead == nil {
+                            // The release peeks for errors flushed with the
+                            // acceptance frame. After an idle read of 50 ms,
+                            // subsequent errors belong to the response stream.
+                            latestAcceptedRead = now
+                        }
                         if raw["type"]?.stringValue == "error" {
-                            if isOpenAIBacked && !hasOutputStarted {
-                                throw openAIResponsesStreamAPIError(raw, providerID: providerID)
+                            if isOpenAIBacked && !hasOutputStarted && !acceptedGraceElapsed {
+                                throw openAIResponsesStreamAPIError(raw, providerID: providerID, responseHeaders: responseHead.headers)
                             }
                             encounteredStreamError = true
                             fallbackFinishReason = "error"
@@ -264,7 +283,7 @@ public final class OpenAICompatibleResponsesModel: LanguageModel, @unchecked Sen
                         if isOpenAIBacked,
                            eventType == "response.completed" || eventType == "response.incomplete" || eventType == "response.failed" {
                             do {
-                                inputTransformations = try openAIResponsesInputTransformations(from: responsePayload, providerID: providerID)
+                                inputTransformations = try openAIResponsesInputTransformations(from: responsePayload, providerID: metadataProvider)
                             } catch {
                                 encounteredStreamError = true
                                 fallbackFinishReason = "error"
@@ -275,7 +294,7 @@ public final class OpenAICompatibleResponsesModel: LanguageModel, @unchecked Sen
                         if eventType == "response.created" {
                             flushFallbackSources()
                             for textID in activeTextPartIDs.sorted() {
-                                continuation.yield(.textEnd(id: textID, citations: openAIResponsesCitations(from: textItemAnnotations[textID] ?? [], providerID: providerID)))
+                                continuation.yield(.textEnd(id: textID, citations: openAIResponsesCitations(from: textItemAnnotations[textID] ?? [], providerID: metadataProvider)))
                             }
                             for reasoningID in activeReasoningPartIDs.sorted() {
                                 continuation.yield(.reasoningEnd(id: reasoningID))
@@ -308,7 +327,7 @@ public final class OpenAICompatibleResponsesModel: LanguageModel, @unchecked Sen
                                         responseID: streamResponseID,
                                         streamOutputLogprobs: streamOutputLogprobs,
                                         inputTransformations: inputTransformations,
-                                        providerID: providerID
+                                        providerID: metadataProvider
                                     )
                                 ))
                             }
@@ -329,7 +348,7 @@ public final class OpenAICompatibleResponsesModel: LanguageModel, @unchecked Sen
                             retrievedFileIDs = []
                             activeReasoningPartIDs = []
                             toolCallBuffers = OpenAIResponsesStreamingToolCalls(
-                                providerID: providerID,
+                                providerID: metadataProvider,
                                 toolNameAliases: toolNameAliases,
                                 functionToolNames: functionToolNames,
                                 shellProviderExecuted: shellProviderExecuted
@@ -338,6 +357,8 @@ public final class OpenAICompatibleResponsesModel: LanguageModel, @unchecked Sen
                             openResponsesHasToolCalls = false
                             hasRefusal = false
                             hasOutputStarted = false
+                            latestAcceptedRead = nil
+                            acceptedGraceElapsed = false
                             fallbackFinishReason = "other"
                             continuation.yield(.responseMetadata(
                                 openAIResponsesStreamResponseMetadata(from: responsePayload, response: responseHead, modelID: modelID)
@@ -346,7 +367,7 @@ public final class OpenAICompatibleResponsesModel: LanguageModel, @unchecked Sen
                         openAICompatibleMergeProviderMetadata(
                             try openAIResponsesProviderMetadata(
                                 from: responsePayload,
-                                providerID: providerID,
+                                providerID: metadataProvider,
                                 includesInputTransformations: false
                             ),
                             into: &providerMetadata
@@ -369,7 +390,7 @@ public final class OpenAICompatibleResponsesModel: LanguageModel, @unchecked Sen
                             activeTextPartIDs.insert(itemID)
                             continuation.yield(.textStart(
                                 id: itemID,
-                                providerMetadata: openAIResponsesTextProviderMetadata(itemID: itemID, phase: item["phase"], providerID: providerID)
+                                providerMetadata: openAIResponsesTextProviderMetadata(itemID: itemID, phase: item["phase"], providerID: metadataProvider)
                             ))
                         }
                         if raw["type"]?.stringValue == "response.output_item.added",
@@ -393,7 +414,7 @@ public final class OpenAICompatibleResponsesModel: LanguageModel, @unchecked Sen
                                     itemID: itemID,
                                     encryptedContent: item["encrypted_content"],
                                     includeEncryptedContent: true,
-                                    providerID: providerID
+                                    providerID: metadataProvider
                                 )
                             ))
                         }
@@ -425,14 +446,14 @@ public final class OpenAICompatibleResponsesModel: LanguageModel, @unchecked Sen
                                     providerMetadata: openAIResponsesTextProviderMetadata(
                                         itemID: itemID,
                                         phase: textItemPhases[itemID],
-                                        providerID: providerID
+                                        providerID: metadataProvider
                                     )
                                 ))
                             }
                             continuation.yield(.textDeltaPart(
                                 id: itemID,
                                 delta: delta,
-                                providerMetadata: openAIResponsesTextProviderMetadata(itemID: itemID, phase: textItemPhases[itemID], providerID: providerID)
+                                providerMetadata: openAIResponsesTextProviderMetadata(itemID: itemID, phase: textItemPhases[itemID], providerID: metadataProvider)
                             ))
                         }
                         if raw["type"]?.stringValue == "response.output_text.done",
@@ -455,14 +476,14 @@ public final class OpenAICompatibleResponsesModel: LanguageModel, @unchecked Sen
                                     id: reasoningPartID,
                                     providerMetadata: openAIResponsesReasoningProviderMetadata(
                                         itemID: itemID,
-                                        providerID: providerID
+                                        providerID: metadataProvider
                                     )
                                 ))
                             }
                             continuation.yield(.reasoningDeltaPart(
                                 id: reasoningPartID,
                                 delta: delta,
-                                providerMetadata: openAIResponsesReasoningProviderMetadata(itemID: itemID, providerID: providerID)
+                                providerMetadata: openAIResponsesReasoningProviderMetadata(itemID: itemID, providerID: metadataProvider)
                             ))
                         }
                         if raw["type"]?.stringValue == "response.output_text.annotation.added",
@@ -476,7 +497,7 @@ public final class OpenAICompatibleResponsesModel: LanguageModel, @unchecked Sen
                             if ["url_citation", "file_citation"].contains(annotation["type"]?.stringValue ?? "") {
                                 fallbackAnnotations.append(annotation)
                             } else {
-                                for source in openAIResponsesSources(fromAnnotations: [annotation], providerID: providerID, sourceCounter: &sourceCounter) {
+                                for source in openAIResponsesSources(fromAnnotations: [annotation], providerID: metadataProvider, sourceCounter: &sourceCounter) {
                                     continuation.yield(.source(source))
                                 }
                             }
@@ -498,7 +519,7 @@ public final class OpenAICompatibleResponsesModel: LanguageModel, @unchecked Sen
                                     where reasoning.summaryParts[canConcludeIndex] == .canConclude {
                                     continuation.yield(.reasoningEnd(
                                         id: "\(itemID):\(canConcludeIndex)",
-                                        providerMetadata: openAIResponsesReasoningProviderMetadata(itemID: itemID, providerID: providerID)
+                                        providerMetadata: openAIResponsesReasoningProviderMetadata(itemID: itemID, providerID: metadataProvider)
                                     ))
                                     activeReasoningPartIDs.remove("\(itemID):\(canConcludeIndex)")
                                     reasoning.summaryParts[canConcludeIndex] = .concluded
@@ -511,10 +532,13 @@ public final class OpenAICompatibleResponsesModel: LanguageModel, @unchecked Sen
                                         itemID: itemID,
                                         encryptedContent: reasoning.encryptedContent,
                                         includeEncryptedContent: true,
-                                        providerID: providerID
+                                        providerID: metadataProvider
                                     )
                                 ))
                             }
+                        }
+                        if raw["type"] == "response.output_item.done", let item = raw["item"] {
+                            try OpenAIVideoReplay.validateResponse(item, provider: providerID)
                         }
                         for eventPart in toolCallBuffers.apply(event: raw) {
                             if case let .toolCall(toolCall) = eventPart,
@@ -533,7 +557,7 @@ public final class OpenAICompatibleResponsesModel: LanguageModel, @unchecked Sen
                             if item["type"]?.stringValue == "file_search_call", !(item["results"]?.arrayValue ?? []).isEmpty {
                                 hasFileSearchResults = true
                             }
-                            for source in openAIResponsesRetrievedSources(from: item, providerID: providerID, sourceCounter: &sourceCounter, retrievedFileIDs: &retrievedFileIDs) {
+                            for source in openAIResponsesRetrievedSources(from: item, providerID: metadataProvider, sourceCounter: &sourceCounter, retrievedFileIDs: &retrievedFileIDs) {
                                 continuation.yield(.source(source))
                             }
                         }
@@ -572,8 +596,8 @@ public final class OpenAICompatibleResponsesModel: LanguageModel, @unchecked Sen
                             }
                             continuation.yield(.textEnd(
                                 id: itemID,
-                                citations: openAIResponsesCitations(from: annotations, providerID: providerID),
-                                providerMetadata: openAIResponsesTextProviderMetadata(itemID: itemID, phase: phase, annotations: annotations, providerID: providerID)
+                                citations: openAIResponsesCitations(from: annotations, providerID: metadataProvider),
+                                providerMetadata: openAIResponsesTextProviderMetadata(itemID: itemID, phase: phase, annotations: annotations, providerID: metadataProvider)
                             ))
                             activeTextPartIDs.remove(itemID)
                             textItemAnnotations[itemID] = nil
@@ -618,7 +642,7 @@ public final class OpenAICompatibleResponsesModel: LanguageModel, @unchecked Sen
                                             itemID: itemID,
                                             encryptedContent: item["encrypted_content"],
                                             includeEncryptedContent: true,
-                                            providerID: providerID
+                                            providerID: metadataProvider
                                         )
                                     ))
                                     activeReasoningPartIDs.remove("\(itemID):\(summaryIndex)")
@@ -638,7 +662,7 @@ public final class OpenAICompatibleResponsesModel: LanguageModel, @unchecked Sen
                                 providerMetadata: openAIResponsesCompactionProviderMetadata(
                                     itemID: itemID,
                                     encryptedContent: item["encrypted_content"],
-                                    providerID: providerID
+                                    providerID: metadataProvider
                                 )
                             ))
                         }
@@ -651,8 +675,8 @@ public final class OpenAICompatibleResponsesModel: LanguageModel, @unchecked Sen
                             pendingCompletedResponseType = "response.incomplete"
                         } else if raw["type"]?.stringValue == "response.failed" {
                             let response = raw["response"] ?? raw
-                            if isOpenAIBacked && !hasOutputStarted {
-                                throw openAIResponsesStreamFailedError(raw, providerID: providerID)
+                            if isOpenAIBacked && !hasOutputStarted && !acceptedGraceElapsed {
+                                throw openAIResponsesStreamAPIError(raw, providerID: providerID, responseHeaders: responseHead.headers)
                             }
                             if !encounteredStreamError {
                                 encounteredStreamError = true
@@ -678,7 +702,7 @@ public final class OpenAICompatibleResponsesModel: LanguageModel, @unchecked Sen
                     }
                     flushFallbackSources()
                     for textID in activeTextPartIDs.sorted() {
-                        continuation.yield(.textEnd(id: textID, citations: openAIResponsesCitations(from: textItemAnnotations[textID] ?? [], providerID: providerID)))
+                        continuation.yield(.textEnd(id: textID, citations: openAIResponsesCitations(from: textItemAnnotations[textID] ?? [], providerID: metadataProvider)))
                     }
                     for reasoningID in activeReasoningPartIDs.sorted() {
                         continuation.yield(.reasoningEnd(id: reasoningID))
@@ -715,7 +739,7 @@ public final class OpenAICompatibleResponsesModel: LanguageModel, @unchecked Sen
                                 responseID: streamResponseID,
                                 streamOutputLogprobs: streamOutputLogprobs,
                                 inputTransformations: inputTransformations,
-                                providerID: providerID
+                                providerID: metadataProvider
                             )
                         ))
                     } else {
@@ -727,7 +751,7 @@ public final class OpenAICompatibleResponsesModel: LanguageModel, @unchecked Sen
                                 responseID: streamResponseID,
                                 streamOutputLogprobs: streamOutputLogprobs,
                                 inputTransformations: inputTransformations,
-                                providerID: providerID
+                                providerID: metadataProvider
                             )
                         ))
                     }
@@ -764,7 +788,7 @@ public final class OpenAICompatibleResponsesModel: LanguageModel, @unchecked Sen
         }
         let extraBody: [String: JSONValue]
         if isOpenAIBackedProvider(providerID, config: config) {
-            extraBody = openAIResponsesProviderOptions(providerOptions: request.providerOptions, extraBody: request.extraBody, providerID: providerID, providerRoot: config.openAIBackedProviderRoot)
+            extraBody = openAIResponsesProviderOptions(providerOptions: request.providerOptions, extraBody: request.extraBody, providerID: metadataProvider, providerRoot: config.providerOptionsName ?? config.openAIBackedProviderRoot)
         } else {
             extraBody = request.extraBody
         }
@@ -781,7 +805,7 @@ public final class OpenAICompatibleResponsesModel: LanguageModel, @unchecked Sen
             try openAIResponsesNormalizedTextFormat($0, warnings: &warnings)
         }
         if isOpenAIBacked {
-            try openAIResponsesValidatePromptCacheOptions(options["prompt_cache_options"], providerID: providerID)
+            try openAIResponsesValidatePromptCacheOptions(options["prompt_cache_options"], providerID: metadataProvider)
             warnings.append(contentsOf: openAIResponsesOpenAIBackedWarnings(options: options))
         }
         if options["reasoning"]?["effort"] == nil {
@@ -803,13 +827,22 @@ public final class OpenAICompatibleResponsesModel: LanguageModel, @unchecked Sen
         } else {
             reasoningEffortUpdate = nil
         }
+        let capabilities = openAILanguageModelCapabilities(modelID)
+        let video = try OpenAIVideoReplay(tools: request.tools, supported: capabilities.supportsVideoUnderstanding)
+        if video.execution == "client" {
+            guard options["previous_response_id"]?.stringValue == nil else {
+                throw AIError.invalidArgument(argument: "previousResponseId", message: "Omit previousResponseId to use the default stateless client video loop.")
+            }
+            if options["store"] == nil, options["conversation"] == nil { options["store"] = false }
+        }
         openAIResponsesFinalizeReasoningOptions(isReasoningModel: isEffectiveReasoningModel, options: &options, warnings: &warnings)
         if isOpenAIBacked {
             openAIResponsesApplyAutomaticOptions(
                 to: &options,
                 tools: request.tools,
                 isReasoningModel: isEffectiveReasoningModel,
-                supportsWebSearchSourcesInclude: config.supportsWebSearchSourcesInclude && includeWebSearchSources
+                supportsWebSearchSourcesInclude: config.supportsWebSearchSourcesInclude && includeWebSearchSources,
+                supportsEncryptedReasoningWithPreviousResponseId: config.supportsEncryptedReasoningWithPreviousResponseId
             )
         }
         let store = options["store"]?.boolValue ?? true
@@ -817,12 +850,13 @@ public final class OpenAICompatibleResponsesModel: LanguageModel, @unchecked Sen
         let hasPreviousResponseID = options["previous_response_id"] != nil
         var processedApprovalIDs: Set<String> = []
         let toolNamespaces = openAIResponsesToolNamespaces(from: request.tools)
-        let toolProviderOptionsName = config.openAIBackedProviderRoot ?? "openai"
+        let toolProviderOptionsName = config.providerOptionsName ?? config.openAIBackedProviderRoot ?? "openai"
         let preparedTools = try openAIResponsesTools(
             from: request.tools,
             supportsAsyncToolCalling: !isOpenAIBacked || openAILanguageModelCapabilities(modelID).supportsAsyncToolCalling,
             normalizeSchemas: isOpenAIBacked,
-            providerOptionsName: toolProviderOptionsName
+            providerOptionsName: toolProviderOptionsName,
+            supportsVideoUnderstanding: capabilities.supportsVideoUnderstanding
         )
         warnings.append(contentsOf: preparedTools.warnings)
         let allowedTools = options["allowedTools"] ?? options["allowed_tools"]
@@ -864,7 +898,6 @@ public final class OpenAICompatibleResponsesModel: LanguageModel, @unchecked Sen
         let toolSearchToolName = declaredToolSearchToolName
             ?? (declaresRegularToolSearchFunction ? nil : "tool_search")
         let useDeveloperRoleForSystem = isEffectiveReasoningModel
-        let capabilities = openAILanguageModelCapabilities(modelID)
         let configurationUpdateUnsupportedReason: String?
         if !capabilities.supportsConfigurationUpdate {
             configurationUpdateUnsupportedReason = "Configuration updates are only supported by GPT-6 and later models"
@@ -881,7 +914,7 @@ public final class OpenAICompatibleResponsesModel: LanguageModel, @unchecked Sen
             ?? options.removeValue(forKey: "compaction_trigger"))?.boolValue == true
         let preparedMessages = try openAIResponsesMessagesByCollapsingParallelToolResults(
             request.messages,
-            providerID: providerID,
+            providerID: metadataProvider,
             hasConversation: hasConversation,
             hasPreviousResponseID: hasPreviousResponseID,
             outputSchemaToolNames: preparedTools.outputSchemaToolNames,
@@ -916,7 +949,7 @@ public final class OpenAICompatibleResponsesModel: LanguageModel, @unchecked Sen
                     ["openai.web_search", "openai.web_search_preview"].contains(tool["id"]?.stringValue ?? "")
                         ? tool["name"]?.stringValue ?? name : nil
                 }),
-                providerID: providerID,
+                providerID: metadataProvider,
                 wrapToolErrors: isOpenAIBacked,
                 useDeveloperRoleForSystem: useDeveloperRoleForSystem,
                 explicitMessageItemType: config.explicitMessageItemType,
@@ -926,6 +959,7 @@ public final class OpenAICompatibleResponsesModel: LanguageModel, @unchecked Sen
                 systemMessageMode: isOpenAIBacked ? systemMessageModeOption : nil,
                 passThroughUnsupportedFiles: passThroughUnsupportedFiles || !isOpenAIBacked,
                 modelID: modelID,
+                video: isOpenAIBacked ? video : nil,
                 additionalToolReplay: additionalToolReplay,
                 warnings: &warnings
             )

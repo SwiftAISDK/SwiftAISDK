@@ -5,7 +5,7 @@ public func fireworksModelCapabilities(_ modelID: String) -> AIModelCapabilityDe
     publishedModelCatalog.description(for: modelID)
 }
 
-// Source: @ai-sdk/fireworks@3.0.104 published model capability lookup.
+// Source: @ai-sdk/fireworks@3.0.109 published model capability lookup.
 private let publishedModelCatalog = try! AIModelCapabilityCatalog(
     provider: "fireworks",
     groupsJSON: #"""

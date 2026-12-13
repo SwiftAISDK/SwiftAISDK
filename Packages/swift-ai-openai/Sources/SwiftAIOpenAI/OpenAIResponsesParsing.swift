@@ -397,6 +397,8 @@ func openAIResponsesToolCall(
             providerExecuted: true,
             rawValue: item
         )
+    case "video_metadata_call", "video_read_call":
+        return OpenAIVideoReplay.call(item, name: toolNameAliases["video_read"] ?? "video_read", providerID: providerID)
     case "tool_search_call":
         let toolCallID = item["call_id"]?.stringValue ?? item["id"]?.stringValue ?? "tool-search-call"
         return openAIResponsesToolSearchCall(
@@ -569,6 +571,8 @@ func openAIResponsesToolResult(from item: JSONValue, providerID: String, toolCal
             toolName: toolNameAliases["image_generation"] ?? "image_generation",
             result: .object(["result": item["result"] ?? .null])
         )
+    case "video_metadata_call_output", "video_read_call_output":
+        return OpenAIVideoReplay.result(item, name: toolNameAliases["video_read"] ?? "video_read", providerID: providerID)
     case "tool_search_output":
         return AIToolResult(
             toolCallID: toolCallIDOverride ?? item["call_id"]?.stringValue ?? item["id"]?.stringValue ?? "tool-search-output",
@@ -804,21 +808,21 @@ func openAIResponsesStreamEventStartsOutput(_ raw: JSONValue) -> Bool {
     return type.hasPrefix("response.output_") || type.hasPrefix("response.refusal.")
 }
 
-func openAIResponsesStreamAPIError(_ raw: JSONValue, providerID: String) -> AIError {
-    if let providerError = openAIProviderStreamError(from: raw) {
-        return openAIProviderStreamAPICallError(providerError, providerID: providerID)
-    }
+func openAIResponsesStreamAPIError(
+    _ raw: JSONValue,
+    providerID: String,
+    responseHeaders: [String: String]
+) -> AIError {
+    let providerError = openAIProviderStreamError(from: raw)
     return .apiCall(AIAPICallError(
         provider: providerID,
-        statusCode: 500,
-        responseBody: raw["error"]?["message"]?.stringValue
+        statusCode: providerError?.statusCode ?? 500,
+        responseHeaders: responseHeaders,
+        responseBody: providerError?.message ?? raw["error"]?["message"]?.stringValue
             ?? raw["message"]?.stringValue
-            ?? "OpenAI Responses stream failed."
+            ?? "OpenAI Responses stream failed.",
+        isRetryable: providerError?.isRetryable
     ))
-}
-
-func openAIResponsesStreamFailedError(_ raw: JSONValue, providerID: String) -> AIError {
-    openAIResponsesStreamAPIError(raw, providerID: providerID)
 }
 
 func openAIResponsesFinishReason(status: String?, incompleteReason: String?, hasToolCalls: Bool = false, hasRefusal: Bool = false) -> String? {

@@ -2,7 +2,7 @@ import Foundation
 import SwiftAIProvider
 import SwiftAITransport
 
-public let subquadraticProviderVersion = "3.0.2"
+public let subquadraticProviderVersion = "3.0.7"
 
 public struct SubquadraticProviderSettings: Sendable {
     public var apiKey: String?

@@ -1,0 +1,1869 @@
+[
+  {
+    "title": "converts uploaded audio provider references to input_audio with file_id",
+    "method": "input",
+    "options": {
+      "prompt": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "file",
+              "mediaType": "audio/mpeg",
+              "data": {
+                "type": "reference",
+                "reference": {
+                  "openai": "file-audio123"
+                }
+              }
+            },
+            {
+              "type": "text",
+              "text": "What interrupted the speaker?"
+            }
+          ]
+        }
+      ],
+      "systemMessageMode": "developer",
+      "providerOptionsName": "openai",
+      "store": true,
+      "supportsAudioUnderstanding": true
+    },
+    "checks": [
+      {
+        "key": "input",
+        "op": "toEqual",
+        "v": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "input_audio",
+                "file_id": "file-audio123"
+              },
+              {
+                "type": "input_text",
+                "text": "What interrupted the speaker?"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "warnings",
+        "op": "toEqual",
+        "v": []
+      }
+    ]
+  },
+  {
+    "title": "converts legacy file-id strings to input_audio with file_id",
+    "method": "input",
+    "options": {
+      "prompt": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "file",
+              "mediaType": "audio/wav",
+              "data": {
+                "type": "data",
+                "data": "file-legacyaudio"
+              }
+            }
+          ]
+        }
+      ],
+      "systemMessageMode": "developer",
+      "providerOptionsName": "openai",
+      "fileIdPrefixes": [
+        "file-"
+      ],
+      "store": true,
+      "supportsAudioUnderstanding": true
+    },
+    "checks": [
+      {
+        "key": "input",
+        "op": "toEqual",
+        "v": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "input_audio",
+                "file_id": "file-legacyaudio"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "converts inline %s audio bytes to input_audio with data URL (%s) [\"audio/wav\",\"audio/wav\"]",
+    "method": "input",
+    "options": {
+      "prompt": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "file",
+              "mediaType": "audio/wav",
+              "data": {
+                "type": "data",
+                "data": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "systemMessageMode": "developer",
+      "providerOptionsName": "openai",
+      "store": true,
+      "supportsAudioUnderstanding": true
+    },
+    "checks": [
+      {
+        "key": "input",
+        "op": "toEqual",
+        "v": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "input_audio",
+                "audio_url": "data:audio/wav;base64,AQIDBA=="
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "converts inline %s audio bytes to input_audio with data URL (%s) [\"audio/x-wav\",\"audio/wav\"]",
+    "method": "input",
+    "options": {
+      "prompt": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "file",
+              "mediaType": "audio/x-wav",
+              "data": {
+                "type": "data",
+                "data": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "systemMessageMode": "developer",
+      "providerOptionsName": "openai",
+      "store": true,
+      "supportsAudioUnderstanding": true
+    },
+    "checks": [
+      {
+        "key": "input",
+        "op": "toEqual",
+        "v": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "input_audio",
+                "audio_url": "data:audio/wav;base64,AQIDBA=="
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "converts inline %s audio bytes to input_audio with data URL (%s) [\"audio/mpeg\",\"audio/mpeg\"]",
+    "method": "input",
+    "options": {
+      "prompt": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "file",
+              "mediaType": "audio/mpeg",
+              "data": {
+                "type": "data",
+                "data": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "systemMessageMode": "developer",
+      "providerOptionsName": "openai",
+      "store": true,
+      "supportsAudioUnderstanding": true
+    },
+    "checks": [
+      {
+        "key": "input",
+        "op": "toEqual",
+        "v": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "input_audio",
+                "audio_url": "data:audio/mpeg;base64,AQIDBA=="
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "converts inline %s audio bytes to input_audio with data URL (%s) [\"audio/mp3\",\"audio/mpeg\"]",
+    "method": "input",
+    "options": {
+      "prompt": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "file",
+              "mediaType": "audio/mp3",
+              "data": {
+                "type": "data",
+                "data": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "systemMessageMode": "developer",
+      "providerOptionsName": "openai",
+      "store": true,
+      "supportsAudioUnderstanding": true
+    },
+    "checks": [
+      {
+        "key": "input",
+        "op": "toEqual",
+        "v": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "input_audio",
+                "audio_url": "data:audio/mpeg;base64,AQIDBA=="
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "converts inline %s audio bytes to input_audio with data URL (%s) [\"audio/mp4\",\"audio/mp4\"]",
+    "method": "input",
+    "options": {
+      "prompt": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "file",
+              "mediaType": "audio/mp4",
+              "data": {
+                "type": "data",
+                "data": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "systemMessageMode": "developer",
+      "providerOptionsName": "openai",
+      "store": true,
+      "supportsAudioUnderstanding": true
+    },
+    "checks": [
+      {
+        "key": "input",
+        "op": "toEqual",
+        "v": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "input_audio",
+                "audio_url": "data:audio/mp4;base64,AQIDBA=="
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "converts inline %s audio bytes to input_audio with data URL (%s) [\"audio/m4a\",\"audio/mp4\"]",
+    "method": "input",
+    "options": {
+      "prompt": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "file",
+              "mediaType": "audio/m4a",
+              "data": {
+                "type": "data",
+                "data": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "systemMessageMode": "developer",
+      "providerOptionsName": "openai",
+      "store": true,
+      "supportsAudioUnderstanding": true
+    },
+    "checks": [
+      {
+        "key": "input",
+        "op": "toEqual",
+        "v": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "input_audio",
+                "audio_url": "data:audio/mp4;base64,AQIDBA=="
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "converts inline %s audio bytes to input_audio with data URL (%s) [\"audio/webm\",\"audio/webm\"]",
+    "method": "input",
+    "options": {
+      "prompt": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "file",
+              "mediaType": "audio/webm",
+              "data": {
+                "type": "data",
+                "data": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "systemMessageMode": "developer",
+      "providerOptionsName": "openai",
+      "store": true,
+      "supportsAudioUnderstanding": true
+    },
+    "checks": [
+      {
+        "key": "input",
+        "op": "toEqual",
+        "v": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "input_audio",
+                "audio_url": "data:audio/webm;base64,AQIDBA=="
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "converts inline %s audio bytes to input_audio with data URL (%s) [\"audio/ogg\",\"audio/ogg\"]",
+    "method": "input",
+    "options": {
+      "prompt": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "file",
+              "mediaType": "audio/ogg",
+              "data": {
+                "type": "data",
+                "data": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "systemMessageMode": "developer",
+      "providerOptionsName": "openai",
+      "store": true,
+      "supportsAudioUnderstanding": true
+    },
+    "checks": [
+      {
+        "key": "input",
+        "op": "toEqual",
+        "v": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "input_audio",
+                "audio_url": "data:audio/ogg;base64,AQIDBA=="
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "auto-detects container media type when mediaType is bare audio",
+    "method": "input",
+    "options": {
+      "prompt": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "file",
+              "mediaType": "audio",
+              "data": {
+                "type": "data",
+                "data": [
+                  82,
+                  73,
+                  70,
+                  70,
+                  36,
+                  0,
+                  0,
+                  0,
+                  87,
+                  65,
+                  86,
+                  69
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "systemMessageMode": "developer",
+      "providerOptionsName": "openai",
+      "store": true,
+      "supportsAudioUnderstanding": true
+    },
+    "checks": [
+      {
+        "key": "input",
+        "op": "toEqual",
+        "v": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "input_audio",
+                "audio_url": "data:audio/wav;base64,UklGRiQAAABXQVZF"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "converts raw PCM inline and uploaded inputs with format.sample_rate",
+    "method": "input",
+    "options": {
+      "prompt": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "file",
+              "mediaType": "audio/pcm",
+              "data": {
+                "type": "data",
+                "data": [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              },
+              "providerOptions": {
+                "openai": {
+                  "audioFormat": {
+                    "type": "audio/pcm",
+                    "sampleRate": 16000
+                  }
+                }
+              }
+            },
+            {
+              "type": "file",
+              "mediaType": "audio/pcm",
+              "data": {
+                "type": "reference",
+                "reference": {
+                  "openai": "file-pcm123"
+                }
+              },
+              "providerOptions": {
+                "openai": {
+                  "audioFormat": {
+                    "type": "audio/pcm",
+                    "sampleRate": 24000
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "systemMessageMode": "developer",
+      "providerOptionsName": "openai",
+      "store": true,
+      "supportsAudioUnderstanding": true
+    },
+    "checks": [
+      {
+        "key": "input",
+        "op": "toEqual",
+        "v": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "input_audio",
+                "audio_url": "data:audio/pcm;base64,AAECAw==",
+                "format": {
+                  "type": "audio/pcm",
+                  "sample_rate": 16000
+                }
+              },
+              {
+                "type": "input_audio",
+                "file_id": "file-pcm123",
+                "format": {
+                  "type": "audio/pcm",
+                  "sample_rate": 24000
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "forwards promptCacheBreakpoint on both inline and uploaded audio inputs",
+    "method": "input",
+    "options": {
+      "prompt": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "file",
+              "mediaType": "audio/mpeg",
+              "data": {
+                "type": "reference",
+                "reference": {
+                  "openai": "file-cache1"
+                }
+              },
+              "providerOptions": {
+                "openai": {
+                  "promptCacheBreakpoint": {
+                    "mode": "explicit",
+                    "ttl": "30m"
+                  }
+                }
+              }
+            },
+            {
+              "type": "file",
+              "mediaType": "audio/wav",
+              "data": {
+                "type": "data",
+                "data": [
+                  1,
+                  2
+                ]
+              },
+              "providerOptions": {
+                "openai": {
+                  "promptCacheBreakpoint": {
+                    "mode": "explicit"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "systemMessageMode": "developer",
+      "providerOptionsName": "openai",
+      "store": true,
+      "supportsAudioUnderstanding": true
+    },
+    "checks": [
+      {
+        "key": "input",
+        "op": "toEqual",
+        "v": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "input_audio",
+                "file_id": "file-cache1",
+                "prompt_cache_breakpoint": {
+                  "mode": "explicit",
+                  "ttl": "30m"
+                }
+              },
+              {
+                "type": "input_audio",
+                "audio_url": "data:audio/wav;base64,AQI=",
+                "prompt_cache_breakpoint": {
+                  "mode": "explicit"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "preserves part order in mixed user messages containing text, image, audio, and video",
+    "method": "input",
+    "options": {
+      "prompt": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "First compare the audio:"
+            },
+            {
+              "type": "file",
+              "mediaType": "audio/mpeg",
+              "data": {
+                "type": "reference",
+                "reference": {
+                  "openai": "file-audio1"
+                }
+              }
+            },
+            {
+              "type": "file",
+              "mediaType": "image/png",
+              "data": {
+                "type": "url",
+                "url": "https://example.com/slide.png"
+              }
+            },
+            {
+              "type": "file",
+              "mediaType": "video/mp4",
+              "data": {
+                "type": "reference",
+                "reference": {
+                  "openai": "file-video1"
+                }
+              }
+            },
+            {
+              "type": "text",
+              "text": "With the second recording:"
+            },
+            {
+              "type": "file",
+              "mediaType": "audio/ogg",
+              "data": {
+                "type": "data",
+                "data": [
+                  9,
+                  8,
+                  7
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "systemMessageMode": "developer",
+      "providerOptionsName": "openai",
+      "store": true,
+      "supportsVideoUnderstanding": true,
+      "supportsAudioUnderstanding": true
+    },
+    "checks": [
+      {
+        "key": "input",
+        "op": "toEqual",
+        "v": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "input_text",
+                "text": "First compare the audio:"
+              },
+              {
+                "type": "input_audio",
+                "file_id": "file-audio1"
+              },
+              {
+                "type": "input_image",
+                "image_url": "https://example.com/slide.png"
+              },
+              {
+                "type": "input_video_reference",
+                "execution": "server",
+                "file_id": "file-video1"
+              },
+              {
+                "type": "input_text",
+                "text": "With the second recording:"
+              },
+              {
+                "type": "input_audio",
+                "audio_url": "data:audio/ogg;base64,CQgH"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "rejects remote audio URLs, unsupported audio media types, missing PCM sampleRate, and conflicting formats",
+    "method": "input",
+    "options": {
+      "prompt": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "file",
+              "mediaType": "audio/mpeg",
+              "data": {
+                "type": "url",
+                "url": "https://example.com/clip.mp3"
+              }
+            }
+          ]
+        }
+      ],
+      "systemMessageMode": "developer",
+      "providerOptionsName": "openai",
+      "store": true,
+      "supportsAudioUnderstanding": true
+    },
+    "checks": [
+      {
+        "key": "response",
+        "op": "toThrow",
+        "v": "UnsupportedFunctionalityError"
+      }
+    ]
+  },
+  {
+    "title": "rejects remote audio URLs, unsupported audio media types, missing PCM sampleRate, and conflicting formats",
+    "method": "input",
+    "options": {
+      "prompt": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "file",
+              "mediaType": "audio/flac",
+              "data": {
+                "type": "data",
+                "data": [
+                  1,
+                  2,
+                  3
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "systemMessageMode": "developer",
+      "providerOptionsName": "openai",
+      "store": true,
+      "supportsAudioUnderstanding": true
+    },
+    "checks": [
+      {
+        "key": "response",
+        "op": "toThrow",
+        "v": "UnsupportedFunctionalityError"
+      }
+    ]
+  },
+  {
+    "title": "rejects remote audio URLs, unsupported audio media types, missing PCM sampleRate, and conflicting formats",
+    "method": "input",
+    "options": {
+      "prompt": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "file",
+              "mediaType": "audio/pcm",
+              "data": {
+                "type": "data",
+                "data": [
+                  0,
+                  1
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "systemMessageMode": "developer",
+      "providerOptionsName": "openai",
+      "store": true,
+      "supportsAudioUnderstanding": true
+    },
+    "checks": [
+      {
+        "key": "response",
+        "op": "toThrow",
+        "v": "UnsupportedFunctionalityError"
+      }
+    ]
+  },
+  {
+    "title": "rejects remote audio URLs, unsupported audio media types, missing PCM sampleRate, and conflicting formats",
+    "method": "input",
+    "options": {
+      "prompt": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "file",
+              "mediaType": "audio/mpeg",
+              "data": {
+                "type": "data",
+                "data": [
+                  1,
+                  2
+                ]
+              },
+              "providerOptions": {
+                "openai": {
+                  "audioFormat": {
+                    "type": "audio/wav"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "systemMessageMode": "developer",
+      "providerOptionsName": "openai",
+      "store": true,
+      "supportsAudioUnderstanding": true
+    },
+    "checks": [
+      {
+        "key": "response",
+        "op": "toThrow",
+        "v": "UnsupportedFunctionalityError"
+      }
+    ]
+  },
+  {
+    "title": "rejects out-of-range PCM sampleRate",
+    "method": "input",
+    "options": {
+      "prompt": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "file",
+              "mediaType": "audio/pcm",
+              "data": {
+                "type": "data",
+                "data": [
+                  0,
+                  1
+                ]
+              },
+              "providerOptions": {
+                "openai": {
+                  "audioFormat": {
+                    "type": "audio/pcm",
+                    "sampleRate": 4000
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "systemMessageMode": "developer",
+      "providerOptionsName": "openai",
+      "store": true,
+      "supportsAudioUnderstanding": true
+    },
+    "checks": [
+      {
+        "key": "response",
+        "op": "toThrow"
+      }
+    ]
+  },
+  {
+    "title": "carries earlier audio parts through across multi-turn conversation replay",
+    "method": "input",
+    "options": {
+      "prompt": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "file",
+              "mediaType": "audio/pcm",
+              "data": {
+                "type": "data",
+                "data": [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              },
+              "providerOptions": {
+                "openai": {
+                  "audioFormat": {
+                    "type": "audio/pcm",
+                    "sampleRate": 16000
+                  },
+                  "promptCacheBreakpoint": {
+                    "mode": "explicit"
+                  }
+                }
+              }
+            },
+            {
+              "type": "text",
+              "text": "What interrupted the speaker?"
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": [
+            {
+              "type": "text",
+              "text": "A doorbell rang around 0:04.",
+              "providerOptions": {
+                "openai": {
+                  "itemId": "msg_1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "What did the speaker say right after the doorbell?"
+            }
+          ]
+        }
+      ],
+      "systemMessageMode": "developer",
+      "providerOptionsName": "openai",
+      "store": false,
+      "supportsAudioUnderstanding": true
+    },
+    "checks": [
+      {
+        "key": "input",
+        "op": "toEqual",
+        "v": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "input_audio",
+                "audio_url": "data:audio/pcm;base64,AAECAw==",
+                "format": {
+                  "type": "audio/pcm",
+                  "sample_rate": 16000
+                },
+                "prompt_cache_breakpoint": {
+                  "mode": "explicit"
+                }
+              },
+              {
+                "type": "input_text",
+                "text": "What interrupted the speaker?"
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": "A doorbell rang around 0:04."
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "input_text",
+                "text": "What did the speaker say right after the doorbell?"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "sends uploaded and inline audio inputs on gpt-6.3-astra (doGenerate & doStream)",
+    "method": "generate",
+    "model": "gpt-6.3-astra",
+    "options": {
+      "prompt": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "file",
+              "mediaType": "audio/mpeg",
+              "data": {
+                "type": "reference",
+                "reference": {
+                  "openai": "file-audio123"
+                }
+              }
+            },
+            {
+              "type": "text",
+              "text": "What interrupted the speaker?"
+            }
+          ]
+        }
+      ]
+    },
+    "checks": [
+      {
+        "key": "body",
+        "op": "toMatchObject",
+        "v": {
+          "model": "gpt-6.3-astra",
+          "input": [
+            {
+              "role": "user",
+              "content": [
+                {
+                  "type": "input_audio",
+                  "file_id": "file-audio123"
+                },
+                {
+                  "type": "input_text",
+                  "text": "What interrupted the speaker?"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "key": "content",
+        "op": "toContainEqual",
+        "v": {
+          "type": "text",
+          "text": "A doorbell rang at 0:04."
+        }
+      }
+    ],
+    "response": {
+      "type": "json-value",
+      "body": {
+        "id": "resp_audio_1",
+        "object": "response",
+        "created_at": 1741000000,
+        "status": "completed",
+        "model": "gpt-6.3-astra",
+        "output": [
+          {
+            "type": "message",
+            "role": "assistant",
+            "id": "msg_resp_audio_1",
+            "content": [
+              {
+                "type": "output_text",
+                "text": "A doorbell rang at 0:04.",
+                "annotations": []
+              }
+            ]
+          }
+        ],
+        "usage": {
+          "input_tokens": 600,
+          "input_tokens_details": {
+            "cached_tokens": 0
+          },
+          "output_tokens": 25,
+          "output_tokens_details": {
+            "reasoning_tokens": 5
+          },
+          "total_tokens": 625
+        }
+      }
+    }
+  },
+  {
+    "title": "sends uploaded and inline audio inputs on gpt-6.3-astra (doGenerate & doStream)",
+    "method": "stream",
+    "model": "gpt-6.3-astra",
+    "options": {
+      "prompt": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "file",
+              "mediaType": "audio/mpeg",
+              "data": {
+                "type": "data",
+                "data": [
+                  1,
+                  2,
+                  3
+                ]
+              }
+            },
+            {
+              "type": "text",
+              "text": "Summarize the audio."
+            }
+          ]
+        }
+      ]
+    },
+    "checks": [
+      {
+        "key": "body",
+        "op": "toMatchObject",
+        "v": {
+          "model": "gpt-6.3-astra",
+          "stream": true,
+          "input": [
+            {
+              "role": "user",
+              "content": [
+                {
+                  "type": "input_audio",
+                  "audio_url": "data:audio/mpeg;base64,AQID"
+                },
+                {
+                  "type": "input_text",
+                  "text": "Summarize the audio."
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "key": "stream",
+        "op": "toContainEqual",
+        "v": {
+          "type": "text-delta",
+          "delta": "A doorbell rang."
+        }
+      }
+    ],
+    "response": {
+      "type": "stream-chunks",
+      "chunks": [
+        "data: {\"type\":\"response.created\",\"response\":{\"id\":\"resp_audio_stream\",\"created_at\":1741000000,\"model\":\"gpt-6.3-astra\"}}\n\n",
+        "data: {\"type\":\"response.output_item.added\",\"output_index\":0,\"item\":{\"type\":\"message\",\"id\":\"msg_stream_1\"}}\n\n",
+        "data: {\"type\":\"response.output_text.delta\",\"item_id\":\"msg_stream_1\",\"output_index\":0,\"delta\":\"A doorbell rang.\"}\n\n",
+        "data: {\"type\":\"response.output_item.done\",\"output_index\":0,\"item\":{\"type\":\"message\",\"id\":\"msg_stream_1\"}}\n\n",
+        "data: {\"type\":\"response.completed\",\"response\":{\"usage\":{\"input_tokens\":600,\"output_tokens\":10,\"total_tokens\":610}}}\n\n"
+      ]
+    }
+  },
+  {
+    "title": "rejects Responses API audio understanding on %s at runtime \"gpt-6.3-astra-2026-12-01\"",
+    "method": "generate",
+    "model": "gpt-6.3-astra-2026-12-01",
+    "options": {
+      "prompt": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "file",
+              "mediaType": "audio/mpeg",
+              "data": {
+                "type": "reference",
+                "reference": {
+                  "openai": "file-audio123"
+                }
+              }
+            },
+            {
+              "type": "text",
+              "text": "What is in this recording?"
+            }
+          ]
+        }
+      ]
+    },
+    "checks": [
+      {
+        "key": "response",
+        "op": "toThrow",
+        "v": "UnsupportedFunctionalityError"
+      }
+    ]
+  },
+  {
+    "title": "rejects Responses API audio understanding on %s at runtime \"gpt-6.3-astra-2026-12-01\"",
+    "method": "generate",
+    "model": "gpt-6.3-astra-2026-12-01",
+    "options": {
+      "prompt": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "file",
+              "mediaType": "audio/wav",
+              "data": {
+                "type": "data",
+                "data": [
+                  1,
+                  2,
+                  3
+                ]
+              }
+            },
+            {
+              "type": "text",
+              "text": "What is in this recording?"
+            }
+          ]
+        }
+      ]
+    },
+    "checks": [
+      {
+        "key": "response",
+        "op": "toThrow",
+        "v": "UnsupportedFunctionalityError"
+      }
+    ]
+  },
+  {
+    "title": "rejects Responses API audio understanding on %s at runtime \"gpt-6.2-astra\"",
+    "method": "generate",
+    "model": "gpt-6.2-astra",
+    "options": {
+      "prompt": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "file",
+              "mediaType": "audio/mpeg",
+              "data": {
+                "type": "reference",
+                "reference": {
+                  "openai": "file-audio123"
+                }
+              }
+            },
+            {
+              "type": "text",
+              "text": "What is in this recording?"
+            }
+          ]
+        }
+      ]
+    },
+    "checks": [
+      {
+        "key": "response",
+        "op": "toThrow",
+        "v": "UnsupportedFunctionalityError"
+      }
+    ]
+  },
+  {
+    "title": "rejects Responses API audio understanding on %s at runtime \"gpt-6.2-astra\"",
+    "method": "generate",
+    "model": "gpt-6.2-astra",
+    "options": {
+      "prompt": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "file",
+              "mediaType": "audio/wav",
+              "data": {
+                "type": "data",
+                "data": [
+                  1,
+                  2,
+                  3
+                ]
+              }
+            },
+            {
+              "type": "text",
+              "text": "What is in this recording?"
+            }
+          ]
+        }
+      ]
+    },
+    "checks": [
+      {
+        "key": "response",
+        "op": "toThrow",
+        "v": "UnsupportedFunctionalityError"
+      }
+    ]
+  },
+  {
+    "title": "rejects Responses API audio understanding on %s at runtime \"gpt-6-astra\"",
+    "method": "generate",
+    "model": "gpt-6-astra",
+    "options": {
+      "prompt": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "file",
+              "mediaType": "audio/mpeg",
+              "data": {
+                "type": "reference",
+                "reference": {
+                  "openai": "file-audio123"
+                }
+              }
+            },
+            {
+              "type": "text",
+              "text": "What is in this recording?"
+            }
+          ]
+        }
+      ]
+    },
+    "checks": [
+      {
+        "key": "response",
+        "op": "toThrow",
+        "v": "UnsupportedFunctionalityError"
+      }
+    ]
+  },
+  {
+    "title": "rejects Responses API audio understanding on %s at runtime \"gpt-6-astra\"",
+    "method": "generate",
+    "model": "gpt-6-astra",
+    "options": {
+      "prompt": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "file",
+              "mediaType": "audio/wav",
+              "data": {
+                "type": "data",
+                "data": [
+                  1,
+                  2,
+                  3
+                ]
+              }
+            },
+            {
+              "type": "text",
+              "text": "What is in this recording?"
+            }
+          ]
+        }
+      ]
+    },
+    "checks": [
+      {
+        "key": "response",
+        "op": "toThrow",
+        "v": "UnsupportedFunctionalityError"
+      }
+    ]
+  },
+  {
+    "title": "rejects Responses API audio understanding on %s at runtime \"gpt-5.6\"",
+    "method": "generate",
+    "model": "gpt-5.6",
+    "options": {
+      "prompt": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "file",
+              "mediaType": "audio/mpeg",
+              "data": {
+                "type": "reference",
+                "reference": {
+                  "openai": "file-audio123"
+                }
+              }
+            },
+            {
+              "type": "text",
+              "text": "What is in this recording?"
+            }
+          ]
+        }
+      ]
+    },
+    "checks": [
+      {
+        "key": "response",
+        "op": "toThrow",
+        "v": "UnsupportedFunctionalityError"
+      }
+    ]
+  },
+  {
+    "title": "rejects Responses API audio understanding on %s at runtime \"gpt-5.6\"",
+    "method": "generate",
+    "model": "gpt-5.6",
+    "options": {
+      "prompt": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "file",
+              "mediaType": "audio/wav",
+              "data": {
+                "type": "data",
+                "data": [
+                  1,
+                  2,
+                  3
+                ]
+              }
+            },
+            {
+              "type": "text",
+              "text": "What is in this recording?"
+            }
+          ]
+        }
+      ]
+    },
+    "checks": [
+      {
+        "key": "response",
+        "op": "toThrow",
+        "v": "UnsupportedFunctionalityError"
+      }
+    ]
+  },
+  {
+    "title": "rejects Responses API audio understanding on %s at runtime \"gpt-4o\"",
+    "method": "generate",
+    "model": "gpt-4o",
+    "options": {
+      "prompt": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "file",
+              "mediaType": "audio/mpeg",
+              "data": {
+                "type": "reference",
+                "reference": {
+                  "openai": "file-audio123"
+                }
+              }
+            },
+            {
+              "type": "text",
+              "text": "What is in this recording?"
+            }
+          ]
+        }
+      ]
+    },
+    "checks": [
+      {
+        "key": "response",
+        "op": "toThrow",
+        "v": "UnsupportedFunctionalityError"
+      }
+    ]
+  },
+  {
+    "title": "rejects Responses API audio understanding on %s at runtime \"gpt-4o\"",
+    "method": "generate",
+    "model": "gpt-4o",
+    "options": {
+      "prompt": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "file",
+              "mediaType": "audio/wav",
+              "data": {
+                "type": "data",
+                "data": [
+                  1,
+                  2,
+                  3
+                ]
+              }
+            },
+            {
+              "type": "text",
+              "text": "What is in this recording?"
+            }
+          ]
+        }
+      ]
+    },
+    "checks": [
+      {
+        "key": "response",
+        "op": "toThrow",
+        "v": "UnsupportedFunctionalityError"
+      }
+    ]
+  },
+  {
+    "title": "rejects Responses API audio understanding on %s at runtime \"gpt-99\"",
+    "method": "generate",
+    "model": "gpt-99",
+    "options": {
+      "prompt": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "file",
+              "mediaType": "audio/mpeg",
+              "data": {
+                "type": "reference",
+                "reference": {
+                  "openai": "file-audio123"
+                }
+              }
+            },
+            {
+              "type": "text",
+              "text": "What is in this recording?"
+            }
+          ]
+        }
+      ]
+    },
+    "checks": [
+      {
+        "key": "response",
+        "op": "toThrow",
+        "v": "UnsupportedFunctionalityError"
+      }
+    ]
+  },
+  {
+    "title": "rejects Responses API audio understanding on %s at runtime \"gpt-99\"",
+    "method": "generate",
+    "model": "gpt-99",
+    "options": {
+      "prompt": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "file",
+              "mediaType": "audio/wav",
+              "data": {
+                "type": "data",
+                "data": [
+                  1,
+                  2,
+                  3
+                ]
+              }
+            },
+            {
+              "type": "text",
+              "text": "What is in this recording?"
+            }
+          ]
+        }
+      ]
+    },
+    "checks": [
+      {
+        "key": "response",
+        "op": "toThrow",
+        "v": "UnsupportedFunctionalityError"
+      }
+    ]
+  },
+  {
+    "title": "rejects Responses API audio understanding on %s at runtime \"custom-model\"",
+    "method": "generate",
+    "model": "custom-model",
+    "options": {
+      "prompt": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "file",
+              "mediaType": "audio/mpeg",
+              "data": {
+                "type": "reference",
+                "reference": {
+                  "openai": "file-audio123"
+                }
+              }
+            },
+            {
+              "type": "text",
+              "text": "What is in this recording?"
+            }
+          ]
+        }
+      ]
+    },
+    "checks": [
+      {
+        "key": "response",
+        "op": "toThrow",
+        "v": "UnsupportedFunctionalityError"
+      }
+    ]
+  },
+  {
+    "title": "rejects Responses API audio understanding on %s at runtime \"custom-model\"",
+    "method": "generate",
+    "model": "custom-model",
+    "options": {
+      "prompt": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "file",
+              "mediaType": "audio/wav",
+              "data": {
+                "type": "data",
+                "data": [
+                  1,
+                  2,
+                  3
+                ]
+              }
+            },
+            {
+              "type": "text",
+              "text": "What is in this recording?"
+            }
+          ]
+        }
+      ]
+    },
+    "checks": [
+      {
+        "key": "response",
+        "op": "toThrow",
+        "v": "UnsupportedFunctionalityError"
+      }
+    ]
+  },
+  {
+    "title": "preserves opt-in passThroughUnsupportedFiles for audio inputs on non-gpt-6.3-astra models",
+    "method": "generate",
+    "model": "gpt-4o",
+    "options": {
+      "providerOptions": {
+        "openai": {
+          "passThroughUnsupportedFiles": true
+        }
+      },
+      "prompt": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "file",
+              "mediaType": "audio/wav",
+              "filename": "clip.wav",
+              "data": {
+                "type": "data",
+                "data": [
+                  1,
+                  2,
+                  3
+                ]
+              }
+            },
+            {
+              "type": "text",
+              "text": "Inspect this file."
+            }
+          ]
+        }
+      ]
+    },
+    "checks": [
+      {
+        "key": "body",
+        "op": "toMatchObject",
+        "v": {
+          "model": "gpt-4o",
+          "input": [
+            {
+              "role": "user",
+              "content": [
+                {
+                  "type": "input_file",
+                  "filename": "clip.wav",
+                  "file_data": "data:audio/wav;base64,AQID"
+                },
+                {
+                  "type": "input_text",
+                  "text": "Inspect this file."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "response": {
+      "type": "json-value",
+      "body": {
+        "id": "resp_audio_1",
+        "object": "response",
+        "created_at": 1741000000,
+        "status": "completed",
+        "model": "gpt-6.3-astra",
+        "output": [
+          {
+            "type": "message",
+            "role": "assistant",
+            "id": "msg_resp_audio_1",
+            "content": [
+              {
+                "type": "output_text",
+                "text": "Received file.",
+                "annotations": []
+              }
+            ]
+          }
+        ],
+        "usage": {
+          "input_tokens": 600,
+          "input_tokens_details": {
+            "cached_tokens": 0
+          },
+          "output_tokens": 25,
+          "output_tokens_details": {
+            "reasoning_tokens": 5
+          },
+          "total_tokens": 625
+        }
+      }
+    }
+  }
+]

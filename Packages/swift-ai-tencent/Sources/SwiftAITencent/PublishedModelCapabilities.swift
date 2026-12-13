@@ -5,7 +5,7 @@ public func tencentModelCapabilities(_ modelID: String) -> AIModelCapabilityDesc
     publishedModelCatalog.description(for: modelID)
 }
 
-// Source: @ai-sdk/tencent@3.0.11 published model capability lookup.
+// Source: @ai-sdk/tencent@3.0.16 published model capability lookup.
 private let publishedModelCatalog = try! AIModelCapabilityCatalog(
     provider: "tencent",
     groupsJSON: #"""

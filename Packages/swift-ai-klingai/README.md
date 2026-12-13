@@ -1,6 +1,6 @@
 # Kling AI for Swift
 
-`SwiftAIKlingAI` adds Kling AI to [SwiftAISDK](https://github.com/SwiftAISDK/SwiftAISDK), an independent Swift port of the Vercel AI SDK. It ports `@ai-sdk/klingai` and supports video generation.
+`SwiftAIKlingAI` adds Kling AI to [SwiftAISDK](https://github.com/SwiftAISDK/SwiftAISDK), an independent Swift port of the Vercel AI SDK. It ports `@ai-sdk/klingai` and supports Kling 4 image and video generation and legacy video models.
 
 Provider guide with models, options, streaming and errors:
 

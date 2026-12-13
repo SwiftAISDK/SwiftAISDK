@@ -51,7 +51,7 @@ public final class AssemblyAIProvider: AIProvider, Sendable {
         }
         var headers = normalizeHeaders(configuration.headers)
         headers["authorization"] = headers["authorization"] ?? "\(key)"
-        let requestHeaders = withUserAgentSuffix(headers, "ai-sdk-assemblyai/3.0.92")
+        let requestHeaders = withUserAgentSuffix(headers, "ai-sdk-assemblyai/3.0.96")
         let baseURL = withoutTrailingSlash(configuration.baseURL ?? "https://api.assemblyai.com")
         let speechBaseURL = withoutTrailingSlash(configuration.speechBaseURL ?? "https://tts.us.assemblyai.com")
         func http(baseURL: String) -> AIProviderHTTPClient {

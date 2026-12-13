@@ -254,6 +254,7 @@ func mistralUsage(from raw: JSONValue) -> TokenUsage? {
     guard let usage = raw["usage"], usage != .null else { return nil }
     let inputTokens = usage["prompt_tokens"]?.intValue
     let outputTokens = usage["completion_tokens"]?.intValue
+    let reasoningTokens = usage["completion_tokens_details"]?["reasoning_tokens"]?.intValue
     let cacheReadTokens = usage["num_cached_tokens"]?.intValue
         ?? usage["prompt_tokens_details"]?["cached_tokens"]?.intValue
         ?? usage["prompt_token_details"]?["cached_tokens"]?.intValue
@@ -263,7 +264,8 @@ func mistralUsage(from raw: JSONValue) -> TokenUsage? {
         totalTokens: usage["total_tokens"]?.intValue,
         inputTokensNoCache: inputTokens.map { $0 - (cacheReadTokens ?? 0) },
         inputTokensCacheRead: cacheReadTokens.flatMap { $0 == 0 ? nil : $0 },
-        outputTextTokens: outputTokens,
+        outputTextTokens: outputTokens.map { max(0, $0 - (reasoningTokens ?? 0)) },
+        outputReasoningTokens: reasoningTokens,
         rawValue: usage
     )
 }

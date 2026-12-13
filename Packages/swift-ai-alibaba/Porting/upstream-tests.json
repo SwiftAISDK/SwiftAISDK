@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "package": "swift-ai-alibaba",
+  "upstream": "@ai-sdk/alibaba",
+  "version": "2.0.104",
+  "testRef": "2c6308e770ace7cbce9d83e953e123571b5119ba",
+  "archiveIntegrity": "sha512-655N391CqYOxauY/EKwiKQfOHhEweT3IhZmXL7dCh2Xf2edJUEE9NG6C/AQmKhbs1uQ/cCuxGzyP0F6E28uaKQ==",
+  "archiveSHA256": "ce13660833ef484a435afbaad4ab2684d881449ec9c41f7e5633910ab1b8b3cc",
+  "testDispositions": [
+    {
+      "path": "packages/alibaba/src/alibaba-chat-language-model-options.test-d.ts",
+      "sha256": "b52061b951d8a876c1958d708260df092f142485fef6ae0f85433630c0b96269",
+      "disposition": "out-of-scope",
+      "swiftTests": [],
+      "exclusion": "Compile-only TypeScript option inference has no native equivalent."
+    },
+    {
+      "path": "packages/alibaba/src/alibaba-chat-language-model.test.ts",
+      "sha256": "4a271427749d3e34e5901be258a77ba975384f24ee3e4b9e41eb1833487fc9c1",
+      "disposition": "existing-coverage-not-reaudited",
+      "swiftTests": [
+        "Packages/swift-ai-alibaba/Tests/SwiftAIAlibabaTests/AlibabaProviderLanguageAndVideoTests.swift",
+        "Packages/swift-ai-alibaba/Tests/SwiftAIAlibabaTests/AlibabaUpstreamParityTests.swift",
+        "Packages/swift-ai-alibaba/Tests/SwiftAIAlibabaTests/AlibabaReasoningAndCacheUpstreamTests.swift"
+      ],
+      "exclusion": null
+    },
+    {
+      "path": "packages/alibaba/src/alibaba-embedding-model.test.ts",
+      "sha256": "d86d17769ae0a67a4b1c09b2fc4e5ecd1370c15ea4403a03c2391876f16c6f2e",
+      "disposition": "existing-coverage-not-reaudited",
+      "swiftTests": [
+        "Packages/swift-ai-alibaba/Tests/SwiftAIAlibabaTests/AlibabaProviderTests.swift",
+        "Packages/swift-ai-alibaba/Tests/SwiftAIAlibabaTests/AlibabaUpstreamParityTests.swift"
+      ],
+      "exclusion": null
+    },
+    {
+      "path": "packages/alibaba/src/alibaba-model-catalog.test.ts",
+      "sha256": "ee923b7b09f8b621ff312e9994103d84c3cddbdbaaab8f51631f06ab138a6544",
+      "disposition": "existing-coverage-not-reaudited",
+      "swiftTests": [
+        "Packages/swift-ai-alibaba/Tests/SwiftAIAlibabaTests/AlibabaProviderLanguageAndVideoTests.swift",
+        "Packages/swift-ai-alibaba/Tests/SwiftAIAlibabaTests/AlibabaUpstreamParityTests.swift",
+        "Packages/swift-ai-alibaba/Tests/SwiftAIAlibabaTests/AlibabaReasoningAndCacheUpstreamTests.swift"
+      ],
+      "exclusion": null
+    },
+    {
+      "path": "packages/alibaba/src/alibaba-prepare-tools.test.ts",
+      "sha256": "e323fc927423c685041bfe1e93a37ee75a71464102dd799b4e2cbee1b7315430",
+      "disposition": "existing-coverage-not-reaudited",
+      "swiftTests": [
+        "Packages/swift-ai-alibaba/Tests/SwiftAIAlibabaTests/AlibabaProviderLanguageAndVideoTests.swift",
+        "Packages/swift-ai-alibaba/Tests/SwiftAIAlibabaTests/AlibabaUpstreamParityTests.swift",
+        "Packages/swift-ai-alibaba/Tests/SwiftAIAlibabaTests/AlibabaReasoningAndCacheUpstreamTests.swift"
+      ],
+      "exclusion": null
+    },
+    {
+      "path": "packages/alibaba/src/alibaba-provider.test.ts",
+      "sha256": "841936ee30eabe48826953e2caccb912c13dbd535b7b6e2419aa498cbdc7a2a4",
+      "disposition": "typescript-only-delta",
+      "swiftTests": [
+        "Packages/swift-ai-alibaba/Tests/SwiftAIAlibabaTests/AlibabaProviderTests.swift",
+        "Packages/swift-ai-alibaba/Tests/SwiftAIAlibabaTests/Weekly20261101CredentialsTests.swift"
+      ],
+      "exclusion": "Removed an unused model binding, preserving both constructor calls and assertions."
+    },
+    {
+      "path": "packages/alibaba/src/alibaba-video-model.test.ts",
+      "sha256": "136812ba346aa21eabda875861b811d125f84f52a6bf794e16da58038f9ea607",
+      "disposition": "ported-delta",
+      "swiftTests": [
+        "Packages/swift-ai-alibaba/Tests/SwiftAIAlibabaTests/AlibabaVideoTaskUpstreamTests.swift",
+        "Packages/swift-ai-alibaba/Tests/SwiftAIAlibabaTests/AlibabaProviderLanguageAndVideoTests.swift"
+      ],
+      "exclusion": "The Swift resolution parameter is a String. Exclude two numeric-input cases and three legacy JavaScript prototype lookup cases. Retain the five string cases on tiered models. Use the observed native timestamp instead of a JavaScript injected Date."
+    },
+    {
+      "path": "packages/alibaba/src/convert-alibaba-usage.test.ts",
+      "sha256": "790ea357b7649a8b5adad1c93da0b7c5cc61b8fb9d92836bc9c9050b1fb09b13",
+      "disposition": "existing-coverage-not-reaudited",
+      "swiftTests": [
+        "Packages/swift-ai-alibaba/Tests/SwiftAIAlibabaTests/AlibabaProviderLanguageAndVideoTests.swift",
+        "Packages/swift-ai-alibaba/Tests/SwiftAIAlibabaTests/AlibabaUpstreamParityTests.swift",
+        "Packages/swift-ai-alibaba/Tests/SwiftAIAlibabaTests/AlibabaReasoningAndCacheUpstreamTests.swift"
+      ],
+      "exclusion": null
+    },
+    {
+      "path": "packages/alibaba/src/convert-to-alibaba-chat-messages.test.ts",
+      "sha256": "b6631a91197c7a57394012f0489982dcb400d4c72df1903d45a4671fa7e0472b",
+      "disposition": "existing-coverage-not-reaudited",
+      "swiftTests": [
+        "Packages/swift-ai-alibaba/Tests/SwiftAIAlibabaTests/AlibabaProviderLanguageAndVideoTests.swift",
+        "Packages/swift-ai-alibaba/Tests/SwiftAIAlibabaTests/AlibabaUpstreamParityTests.swift",
+        "Packages/swift-ai-alibaba/Tests/SwiftAIAlibabaTests/AlibabaReasoningAndCacheUpstreamTests.swift"
+      ],
+      "exclusion": null
+    },
+    {
+      "path": "packages/alibaba/src/get-cache-control.test.ts",
+      "sha256": "3fa42ba9b69c00cb134c3c55dba3419a1c9b2fbcd61824ad021758cfebfc9d7b",
+      "disposition": "existing-coverage-not-reaudited",
+      "swiftTests": [
+        "Packages/swift-ai-alibaba/Tests/SwiftAIAlibabaTests/AlibabaProviderLanguageAndVideoTests.swift",
+        "Packages/swift-ai-alibaba/Tests/SwiftAIAlibabaTests/AlibabaUpstreamParityTests.swift",
+        "Packages/swift-ai-alibaba/Tests/SwiftAIAlibabaTests/AlibabaReasoningAndCacheUpstreamTests.swift"
+      ],
+      "exclusion": null
+    },
+    {
+      "path": "packages/alibaba/src/lazy-schemas.test.ts",
+      "sha256": "c712d597852afcfba5376c4996dfb6fa42a966659821715f153fb1185bebf6f0",
+      "disposition": "out-of-scope",
+      "swiftTests": [],
+      "exclusion": "Tests JavaScript Zod import timing."
+    },
+    {
+      "path": "packages/alibaba/src/supports-json-schema-output.test.ts",
+      "sha256": "5263ea732a13a02d3e734235c478db32e1565b6300d238ab8a7b82105753ea0b",
+      "disposition": "existing-coverage-not-reaudited",
+      "swiftTests": [
+        "Packages/swift-ai-alibaba/Tests/SwiftAIAlibabaTests/AlibabaProviderLanguageAndVideoTests.swift",
+        "Packages/swift-ai-alibaba/Tests/SwiftAIAlibabaTests/AlibabaUpstreamParityTests.swift",
+        "Packages/swift-ai-alibaba/Tests/SwiftAIAlibabaTests/AlibabaReasoningAndCacheUpstreamTests.swift"
+      ],
+      "exclusion": null
+    },
+    {
+      "path": "packages/alibaba/src/supports-preserved-thinking.test.ts",
+      "sha256": "8de7d644a0f6675e2e430ca4b05472d9c6d39ce011bd361525ed6c915963fb03",
+      "disposition": "existing-coverage-not-reaudited",
+      "swiftTests": [
+        "Packages/swift-ai-alibaba/Tests/SwiftAIAlibabaTests/AlibabaProviderLanguageAndVideoTests.swift",
+        "Packages/swift-ai-alibaba/Tests/SwiftAIAlibabaTests/AlibabaUpstreamParityTests.swift",
+        "Packages/swift-ai-alibaba/Tests/SwiftAIAlibabaTests/AlibabaReasoningAndCacheUpstreamTests.swift"
+      ],
+      "exclusion": null
+    }
+  ],
+  "fixtures": [
+    {
+      "upstream": "packages/alibaba/src/alibaba-video-model.test.ts",
+      "swift": "Packages/swift-ai-alibaba/Tests/SwiftAIAlibabaTests/Fixtures/alibaba-video-model.json",
+      "sha256": "4838c66c637d06c62ccccbc8adf527af0a0f2963d10ba762c6b7c49fb934a0b8",
+      "detail": "78 doStart scenarios, 85 calls and 163 assertions plus create and status response constants. Uint8Array values are integer arrays. Status variants live in the Swift test."
+    }
+  ]
+}

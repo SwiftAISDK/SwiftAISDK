@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "package": "swift-ai-inworld",
+  "status": "reviewed",
+  "upstream": [
+    {
+      "name": "@ai-sdk/inworld",
+      "implementation": [
+        "packages/inworld/src"
+      ],
+      "tests": [
+        "packages/inworld/src/inworld-error.test.ts",
+        "packages/inworld/src/inworld-provider.test.ts",
+        "packages/inworld/src/inworld-speech-model.test.ts",
+        "packages/inworld/src/inworld-transcription-model.test.ts",
+        "packages/inworld/src/lazy-schemas.test.ts"
+      ]
+    }
+  ],
+  "swift": {
+    "sources": [
+      "Packages/swift-ai-inworld/Sources/SwiftAIInworld/InworldAudioModels.swift",
+      "Packages/swift-ai-inworld/Sources/SwiftAIInworld/InworldOptions.swift",
+      "Packages/swift-ai-inworld/Sources/SwiftAIInworld/InworldProvider.swift",
+      "Packages/swift-ai-inworld/Sources/SwiftAIInworld/PublishedModelCapabilities.swift"
+    ],
+    "tests": [
+      "Packages/swift-ai-inworld/Tests/SwiftAIInworldTests/InworldProviderTests.swift",
+      "Packages/swift-ai-inworld/Tests/SwiftAIInworldTests/InworldSpeechTests.swift",
+      "Packages/swift-ai-inworld/Tests/SwiftAIInworldTests/InworldTranscriptionTests.swift"
+    ],
+    "resources": [
+      "Packages/swift-ai-inworld/Tests/SwiftAIInworldTests/Fixtures/stt-error-unsupported-format.json",
+      "Packages/swift-ai-inworld/Tests/SwiftAIInworldTests/Fixtures/stt-no-word-timestamps.json",
+      "Packages/swift-ai-inworld/Tests/SwiftAIInworldTests/Fixtures/stt-silence.json",
+      "Packages/swift-ai-inworld/Tests/SwiftAIInworldTests/Fixtures/stt-voice-profile.json",
+      "Packages/swift-ai-inworld/Tests/SwiftAIInworldTests/Fixtures/stt-word-timestamps.json",
+      "Packages/swift-ai-inworld/Tests/SwiftAIInworldTests/Fixtures/tts-character-timestamps.json",
+      "Packages/swift-ai-inworld/Tests/SwiftAIInworldTests/Fixtures/tts-default.json",
+      "Packages/swift-ai-inworld/Tests/SwiftAIInworldTests/Fixtures/tts-error-unknown-voice.json",
+      "Packages/swift-ai-inworld/Tests/SwiftAIInworldTests/Fixtures/tts-lipsync-reasoning.json",
+      "Packages/swift-ai-inworld/Tests/SwiftAIInworldTests/Fixtures/tts-no-speakable-text.json",
+      "Packages/swift-ai-inworld/Tests/SwiftAIInworldTests/Fixtures/tts-word-timestamps.json"
+    ]
+  },
+  "differences": [
+    {
+      "kind": "native-adaptation",
+      "reason": "Swift Data carries decoded audio. Swift transport and async key suppliers replace fetch and Resolvable. Workflow symbols and Zod module initialization have no Swift equivalents."
+    }
+  ],
+  "reviewNote": "See Porting/upstream-tests.json for the matching-release test and fixture mapping."
+}

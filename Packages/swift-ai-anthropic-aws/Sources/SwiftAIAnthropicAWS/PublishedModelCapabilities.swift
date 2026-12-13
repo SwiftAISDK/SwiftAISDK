@@ -5,7 +5,7 @@ public func anthropicAwsModelCapabilities(_ modelID: String) -> AIModelCapabilit
     publishedModelCatalog.description(for: modelID)
 }
 
-// Source: @ai-sdk/anthropic-aws@2.0.108 published model capability lookup.
+// Source: @ai-sdk/anthropic-aws@2.0.113 published model capability lookup.
 private let publishedModelCatalog = try! AIModelCapabilityCatalog(
     provider: "anthropic-aws",
     groupsJSON: #"""

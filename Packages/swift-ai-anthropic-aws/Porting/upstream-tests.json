@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "package": "swift-ai-anthropic-aws",
+  "upstream": "@ai-sdk/anthropic-aws",
+  "version": "2.0.113",
+  "testRef": "2c6308e770ace7cbce9d83e953e123571b5119ba",
+  "archiveIntegrity": "sha512-pP6HzPQRnN5MFw6PPX+r04AlL7Uyp11f/v+lQAM/kooDZFzAm2MEtAiJesbX4cci0mmb7DHeQViLH8rieCrwRQ==",
+  "archiveSHA256": "7d121e472a8c6ea676454f3ef5e103272ac4ed44b589b6637da9558f670515a8",
+  "scope": "Changed release tests. See Docs/Archive/WeeklyUpstreamAudit20261213.json for unchanged files and previous coverage limits.",
+  "testDispositions": [
+    {
+      "path": "packages/anthropic-aws/src/anthropic-aws-provider.test.ts",
+      "sha256": "0f5b3e6610d1ba44cc370a406b188f70d82843e61cfc45401fc9df26a314d9e0",
+      "disposition": "ported-delta",
+      "swiftTests": [
+        "Packages/swift-ai-anthropic-aws/Tests/SwiftAIAnthropicAWSTests/AnthropicAWSAdvisorTests.swift"
+      ],
+      "exclusion": null
+    }
+  ],
+  "fixtures": []
+}

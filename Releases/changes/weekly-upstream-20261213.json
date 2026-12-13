@@ -1,0 +1,332 @@
+{
+  "schemaVersion": 1,
+  "id": "weekly-upstream-20261213",
+  "status": "reviewed",
+  "summary": "Port the December 13 provider and protocol updates, Swift message history, pre-output stream retry and native UI text adaptation.",
+  "packages": [
+    {
+      "package": "swift-ai-core",
+      "bump": "minor",
+      "notes": "Add message summaries, exchange grouping and validation, tool output rewriting, fingerprints, usage accumulation and speech format inference. Share the stream opening retry budget across HTTP and early provider failures. Attach provider options to image input files and keep realtime sends serialized after failures.",
+      "compatibility": "Existing AIMessage and ImageInputFile initializers are preserved. Retryable failures before output now use the configured request retry policy. Explicit stream retries retain their separate budget."
+    },
+    {
+      "package": "swift-ai-klingai",
+      "bump": "minor",
+      "notes": "Generate Kling 4 images and videos with references, keyframes and Omni inputs. Preserve billing, output groups and video durations.",
+      "compatibility": "Requires core 1.10.0 for per-file reference IDs. Use an API key for version 4. Access and secret key pairs still work with older video models."
+    },
+    {
+      "package": "swift-ai-inworld",
+      "bump": "initial",
+      "notes": "Add TTS 2 and Flash speech synthesis with alignment, and STT 1 batch transcription with word timings. Reviewed against @ai-sdk/inworld 3.0.1.",
+      "compatibility": "First Swift release. Uses core 1.9.0 or later and a Base64 Inworld Portal API key."
+    },
+    {
+      "package": "swift-ai-cohere",
+      "bump": "minor",
+      "notes": "Add Transcribe 2, mixed embeddings, Rerank 5 spans, chat billing and token log probabilities. Reviewed against @ai-sdk/cohere 4.0.97.",
+      "compatibility": "Adds transcription and new provider options. Previously ignored chat keys such as safetyMode and priority are now validated and forwarded."
+    },
+    {
+      "package": "swift-ai-amazon-bedrock",
+      "bump": "patch",
+      "notes": "Refresh the @ai-sdk/amazon-bedrock request identity to 5.0.161.",
+      "compatibility": "The version in the provider User-Agent changes. The request body and public API are unchanged."
+    },
+    {
+      "package": "swift-ai-assemblyai",
+      "bump": "patch",
+      "notes": "Refresh the @ai-sdk/assemblyai request identity to 3.0.96.",
+      "compatibility": "The version in the provider User-Agent changes. The request body and public API are unchanged."
+    },
+    {
+      "package": "swift-ai-azure",
+      "bump": "patch",
+      "notes": "Refresh the @ai-sdk/azure request identity to 4.0.142.",
+      "compatibility": "The version in the provider User-Agent changes. The request body and public API are unchanged."
+    },
+    {
+      "package": "swift-ai-baseten",
+      "bump": "patch",
+      "notes": "Refresh the @ai-sdk/baseten request identity to 2.1.86.",
+      "compatibility": "The version in the provider User-Agent changes. The request body and public API are unchanged."
+    },
+    {
+      "package": "swift-ai-cartesia",
+      "bump": "patch",
+      "notes": "Refresh the @ai-sdk/cartesia request identity to 3.0.87.",
+      "compatibility": "The version in the provider User-Agent changes. The request body and public API are unchanged."
+    },
+    {
+      "package": "swift-ai-cerebras",
+      "bump": "patch",
+      "notes": "Refresh the @ai-sdk/cerebras request identity to 3.0.106.",
+      "compatibility": "The version in the provider User-Agent changes. The request body and public API are unchanged."
+    },
+    {
+      "package": "swift-ai-deepinfra",
+      "bump": "patch",
+      "notes": "Refresh the @ai-sdk/deepinfra request identity to 3.0.107.",
+      "compatibility": "The version in the provider User-Agent changes. The request body and public API are unchanged."
+    },
+    {
+      "package": "swift-ai-deepseek",
+      "bump": "patch",
+      "notes": "Refresh the @ai-sdk/deepseek request identity to 3.0.98.",
+      "compatibility": "The version in the provider User-Agent changes. The request body and public API are unchanged."
+    },
+    {
+      "package": "swift-ai-elevenlabs",
+      "bump": "patch",
+      "notes": "Refresh the @ai-sdk/elevenlabs request identity to 3.0.97.",
+      "compatibility": "The version in the provider User-Agent changes. The request body and public API are unchanged."
+    },
+    {
+      "package": "swift-ai-fal",
+      "bump": "patch",
+      "notes": "Refresh the @ai-sdk/fal request identity to 3.0.95.",
+      "compatibility": "The version in the provider User-Agent changes. The request body and public API are unchanged."
+    },
+    {
+      "package": "swift-ai-fireworks",
+      "bump": "patch",
+      "notes": "Refresh the @ai-sdk/fireworks request identity to 3.0.109.",
+      "compatibility": "The version in the provider User-Agent changes. The request body and public API are unchanged."
+    },
+    {
+      "package": "swift-ai-fish-audio",
+      "bump": "patch",
+      "notes": "Refresh the @ai-sdk/fish-audio request identity to 3.0.70.",
+      "compatibility": "The version in the provider User-Agent changes. The request body and public API are unchanged."
+    },
+    {
+      "package": "swift-ai-gladia",
+      "bump": "patch",
+      "notes": "Refresh the @ai-sdk/gladia request identity to 3.0.93.",
+      "compatibility": "Both the User-Agent suffix and the default x-gladia-version change. Custom x-gladia-version overrides still take precedence."
+    },
+    {
+      "package": "swift-ai-gmicloud",
+      "bump": "patch",
+      "notes": "Refresh the @ai-sdk/gmicloud request identity to 3.0.78.",
+      "compatibility": "The version in the provider User-Agent changes. The request body and public API are unchanged."
+    },
+    {
+      "package": "swift-ai-groq",
+      "bump": "patch",
+      "notes": "Refresh the @ai-sdk/groq request identity to 4.0.95.",
+      "compatibility": "The version in the provider User-Agent changes. The request body and public API are unchanged."
+    },
+    {
+      "package": "swift-ai-heygen",
+      "bump": "patch",
+      "notes": "Refresh the @ai-sdk/heygen request identity to 3.0.36.",
+      "compatibility": "The version in the provider User-Agent changes. The request body and public API are unchanged."
+    },
+    {
+      "package": "swift-ai-hume",
+      "bump": "patch",
+      "notes": "Refresh the @ai-sdk/hume request identity to 3.0.92.",
+      "compatibility": "The version in the provider User-Agent changes. The request body and public API are unchanged."
+    },
+    {
+      "package": "swift-ai-liquid",
+      "bump": "patch",
+      "notes": "Refresh the @ai-sdk/liquid request identity to 3.0.10.",
+      "compatibility": "The version in the provider User-Agent changes. The request body and public API are unchanged."
+    },
+    {
+      "package": "swift-ai-luma",
+      "bump": "patch",
+      "notes": "Refresh the @ai-sdk/luma request identity to 3.0.95.",
+      "compatibility": "The version in the provider User-Agent changes. The request body and public API are unchanged."
+    },
+    {
+      "package": "swift-ai-minimax",
+      "bump": "patch",
+      "notes": "Refresh the @ai-sdk/minimax request identity to 3.0.97.",
+      "compatibility": "The version in the provider User-Agent changes. The request body and public API are unchanged."
+    },
+    {
+      "package": "swift-ai-mistral",
+      "bump": "patch",
+      "notes": "Separate Mistral reasoning tokens from text tokens on completed and streamed chat responses. Preserve the raw usage object.",
+      "compatibility": "Total output tokens are unchanged. Text tokens now exclude reasoning when the provider supplies a reasoning count."
+    },
+    {
+      "package": "swift-ai-moonshotai",
+      "bump": "patch",
+      "notes": "Refresh the @ai-sdk/moonshotai request identity to 3.0.104.",
+      "compatibility": "The version in the provider User-Agent changes. The request body and public API are unchanged."
+    },
+    {
+      "package": "swift-ai-open-responses",
+      "bump": "patch",
+      "notes": "Refresh the @ai-sdk/open-responses request identity to 2.0.99.",
+      "compatibility": "The version in the provider User-Agent changes. The request body and public API are unchanged."
+    },
+    {
+      "package": "swift-ai-openai-compatible",
+      "bump": "patch",
+      "notes": "Refresh the @ai-sdk/openai-compatible request identity to 3.0.105.",
+      "compatibility": "The version in the provider User-Agent changes. The request body and public API are unchanged."
+    },
+    {
+      "package": "swift-ai-parallel",
+      "bump": "patch",
+      "notes": "Refresh the @ai-sdk/parallel request identity to 3.0.20.",
+      "compatibility": "The version in the provider User-Agent changes. The request body and public API are unchanged."
+    },
+    {
+      "package": "swift-ai-perplexity",
+      "bump": "patch",
+      "notes": "Refresh the @ai-sdk/perplexity request identity to 5.0.47.",
+      "compatibility": "The version in the provider User-Agent changes. The request body and public API are unchanged."
+    },
+    {
+      "package": "swift-ai-prodia",
+      "bump": "patch",
+      "notes": "Refresh the @ai-sdk/prodia request identity to 2.0.95.",
+      "compatibility": "The version in the provider User-Agent changes. The request body and public API are unchanged."
+    },
+    {
+      "package": "swift-ai-quiverai",
+      "bump": "patch",
+      "notes": "Refresh the @ai-sdk/quiverai request identity to 2.0.95.",
+      "compatibility": "The version in the provider User-Agent changes. The request body and public API are unchanged."
+    },
+    {
+      "package": "swift-ai-replicate",
+      "bump": "patch",
+      "notes": "Refresh the @ai-sdk/replicate request identity to 3.0.95.",
+      "compatibility": "The version in the provider User-Agent changes. The request body and public API are unchanged."
+    },
+    {
+      "package": "swift-ai-revai",
+      "bump": "patch",
+      "notes": "Refresh the @ai-sdk/revai request identity to 3.0.92.",
+      "compatibility": "The version in the provider User-Agent changes. The request body and public API are unchanged."
+    },
+    {
+      "package": "swift-ai-scaledown",
+      "bump": "patch",
+      "notes": "Refresh the @ai-sdk/scaledown request identity to 3.0.12.",
+      "compatibility": "The version in the provider User-Agent changes. The request body and public API are unchanged."
+    },
+    {
+      "package": "swift-ai-subquadratic",
+      "bump": "patch",
+      "notes": "Refresh the @ai-sdk/subquadratic request identity to 3.0.7.",
+      "compatibility": "The version in the provider User-Agent changes. The request body and public API are unchanged."
+    },
+    {
+      "package": "swift-ai-tencent",
+      "bump": "patch",
+      "notes": "Refresh the @ai-sdk/tencent request identity to 3.0.16.",
+      "compatibility": "The version in the provider User-Agent changes. The request body and public API are unchanged."
+    },
+    {
+      "package": "swift-ai-togetherai",
+      "bump": "patch",
+      "notes": "Refresh the @ai-sdk/togetherai request identity to 3.0.108.",
+      "compatibility": "The version in the provider User-Agent changes. The request body and public API are unchanged."
+    },
+    {
+      "package": "swift-ai-topaz",
+      "bump": "patch",
+      "notes": "Refresh the @ai-sdk/topaz request identity to 3.0.39.",
+      "compatibility": "The version in the provider User-Agent changes. The request body and public API are unchanged."
+    },
+    {
+      "package": "swift-ai-typesafe-ai",
+      "bump": "patch",
+      "notes": "Refresh the @ai-sdk/typesafe-ai request identity to 3.0.51.",
+      "compatibility": "The version in the provider User-Agent changes. The request body and public API are unchanged."
+    },
+    {
+      "package": "swift-ai-voyage",
+      "bump": "patch",
+      "notes": "Refresh the @ai-sdk/voyage request identity to 2.0.94.",
+      "compatibility": "The version in the provider User-Agent changes. The request body and public API are unchanged."
+    },
+    {
+      "package": "swift-ai-xai",
+      "bump": "patch",
+      "notes": "Refresh the xAI request identity to 5.0.62 and validate known Responses usage fields while preserving nested extensions in raw usage.",
+      "compatibility": "Normalized token counts and full provider usage are available on unary results and the final streaming part. Malformed known count fields follow the existing decode-error path."
+    },
+    {
+      "package": "swift-ai-zai",
+      "bump": "patch",
+      "notes": "Refresh the @ai-sdk/zai request identity to 3.0.69.",
+      "compatibility": "The version in the provider User-Agent changes. The request body and public API are unchanged."
+    },
+    {
+      "package": "swift-ai-alibaba",
+      "bump": "minor",
+      "notes": "Start and resume DashScope video tasks. Add HappyWan audio references, task type, output format and last-frame metadata.",
+      "compatibility": "Unary generation remains available. Older Wan models warn when given Wan 3 task options. MOV results report video/quicktime."
+    },
+    {
+      "package": "swift-ai-black-forest-labs",
+      "bump": "minor",
+      "notes": "Generate FLUX 3.1 video with speed modes, typed references, a start frame and pixel-based resolution selection up to UHD.",
+      "compatibility": "The flux-3-video ID retains draft, keyframe and legacy resolution behavior. Unlisted video IDs use the FLUX 3.1 request format."
+    },
+    {
+      "package": "swift-ai-anthropic",
+      "bump": "minor",
+      "notes": "Set allowed callers on six web search and fetch tools. Preserve cache writes and per-TTL counts in Messages, batch and streaming iteration metadata. Verify constrained and tool-based decision paths against the released fixture.",
+      "compatibility": "Existing tool signatures remain available. An omitted caller list preserves the service default. Missing, malformed or all-zero TTL splits are omitted from normalized metadata. Raw usage is preserved."
+    },
+    {
+      "package": "swift-ai-anthropic-aws",
+      "bump": "minor",
+      "notes": "Expose Advisor cache writes and TTL splits under shared Anthropic metadata on Claude Platform on AWS.",
+      "compatibility": "Requires swift-ai-anthropic 1.8.0. The existing anthropic-aws key remains available alongside anthropic."
+    },
+    {
+      "package": "swift-ai-gateway",
+      "bump": "patch",
+      "notes": "Refresh the Gateway request identifier and verify Live input and context validation with the 4.0.167 scenarios.",
+      "compatibility": "Swift already validates single-part messages and omits unset properties. Existing open model strings accept the additional upstream IDs."
+    },
+    {
+      "package": "swift-ai-openai",
+      "bump": "minor",
+      "notes": "Add Responses audio and hosted or client video understanding on gpt-6.3-astra. Support a custom Responses provider option key and control automatic encrypted reasoning with previousResponseId. Classify overload and quota errors that follow Responses stream acceptance.",
+      "compatibility": "Chat and dated snapshots do not acquire media support. Clients fulfill video metadata and read calls. Client execution defaults to stateless requests without a conversation and rejects previousResponseId."
+    },
+    {
+      "package": "swift-ai-deepgram",
+      "bump": "minor",
+      "notes": "Expose transcription intelligence, entity and speaker metadata, response warnings, repeated keyterms, usage redaction and repeated speech tags.",
+      "compatibility": "Audio usage stays in seconds. Feature token counts live in provider metadata. Only final Nova parts carry per-channel speaker and entity data. Flux warns on entity detection."
+    },
+    {
+      "package": "swift-ai-google",
+      "bump": "minor",
+      "notes": "Support Gemini Nano Banana 3, 8K output, image tasks, base images and masks. Preserve signed built-in tool calls, errors and MCP identity in Interactions history and streams.",
+      "compatibility": "Image references are language model file options. The image model still rejects a separate mask. Unknown provider-executed tools are dropped with warnings. Client functions retain their own step types."
+    },
+    {
+      "package": "swift-ai-google-vertex",
+      "bump": "minor",
+      "notes": "Adopt the shared Google signed Interactions replay and image metadata on Vertex AI.",
+      "compatibility": "Requires swift-ai-google 1.8.0. Vertex 5.0.161 preserves embedding slice behavior. The direct test edits remove unused bindings or casts. GoogleVertexFileInspectionTests covers a signed MCP round trip through the shared converter."
+    },
+    {
+      "package": "swift-ai-mcp",
+      "bump": "minor",
+      "notes": "Bound automatic MCP tool pagination, route progress and cancellation, and add acknowledged change subscriptions on protocol 2026-07-28.",
+      "compatibility": "Client identity stays at 1.0.0. The HTTP user agent follows the 2.0.115 archive. Custom transports retain default implementations and can opt into inbound notifications. Manual pagination stays unbounded."
+    },
+    {
+      "package": "swift-ai-ui",
+      "bump": "minor",
+      "notes": "Adapt an asynchronous plain text stream to a single native UI message text part.",
+      "compatibility": "The adapter works with existing native message stream consumers and requires swift-ai-core 1.3.0 or later."
+    }
+  ]
+}

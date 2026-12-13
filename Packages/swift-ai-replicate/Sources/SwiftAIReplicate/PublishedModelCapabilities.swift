@@ -5,7 +5,7 @@ public func replicateModelCapabilities(_ modelID: String) -> AIModelCapabilityDe
     publishedModelCatalog.description(for: modelID)
 }
 
-// Source: @ai-sdk/replicate@3.0.91 published model capability lookup.
+// Source: @ai-sdk/replicate@3.0.95 published model capability lookup.
 private let publishedModelCatalog = try! AIModelCapabilityCatalog(
     provider: "replicate",
     groupsJSON: #"""

@@ -29,6 +29,7 @@
         "packages/anthropic/src/files/anthropic-files.test.ts",
         "packages/anthropic/src/has-circular-schema-reference.test.ts",
         "packages/anthropic/src/lazy-schemas.test.ts",
+        "packages/anthropic/src/map-anthropic-usage-iteration.test.ts",
         "packages/anthropic/src/sanitize-json-schema.test.ts",
         "packages/anthropic/src/skills/anthropic-skills.test.ts",
         "packages/anthropic/src/supports-native-structured-output-schema.test.ts",
@@ -63,10 +64,11 @@
       "Packages/swift-ai-anthropic/Tests/SwiftAIAnthropicTests/AnthropicBatchV4UpstreamTests.swift",
       "Packages/swift-ai-anthropic/Tests/SwiftAIAnthropicTests/AnthropicCacheControlUpstreamParityTests.swift",
       "Packages/swift-ai-anthropic/Tests/SwiftAIAnthropicTests/AnthropicCallerMetadataUpstreamParityTests.swift",
+      "Packages/swift-ai-anthropic/Tests/SwiftAIAnthropicTests/AnthropicDecisionReleaseTests.swift",
       "Packages/swift-ai-anthropic/Tests/SwiftAIAnthropicTests/AnthropicDeferredServerResultUpstreamTests.swift",
       "Packages/swift-ai-anthropic/Tests/SwiftAIAnthropicTests/AnthropicMidConversationSystemUpstreamTests.swift",
-      "Packages/swift-ai-anthropic/Tests/SwiftAIAnthropicTests/AnthropicParityAuditTests.swift",
       "Packages/swift-ai-anthropic/Tests/SwiftAIAnthropicTests/AnthropicPDFAndCapabilitiesUpstreamParityTests.swift",
+      "Packages/swift-ai-anthropic/Tests/SwiftAIAnthropicTests/AnthropicParityAuditTests.swift",
       "Packages/swift-ai-anthropic/Tests/SwiftAIAnthropicTests/AnthropicPromptConversionUpstreamParityTests.swift",
       "Packages/swift-ai-anthropic/Tests/SwiftAIAnthropicTests/AnthropicProviderExecutedAdvisorUpstreamParityTests.swift",
       "Packages/swift-ai-anthropic/Tests/SwiftAIAnthropicTests/AnthropicProviderExecutedCodeExecutionUpstreamParityTests.swift",
@@ -81,6 +83,7 @@
       "Packages/swift-ai-anthropic/Tests/SwiftAIAnthropicTests/AnthropicTransformAndMetadataUpstreamParityTests.swift",
       "Packages/swift-ai-anthropic/Tests/SwiftAIAnthropicTests/AnthropicUpstreamParityTestSupport.swift",
       "Packages/swift-ai-anthropic/Tests/SwiftAIAnthropicTests/AnthropicUsageUpstreamParityTests.swift",
+      "Packages/swift-ai-anthropic/Tests/SwiftAIAnthropicTests/AnthropicWebAndAdvisorTests.swift",
       "Packages/swift-ai-anthropic/Tests/SwiftAIAnthropicTests/FixtureDownloadTransport.swift",
       "Packages/swift-ai-anthropic/Tests/SwiftAIAnthropicTests/TestSupport.swift",
       "Packages/swift-ai-anthropic/Tests/SwiftAIAnthropicTests/Weekly20261101AuthTests.swift",
@@ -92,7 +95,11 @@
       "Packages/swift-ai-anthropic/Tests/SwiftAIAnthropicTests/Weekly20261114ExtractionTests.swift",
       "Packages/swift-ai-anthropic/Tests/SwiftAIAnthropicTests/WeeklyAnthropic20261023Tests.swift"
     ],
-    "resources": []
+    "resources": [
+      "Packages/swift-ai-anthropic/Tests/SwiftAIAnthropicTests/Fixtures/anthropic-advisor-cache-1h.chunks.txt",
+      "Packages/swift-ai-anthropic/Tests/SwiftAIAnthropicTests/Fixtures/anthropic-advisor-cache-1h.json",
+      "Packages/swift-ai-anthropic/Tests/SwiftAIAnthropicTests/Fixtures/decision.json"
+    ]
   },
   "differences": [
     {

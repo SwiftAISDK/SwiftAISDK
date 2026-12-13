@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "package": "swift-ai-klingai",
+  "upstream": "@ai-sdk/klingai",
+  "version": "4.0.96",
+  "testRef": "2c6308e770ace7cbce9d83e953e123571b5119ba",
+  "archiveIntegrity": "sha512-B1Hcq8SLEeATZyC0IeG3zObMzW6yH6MimJTdXvuTVStoTV4f9o5KObF/H8yNK6PcKLzE/iZ/cd+nAGuySyISWw==",
+  "archiveSHA256": "bb3fed24e9dbbce563ebf5353ab3988ec3ee159dea6337481a7ad26c29ddbb24",
+  "testDispositions": [
+    {
+      "path": "packages/klingai/src/klingai-auth.test.ts",
+      "sha256": "d88b460b54fcbc7505cbe18bd9ca3dcb697f18fa39ca1b4d2b8d259f73b4f783",
+      "disposition": "ported-delta",
+      "swiftTests": [
+        "Packages/swift-ai-klingai/Tests/SwiftAIKlingAITests/KlingAIV4Tests.swift",
+        "Packages/swift-ai-klingai/Tests/SwiftAIKlingAITests/KlingAIProviderTests.swift",
+        "Packages/swift-ai-klingai/Tests/SwiftAIKlingAITests/Weekly20261101CredentialsTests.swift"
+      ],
+      "exclusion": null
+    },
+    {
+      "path": "packages/klingai/src/klingai-image-model.test.ts",
+      "sha256": "3c24eb9b0844714ff6afd3553553e190519aa23e615d5458325ee3e5604eb067",
+      "disposition": "ported-delta",
+      "swiftTests": [
+        "Packages/swift-ai-klingai/Tests/SwiftAIKlingAITests/KlingAIV4Tests.swift"
+      ],
+      "exclusion": "The browser-specific AbortSignal.any monkey patch has no Swift API. The equivalent request uses a native abort signal. Redirect denials use the SDK URL validation error and images return lossless base64."
+    },
+    {
+      "path": "packages/klingai/src/klingai-provider.test.ts",
+      "sha256": "affd8544054f8e3a49f38c126d5d9b34e1019c69735f4ca2ec2140aa3c869aac",
+      "disposition": "ported-delta",
+      "swiftTests": [
+        "Packages/swift-ai-klingai/Tests/SwiftAIKlingAITests/KlingAIV4Tests.swift",
+        "Packages/swift-ai-klingai/Tests/SwiftAIKlingAITests/KlingAIProviderTests.swift",
+        "Packages/swift-ai-klingai/Tests/SwiftAIKlingAITests/Weekly20261101CredentialsTests.swift"
+      ],
+      "exclusion": null
+    },
+    {
+      "path": "packages/klingai/src/klingai-v4-video.test.ts",
+      "sha256": "0caf89647cb337d008c7e6507d4d5178f0cf7f3f4d627aed5449e65bb17462a9",
+      "disposition": "ported-delta",
+      "swiftTests": [
+        "Packages/swift-ai-klingai/Tests/SwiftAIKlingAITests/KlingAIV4Tests.swift"
+      ],
+      "exclusion": null
+    },
+    {
+      "path": "packages/klingai/src/klingai-video-model.test.ts",
+      "sha256": "6dbc0b2a9cfc1620b6177b605356b648eee629569ad37175a630151f57395a55",
+      "disposition": "existing-coverage-not-reaudited",
+      "swiftTests": [
+        "Packages/swift-ai-klingai/Tests/SwiftAIKlingAITests/KlingAIProviderTests.swift",
+        "Packages/swift-ai-klingai/Tests/SwiftAIKlingAITests/Weekly20261101CredentialsTests.swift"
+      ],
+      "exclusion": null
+    },
+    {
+      "path": "packages/klingai/src/lazy-schemas.test.ts",
+      "sha256": "311c379f43aa8206d060629636132ff125056fc7ba1e160509c88cb6a06fb219",
+      "disposition": "out-of-scope",
+      "swiftTests": [],
+      "exclusion": "Instruments JavaScript import-time Zod creation. Swift validates options in native code."
+    }
+  ],
+  "fixtures": [
+    {
+      "upstream": "packages/klingai/src/klingai-image-model.test.ts",
+      "swift": "Packages/swift-ai-klingai/Tests/SwiftAIKlingAITests/Fixtures/klingai-image-model.json",
+      "sha256": "403b769225e3473d9888bdd5e46a0740ebcb66c5b933d83755d225a014d446ff",
+      "detail": "Literal request inputs, expected bodies and response constants extracted from matching-release tests. Byte arrays are JSON integer arrays."
+    },
+    {
+      "upstream": "packages/klingai/src/klingai-v4-video.test.ts",
+      "swift": "Packages/swift-ai-klingai/Tests/SwiftAIKlingAITests/Fixtures/klingai-v4-video.json",
+      "sha256": "6f655fc79a0b107c162758a66278370f36190017305d7888c68d32dc4bf15ae8",
+      "detail": "Literal request inputs, expected bodies and response constants extracted from matching-release tests. Byte arrays are JSON integer arrays."
+    }
+  ]
+}

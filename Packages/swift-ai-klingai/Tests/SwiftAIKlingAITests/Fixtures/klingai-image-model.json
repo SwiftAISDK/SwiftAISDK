@@ -1,0 +1,258 @@
+{
+  "TEST_BASE_URL": "https://api-singapore.klingai.com",
+  "TEST_IMAGE_URL_1": "https://cdn.klingai.example/output/image-1.png",
+  "TEST_IMAGE_URL_2": "https://cdn.klingai.example/output/image-2.png",
+  "TEST_IMAGE_BYTES_1": [
+    137,
+    80,
+    78,
+    71,
+    1,
+    2,
+    3
+  ],
+  "TEST_IMAGE_BYTES_2": [
+    137,
+    80,
+    78,
+    71,
+    4,
+    5,
+    6
+  ],
+  "createTaskResponse": {
+    "code": 0,
+    "message": "SUCCEED",
+    "request_id": "req-img-001",
+    "data": {
+      "id": "img-task-123",
+      "status": "submitted",
+      "create_time": 1790000000000,
+      "update_time": 1790000000000
+    }
+  },
+  "succeededTaskResponse": {
+    "code": 0,
+    "message": "SUCCEED",
+    "request_id": "req-img-002",
+    "data": [
+      {
+        "id": "img-task-123",
+        "status": "succeeded",
+        "message": "",
+        "create_time": 1790000000000,
+        "update_time": 1790000005000,
+        "outputs": [
+          {
+            "type": "image",
+            "url": "https://cdn.klingai.example/output/image-1.png",
+            "watermark_url": "https://cdn.klingai.example/output/image-1-wm.png"
+          }
+        ],
+        "billing": [
+          {
+            "charge_type": "unit",
+            "amount": "16",
+            "package_type": "image"
+          }
+        ]
+      }
+    ]
+  },
+  "calls": [
+    {
+      "scenario": "generates a single image from a text prompt and returns bytes and metadata",
+      "model": "kling-image-4.0",
+      "input": {
+        "prompt": "A minimalist ceramic vase on a sunlit oak table",
+        "n": 1,
+        "aspectRatio": "16:9",
+        "providerOptions": {
+          "klingai": {
+            "resolution": "4k",
+            "watermarkEnabled": false,
+            "externalTaskId": "ext-1"
+          }
+        }
+      },
+      "expected": {
+        "contents": [
+          {
+            "type": "prompt",
+            "text": "A minimalist ceramic vase on a sunlit oak table"
+          }
+        ],
+        "settings": {
+          "n": 1,
+          "resolution": "4k",
+          "aspect_ratio": "16:9"
+        },
+        "options": {
+          "external_task_id": "ext-1",
+          "watermark_info": {
+            "enabled": false
+          }
+        }
+      },
+      "metadata": {
+        "klingai": {
+          "taskId": "img-task-123",
+          "billing": [
+            {
+              "chargeType": "unit",
+              "amount": "16",
+              "packageType": "image"
+            }
+          ],
+          "images": [
+            {
+              "url": "https://cdn.klingai.example/output/image-1.png",
+              "watermarkUrl": "https://cdn.klingai.example/output/image-1-wm.png",
+              "taskId": "img-task-123",
+              "billing": [
+                {
+                  "chargeType": "unit",
+                  "amount": "16",
+                  "packageType": "image"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "scenario": "sends reference images (URL and binary) and elements with custom IDs",
+      "model": "kling-image-4.0",
+      "input": {
+        "prompt": "Combine @dog and @scene with @hero",
+        "n": 1,
+        "files": [
+          {
+            "type": "url",
+            "url": "https://example.com/dog.png"
+          },
+          {
+            "type": "file",
+            "data": [
+              1,
+              2,
+              3
+            ],
+            "mediaType": "image/png",
+            "providerOptions": {
+              "klingai": {
+                "id": "scene"
+              }
+            }
+          }
+        ],
+        "providerOptions": {
+          "klingai": {
+            "fileIds": [
+              "dog"
+            ],
+            "elements": [
+              {
+                "elementId": "elem-42",
+                "id": "hero"
+              }
+            ],
+            "aspectRatio": "auto",
+            "resolution": "2k"
+          }
+        }
+      },
+      "expected": {
+        "contents": [
+          {
+            "type": "prompt",
+            "text": "Combine @dog and @scene with @hero"
+          },
+          {
+            "type": "refer_image",
+            "url": "https://example.com/dog.png",
+            "id": "dog"
+          },
+          {
+            "type": "refer_image",
+            "url": "AQID",
+            "id": "scene"
+          },
+          {
+            "type": "element",
+            "element_id": "elem-42",
+            "id": "hero"
+          }
+        ],
+        "settings": {
+          "n": 1,
+          "resolution": "2k",
+          "aspect_ratio": "auto"
+        }
+      }
+    },
+    {
+      "scenario": "supports series mode with seriesAmount and warns when n > 1",
+      "model": "kling-image-4.0",
+      "input": {
+        "prompt": "Two-frame storyboard",
+        "n": 2,
+        "aspectRatio": "7:3",
+        "providerOptions": {
+          "klingai": {
+            "resultType": "series",
+            "seriesAmount": "auto"
+          }
+        }
+      },
+      "expected": {
+        "contents": [
+          {
+            "type": "prompt",
+            "text": "Two-frame storyboard"
+          }
+        ],
+        "settings": {
+          "result_type": "series",
+          "series_amount": "auto",
+          "aspect_ratio": "21:9"
+        }
+      },
+      "metadata": [
+        {
+          "url": "https://cdn.klingai.example/output/image-1.png",
+          "groupId": "grp-1",
+          "taskId": "img-task-123"
+        },
+        {
+          "url": "https://cdn.klingai.example/output/image-2.png",
+          "groupId": "grp-1"
+        }
+      ]
+    },
+    {
+      "scenario": "emits warnings for unsupported size, seed, and aspectRatio",
+      "model": "kling-image-4.0",
+      "input": {
+        "prompt": "A mountain",
+        "n": 1,
+        "size": "1024x1024",
+        "aspectRatio": "4:7",
+        "seed": 42,
+        "providerOptions": {}
+      },
+      "expected": {
+        "contents": [
+          {
+            "type": "prompt",
+            "text": "A mountain"
+          }
+        ],
+        "settings": {
+          "n": 1
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "package": "swift-ai-core",
+  "upstream": "@ai-sdk/provider-utils",
+  "version": "5.0.92",
+  "testRef": "2c6308e770ace7cbce9d83e953e123571b5119ba",
+  "archiveIntegrity": "sha512-Eg94P7wF2/iaVn5hYcpbfCbvy+6PO9e7srTQS9+6sx/rXyzcP00iOrTz4inRjfsV5m+csThYt5jg6WR04GLY/g==",
+  "archiveSHA256": "eb4a6b9ac6cd29219b67163bd5ebefc90ecf47d6728de8aab9c38babb42d9135",
+  "scope": "Matching-release deltas. The dated audit lists unchanged file hashes, historical evidence boundaries and downstream Swift owners.",
+  "testDispositions": [
+    {
+      "path": "packages/provider-utils/src/download-blob.test.ts",
+      "sha256": "8e06746e2f0336d7f8c6ea9bca8ca2335bfd5ebbe286d075e9d36eec18409ac9",
+      "disposition": "typescript-only-delta",
+      "swiftTests": [
+        "Tests/SwiftAISDKTests/AiDownloadUpstreamTests.swift",
+        "Packages/swift-ai-core/Tests/SwiftAITransportTests/GetFromAPIUpstreamTests.swift"
+      ],
+      "exclusion": "The test emits identical executable JavaScript at both release refs. Assertions and inputs are unchanged."
+    },
+    {
+      "path": "packages/provider-utils/src/fetch-with-validated-redirects.test.ts",
+      "sha256": "c68cec977a5f970af905abb19b9c7b46d178cab5d57991aed9752e8ad88964b3",
+      "disposition": "typescript-only-delta",
+      "swiftTests": [
+        "Packages/swift-ai-core/Tests/SwiftAITransportTests/HTTPRedirectSecurityTests.swift",
+        "Packages/swift-ai-core/Tests/SwiftAITransportTests/DownloadURLValidationTests.swift"
+      ],
+      "exclusion": "The test emits identical executable JavaScript at both release refs. Assertions and inputs are unchanged."
+    },
+    {
+      "path": "packages/provider-utils/src/get-runtime-environment-user-agent.test.ts",
+      "sha256": "0480e1ef9908275a4376c909d1cd176386bd8ec8741ac7ac8d84411b41e799f0",
+      "disposition": "typescript-only-delta",
+      "swiftTests": [
+        "Packages/swift-ai-core/Tests/SwiftAIProviderTests/ProviderUtilsParityTests.swift"
+      ],
+      "exclusion": "The test emits identical executable JavaScript at both release refs. Assertions and inputs are unchanged."
+    },
+    {
+      "path": "packages/provider-utils/src/is-provider-reference.test.ts",
+      "sha256": "c97bc4d0cec3c9d3dca4e537fd80eb6bafcf682ac15c04d96c6c65c4fff53b77",
+      "disposition": "typescript-only-delta",
+      "swiftTests": [
+        "Tests/SwiftAISDKTests/ProviderReferenceTests.swift"
+      ],
+      "exclusion": "The test emits identical executable JavaScript at both release refs. Assertions and inputs are unchanged."
+    },
+    {
+      "path": "packages/provider-utils/src/schema.test.ts",
+      "sha256": "18f53175d6659bc22dc4d08c20e769b6f4b42461d709d81ae8b15463488fae6d",
+      "disposition": "typescript-only-delta",
+      "swiftTests": [
+        "Packages/swift-ai-core/Tests/SwiftAIProviderUtilitiesTests/JSONSchemaTransformationTests.swift"
+      ],
+      "exclusion": "The test emits identical executable JavaScript at both release refs. Assertions and inputs are unchanged."
+    },
+    {
+      "path": "packages/provider-utils/src/to-json-schema/zod3-to-json-schema/parsers/date.test.ts",
+      "sha256": "439a0010fb6fe4307b0315d4c5a53ec66e501ec3e2b33a8e0696d9384328e33f",
+      "disposition": "out-of-scope",
+      "swiftTests": [],
+      "exclusion": "The test reads the date parser from Zod 3 internals. Swift validates native JSON Schema and has no Zod Date definitions."
+    },
+    {
+      "path": "packages/provider-utils/src/types/execute-tool.test-d.ts",
+      "sha256": "850e14256a9da0f3092a94f0bdb61b1580f00a5ef873496e7aefc1277d709bd7",
+      "disposition": "typescript-only-delta",
+      "swiftTests": [],
+      "exclusion": "The changed declaration assertion concerns upstream TypeScript inference. Swift validates its distinct typed API at compile time."
+    },
+    {
+      "path": "packages/provider-utils/src/types/execute-tool.test.ts",
+      "sha256": "10debbff50281a0277780caa1de4db628a08d2f552df97f234fee7b717783753",
+      "disposition": "typescript-only-delta",
+      "swiftTests": [
+        "Tests/SwiftAISDKTests/AiGenerateTextToolExecutionUpstreamTests.swift"
+      ],
+      "exclusion": "The test emits identical executable JavaScript at both release refs. Assertions and inputs are unchanged."
+    }
+  ],
+  "fixtures": []
+}

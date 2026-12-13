@@ -5,7 +5,7 @@ public func xaiModelCapabilities(_ modelID: String) -> AIModelCapabilityDescript
     publishedModelCatalog.description(for: modelID)
 }
 
-// Source: @ai-sdk/xai@5.0.57 published model capability lookup.
+// Source: @ai-sdk/xai@5.0.62 published model capability lookup.
 private let publishedModelCatalog = try! AIModelCapabilityCatalog(
     provider: "xai",
     groupsJSON: #"""

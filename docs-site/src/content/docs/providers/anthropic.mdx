@@ -171,7 +171,7 @@ including `webSearch_20250305`, `webSearch_20260318`, `webFetch_20250910`,
 let result = try await model.generateText(
     "What changed in Swift concurrency this year?",
     tools: LanguageToolOptions(rawTools: [
-        "web_search": AnthropicTools.webSearch_20250305(maxUses: 3),
+        "web_search": AnthropicTools.webSearch_20260318(maxUses: 3, allowedCallers: ["direct"]),
     ])
 )
 print(result.sources)
@@ -179,6 +179,32 @@ print(result.sources)
 
 Required beta headers are added automatically. Retrieved web-search results are
 returned as sources without duplicates from citations. See [Tools](../../core/tools/).
+
+All three versions of web search and web fetch accept `allowedCallers`.
+Choose `direct`, `code_execution_20250825` or `code_execution_20260120`.
+Omit the list to keep the service default. An explicit empty list is sent as is.
+
+### Advisor cache usage
+
+```swift
+let advisor = AnthropicTools.advisor_20260301(
+    model: "claude-opus-4-8", caching: ["type": "ephemeral", "ttl": "1h"]
+)
+let answer = try await model.generate(.init(
+    messages: [.user("Review the proposed design.")], tools: ["advisor": advisor]
+))
+let iterations = answer.providerMetadata["anthropic"]?["iterations"]?.arrayValue ?? []
+for row in iterations where row["type"] == "advisor_message" {
+    print(row["cacheCreation"]?["ephemeral1hInputTokens"]?.intValue ?? 0)
+}
+```
+
+Iteration metadata includes cache reads and writes when nonzero. The optional
+`cacheCreation` split preserves the reported five-minute and one-hour counts,
+including a zero paired with a positive count. Missing, malformed or all-zero
+splits are omitted. Raw usage retains the original values. Advisor tokens are
+billed separately and stay outside executor totals. The same mapping applies
+to streaming finish metadata and successful batch results.
 
 ## Structured output
 
@@ -250,7 +276,10 @@ Raw streaming still exposes the provider's original events.
 ## Decisions, evaluations and extraction
 
 `decisionModel(...)`, `evaluationModel(...)` and `extractionModel(...)` run over
-Messages with structured output. Extraction splits more than 16 fields into
+Messages with structured output. Decisions use native constrained decoding
+on supported models and a structured tool on models that require the tool
+fallback. The Decision result preserves typed refusals and incomplete answers.
+Extraction splits more than 16 fields into
 parallel requests. See [Decisions](../../core/decide/),
 [Evaluate](../../core/evaluate/) and [Extract](../../core/extract/).
 

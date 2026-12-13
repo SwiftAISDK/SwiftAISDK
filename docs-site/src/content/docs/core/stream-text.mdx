@@ -86,7 +86,7 @@ completion signal. Partial output remains available. The facade skips local
 tool execution and automatic continuation for that response; the caller decides
 whether to retry. Explicit provider/parse errors retain their error semantics.
 
-The full stream forwards repeatable provider `error` parts as in-band events. Setup, HTTP, framing, and network failures terminate by throwing. If an in-band error closes a provider stream without a terminal event, the facade completes that step with a single `finishMetadata` whose reason is `error`. By default an attempt is not replayed once it has exposed a public part. Callers can opt into the narrower post-start recovery described in [Retry Behavior](#retry-behavior).
+The full stream forwards repeatable provider `error` parts as in-band events. Setup, HTTP, framing, and network failures terminate by throwing. If an in-band error closes a provider stream without a terminal event, the facade completes that step with a single `finishMetadata` whose reason is `error`. The request retry policy can replace an attempt until provider content or a terminal part arrives. Callers can opt into the narrower post-start recovery described in [Retry Behavior](#retry-behavior).
 
 Delivered steering messages emit `.steeringMessage(id:message:stepNumber:)`
 before that step's provider output. The stream also supports `.requestMetadata`
@@ -128,9 +128,12 @@ available. Exhaustive switches should handle the companion cases as well.
 
 ## Retry Behavior
 
-Facade calls retry transient setup failures according to `retryPolicy`. The default
-post-start behavior is conservative: after the first public part, a stream
-failure ends that attempt.
+Facade calls retry transient setup failures and retryable in-band failures
+before provider output. Both draw from the same `retryPolicy.maxRetries`
+budget and backoff schedule. Response metadata, pings and raw chunks leave
+this retry window open. Text and reasoning starts, tool events, sources,
+files and terminal parts close it. The full stream can still show raw chunks
+from a failed attempt when `includeRawChunks` is enabled.
 
 Set `streamRetries` to a positive count to recover from retryable in-band provider
 error events after streaming has started. The failed attempt's tool input, tool
@@ -142,8 +145,8 @@ consumers that enable this option should reconcile visible text accordingly.
 
 Thrown transport/framing failures after public output, non-retryable provider
 errors, clean empty streams, and output-schema failures do not consume this
-post-start retry budget. `retryPolicy` continues to govern setup attempts and
-backoff independently.
+post-start retry budget. Each explicit stream retry starts with a fresh request
+retry budget.
 
 In-band retries wait for the provider's `retry-after-ms` or `retry-after`
 header when it supplies an acceptable delay. Otherwise they use the

@@ -389,3 +389,103 @@ private func assertGoogleInteractionsStreamError(
     #expect(parts.contains(.raw(raw)))
     #expect(providerStreamFinishReason(in: parts) == "error")
 }
+
+// ai 7.1.5, generate-text/stream-provider-error.integration.test.ts.
+private actor OpenAIDecemberSSE: AIStreamingTransport {
+    private let recover: Bool
+    private(set) var starts = 0
+
+    init(recover: Bool) { self.recover = recover }
+    func send(_ request: AIHTTPRequest) async throws -> AIHTTPResponse {
+        throw AIError.invalidResponse(provider: "openai", message: "Expected streaming POST")
+    }
+
+    func stream(_ request: AIHTTPRequest) async throws -> AIHTTPStreamResponse {
+        starts += 1
+        let meta: JSONValue = [
+            "id": "resp_overload", "object": "response", "created_at": 1741269019, "model": "gpt-5.1",
+            "status": "in_progress", "output": []
+        ]
+        let start: [JSONValue] = [
+            ["type": "response.created", "sequence_number": 0, "response": meta],
+            ["type": "response.in_progress", "sequence_number": 1, "response": meta]
+        ]
+        let frames: [JSONValue]
+        let delay: Bool
+        if starts == 1 || !recover {
+            frames = [
+                ["type": "error", "sequence_number": 2,
+                 "code": .string(recover ? "server_is_overloaded" : "insufficient_quota"),
+                 "message": .string(recover ? "Our servers are currently overloaded. Please try again later." : "You exceeded your current quota."),
+                 "param": .null]
+            ]
+            delay = true
+        } else {
+            var completed = try #require(meta.objectValue)
+            completed["status"] = "completed"
+            completed["usage"] = ["input_tokens": 1, "output_tokens": 1, "total_tokens": 2]
+            frames = [
+                ["type": "response.output_item.added", "sequence_number": 2, "output_index": 0,
+                 "item": ["type": "message", "id": "msg_1", "role": "assistant", "status": "in_progress", "content": []]],
+                ["type": "response.output_text.delta", "sequence_number": 3, "item_id": "msg_1", "output_index": 0,
+                 "content_index": 0, "delta": "Hello!", "logprobs": []],
+                ["type": "response.output_item.done", "sequence_number": 4, "output_index": 0,
+                 "item": ["type": "message", "id": "msg_1", "role": "assistant", "status": "completed",
+                          "content": [["type": "output_text", "text": "Hello!", "annotations": [], "logprobs": []]]]],
+                ["type": "response.completed", "sequence_number": 5, "response": .object(completed)]
+            ]
+            delay = false
+        }
+
+        func sse(_ values: [JSONValue]) throws -> [Data] {
+            try values.map { Data(("data: " + String(decoding: try encodeJSONBody($0), as: UTF8.self) + "\n\n").utf8) }
+        }
+        let first = try sse(start)
+        let rest = try sse(frames)
+        let (body, writer) = AsyncThrowingStream<Data, Error>.makeStream()
+        let task = Task {
+            do {
+                for item in first { writer.yield(item) }
+                if delay { try await Task.sleep(nanoseconds: 120_000_000) }
+                for item in rest { writer.yield(item) }
+                writer.finish()
+            } catch { writer.finish(throwing: error) }
+        }
+        writer.onTermination = { _ in task.cancel() }
+        return .init(statusCode: 200, headers: ["content-type": "text/event-stream", "retry-after-ms": "0"],
+                     body: body, cancelBody: { task.cancel() })
+    }
+}
+
+private actor OpenAIDecemberErrorCapture {
+    private(set) var errors: [AIStreamProviderError] = []
+    func record(_ event: AIGenerationErrorEvent) {
+        if let error = event.error as? AIStreamProviderError { errors.append(error) }
+    }
+}
+
+@Test(arguments: [true, false])
+func openAIDecemberRetriesOnlyOverloadAfterAcceptedSSE(_ recover: Bool) async throws {
+    let transport = OpenAIDecemberSSE(recover: recover)
+    let capture = OpenAIDecemberErrorCapture()
+    let provider = try AIProviders.openAI(settings: ProviderSettings(apiKey: "test-api-key", transport: transport))
+    let model = try provider.responses("gpt-5.1")
+    let stream = AI.streamText(model: model, request: .init(messages: [.user("Say hello")]), onError: { await capture.record($0) })
+    var text = ""
+    var errors: [AIStreamProviderError] = []
+    for try await part in stream {
+        if case .textDeltaPart(_, let delta, _) = part { text += delta }
+        if let error = part.streamProviderError { errors.append(error) }
+    }
+    #expect(await transport.starts == (recover ? 2 : 1))
+    if recover {
+        #expect(text == "Hello!")
+        #expect(await capture.errors.isEmpty)
+        #expect(errors.isEmpty)
+    } else {
+        #expect(await capture.errors.count == 1)
+        #expect(errors.count == 1)
+        #expect(errors.first?.code == "insufficient_quota")
+        #expect(errors.first?.isRetryable == false)
+    }
+}

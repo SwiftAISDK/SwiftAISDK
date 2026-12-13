@@ -47,9 +47,16 @@ enum KlingAIResolvedAuth: Equatable, Sendable {
     case legacy(accessKey: String, secretKey: String)
 }
 
-func resolveKlingAIAuth(settings: KlingAIProviderSettings) throws -> KlingAIResolvedAuth {
+func resolveKlingAIAuth(settings: KlingAIProviderSettings, apiKeyOnly: Bool = false) throws -> KlingAIResolvedAuth {
     if let apiKey = klingAITrimmedSetting(settings.apiKey) {
         return .bearerToken(apiKey)
+    }
+
+    if apiKeyOnly {
+        guard let key = klingAITrimmedSetting(settings.environmentValue("KLINGAI_API_KEY")) else {
+            throw AIError.missingAPIKey(provider: "klingai", environmentVariables: ["KLINGAI_API_KEY"])
+        }
+        return .bearerToken(key)
     }
 
     if settings.accessKey != nil, settings.secretKey != nil {

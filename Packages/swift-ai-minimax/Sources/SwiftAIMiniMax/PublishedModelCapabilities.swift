@@ -5,7 +5,7 @@ public func minimaxModelCapabilities(_ modelID: String) -> AIModelCapabilityDesc
     publishedModelCatalog.description(for: modelID)
 }
 
-// Source: @ai-sdk/minimax@3.0.92 published model capability lookup.
+// Source: @ai-sdk/minimax@3.0.97 published model capability lookup.
 private let publishedModelCatalog = try! AIModelCapabilityCatalog(
     provider: "minimax",
     groupsJSON: #"""

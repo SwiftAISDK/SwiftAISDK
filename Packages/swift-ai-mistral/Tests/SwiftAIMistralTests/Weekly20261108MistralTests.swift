@@ -23,8 +23,15 @@ private actor MistralTestSocket: AIDuplexWebSocketConnection {
 private actor MistralTestWebSockets: AIDuplexWebSocketTransport {
     let socket: MistralTestSocket
     var requests: [AIDuplexWebSocketRequest] = []
+    private(set) var connections: [MistralTestSocket] = []
     init(_ socket: MistralTestSocket = .init()) { self.socket = socket }
-    func connect(_ request: AIDuplexWebSocketRequest) async throws -> any AIDuplexWebSocketConnection { requests.append(request); return socket }
+    func connect(_ request: AIDuplexWebSocketRequest) async throws -> any AIDuplexWebSocketConnection {
+        // Each connection has one event reader, even while a prior cancellation is finishing.
+        let connection = connections.isEmpty ? socket : MistralTestSocket()
+        connections.append(connection)
+        requests.append(request)
+        return connection
+    }
 }
 private func mistralWait(_ predicate: () async -> Bool) async throws {
     let deadline = ContinuousClock.now.advanced(by: .seconds(3))
@@ -125,6 +132,12 @@ func weekly20261108MistralStreamingRejectsInvalidOptions(_ options: JSONValue) a
     for _ in 0..<2 {
         let result = try await provider.streamingTranscriptionModel("future/model").stream(.init(audio: .chunks([]), inputAudioFormat: .init(mediaType: "audio/pcm"), headers: ["X-Override": "new"]))
         result.cancel()
+    }
+    let connections = await sockets.connections
+    try #require(connections.count == 2)
+    #expect(connections[0] !== connections[1])
+    for connection in connections {
+        try await mistralWait { await connection.closes == 1 }
     }
     let requests = await sockets.requests
     #expect(requests.map { $0.headers["authorization"] } == ["Bearer key-1", "Bearer key-2"])

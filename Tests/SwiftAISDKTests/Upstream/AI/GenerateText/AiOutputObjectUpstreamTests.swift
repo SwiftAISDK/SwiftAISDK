@@ -158,6 +158,48 @@ import Testing
     #expect(output?.rawOutput == ["value": "Hello, world!"])
 }
 
+@Test func aiOutputObjectRetriesEarlyStreamErrorsWithRequestBudget() async throws {
+    let frame = #"{"value":"recovered"}"#
+    let model = MockLanguageModel(
+        result: TextGenerationResult(text: "", rawValue: .object([:])),
+        streamSequences: [
+            [.providerError(AIStreamProviderError(message: "overloaded", statusCode: 503))],
+            [
+                .textStart(id: "retry"),
+                .textDeltaPart(id: "retry", delta: frame),
+                .textEnd(id: "retry"),
+                .finish(reason: "stop", usage: TokenUsage(totalTokens: 3))
+            ]
+        ]
+    )
+    var text = ""
+    var output: OutputValue?
+    var receivedProviderError = false
+
+    for try await part in AI.streamText(
+        model: model,
+        prompt: "prompt",
+        output: Output.object(schema: outputValueSchema(), as: OutputValue.self),
+        retryPolicy: AIRetryPolicy(maxRetries: 1, initialDelayNanoseconds: 0)
+    ) {
+        switch part {
+        case let .textDelta(delta):
+            text += delta
+        case let .output(result):
+            output = result.output
+        case let .raw(part):
+            receivedProviderError = receivedProviderError || part.streamProviderError != nil
+        default:
+            break
+        }
+    }
+
+    #expect(model.streamRequests.count == 2)
+    #expect(text == frame)
+    #expect(output == OutputValue(value: "recovered"))
+    #expect(!receivedProviderError)
+}
+
 @Test func aiOutputObjectStreamRetriesExcludeFailedAttemptJSONLikeUpstream() async throws {
     let model = MockLanguageModel(
         result: TextGenerationResult(text: "", rawValue: .object([:])),

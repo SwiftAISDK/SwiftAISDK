@@ -26,12 +26,12 @@ a mismatch becomes an error tool result and does not execute the tool.
 | --- | --- |
 | Case | 41 |
 | Enumeration | 4 |
-| Function | 9 |
+| Function | 11 |
 | Global Variable | 2 |
 | Initializer | 34 |
 | Instance Method | 7 |
-| Instance Property | 163 |
-| Structure | 27 |
+| Instance Property | 166 |
+| Structure | 28 |
 | Type Alias | 9 |
 | Type Method | 5 |
 
@@ -84,8 +84,10 @@ a mismatch becomes an error tool result and does not execute the tool.
 | Enumeration | `SwiftAIProvider.AIToolApprovalStatus` | `enum AIToolApprovalStatus` | [Packages/swift-ai-core/Sources/SwiftAIProvider/CoreTools.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-core/Sources/SwiftAIProvider/CoreTools.swift) |
 | Enumeration | `SwiftAIProvider.LanguageStreamPart` | `enum LanguageStreamPart` | [Packages/swift-ai-core/Sources/SwiftAIProvider/CoreTools.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-core/Sources/SwiftAIProvider/CoreTools.swift) |
 | Enumeration | `SwiftAIProviderUtilities.AIStreamingToolCallTypeValidation` | `enum AIStreamingToolCallTypeValidation` | [Packages/swift-ai-core/Sources/SwiftAIProviderUtilities/StreamingToolCallTracker.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-core/Sources/SwiftAIProviderUtilities/StreamingToolCallTracker.swift) |
+| Function | `SwiftAI.detectToolDrift(current:baseline:)` | `func detectToolDrift(current: [String : String], baseline: [String : String]) -> AIToolDrift` | [Packages/swift-ai-core/Sources/SwiftAI/ToolFingerprints.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-core/Sources/SwiftAI/ToolFingerprints.swift) |
 | Function | `SwiftAI.executionDeniedResult(reason:)` | `func executionDeniedResult(reason: String?) -> JSONValue` | [Packages/swift-ai-core/Sources/SwiftAI/AIToolExecution.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-core/Sources/SwiftAI/AIToolExecution.swift) |
 | Function | `SwiftAI.experimentalToolCaller(_:definition:)` | `func experimentalToolCaller(_ tool: AITool, definition: AIToolCallerDefinition) -> AITool` | [Packages/swift-ai-core/Sources/SwiftAI/CoreTools.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-core/Sources/SwiftAI/CoreTools.swift) |
+| Function | `SwiftAI.fingerprintTools(_:)` | `func fingerprintTools(_ tools: [String : AITool]) -> [String : String]` | [Packages/swift-ai-core/Sources/SwiftAI/ToolFingerprints.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-core/Sources/SwiftAI/ToolFingerprints.swift) |
 | Function | `SwiftAI.toolSearch(name:)` | `func toolSearch(name: String = "toolSearch") -> AITool` | [Packages/swift-ai-core/Sources/SwiftAI/CoreTools.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-core/Sources/SwiftAI/CoreTools.swift) |
 | Function | `SwiftAI.toolSearch(name:maxResults:search:)` | `func toolSearch(name: String = "toolSearch", maxResults: Int, search: AIToolSearchFunction? = nil) throws -> AITool` | [Packages/swift-ai-core/Sources/SwiftAI/CoreTools.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-core/Sources/SwiftAI/CoreTools.swift) |
 | Function | `SwiftAI.toolSearch(name:search:)` | `func toolSearch(name: String = "toolSearch", search: @escaping AIToolSearchFunction) -> AITool` | [Packages/swift-ai-core/Sources/SwiftAI/CoreTools.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-core/Sources/SwiftAI/CoreTools.swift) |
@@ -140,7 +142,9 @@ a mismatch becomes an error tool result and does not execute the tool.
 | Instance Property | `SwiftAI.abortSignal` | `var abortSignal: AIAbortSignal?` | [Packages/swift-ai-core/Sources/SwiftAI/CoreTools.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-core/Sources/SwiftAI/CoreTools.swift) |
 | Instance Property | `SwiftAI.abortSignal` | `var abortSignal: AIAbortSignal?` | [Packages/swift-ai-core/Sources/SwiftAI/CoreTools.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-core/Sources/SwiftAI/CoreTools.swift) |
 | Instance Property | `SwiftAI.abortSignal` | `var abortSignal: AIAbortSignal?` | [Packages/swift-ai-core/Sources/SwiftAI/CoreTools.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-core/Sources/SwiftAI/CoreTools.swift) |
+| Instance Property | `SwiftAI.added` | `let added: [String]` | [Packages/swift-ai-core/Sources/SwiftAI/ToolFingerprints.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-core/Sources/SwiftAI/ToolFingerprints.swift) |
 | Instance Property | `SwiftAI.arguments` | `var arguments: JSONValue` | [Packages/swift-ai-core/Sources/SwiftAI/CoreTools.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-core/Sources/SwiftAI/CoreTools.swift) |
+| Instance Property | `SwiftAI.changed` | `let changed: [String]` | [Packages/swift-ai-core/Sources/SwiftAI/ToolFingerprints.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-core/Sources/SwiftAI/ToolFingerprints.swift) |
 | Instance Property | `SwiftAI.content` | `var content: [AIResultContentPart]` | [Packages/swift-ai-core/Sources/SwiftAI/ToolChoicePreparation.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-core/Sources/SwiftAI/ToolChoicePreparation.swift) |
 | Instance Property | `SwiftAI.context` | `var context: JSONValue?` | [Packages/swift-ai-core/Sources/SwiftAI/CoreTools.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-core/Sources/SwiftAI/CoreTools.swift) |
 | Instance Property | `SwiftAI.contextSchema` | `var contextSchema: JSONValue?` | [Packages/swift-ai-core/Sources/SwiftAI/CoreTools.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-core/Sources/SwiftAI/CoreTools.swift) |
@@ -183,6 +187,7 @@ a mismatch becomes an error tool result and does not execute the tool.
 | Instance Property | `SwiftAI.providerMetadata` | `var providerMetadata: [String : JSONValue]` | [Packages/swift-ai-core/Sources/SwiftAI/CoreTools.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-core/Sources/SwiftAI/CoreTools.swift) |
 | Instance Property | `SwiftAI.providerOptions` | `var providerOptions: [String : JSONValue]` | [Packages/swift-ai-core/Sources/SwiftAI/CoreTools.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-core/Sources/SwiftAI/CoreTools.swift) |
 | Instance Property | `SwiftAI.refineArguments` | `var refineArguments: (@Sendable (JSONValue) async throws -> JSONValue)?` | [Packages/swift-ai-core/Sources/SwiftAI/CoreTools.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-core/Sources/SwiftAI/CoreTools.swift) |
+| Instance Property | `SwiftAI.removed` | `let removed: [String]` | [Packages/swift-ai-core/Sources/SwiftAI/ToolFingerprints.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-core/Sources/SwiftAI/ToolFingerprints.swift) |
 | Instance Property | `SwiftAI.request` | `var request: LanguageModelRequest` | [Packages/swift-ai-core/Sources/SwiftAI/CoreTools.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-core/Sources/SwiftAI/CoreTools.swift) |
 | Instance Property | `SwiftAI.request` | `var request: LanguageModelRequest?` | [Packages/swift-ai-core/Sources/SwiftAI/CoreTools.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-core/Sources/SwiftAI/CoreTools.swift) |
 | Instance Property | `SwiftAI.request` | `var request: LanguageModelRequest` | [Packages/swift-ai-core/Sources/SwiftAI/CoreTools.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-core/Sources/SwiftAI/CoreTools.swift) |
@@ -307,6 +312,7 @@ a mismatch becomes an error tool result and does not execute the tool.
 | Structure | `SwiftAI.AIToolApprovalContext` | `struct AIToolApprovalContext` | [Packages/swift-ai-core/Sources/SwiftAI/CoreTools.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-core/Sources/SwiftAI/CoreTools.swift) |
 | Structure | `SwiftAI.AIToolCallRepairContext` | `struct AIToolCallRepairContext` | [Packages/swift-ai-core/Sources/SwiftAI/CoreTools.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-core/Sources/SwiftAI/CoreTools.swift) |
 | Structure | `SwiftAI.AIToolChoiceViolationError` | `struct AIToolChoiceViolationError` | [Packages/swift-ai-core/Sources/SwiftAI/ToolChoicePreparation.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-core/Sources/SwiftAI/ToolChoicePreparation.swift) |
+| Structure | `SwiftAI.AIToolDrift` | `struct AIToolDrift` | [Packages/swift-ai-core/Sources/SwiftAI/ToolFingerprints.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-core/Sources/SwiftAI/ToolFingerprints.swift) |
 | Structure | `SwiftAI.AIToolExecutionContext` | `struct AIToolExecutionContext` | [Packages/swift-ai-core/Sources/SwiftAI/CoreTools.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-core/Sources/SwiftAI/CoreTools.swift) |
 | Structure | `SwiftAI.AIToolInputAvailableContext` | `struct AIToolInputAvailableContext` | [Packages/swift-ai-core/Sources/SwiftAI/CoreTools.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-core/Sources/SwiftAI/CoreTools.swift) |
 | Structure | `SwiftAI.AIToolInputDeltaContext` | `struct AIToolInputDeltaContext` | [Packages/swift-ai-core/Sources/SwiftAI/CoreTools.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-core/Sources/SwiftAI/CoreTools.swift) |

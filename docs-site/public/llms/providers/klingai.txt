@@ -2,7 +2,7 @@
 
 Source URL: https://swiftaisdk.github.io/SwiftAISDK/providers/klingai/
 
-Kling video generation: text-to-video, image-to-video, multi-image reference video and motion control, selected by the model ID suffix. Jobs are polled until the MP4 URL is ready.
+Kling Image 4.0 with reference files and series output, Kling 4 video with keyframes and Omni inputs, and legacy suffix-based video and motion control. Version 4 requires an API key.
 
 Provider ID: `klingai` · Upstream package: `@ai-sdk/klingai`
 
@@ -34,8 +34,8 @@ The default factory reads these environment variables. Explicit provider setting
 
 | Variable | Purpose |
 | --- | --- |
-| `KLINGAI_API_KEY` | API key sent as a bearer token. Required unless passed in settings or a legacy key pair is used. |
-| `KLINGAI_ACCESS_KEY` | Legacy access key; used with KLINGAI_SECRET_KEY to sign a JWT when no API key is set. |
+| `KLINGAI_API_KEY` | Bearer token for image and video requests. Required for Kling 4 and later. |
+| `KLINGAI_ACCESS_KEY` | Access key for legacy video models only. Pair with KLINGAI_SECRET_KEY. |
 | `KLINGAI_SECRET_KEY` | Legacy secret key paired with KLINGAI_ACCESS_KEY. |
 
 ## Factories
@@ -44,6 +44,7 @@ The default factory reads these environment variables. Explicit provider setting
 
 ## Capabilities
 
+- [Image](https://swiftaisdk.github.io/SwiftAISDK/core/generate-image/)
 - [Video](https://swiftaisdk.github.io/SwiftAISDK/core/generate-video/)
 
 ## Quick start
@@ -68,8 +69,10 @@ factory requires the `configuration` argument. The umbrella factory takes the sa
 
 ## Authentication
 
-Credentials are resolved in this order. Values are trimmed, and blank values are
-skipped.
+Kling Image 4.0 and Kling 4 video require an API key. Pass `apiKey`, supply
+`apiKeyProvider` or set `KLINGAI_API_KEY`. Even when legacy keys are present,
+version 4 reads the API key. The following precedence applies to legacy video
+models. Blank values are skipped.
 
 1. `KlingAIProviderSettings.apiKey`, sent as a bearer token.
 2. `accessKey` and `secretKey` in settings, when both are set.
@@ -84,9 +87,67 @@ settings to read from a dictionary instead of the process environment. The
 default base URL is `https://api-singapore.klingai.com`.
 
 To rotate keys, set `apiKeyProvider` to an async throwing closure. It runs before
-each request; a blank result falls back to the environment or the legacy key pair.
+each authenticated request. A blank result uses the environment API key. Only older video models can fall back to a legacy key pair.
 
-## Model IDs and modes
+## Kling Image 4.0
+
+```swift
+let image = try provider.imageModel("kling-image-4.0")
+let reference = ImageInputFile(
+    url: "https://example.com/ceramic.png",
+    providerOptions: ["klingai": ["id": "vase"]]
+)
+let picture = try await image.generateImage(.init(
+    prompt: "Place @vase on a sunlit oak table",
+    aspectRatio: "16:9",
+    files: [reference],
+    providerOptions: ["klingai": ["resolution": "4k"]]
+))
+print(picture.base64Images.count)
+```
+
+The image endpoint accepts up to nine images per call. Choose `2k`, `4k` or
+`8k`. Use `resultType: "series"` with `seriesAmount` from 2 through 10 or
+`"auto"` for a storyboard. Series mode ignores the requested image count.
+`fileIds` overrides per-file IDs by position. Additional `elements` take
+`elementId` and `id`. Masks and empty prompts fail locally. Unsupported size,
+seed and aspect ratio produce warnings.
+
+Image generation polls immediately, then every two seconds for up to five
+minutes by default. Set `pollIntervalMs` and `pollTimeoutMs` to override these
+values. A third consecutive missing task fails. The SDK downloads each image
+without authorization headers and limits it to 100 MiB. Inspect
+`providerMetadata["klingai"]` for the task ID, billing, reference count and
+image URLs, watermark URLs and series groups.
+
+## Kling 4 video
+
+```swift
+let video = try provider.videoModel("kling-4.0")
+let clip = try await video.generateVideo(.init(
+    prompt: "Orbit around the vase",
+    aspectRatio: "16:9",
+    durationSeconds: 5,
+    inputReferences: [reference],
+    providerOptions: ["klingai": ["resolution": "1080p", "audio": "native"]]
+))
+print(clip.urls)
+```
+
+A prompt alone uses text-to-video. Keyframes use image-to-video unless an
+aspect ratio is supplied. References, elements, audio, adaptive aspect ratio
+or keyframes with an aspect ratio select Omni. Use `endpoint` to select a
+route or `contents` to supply ordered inputs with custom IDs. Video references
+require URLs. `referenceVideoType: "base"` selects the first video as the base.
+Flash accepts a first frame and maps standard resolutions to 720p only.
+Version 4 always generates audio. Legacy options produce warnings and unknown
+keys are omitted. `callbackUrl` overrides the operation webhook URL.
+
+To resume a video task, keep the complete operation returned by
+`startVideoGeneration`, including `apiVersion`. Status includes billing and
+numeric input and output durations when available.
+
+## Legacy video models
 
 The suffix of the model ID selects the endpoint:
 
@@ -110,7 +171,7 @@ ignored when `frameImages` is set.
 - Unsupported standard options (`resolution`, `seed`, `fps`, more than one video,
 `aspectRatio` on image-to-video or motion control) return warnings.
 
-## Provider options
+## Legacy provider options
 
 Use `providerOptions["klingai"]` with camelCase keys. Known keys are validated and
 converted to the API's snake_case names; unknown keys pass through unchanged.

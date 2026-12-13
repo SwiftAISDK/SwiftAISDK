@@ -200,6 +200,10 @@ Execution wrappers compose in the order integrations are registered or passed on
 
 ## Streams
 
+When a consumer cancels an active `streamObject` stream, telemetry records
+one `abort` event. The step and object finish callbacks are skipped, even
+when the underlying iterator returns `nil` on cancellation.
+
 Streaming telemetry records the start event before the stream emits parts and records a terminal event when the stream ends, fails, or is aborted. Stream failures surface through the `AsyncThrowingStream`, so collect telemetry and consume the stream in the same task boundary when you need correlated logs.
 
 When [`streamRetries`](https://swiftaisdk.github.io/SwiftAISDK/core/stream-text/#retry-behavior) recovers a stream after

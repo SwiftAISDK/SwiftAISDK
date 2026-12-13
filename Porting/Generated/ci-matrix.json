@@ -294,6 +294,16 @@
       ]
     },
     {
+      "package": "swift-ai-inworld",
+      "directory": "Packages/swift-ai-inworld",
+      "state": "extracted",
+      "independentBuildReady": true,
+      "command": "swift test --package-path Packages/swift-ai-inworld",
+      "upstream": [
+        "@ai-sdk/inworld"
+      ]
+    },
+    {
       "package": "swift-ai-klingai",
       "directory": "Packages/swift-ai-klingai",
       "state": "extracted",

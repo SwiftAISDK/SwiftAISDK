@@ -6,6 +6,6 @@ import SwiftAIKlingAI
 
 extension KlingAIVideoModel {
     convenience init(modelID: String, config: ModelHTTPConfig) {
-        self.init(modelID: modelID, config: KlingAIModelConfiguration(http: config.httpClient, baseURL: config.baseURL))
+        self.init(modelID: modelID, config: config.klingAIConfiguration ?? KlingAIModelConfiguration(http: config.httpClient, baseURL: config.baseURL))
     }
 }

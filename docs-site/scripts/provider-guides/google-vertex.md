@@ -133,8 +133,16 @@ credentials. Background interactions are polled until they finish.
 
 Use `GoogleInteractionsFileOptions` under the file's `google` provider metadata
 for per-file resolution or page, sheet, and clip selections when the model
-supports them. Tool results use top-level `function_result` steps, so their
+supports them. For image edits, mark the original and mask with
+`referenceType: .baseImage` and `referenceType: .mask`. GenerateContent
+uses `GoogleFilePartOptions(imageReferenceType:)` instead.
+Client tool results use top-level `function_result` steps, so their
 document and audio content can travel with their call ID and signature.
+
+When replaying assistant history, preserve each built-in tool call and
+result with its `google` metadata. Vertex uses the shared Interactions
+converter for signatures, search type, MCP server name and error status.
+The server name distinguishes an MCP tool from a Google tool of the same name.
 
 Pass `GoogleVertexTools.mcpServer(name:url:headers:allowedTools:)` in the
 request's `tools` to connect a remote MCP server from an Interactions model.

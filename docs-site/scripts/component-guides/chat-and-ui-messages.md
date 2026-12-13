@@ -1,3 +1,20 @@
+## Adapt a plain text stream
+
+Use `transformTextToUIMessageStream` to display an
+`AsyncThrowingStream<String, Error>` in the native UI stream reducer. The stream
+opens one text part, forwards deltas in order and closes it on success.
+The optional `textID` identifies that part. An input error propagates to the
+consumer.
+
+~~~swift
+let parts = transformTextToUIMessageStream(textDeltas, textID: "answer")
+var reducer = AIUIMessageStreamReducer()
+for try await part in parts {
+    let message = try reducer.consume(part)
+    // Render the updated message.
+}
+~~~
+
 ## Awaitable lifecycle and restored tools
 
 `await session.stopAndWait()` waits for active send/reconnect consumer tasks to settle;

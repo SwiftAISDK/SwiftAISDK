@@ -43,6 +43,7 @@ struct ModelHTTPConfig: @unchecked Sendable {
     var alibabaVideoBaseURL: String?
     var alibabaEmbeddingBaseURL: String?
     var alibabaIncludeUsage = true
+    var klingAIConfiguration: KlingAIModelConfiguration?
 
     init(
         providerID: String,

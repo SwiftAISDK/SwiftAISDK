@@ -5,7 +5,7 @@ public func liquidModelCapabilities(_ modelID: String) -> AIModelCapabilityDescr
     publishedModelCatalog.description(for: modelID)
 }
 
-// Source: @ai-sdk/liquid@3.0.6 published model capability lookup.
+// Source: @ai-sdk/liquid@3.0.10 published model capability lookup.
 private let publishedModelCatalog = try! AIModelCapabilityCatalog(
     provider: "liquid",
     groupsJSON: #"""

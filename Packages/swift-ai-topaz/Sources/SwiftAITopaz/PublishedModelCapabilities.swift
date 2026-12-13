@@ -5,7 +5,7 @@ public func topazModelCapabilities(_ modelID: String) -> AIModelCapabilityDescri
     publishedModelCatalog.description(for: modelID)
 }
 
-// Source: @ai-sdk/topaz@3.0.35 published model capability lookup.
+// Source: @ai-sdk/topaz@3.0.39 published model capability lookup.
 private let publishedModelCatalog = try! AIModelCapabilityCatalog(
     provider: "topaz",
     groupsJSON: #"""

@@ -12,11 +12,9 @@ import Testing
 
 private let galileoTranscript = "galileo was an american robotic space program that studied the planet jupiter and its moons as well as several other solar system bodies named after the italian astronomer galileo galilei the galileo spacecraft consisted of an orbiter and an atmospheric entry probe it was delivered into earth orbit on october eighteen nineteen eighty nine by space shuttle atlantis on the sts-thirty four mission and arrived at jupiter on december seven nineteen ninety five after gravity assist flybys of venus and earth and became the first spacecraft to orbit jupiter"
 
-/// Compact form of `__fixtures__/deepgram-transcription.json` (same transcript,
-/// duration, detected language and the first two word timings).
-private let deepgramTranscriptionFixture = """
-{"metadata":{"transaction_key":"deprecated","request_id":"e9ad6d71-4f48-4f6e-8b19-035dbcdda8cb","created":"2026-02-12T22:42:32.266Z","duration":36.744,"channels":1,"models":["2187e11a-3532-4498-b076-81fa530bdd49"]},"results":{"channels":[{"alternatives":[{"transcript":"\(galileoTranscript)","confidence":0.99902344,"words":[{"word":"galileo","start":0.16,"end":0.79999995,"confidence":0.99641925},{"word":"was","start":0.79999995,"end":0.96,"confidence":0.99902344}]}],"detected_language":"en","language_confidence":0.99352765}]}}
-"""
+private let deepgramTranscriptionFixture = try! String(
+    contentsOf: Bundle.module.url(forResource: "deepgram-transcription", withExtension: "json")!, encoding: .utf8
+)
 
 private func deepgramParityProvider(_ transport: RecordingTransport, headers: [String: String] = [:]) throws -> DeepgramProvider {
     try AIProviders.deepgram(configuration: DeepgramProviderSettings(apiKey: "test-api-key", headers: headers, transport: transport))
@@ -285,7 +283,7 @@ func parityWait(_ predicate: () async -> Bool) async throws {
     }
 }
 
-private func parityStream(
+func parityStream(
     _ sockets: ParitySockets,
     options: [String: JSONValue]? = nil,
     format: AIStreamingAudioFormat = .init(mediaType: "audio/pcm", sampleRate: 16000),
@@ -303,7 +301,7 @@ private func parityStream(
     ))
 }
 
-private func parityCollect(_ result: StreamingTranscriptionResult) -> Task<[StreamingTranscriptionPart], Error> {
+func parityCollect(_ result: StreamingTranscriptionResult) -> Task<[StreamingTranscriptionPart], Error> {
     Task { var parts: [StreamingTranscriptionPart] = []; for try await part in result.stream { parts.append(part) }; return parts }
 }
 

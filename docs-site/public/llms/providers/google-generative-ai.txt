@@ -2,7 +2,7 @@
 
 Source URL: https://swiftaisdk.github.io/SwiftAISDK/providers/google-generative-ai/
 
-Gemini API text, embeddings, image, speech, Video, unary and Live transcription, streaming speech translation, files, decisions, extraction, realtime and batches.
+Gemini GenerateContent, signed Interactions history, embeddings, image editing with base and mask parts, speech, video, unary and Live transcription, streaming speech translation, files, decisions, extraction, realtime and batches.
 
 Provider ID: `google.generative-ai` · Upstream package: `@ai-sdk/google`
 
@@ -237,6 +237,29 @@ speakers. The sample rate is in `providerMetadata["google"]["sampleRate"]`.
 and polls every 10 seconds for up to 10 minutes; change this with
 `pollIntervalMs` and `pollTimeoutMs` under `providerOptions["google"]`.
 
+### Editing and enlarging images
+
+`gemini-nano-banana-3` accepts image input. Its supported reasoning levels
+are `minimal`, `medium` and `high`. Both `none` and `low` map to `minimal`.
+To constrain an edit in GenerateContent, mark the original image and the
+binary PNG mask on their file parts. White mask pixels may change.
+
+```swift
+let base = GoogleFilePartOptions(imageReferenceType: .baseImage)
+let mask = GoogleFilePartOptions(imageReferenceType: .mask)
+let edit = AIMessage(role: .user, content: [
+    .file(mimeType: "image/png", data: originalPNG, providerMetadata: ["google": base.jsonValue]),
+    .file(mimeType: "image/png", data: maskPNG, providerMetadata: ["google": mask.jsonValue]),
+    .text("Replace the mug inside the mask.")
+])
+```
+
+Under `providerOptions["google"]["imageConfig"]`, use `imageSize: "8K"`
+with `task: "UPSCALE"` to enlarge an image. `SVG_LAYERING` requests a
+layered SVG and preview. `background` accepts `AUTO`, `TRANSPARENT` or
+`OPAQUE`. The separate image model API accepts image inputs and rejects
+a standalone mask argument.
+
 ## Interactions API
 
 `interactionsModel(_:)` uses the Interactions API, and `interactionsAgent(_:)`
@@ -258,9 +281,22 @@ to select its rendering resolution, document pages, spreadsheet cells, or a
 media clip. Select a clip with numeric offsets in seconds. Per-file resolution
 takes precedence over the request's `mediaResolution` for images, documents,
 and video. Malformed inspection options fail before sending the request.
-Tool results are sent as top-level `function_result` steps. Their ordered
+For an image edit use `GoogleInteractionsFileOptions(referenceType: .baseImage)`
+and `.mask`. A reference on a non-image part produces a warning. An image
+entry in `responseFormat` accepts `imageSize: "8K"` and `background` set
+to `auto`, `transparent` or `opaque`. The separate `imageTask` option
+selects `upscale` or `svg_layering`. Hosted agents ignore it with a warning.
+
+Client tool results are sent as top-level `function_result` steps. Their ordered
 `result` content can include documents and audio along with text, images, and
 video when the model supports those inputs.
+
+Keep assistant tool calls and results together when sending history again.
+For Google Search, Maps, URL context, file search, code execution and MCP,
+the SDK replays the native steps. Their `google` metadata retains the
+interaction ID, signatures, search type and MCP server name when supplied.
+A server name disambiguates an MCP tool named `file_search` from Google's
+own tool. Unknown provider-executed steps are dropped with a warning.
 
 On supported models such as `gemini-4-carbon`, a system message following
 conversation history becomes a `system_input` step before the next user turn.

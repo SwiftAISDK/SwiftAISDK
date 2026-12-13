@@ -5,7 +5,7 @@ public func assemblyaiModelCapabilities(_ modelID: String) -> AIModelCapabilityD
     publishedModelCatalog.description(for: modelID)
 }
 
-// Source: @ai-sdk/assemblyai@3.0.92 published model capability lookup.
+// Source: @ai-sdk/assemblyai@3.0.96 published model capability lookup.
 private let publishedModelCatalog = try! AIModelCapabilityCatalog(
     provider: "assemblyai",
     groupsJSON: #"""

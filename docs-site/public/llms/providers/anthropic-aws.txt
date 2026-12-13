@@ -77,6 +77,10 @@ Requests go to `https://aws-external-anthropic.<region>.api.aws/v1` and carry an
 required unless you set `baseURL`. The region must be a single DNS label.
 `messages(...)` is an alias for `languageModel(...)`.
 
+Messages expose [Advisor cache usage](https://swiftaisdk.github.io/SwiftAISDK/providers/anthropic/#advisor-cache-usage)
+under `providerMetadata["anthropic"]`. The existing `"anthropic-aws"` key
+continues to return the same message metadata.
+
 ## Authentication
 
 The provider picks the first available method:

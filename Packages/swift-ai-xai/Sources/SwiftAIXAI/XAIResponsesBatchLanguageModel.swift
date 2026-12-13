@@ -25,11 +25,45 @@ public final class XAIResponsesBatchLanguageModel: BatchLanguageModel, @unchecke
     }
 
     public func generate(_ request: LanguageModelRequest) async throws -> TextGenerationResult {
-        try await languageModel.generate(request)
+        var result = try await languageModel.generate(request)
+        if let usage = result.rawValue["usage"], usage != .null {
+            guard let normalized = xaiResponsesUsage(usage) else {
+                throw AIError.invalidResponse(provider: providerID, message: "Invalid xAI Responses usage.")
+            }
+            result.usage = normalized
+        }
+        return result
     }
 
     public func stream(_ request: LanguageModelRequest) -> AsyncThrowingStream<LanguageStreamPart, Error> {
-        languageModel.stream(request)
+        AsyncThrowingStream { continuation in
+            let task = Task {
+                do {
+                    for try await part in languageModel.stream(request) {
+                        try Task.checkCancellation()
+                        switch part {
+                        case let .finishMetadata(reason, usage?, metadata):
+                            guard let raw = usage.rawValue, raw != .null else {
+                                continuation.yield(part)
+                                continue
+                            }
+                            if let normalized = xaiResponsesUsage(raw) {
+                                continuation.yield(.finishMetadata(reason: reason, usage: normalized, providerMetadata: metadata))
+                            } else {
+                                continuation.yield(.error(message: "Invalid xAI Responses usage.", rawValue: raw))
+                                continuation.yield(.finishMetadata(reason: "error", usage: nil, providerMetadata: metadata))
+                            }
+                        default:
+                            continuation.yield(part)
+                        }
+                    }
+                    continuation.finish()
+                } catch {
+                    continuation.finish(throwing: error)
+                }
+            }
+            continuation.onTermination = { _ in task.cancel() }
+        }
     }
 
     public func startBatch(
@@ -927,6 +961,49 @@ private func isValidXAIBatchTextChoice(_ value: JSONValue) -> Bool {
               }) else {
             return false
         }
+    }
+    return true
+}
+
+private func xaiResponsesUsage(_ value: JSONValue) -> TokenUsage? {
+    guard isValidXAIResponsesUsage(value),
+          let input = value["input_tokens"]?.intValue,
+          let output = value["output_tokens"]?.intValue else {
+        return nil
+    }
+    let cached = value["input_tokens_details"]?["cached_tokens"]?.intValue ?? 0
+    let reasoning = value["output_tokens_details"]?["reasoning_tokens"]?.intValue ?? 0
+    let includesCached = cached <= input
+    let inputTotal = includesCached ? (input, false) : input.addingReportingOverflow(cached)
+    let uncached = includesCached ? input.subtractingReportingOverflow(cached) : (input, false)
+    let text = output.subtractingReportingOverflow(reasoning)
+    guard !inputTotal.1, !uncached.1, !text.overflow else { return nil }
+    return TokenUsage(
+        inputTokens: inputTotal.0,
+        outputTokens: output,
+        totalTokens: value["total_tokens"]?.intValue,
+        inputTokensNoCache: uncached.0,
+        inputTokensCacheRead: cached,
+        outputTextTokens: text.partialValue,
+        outputReasoningTokens: reasoning,
+        rawValue: value
+    )
+}
+
+private func isValidXAIResponsesUsage(_ value: JSONValue) -> Bool {
+    guard let usage = value.objectValue,
+          isFiniteXAINumber(usage["input_tokens"]),
+          isFiniteXAINumber(usage["output_tokens"]),
+          isNullishXAINumber(usage["cost_in_usd_ticks"]) else {
+        return false
+    }
+    for key in ["total_tokens", "num_sources_used", "num_server_side_tools_used"] {
+        if let value = usage[key], !isFiniteXAINumber(value) { return false }
+    }
+    for (field, key) in [("input_tokens_details", "cached_tokens"), ("output_tokens_details", "reasoning_tokens")] {
+        guard let value = usage[field] else { continue }
+        guard let details = value.objectValue else { return false }
+        if let count = details[key], !isFiniteXAINumber(count) { return false }
     }
     return true
 }

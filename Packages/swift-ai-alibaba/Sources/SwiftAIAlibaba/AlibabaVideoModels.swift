@@ -4,7 +4,7 @@ import SwiftAITransport
 import SwiftAIProviderUtilities
 
 
-public final class AlibabaVideoModel: VideoModel, @unchecked Sendable {
+public final class AlibabaVideoModel: AsyncVideoModel, @unchecked Sendable {
     public let providerID = "alibaba.video"
     public let modelID: String
     private let config: AlibabaModelConfiguration
@@ -15,6 +15,38 @@ public final class AlibabaVideoModel: VideoModel, @unchecked Sendable {
     }
 
     public func generateVideo(_ request: VideoGenerationRequest) async throws -> VideoGenerationResult {
+        let (start, body, options) = try await submit(request)
+        let statusRequest = VideoGenerationOperationStatusRequest(
+            operation: start.operation, headers: request.headers, abortSignal: request.abortSignal
+        )
+        let started = DispatchTime.now().uptimeNanoseconds
+        let timeout = alibabaPollTimeout(options)
+        while true {
+            switch try await videoGenerationStatus(statusRequest) {
+            case .completed(var result):
+                result.warnings = start.warnings + result.warnings
+                result.requestMetadata = videoGenerationRequestMetadata(request, body: body)
+                return result
+            case .failed(let message, _, _):
+                throw AIError.invalidResponse(provider: providerID, message: message)
+            case .pending:
+                if DispatchTime.now().uptimeNanoseconds - started > timeout {
+                    throw AIError.invalidResponse(provider: providerID, message: "Alibaba video generation timed out.")
+                }
+                try await sleepWithAbortSignal(nanoseconds: alibabaPollInterval(options), abortSignal: request.abortSignal)
+            }
+        }
+    }
+
+    public func startVideoGeneration(
+        _ request: VideoGenerationOperationStartRequest
+    ) async throws -> VideoGenerationOperationStartResult {
+        try await submit(request.request).start
+    }
+
+    private func submit(
+        _ request: VideoGenerationRequest
+    ) async throws -> (start: VideoGenerationOperationStartResult, body: JSONValue, options: [String: JSONValue]) {
         let options = try alibabaVideoProviderOptions(from: request)
         let built = try alibabaVideoBuildRequest(request, modelID: modelID, options: options)
         let warnings = built.warnings
@@ -41,60 +73,60 @@ public final class AlibabaVideoModel: VideoModel, @unchecked Sendable {
                 message: "No task_id returned from Alibaba API. Response: \(alibabaJSONString(created) ?? "")"
             )
         }
-        let raw = try await pollAlibaba(
-            taskID: taskID,
-            base: base,
-            headers: request.headers,
-            intervalNanoseconds: alibabaPollInterval(options),
-            timeoutNanoseconds: alibabaPollTimeout(options),
-            abortSignal: request.abortSignal
-        )
-        guard let url = raw.raw["output"]?["video_url"]?.stringValue, !url.isEmpty else {
-            throw AIError.invalidResponse(
-                provider: providerID,
-                message: "No video URL in response. Task ID: \(raw.raw["output"]?["task_id"]?.stringValue ?? "undefined")"
-            )
-        }
-        return VideoGenerationResult(
-            urls: [url],
-            operationID: taskID,
-            rawValue: raw.raw,
+        let start = VideoGenerationOperationStartResult(
+            operation: ["taskId": .string(taskID)],
             warnings: warnings,
-            providerMetadata: alibabaVideoProviderMetadata(taskID: raw.raw["output"]?["task_id"]?.stringValue ?? taskID, raw: raw.raw, videoURL: url),
-            requestMetadata: videoGenerationRequestMetadata(request, body: body),
-            responseMetadata: aiResponseMetadata(from: raw.raw, response: raw.response, modelID: modelID)
+            responseMetadata: aiResponseMetadata(from: created, response: createResponse, modelID: modelID)
         )
+        return (start, body, options)
     }
 
-    private func pollAlibaba(taskID: String, base: String, headers: [String: String], intervalNanoseconds: UInt64, timeoutNanoseconds: UInt64, abortSignal: AIAbortSignal?) async throws -> AlibabaPollResult {
-        let started = DispatchTime.now().uptimeNanoseconds
-        while true {
-            let response = try await config.transport.send(AIHTTPRequest(
-                method: "GET",
-                url: try requireURL("\(base)/api/v1/tasks/\(encodePathSegment(taskID))"),
-                headers: config.headers.mergingHeaders(headers),
-                abortSignal: abortSignal
-            ))
-            guard (200..<300).contains(response.statusCode) else {
-                throw alibabaVideoHTTPStatusError(provider: providerID, response: response)
-            }
-            let raw = try response.jsonValue()
-            switch raw["output"]?["task_status"]?.stringValue {
-            case "SUCCEEDED":
-                return AlibabaPollResult(raw: raw, response: response)
-            case let status? where status == "FAILED" || status == "CANCELED":
-                let detail = raw["output"]?["message"]?.stringValue ?? ""
+    public func videoGenerationStatus(
+        _ request: VideoGenerationOperationStatusRequest
+    ) async throws -> VideoGenerationOperationStatusResult {
+        guard let taskID = request.operation["taskId"]?.stringValue, !taskID.isEmpty else {
+            throw AIError.invalidArgument(argument: "operation.taskId", message: "An Alibaba video task ID is required.")
+        }
+        let response = try await config.transport.send(AIHTTPRequest(
+            method: "GET",
+            url: try requireURL("\(config.resolvedVideoBaseURL)/api/v1/tasks/\(encodePathSegment(taskID))"),
+            headers: config.headers.mergingHeaders(request.headers),
+            abortSignal: request.abortSignal
+        ))
+        guard (200..<300).contains(response.statusCode) else {
+            throw alibabaVideoHTTPStatusError(provider: providerID, response: response)
+        }
+        let raw = try response.jsonValue()
+        let metadata = aiResponseMetadata(from: raw, response: response, modelID: modelID)
+        let output = raw["output"]
+        switch output?["task_status"]?.stringValue {
+        case "SUCCEEDED":
+            guard let url = output?["video_url"]?.stringValue, !url.isEmpty else {
                 throw AIError.invalidResponse(
                     provider: providerID,
-                    message: "Video generation \(status.lowercased()). Task ID: \(taskID). \(detail)"
-                        .trimmingCharacters(in: .whitespacesAndNewlines)
+                    message: "No video URL in response. Task ID: \(output?["task_id"]?.stringValue ?? "undefined")"
                 )
-            default:
-                if DispatchTime.now().uptimeNanoseconds - started > timeoutNanoseconds {
-                    throw AIError.invalidResponse(provider: providerID, message: "Alibaba video generation timed out.")
-                }
-                try await sleepWithAbortSignal(nanoseconds: intervalNanoseconds, abortSignal: abortSignal)
             }
+            let format = output?["output_format"]?.stringValue ?? raw["usage"]?["output_format"]?.stringValue
+            return .completed(VideoGenerationResult(
+                urls: [url],
+                operationID: taskID,
+                mediaType: format?.lowercased() == "mov" ? "video/quicktime" : "video/mp4",
+                rawValue: raw,
+                providerMetadata: alibabaVideoProviderMetadata(
+                    taskID: output?["task_id"]?.stringValue ?? taskID, raw: raw, videoURL: url
+                ),
+                responseMetadata: metadata
+            ))
+        case let status? where status == "FAILED" || status == "CANCELED":
+            let detail = output?["message"]?.stringValue ?? ""
+            return .failed(
+                message: "Video generation \(status.lowercased()). Task ID: \(taskID). \(detail)"
+                    .trimmingCharacters(in: .whitespacesAndNewlines),
+                responseMetadata: metadata
+            )
+        default:
+            return .pending(responseMetadata: metadata)
         }
     }
 }
@@ -176,7 +208,7 @@ private func alibabaValidateVideoProviderOptions(_ options: [String: JSONValue])
         case "negativePrompt", "audioUrl":
             try alibabaRequireStringOrNull(value, argument: "providerOptions.alibaba.\(key)", label: key)
             if value != .null { output[key] = value }
-        case "promptExtend", "watermark", "audio":
+        case "promptExtend", "watermark", "audio", "returnLastFrame":
             try alibabaRequireBooleanOrNull(value, argument: "providerOptions.alibaba.\(key)", label: key)
             if value != .null { output[key] = value }
         case "shotType":
@@ -188,8 +220,14 @@ private func alibabaValidateVideoProviderOptions(_ options: [String: JSONValue])
         case "media":
             try alibabaRequireVideoMediaArrayOrNull(value, argument: "providerOptions.alibaba.media")
             if value != .null { output[key] = value }
+        case "referenceTaskType":
+            try alibabaRequireEnumOrNull(value, argument: "providerOptions.alibaba.referenceTaskType", label: key, allowed: ["auto", "reference", "edit", "extend"])
+            if value != .null { output[key] = value }
+        case "outputFormat":
+            try alibabaRequireEnumOrNull(value, argument: "providerOptions.alibaba.outputFormat", label: key, allowed: ["mp4", "mov"])
+            if value != .null { output[key] = value }
         case "ratio":
-            try alibabaRequireEnumOrNull(value, argument: "providerOptions.alibaba.ratio", label: "ratio", allowed: ["adaptive", "16:9", "9:16", "1:1", "4:3", "3:4"])
+            try alibabaRequireEnumOrNull(value, argument: "providerOptions.alibaba.ratio", label: "ratio", allowed: ["adaptive", "21:9", "16:9", "9:16", "1:1", "4:3", "3:4"])
             if value != .null { output[key] = value }
         case "pollIntervalMs", "pollTimeoutMs":
             try alibabaRequirePositiveNumberOrNull(value, argument: "providerOptions.alibaba.\(key)", label: key)
@@ -317,6 +355,7 @@ private func alibabaVideoBuildRequest(
             from: request,
             options: options,
             warnings: &warnings,
+            supportsAudioReferences: true,
             firstFrame: alibabaVideoStartImage(from: request),
             lastFrame: request.frameImages.first(where: { $0.frameType == .lastFrame })?.image
         ) {
@@ -328,6 +367,7 @@ private func alibabaVideoBuildRequest(
                 from: request,
                 options: options,
                 warnings: &warnings,
+                supportsAudioReferences: false,
                 firstFrame: request.frameImages.first(where: { $0.frameType == .firstFrame })?.image
             ) {
                 input["media"] = media
@@ -412,6 +452,22 @@ private func alibabaVideoBuildRequest(
         }
     }
 
+    for (option, parameter) in [
+        ("referenceTaskType", "reference_task_type"),
+        ("returnLastFrame", "return_last_frame"),
+        ("outputFormat", "output_format")
+    ] {
+        guard let value = alibabaNonNull(options[option]) else { continue }
+        if wan3 {
+            parameters[parameter] = value
+        } else {
+            warnings.append(AIWarning(
+                type: "unsupported", feature: option,
+                message: "The \(option) option is only supported on wan3 models such as HappyWan. It was ignored."
+            ))
+        }
+    }
+
     if let aspectRatio = request.aspectRatio, !aspectRatio.isEmpty, !supportsRatio {
         warnings.append(AIWarning(
             type: "unsupported",
@@ -445,6 +501,7 @@ private func alibabaVideoMedia(
     from request: VideoGenerationRequest,
     options: [String: JSONValue],
     warnings: inout [AIWarning],
+    supportsAudioReferences: Bool,
     firstFrame: ImageInputFile? = nil,
     lastFrame: ImageInputFile? = nil
 ) throws -> JSONValue? {
@@ -453,22 +510,38 @@ private func alibabaVideoMedia(
     }
     var media: [JSONValue] = []
     for reference in request.inputReferences {
-        if let url = reference.url {
-            media.append(.object([
-                "type": .string(alibabaIsVideoURL(url) ? "reference_video" : "reference_image"),
-                "url": .string(url)
-            ]))
-        } else if reference.mediaType?.lowercased().hasPrefix("image/") == true {
-            media.append(.object([
-                "type": .string("reference_image"),
-                "url": .string(try convertImageModelFileToDataURI(reference))
-            ]))
+        let kind: String
+        if let mime = reference.mediaType {
+            kind = mime.prefix(while: { $0 != "/" }).lowercased()
+        } else if let url = reference.url, alibabaIsVideoURL(url) {
+            kind = "video"
+        } else if let url = reference.url, url.range(of: #"\.(mp3|wav)([?#]|$)"#, options: [.regularExpression, .caseInsensitive]) != nil {
+            kind = "audio"
         } else {
+            kind = "image"
+        }
+        if !["image", "video", "audio"].contains(kind) {
             warnings.append(AIWarning(
-                type: "unsupported",
-                feature: "inputReferences",
+                type: "unsupported", feature: "inputReferences",
+                message: "Alibaba accepts image, video, and audio references; the \"\(reference.mediaType ?? "")\" reference was skipped."
+            ))
+        } else if kind == "audio" && !supportsAudioReferences {
+            warnings.append(AIWarning(
+                type: "unsupported", feature: "inputReferences",
+                message: "Audio references are only supported on wan3 models such as HappyWan. The audio reference was skipped."
+            ))
+        } else if let url = reference.url {
+            media.append(["type": .string("reference_\(kind)"), "url": .string(url)])
+        } else if kind == "video" {
+            warnings.append(AIWarning(
+                type: "unsupported", feature: "inputReferences",
                 message: "Alibaba reference-to-video requires URL references for videos. Non-URL video reference was skipped."
             ))
+        } else {
+            media.append([
+                "type": .string("reference_\(kind)"),
+                "url": .string(try convertImageModelFileToDataURI(reference))
+            ])
         }
     }
     if let firstFrame {
@@ -534,16 +607,14 @@ private func alibabaVideoReferenceURLs(
     return urls
 }
 
-private struct AlibabaPollResult {
-    var raw: JSONValue
-    var response: AIHTTPResponse
-}
-
 private func alibabaVideoProviderMetadata(taskID: String, raw: JSONValue, videoURL: String) -> [String: JSONValue] {
     var metadata: [String: JSONValue] = [
         "taskId": .string(taskID),
         "videoUrl": .string(videoURL)
     ]
+    if let lastFrame = raw["output"]?["last_frame_url"]?.stringValue {
+        metadata["lastFrameUrl"] = .string(lastFrame)
+    }
     if let actualPrompt = raw["output"]?["actual_prompt"]?.stringValue, !actualPrompt.isEmpty {
         metadata["actualPrompt"] = .string(actualPrompt)
     }

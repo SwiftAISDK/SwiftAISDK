@@ -54,6 +54,8 @@ struct OpenAIResponsesStreamingToolCalls {
                 return handleApplyPatchAdded(item: item, index: index)
             case "tool_search_call":
                 return handleToolSearchAdded(item: item, index: index)
+            case "video_metadata_call", "video_read_call", "video_metadata_call_output", "video_read_call_output":
+                return [] // Wait for final fields on output_item.done.
             case "program", "program_output", "local_shell_call", "shell_call", "shell_call_output", "tool_search_output", "mcp_call", "mcp_list_tools", "mcp_approval_request":
                 return []
             default:
@@ -219,6 +221,16 @@ struct OpenAIResponsesStreamingToolCalls {
                 return handleApplyPatchDone(item: item, index: index)
             case "computer_call":
                 return handleComputerUseDone(item: item, index: index)
+            case "video_metadata_call", "video_read_call":
+                guard let call = openAIResponsesToolCall(from: item, providerID: providerID, toolNameAliases: toolNameAliases) else { return [] }
+                return [
+                    .toolInputStart(id: call.id, name: call.name, providerExecuted: call.providerExecuted),
+                    .toolInputDelta(id: call.id, delta: call.arguments),
+                    .toolInputEnd(id: call.id),
+                    .toolCall(call)
+                ]
+            case "video_metadata_call_output", "video_read_call_output":
+                return openAIResponsesToolResult(from: item, providerID: providerID, toolNameAliases: toolNameAliases).map { [.toolResult($0)] } ?? []
             case "tool_search_call":
                 return handleToolSearchDone(item: item, index: index)
             case "tool_search_output":

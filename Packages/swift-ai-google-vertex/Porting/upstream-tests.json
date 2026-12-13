@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "package": "swift-ai-google-vertex",
+  "upstream": "@ai-sdk/google-vertex",
+  "version": "5.0.161",
+  "testRef": "2c6308e770ace7cbce9d83e953e123571b5119ba",
+  "archiveIntegrity": "sha512-/F/jD1r1yiPdCvnQycUFkV4OVhR7MMTTDqTt7Yz39iRK3no+KjhiLKek6rztyG6K9T2n/vb7aN/HB211ys79PQ==",
+  "archiveSHA256": "928134ea55d18eba9c27be82a7f490be33b865f72e37a9ac16072ea36db9f15d",
+  "scope": "Changed release tests. See Docs/Archive/WeeklyUpstreamAudit20261213.json for unchanged files and previous coverage limits.",
+  "testDispositions": [
+    {
+      "path": "packages/google-vertex/src/anthropic/google-vertex-anthropic-provider.test.ts",
+      "sha256": "4059204552cc6ef55c0703c48c4f1f0a0d6c3b21a129f8569485b807a961e25b",
+      "disposition": "typescript-only-delta",
+      "swiftTests": [],
+      "exclusion": "The release removes TypeScript casts, bindings, import or non-null assertions, or simplifies equivalent expressions. It introduces no changed Swift runtime expectation in this file."
+    },
+    {
+      "path": "packages/google-vertex/src/edge/google-vertex-auth-edge.test.ts",
+      "sha256": "255aae97dcdd9ed3e8feff286acb7896d1b95cddeb9e10c25343687c8eec4cc6",
+      "disposition": "typescript-only-delta",
+      "swiftTests": [],
+      "exclusion": "The release removes TypeScript casts, bindings, import or non-null assertions, or simplifies equivalent expressions. It introduces no changed Swift runtime expectation in this file."
+    },
+    {
+      "path": "packages/google-vertex/src/gemini-transcription/google-vertex-gemini-transcription-model.test.ts",
+      "sha256": "77437218dfc5c5303ea3f1e43bb48bac7f99a44de3688f069c4f6e6b041dd6bc",
+      "disposition": "typescript-only-delta",
+      "swiftTests": [],
+      "exclusion": "The release removes TypeScript casts, bindings, import or non-null assertions, or simplifies equivalent expressions. It introduces no changed Swift runtime expectation in this file."
+    },
+    {
+      "path": "packages/google-vertex/src/google-vertex-language-model.test.ts",
+      "sha256": "ecf5788f0807cfcd66f1c1af57ba0356c11498fe65656677bf49d5d612464d83",
+      "disposition": "typescript-only-delta",
+      "swiftTests": [],
+      "exclusion": "The release removes TypeScript casts, bindings, import or non-null assertions, or simplifies equivalent expressions. It introduces no changed Swift runtime expectation in this file."
+    }
+  ],
+  "fixtures": []
+}

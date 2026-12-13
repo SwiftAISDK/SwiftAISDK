@@ -1,0 +1,2752 @@
+[
+  {
+    "title": "should not return provider metadata when no feature is returned",
+    "expected": {
+      "metadata": null
+    },
+    "body": {
+      "metadata": {
+        "duration": 1.2
+      },
+      "results": {
+        "channels": [
+          {
+            "alternatives": [
+              {
+                "transcript": "hello from acme",
+                "confidence": 0.98,
+                "words": [
+                  {
+                    "word": "hello",
+                    "start": 0.1,
+                    "end": 0.4,
+                    "confidence": 0.99
+                  },
+                  {
+                    "word": "from",
+                    "start": 0.5,
+                    "end": 0.7,
+                    "confidence": 0.98
+                  },
+                  {
+                    "word": "acme",
+                    "start": 0.8,
+                    "end": 1.1,
+                    "confidence": 0.97
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "title": "should return the summary and its usage",
+    "expected": {
+      "metadata": {
+        "deepgram": {
+          "summary": {
+            "short": "A greeting from Acme.",
+            "result": "success"
+          },
+          "usage": {
+            "summary": {
+              "modelUuid": "00000000-0000-4000-8000-000000000000",
+              "inputTokens": 120,
+              "outputTokens": 40
+            }
+          }
+        }
+      }
+    },
+    "body": {
+      "metadata": {
+        "duration": 1.2,
+        "summary_info": {
+          "model_uuid": "00000000-0000-4000-8000-000000000000",
+          "input_tokens": 120,
+          "output_tokens": 40
+        }
+      },
+      "results": {
+        "channels": [
+          {
+            "alternatives": [
+              {
+                "transcript": "hello from acme",
+                "confidence": 0.98,
+                "words": [
+                  {
+                    "word": "hello",
+                    "start": 0.1,
+                    "end": 0.4,
+                    "confidence": 0.99
+                  },
+                  {
+                    "word": "from",
+                    "start": 0.5,
+                    "end": 0.7,
+                    "confidence": 0.98
+                  },
+                  {
+                    "word": "acme",
+                    "start": 0.8,
+                    "end": 1.1,
+                    "confidence": 0.97
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "summary": {
+          "result": "success",
+          "short": "A greeting from Acme."
+        }
+      }
+    }
+  },
+  {
+    "title": "should return topics and their usage",
+    "expected": {
+      "metadata": {
+        "deepgram": {
+          "topics": {
+            "segments": [
+              {
+                "text": "hello from acme",
+                "startWord": 0,
+                "endWord": 2,
+                "topics": [
+                  {
+                    "topic": "Greeting",
+                    "confidenceScore": 0.81
+                  }
+                ]
+              }
+            ]
+          },
+          "usage": {
+            "topics": {
+              "modelUuid": "00000000-0000-4000-8000-000000000000",
+              "inputTokens": 118,
+              "outputTokens": 22
+            }
+          }
+        }
+      }
+    },
+    "body": {
+      "metadata": {
+        "duration": 1.2,
+        "topics_info": {
+          "model_uuid": "00000000-0000-4000-8000-000000000000",
+          "input_tokens": 118,
+          "output_tokens": 22
+        }
+      },
+      "results": {
+        "channels": [
+          {
+            "alternatives": [
+              {
+                "transcript": "hello from acme",
+                "confidence": 0.98,
+                "words": [
+                  {
+                    "word": "hello",
+                    "start": 0.1,
+                    "end": 0.4,
+                    "confidence": 0.99
+                  },
+                  {
+                    "word": "from",
+                    "start": 0.5,
+                    "end": 0.7,
+                    "confidence": 0.98
+                  },
+                  {
+                    "word": "acme",
+                    "start": 0.8,
+                    "end": 1.1,
+                    "confidence": 0.97
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "topics": {
+          "segments": [
+            {
+              "text": "hello from acme",
+              "start_word": 0,
+              "end_word": 2,
+              "topics": [
+                {
+                  "topic": "Greeting",
+                  "confidence_score": 0.81
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "title": "should return intents and their usage",
+    "expected": {
+      "metadata": {
+        "deepgram": {
+          "intents": {
+            "segments": [
+              {
+                "text": "hello from acme",
+                "startWord": 0,
+                "endWord": 2,
+                "intents": [
+                  {
+                    "intent": "Introduce company",
+                    "confidenceScore": 0.72
+                  }
+                ]
+              }
+            ]
+          },
+          "usage": {
+            "intents": {
+              "modelUuid": "00000000-0000-4000-8000-000000000000",
+              "inputTokens": 118,
+              "outputTokens": 4
+            }
+          }
+        }
+      }
+    },
+    "body": {
+      "metadata": {
+        "duration": 1.2,
+        "intents_info": {
+          "model_uuid": "00000000-0000-4000-8000-000000000000",
+          "input_tokens": 118,
+          "output_tokens": 4
+        }
+      },
+      "results": {
+        "channels": [
+          {
+            "alternatives": [
+              {
+                "transcript": "hello from acme",
+                "confidence": 0.98,
+                "words": [
+                  {
+                    "word": "hello",
+                    "start": 0.1,
+                    "end": 0.4,
+                    "confidence": 0.99
+                  },
+                  {
+                    "word": "from",
+                    "start": 0.5,
+                    "end": 0.7,
+                    "confidence": 0.98
+                  },
+                  {
+                    "word": "acme",
+                    "start": 0.8,
+                    "end": 1.1,
+                    "confidence": 0.97
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "intents": {
+          "segments": [
+            {
+              "text": "hello from acme",
+              "start_word": 0,
+              "end_word": 2,
+              "intents": [
+                {
+                  "intent": "Introduce company",
+                  "confidence_score": 0.72
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "title": "should return sentiments with their average and usage",
+    "expected": {
+      "metadata": {
+        "deepgram": {
+          "sentiments": {
+            "segments": [
+              {
+                "text": "hello from acme",
+                "startWord": 0,
+                "endWord": 2,
+                "sentiment": "positive",
+                "sentimentScore": 0.42
+              }
+            ],
+            "average": {
+              "sentiment": "positive",
+              "sentimentScore": 0.42
+            }
+          },
+          "usage": {
+            "sentiment": {
+              "modelUuid": "00000000-0000-4000-8000-000000000000",
+              "inputTokens": 118,
+              "outputTokens": 118
+            }
+          }
+        }
+      }
+    },
+    "body": {
+      "metadata": {
+        "duration": 1.2,
+        "sentiment_info": {
+          "model_uuid": "00000000-0000-4000-8000-000000000000",
+          "input_tokens": 118,
+          "output_tokens": 118
+        }
+      },
+      "results": {
+        "channels": [
+          {
+            "alternatives": [
+              {
+                "transcript": "hello from acme",
+                "confidence": 0.98,
+                "words": [
+                  {
+                    "word": "hello",
+                    "start": 0.1,
+                    "end": 0.4,
+                    "confidence": 0.99
+                  },
+                  {
+                    "word": "from",
+                    "start": 0.5,
+                    "end": 0.7,
+                    "confidence": 0.98
+                  },
+                  {
+                    "word": "acme",
+                    "start": 0.8,
+                    "end": 1.1,
+                    "confidence": 0.97
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sentiments": {
+          "segments": [
+            {
+              "text": "hello from acme",
+              "start_word": 0,
+              "end_word": 2,
+              "sentiment": "positive",
+              "sentiment_score": 0.42
+            }
+          ],
+          "average": {
+            "sentiment": "positive",
+            "sentiment_score": 0.42
+          }
+        }
+      }
+    }
+  },
+  {
+    "title": "should return entities",
+    "expected": {
+      "metadata": {
+        "deepgram": {
+          "entities": [
+            {
+              "channelIndex": 0,
+              "label": "ORGANIZATION",
+              "value": "acme",
+              "rawValue": "acme",
+              "confidence": 0.93,
+              "startWord": 2,
+              "endWord": 3
+            }
+          ]
+        }
+      }
+    },
+    "body": {
+      "metadata": {
+        "duration": 1.2
+      },
+      "results": {
+        "channels": [
+          {
+            "alternatives": [
+              {
+                "transcript": "hello from acme",
+                "words": [
+                  {
+                    "word": "hello",
+                    "start": 0.1,
+                    "end": 0.4,
+                    "confidence": 0.99
+                  },
+                  {
+                    "word": "from",
+                    "start": 0.5,
+                    "end": 0.7,
+                    "confidence": 0.98
+                  },
+                  {
+                    "word": "acme",
+                    "start": 0.8,
+                    "end": 1.1,
+                    "confidence": 0.97
+                  }
+                ],
+                "entities": [
+                  {
+                    "label": "ORGANIZATION",
+                    "value": "acme",
+                    "raw_value": "acme",
+                    "confidence": 0.93,
+                    "start_word": 2,
+                    "end_word": 3
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "title": "should keep an entity whose raw_value is a string, with rawValue only for a string",
+    "expected": {
+      "metadata": {
+        "deepgram": {
+          "entities": [
+            {
+              "channelIndex": 0,
+              "label": "CARDINAL_NUM",
+              "value": "23",
+              "rawValue": "twenty three",
+              "startWord": 0,
+              "endWord": 1
+            }
+          ]
+        }
+      }
+    },
+    "body": {
+      "metadata": {
+        "duration": 1.2
+      },
+      "results": {
+        "channels": [
+          {
+            "alternatives": [
+              {
+                "transcript": "hello from acme",
+                "words": [
+                  {
+                    "word": "hello",
+                    "start": 0.1,
+                    "end": 0.4,
+                    "confidence": 0.99
+                  },
+                  {
+                    "word": "from",
+                    "start": 0.5,
+                    "end": 0.7,
+                    "confidence": 0.98
+                  },
+                  {
+                    "word": "acme",
+                    "start": 0.8,
+                    "end": 1.1,
+                    "confidence": 0.97
+                  }
+                ],
+                "entities": [
+                  {
+                    "label": "CARDINAL_NUM",
+                    "value": "23",
+                    "raw_value": "twenty three",
+                    "start_word": 0,
+                    "end_word": 1
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "title": "should keep an entity whose raw_value is absent, with rawValue only for a string",
+    "expected": {
+      "metadata": {
+        "deepgram": {
+          "entities": [
+            {
+              "channelIndex": 0,
+              "label": "CARDINAL_NUM",
+              "value": "23",
+              "startWord": 0,
+              "endWord": 1
+            }
+          ]
+        }
+      }
+    },
+    "body": {
+      "metadata": {
+        "duration": 1.2
+      },
+      "results": {
+        "channels": [
+          {
+            "alternatives": [
+              {
+                "transcript": "hello from acme",
+                "words": [
+                  {
+                    "word": "hello",
+                    "start": 0.1,
+                    "end": 0.4,
+                    "confidence": 0.99
+                  },
+                  {
+                    "word": "from",
+                    "start": 0.5,
+                    "end": 0.7,
+                    "confidence": 0.98
+                  },
+                  {
+                    "word": "acme",
+                    "start": 0.8,
+                    "end": 1.1,
+                    "confidence": 0.97
+                  }
+                ],
+                "entities": [
+                  {
+                    "label": "CARDINAL_NUM",
+                    "value": "23",
+                    "start_word": 0,
+                    "end_word": 1
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "title": "should keep an entity whose raw_value is null, with rawValue only for a string",
+    "expected": {
+      "metadata": {
+        "deepgram": {
+          "entities": [
+            {
+              "channelIndex": 0,
+              "label": "CARDINAL_NUM",
+              "value": "23",
+              "startWord": 0,
+              "endWord": 1
+            }
+          ]
+        }
+      }
+    },
+    "body": {
+      "metadata": {
+        "duration": 1.2
+      },
+      "results": {
+        "channels": [
+          {
+            "alternatives": [
+              {
+                "transcript": "hello from acme",
+                "words": [
+                  {
+                    "word": "hello",
+                    "start": 0.1,
+                    "end": 0.4,
+                    "confidence": 0.99
+                  },
+                  {
+                    "word": "from",
+                    "start": 0.5,
+                    "end": 0.7,
+                    "confidence": 0.98
+                  },
+                  {
+                    "word": "acme",
+                    "start": 0.8,
+                    "end": 1.1,
+                    "confidence": 0.97
+                  }
+                ],
+                "entities": [
+                  {
+                    "label": "CARDINAL_NUM",
+                    "value": "23",
+                    "raw_value": null,
+                    "start_word": 0,
+                    "end_word": 1
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "title": "should keep an entity whose raw_value is a number, with rawValue only for a string",
+    "expected": {
+      "metadata": {
+        "deepgram": {
+          "entities": [
+            {
+              "channelIndex": 0,
+              "label": "CARDINAL_NUM",
+              "value": "23",
+              "startWord": 0,
+              "endWord": 1
+            }
+          ]
+        }
+      }
+    },
+    "body": {
+      "metadata": {
+        "duration": 1.2
+      },
+      "results": {
+        "channels": [
+          {
+            "alternatives": [
+              {
+                "transcript": "hello from acme",
+                "words": [
+                  {
+                    "word": "hello",
+                    "start": 0.1,
+                    "end": 0.4,
+                    "confidence": 0.99
+                  },
+                  {
+                    "word": "from",
+                    "start": 0.5,
+                    "end": 0.7,
+                    "confidence": 0.98
+                  },
+                  {
+                    "word": "acme",
+                    "start": 0.8,
+                    "end": 1.1,
+                    "confidence": 0.97
+                  }
+                ],
+                "entities": [
+                  {
+                    "label": "CARDINAL_NUM",
+                    "value": "23",
+                    "raw_value": 23,
+                    "start_word": 0,
+                    "end_word": 1
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "title": "should keep an entity whose raw_value is an object, with rawValue only for a string",
+    "expected": {
+      "metadata": {
+        "deepgram": {
+          "entities": [
+            {
+              "channelIndex": 0,
+              "label": "CARDINAL_NUM",
+              "value": "23",
+              "startWord": 0,
+              "endWord": 1
+            }
+          ]
+        }
+      }
+    },
+    "body": {
+      "metadata": {
+        "duration": 1.2
+      },
+      "results": {
+        "channels": [
+          {
+            "alternatives": [
+              {
+                "transcript": "hello from acme",
+                "words": [
+                  {
+                    "word": "hello",
+                    "start": 0.1,
+                    "end": 0.4,
+                    "confidence": 0.99
+                  },
+                  {
+                    "word": "from",
+                    "start": 0.5,
+                    "end": 0.7,
+                    "confidence": 0.98
+                  },
+                  {
+                    "word": "acme",
+                    "start": 0.8,
+                    "end": 1.1,
+                    "confidence": 0.97
+                  }
+                ],
+                "entities": [
+                  {
+                    "label": "CARDINAL_NUM",
+                    "value": "23",
+                    "raw_value": {
+                      "text": "twenty three"
+                    },
+                    "start_word": 0,
+                    "end_word": 1
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "title": "should return an empty entity list when Deepgram returns one",
+    "expected": {
+      "metadata": {
+        "deepgram": {
+          "entities": []
+        }
+      }
+    },
+    "body": {
+      "metadata": {
+        "duration": 1.2
+      },
+      "results": {
+        "channels": [
+          {
+            "alternatives": [
+              {
+                "transcript": "hello from acme",
+                "words": [
+                  {
+                    "word": "hello",
+                    "start": 0.1,
+                    "end": 0.4,
+                    "confidence": 0.99
+                  },
+                  {
+                    "word": "from",
+                    "start": 0.5,
+                    "end": 0.7,
+                    "confidence": 0.98
+                  },
+                  {
+                    "word": "acme",
+                    "start": 0.8,
+                    "end": 1.1,
+                    "confidence": 0.97
+                  }
+                ],
+                "entities": []
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "title": "should return a speaker label for each diarized word",
+    "expected": {
+      "metadata": {
+        "deepgram": {
+          "speakerLabels": [
+            {
+              "channelIndex": 0,
+              "text": "hello",
+              "startSecond": 0.1,
+              "endSecond": 0.4,
+              "speaker": 0,
+              "speakerConfidence": 0.6
+            },
+            {
+              "channelIndex": 0,
+              "text": "from",
+              "startSecond": 0.5,
+              "endSecond": 0.7,
+              "speaker": 0,
+              "speakerConfidence": 0.6
+            },
+            {
+              "channelIndex": 0,
+              "text": "acme",
+              "startSecond": 0.8,
+              "endSecond": 1.1,
+              "speaker": 1
+            }
+          ]
+        }
+      }
+    },
+    "body": {
+      "metadata": {
+        "duration": 1.2
+      },
+      "results": {
+        "channels": [
+          {
+            "alternatives": [
+              {
+                "transcript": "hello from acme",
+                "words": [
+                  {
+                    "word": "hello",
+                    "start": 0.1,
+                    "end": 0.4,
+                    "confidence": 0.99,
+                    "speaker": 0,
+                    "speaker_confidence": 0.6
+                  },
+                  {
+                    "word": "from",
+                    "start": 0.5,
+                    "end": 0.7,
+                    "confidence": 0.98,
+                    "speaker": 0,
+                    "speaker_confidence": 0.6
+                  },
+                  {
+                    "word": "acme",
+                    "start": 0.8,
+                    "end": 1.1,
+                    "confidence": 0.97,
+                    "speaker": 1
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "title": "should label only the words that carry a speaker, keeping speaker 0",
+    "expected": {
+      "metadata": {
+        "deepgram": {
+          "speakerLabels": [
+            {
+              "channelIndex": 0,
+              "text": "and",
+              "startSecond": 1.2,
+              "endSecond": 1.3,
+              "speaker": 0
+            },
+            {
+              "channelIndex": 0,
+              "text": "beta",
+              "startSecond": 1.4,
+              "endSecond": 1.8,
+              "speaker": 2,
+              "speakerConfidence": 0.7
+            }
+          ]
+        }
+      }
+    },
+    "body": {
+      "metadata": {
+        "duration": 1.2
+      },
+      "results": {
+        "channels": [
+          {
+            "alternatives": [
+              {
+                "transcript": "hello from acme and beta",
+                "words": [
+                  {
+                    "word": "hello",
+                    "start": 0.1,
+                    "end": 0.4,
+                    "confidence": 0.99
+                  },
+                  {
+                    "word": "from",
+                    "start": 0.5,
+                    "end": 0.7,
+                    "confidence": 0.98,
+                    "speaker": null
+                  },
+                  {
+                    "word": "acme",
+                    "start": 0.8,
+                    "end": 1.1,
+                    "confidence": 0.97,
+                    "speaker": "one"
+                  },
+                  {
+                    "word": "and",
+                    "start": 1.2,
+                    "end": 1.3,
+                    "speaker": 0
+                  },
+                  {
+                    "word": "beta",
+                    "start": 1.4,
+                    "end": 1.8,
+                    "speaker": 2,
+                    "speaker_confidence": 0.7
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "title": "should return utterances",
+    "expected": {
+      "metadata": {
+        "deepgram": {
+          "utterances": [
+            {
+              "channelIndex": 0,
+              "text": "hello from acme",
+              "startSecond": 0.1,
+              "endSecond": 1.1,
+              "speaker": 0,
+              "confidence": 0.97
+            }
+          ]
+        }
+      }
+    },
+    "body": {
+      "metadata": {
+        "duration": 1.2
+      },
+      "results": {
+        "channels": [
+          {
+            "alternatives": [
+              {
+                "transcript": "hello from acme",
+                "confidence": 0.98,
+                "words": [
+                  {
+                    "word": "hello",
+                    "start": 0.1,
+                    "end": 0.4,
+                    "confidence": 0.99
+                  },
+                  {
+                    "word": "from",
+                    "start": 0.5,
+                    "end": 0.7,
+                    "confidence": 0.98
+                  },
+                  {
+                    "word": "acme",
+                    "start": 0.8,
+                    "end": 1.1,
+                    "confidence": 0.97
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "utterances": [
+          {
+            "id": "00000000-0000-4000-8000-000000000001",
+            "start": 0.1,
+            "end": 1.1,
+            "confidence": 0.97,
+            "channel": 0,
+            "transcript": "hello from acme",
+            "speaker": 0,
+            "words": [
+              {
+                "word": "hello",
+                "start": 0.1,
+                "end": 0.4,
+                "confidence": 0.99
+              },
+              {
+                "word": "from",
+                "start": 0.5,
+                "end": 0.7,
+                "confidence": 0.98
+              },
+              {
+                "word": "acme",
+                "start": 0.8,
+                "end": 1.1,
+                "confidence": 0.97
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "title": "should keep the channel of utterances with multichannel audio",
+    "expected": {
+      "metadata": {
+        "deepgram": {
+          "utterances": [
+            {
+              "channelIndex": 0,
+              "text": "channel 0",
+              "startSecond": 0.1,
+              "endSecond": 1.1,
+              "confidence": 0.9
+            },
+            {
+              "channelIndex": 1,
+              "text": "channel 1",
+              "startSecond": 0.1,
+              "endSecond": 1.1,
+              "confidence": 0.9
+            }
+          ]
+        }
+      }
+    },
+    "body": {
+      "metadata": {
+        "duration": 1.2
+      },
+      "results": {
+        "channels": [
+          {
+            "alternatives": [
+              {
+                "transcript": "hello from acme",
+                "confidence": 0.98,
+                "words": [
+                  {
+                    "word": "hello",
+                    "start": 0.1,
+                    "end": 0.4,
+                    "confidence": 0.99
+                  },
+                  {
+                    "word": "from",
+                    "start": 0.5,
+                    "end": 0.7,
+                    "confidence": 0.98
+                  },
+                  {
+                    "word": "acme",
+                    "start": 0.8,
+                    "end": 1.1,
+                    "confidence": 0.97
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "utterances": [
+          {
+            "start": 0.1,
+            "end": 1.1,
+            "confidence": 0.9,
+            "channel": 0,
+            "transcript": "channel 0"
+          },
+          {
+            "start": 0.1,
+            "end": 1.1,
+            "confidence": 0.9,
+            "channel": 1,
+            "transcript": "channel 1"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "title": "should return every feature together",
+    "expected": {
+      "text": "hello from acme",
+      "metadata": {
+        "deepgram": {
+          "entities": [
+            {
+              "channelIndex": 0,
+              "confidence": 0.93,
+              "endWord": 3,
+              "label": "ORGANIZATION",
+              "startWord": 2,
+              "value": "acme"
+            }
+          ],
+          "intents": {
+            "segments": [
+              {
+                "endWord": 2,
+                "intents": [
+                  {
+                    "confidenceScore": 0.72,
+                    "intent": "Introduce company"
+                  }
+                ],
+                "startWord": 0,
+                "text": "hello from acme"
+              }
+            ]
+          },
+          "sentiments": {
+            "average": {
+              "sentiment": "positive",
+              "sentimentScore": 0.42
+            },
+            "segments": [
+              {
+                "endWord": 2,
+                "sentiment": "positive",
+                "sentimentScore": 0.42,
+                "startWord": 0,
+                "text": "hello from acme"
+              }
+            ]
+          },
+          "speakerLabels": [
+            {
+              "channelIndex": 0,
+              "endSecond": 0.4,
+              "speaker": 0,
+              "startSecond": 0.1,
+              "text": "hello"
+            },
+            {
+              "channelIndex": 0,
+              "endSecond": 0.7,
+              "speaker": 0,
+              "startSecond": 0.5,
+              "text": "from"
+            },
+            {
+              "channelIndex": 0,
+              "endSecond": 1.1,
+              "speaker": 0,
+              "startSecond": 0.8,
+              "text": "acme"
+            }
+          ],
+          "summary": {
+            "result": "success",
+            "short": "A greeting from Acme."
+          },
+          "topics": {
+            "segments": [
+              {
+                "endWord": 2,
+                "startWord": 0,
+                "text": "hello from acme",
+                "topics": [
+                  {
+                    "confidenceScore": 0.81,
+                    "topic": "Greeting"
+                  }
+                ]
+              }
+            ]
+          },
+          "usage": {
+            "intents": {
+              "inputTokens": 118,
+              "modelUuid": "00000000-0000-4000-8000-000000000000",
+              "outputTokens": 4
+            },
+            "sentiment": {
+              "inputTokens": 118,
+              "modelUuid": "00000000-0000-4000-8000-000000000000",
+              "outputTokens": 118
+            },
+            "summary": {
+              "inputTokens": 120,
+              "modelUuid": "00000000-0000-4000-8000-000000000000",
+              "outputTokens": 40
+            },
+            "topics": {
+              "inputTokens": 118,
+              "modelUuid": "00000000-0000-4000-8000-000000000000",
+              "outputTokens": 11
+            }
+          }
+        }
+      }
+    },
+    "body": {
+      "metadata": {
+        "duration": 1.2,
+        "summary_info": {
+          "model_uuid": "00000000-0000-4000-8000-000000000000",
+          "input_tokens": 120,
+          "output_tokens": 40
+        },
+        "topics_info": {
+          "model_uuid": "00000000-0000-4000-8000-000000000000",
+          "input_tokens": 118,
+          "output_tokens": 11
+        },
+        "intents_info": {
+          "model_uuid": "00000000-0000-4000-8000-000000000000",
+          "input_tokens": 118,
+          "output_tokens": 4
+        },
+        "sentiment_info": {
+          "model_uuid": "00000000-0000-4000-8000-000000000000",
+          "input_tokens": 118,
+          "output_tokens": 118
+        }
+      },
+      "results": {
+        "channels": [
+          {
+            "alternatives": [
+              {
+                "transcript": "hello from acme",
+                "words": [
+                  {
+                    "word": "hello",
+                    "start": 0.1,
+                    "end": 0.4,
+                    "confidence": 0.99,
+                    "speaker": 0
+                  },
+                  {
+                    "word": "from",
+                    "start": 0.5,
+                    "end": 0.7,
+                    "confidence": 0.98,
+                    "speaker": 0
+                  },
+                  {
+                    "word": "acme",
+                    "start": 0.8,
+                    "end": 1.1,
+                    "confidence": 0.97,
+                    "speaker": 0
+                  }
+                ],
+                "entities": [
+                  {
+                    "label": "ORGANIZATION",
+                    "value": "acme",
+                    "confidence": 0.93,
+                    "start_word": 2,
+                    "end_word": 3
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "summary": {
+          "result": "success",
+          "short": "A greeting from Acme."
+        },
+        "topics": {
+          "segments": [
+            {
+              "text": "hello from acme",
+              "start_word": 0,
+              "end_word": 2,
+              "topics": [
+                {
+                  "topic": "Greeting",
+                  "confidence_score": 0.81
+                }
+              ]
+            }
+          ]
+        },
+        "intents": {
+          "segments": [
+            {
+              "text": "hello from acme",
+              "start_word": 0,
+              "end_word": 2,
+              "intents": [
+                {
+                  "intent": "Introduce company",
+                  "confidence_score": 0.72
+                }
+              ]
+            }
+          ]
+        },
+        "sentiments": {
+          "segments": [
+            {
+              "text": "hello from acme",
+              "start_word": 0,
+              "end_word": 2,
+              "sentiment": "positive",
+              "sentiment_score": 0.42
+            }
+          ],
+          "average": {
+            "sentiment": "positive",
+            "sentiment_score": 0.42
+          }
+        }
+      }
+    }
+  },
+  {
+    "title": "should pass token counts through exactly and drop counts that are not non-negative integers",
+    "expected": {
+      "usage": {
+        "summary": {
+          "modelUuid": "00000000-0000-4000-8000-000000000000",
+          "inputTokens": 0,
+          "outputTokens": 9007199254740991
+        },
+        "sentiment": {
+          "outputTokens": 7
+        }
+      }
+    },
+    "body": {
+      "metadata": {
+        "duration": 1.2,
+        "summary_info": {
+          "model_uuid": "00000000-0000-4000-8000-000000000000",
+          "input_tokens": 0,
+          "output_tokens": 9007199254740991
+        },
+        "topics_info": {
+          "input_tokens": -1,
+          "output_tokens": 2.5
+        },
+        "intents_info": {
+          "input_tokens": "118",
+          "output_tokens": null
+        },
+        "sentiment_info": {
+          "output_tokens": 7
+        }
+      },
+      "results": {
+        "channels": [
+          {
+            "alternatives": [
+              {
+                "transcript": "hello from acme",
+                "confidence": 0.98,
+                "words": [
+                  {
+                    "word": "hello",
+                    "start": 0.1,
+                    "end": 0.4,
+                    "confidence": 0.99
+                  },
+                  {
+                    "word": "from",
+                    "start": 0.5,
+                    "end": 0.7,
+                    "confidence": 0.98
+                  },
+                  {
+                    "word": "acme",
+                    "start": 0.8,
+                    "end": 1.1,
+                    "confidence": 0.97
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "summary": {
+          "result": "success",
+          "short": "A greeting from Acme."
+        },
+        "topics": {
+          "segments": [
+            {
+              "text": "hello from acme",
+              "start_word": 0,
+              "end_word": 2,
+              "topics": [
+                {
+                  "topic": "Greeting",
+                  "confidence_score": 0.81
+                }
+              ]
+            }
+          ]
+        },
+        "intents": {
+          "segments": [
+            {
+              "text": "hello from acme",
+              "start_word": 0,
+              "end_word": 2,
+              "intents": [
+                {
+                  "intent": "Introduce company",
+                  "confidence_score": 0.72
+                }
+              ]
+            }
+          ]
+        },
+        "sentiments": {
+          "segments": [
+            {
+              "text": "hello from acme",
+              "start_word": 0,
+              "end_word": 2,
+              "sentiment": "positive",
+              "sentiment_score": 0.42
+            }
+          ],
+          "average": {
+            "sentiment": "positive",
+            "sentiment_score": 0.42
+          }
+        }
+      }
+    }
+  },
+  {
+    "title": "should drop a malformed feature block and keep the rest",
+    "expected": {
+      "text": "hello from acme",
+      "segments": [
+        {
+          "text": "hello",
+          "startSecond": 0.1,
+          "endSecond": 0.4
+        }
+      ],
+      "metadata": {
+        "deepgram": {
+          "topics": {
+            "segments": [
+              {
+                "text": "hello from acme",
+                "startWord": 0,
+                "endWord": 2,
+                "topics": [
+                  {
+                    "topic": "Greeting",
+                    "confidenceScore": 0.81
+                  }
+                ]
+              }
+            ]
+          },
+          "usage": {
+            "topics": {
+              "modelUuid": "00000000-0000-4000-8000-000000000000",
+              "inputTokens": 118,
+              "outputTokens": 22
+            }
+          }
+        }
+      }
+    },
+    "body": {
+      "metadata": {
+        "duration": 1.2,
+        "summary_info": "unexpected",
+        "topics_info": {
+          "model_uuid": "00000000-0000-4000-8000-000000000000",
+          "input_tokens": 118,
+          "output_tokens": 22
+        }
+      },
+      "results": {
+        "channels": [
+          {
+            "alternatives": [
+              {
+                "transcript": "hello from acme",
+                "words": [
+                  {
+                    "word": "hello",
+                    "start": 0.1,
+                    "end": 0.4,
+                    "confidence": 0.99,
+                    "speaker": "zero"
+                  }
+                ],
+                "entities": [
+                  {
+                    "label": "ORGANIZATION"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "summary": {
+          "short": 42
+        },
+        "topics": {
+          "segments": [
+            {
+              "text": "hello from acme",
+              "start_word": 0,
+              "end_word": 2,
+              "topics": [
+                {
+                  "topic": "Greeting",
+                  "confidence_score": 0.81
+                }
+              ]
+            }
+          ]
+        },
+        "intents": null,
+        "sentiments": {
+          "segments": "unexpected"
+        },
+        "utterances": [
+          {
+            "transcript": "hello"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "title": "should keep the well-formed items of each list and drop only the malformed ones",
+    "expected": {
+      "text": "hello from acme",
+      "metadata": {
+        "deepgram": {
+          "topics": {
+            "segments": [
+              {
+                "text": "hello from acme",
+                "startWord": 0,
+                "endWord": 2,
+                "topics": [
+                  {
+                    "topic": "Greeting",
+                    "confidenceScore": 0.81
+                  }
+                ]
+              }
+            ]
+          },
+          "intents": {
+            "segments": [
+              {
+                "text": "hello from acme",
+                "startWord": 0,
+                "endWord": 2,
+                "intents": [
+                  {
+                    "intent": "Introduce company",
+                    "confidenceScore": 0.72
+                  }
+                ]
+              }
+            ]
+          },
+          "sentiments": {
+            "segments": [
+              {
+                "text": "hello from acme",
+                "startWord": 0,
+                "endWord": 2,
+                "sentiment": "positive",
+                "sentimentScore": 0.42
+              }
+            ]
+          },
+          "entities": [
+            {
+              "channelIndex": 0,
+              "label": "ORGANIZATION",
+              "value": "acme",
+              "confidence": 0.93,
+              "startWord": 2,
+              "endWord": 3
+            }
+          ],
+          "speakerLabels": [
+            {
+              "channelIndex": 0,
+              "text": "hello",
+              "startSecond": 0.1,
+              "endSecond": 0.4,
+              "speaker": 0
+            },
+            {
+              "channelIndex": 0,
+              "text": "acme",
+              "startSecond": 0.8,
+              "endSecond": 1.1,
+              "speaker": 1
+            }
+          ],
+          "utterances": [
+            {
+              "channelIndex": 0,
+              "text": "hello from acme",
+              "startSecond": 0.1,
+              "endSecond": 1.1,
+              "speaker": 0
+            }
+          ]
+        }
+      }
+    },
+    "body": {
+      "metadata": {
+        "duration": 1.2
+      },
+      "results": {
+        "channels": [
+          {
+            "alternatives": [
+              {
+                "transcript": "hello from acme",
+                "words": [
+                  {
+                    "word": "hello",
+                    "start": 0.1,
+                    "end": 0.4,
+                    "confidence": 0.99,
+                    "speaker": 0
+                  },
+                  {
+                    "word": "from",
+                    "start": 0.5,
+                    "end": 0.7,
+                    "confidence": 0.98,
+                    "speaker": 1,
+                    "speaker_confidence": "high"
+                  },
+                  {
+                    "word": "acme",
+                    "start": 0.8,
+                    "end": 1.1,
+                    "confidence": 0.97,
+                    "speaker": 1
+                  }
+                ],
+                "entities": [
+                  {
+                    "label": "PERSON",
+                    "value": "acme",
+                    "confidence": 0.93,
+                    "end_word": 3
+                  },
+                  {
+                    "label": "ORGANIZATION",
+                    "value": "acme",
+                    "confidence": 0.93,
+                    "start_word": 2,
+                    "end_word": 3
+                  },
+                  {
+                    "label": "ORGANIZATION",
+                    "value": null,
+                    "confidence": 0.93,
+                    "start_word": 2,
+                    "end_word": 3
+                  },
+                  {
+                    "label": "ORGANIZATION",
+                    "value": "acme",
+                    "confidence": 0.93,
+                    "start_word": "2",
+                    "end_word": "3"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "topics": {
+          "segments": [
+            {
+              "text": "hello from acme",
+              "start_word": 0,
+              "end_word": 2,
+              "topics": [
+                {
+                  "topic": "Greeting",
+                  "confidence_score": 0.81
+                },
+                {
+                  "topic": "Acme"
+                }
+              ]
+            },
+            {
+              "text": "hello from acme",
+              "start_word": 0,
+              "end_word": 2,
+              "topics": [
+                {
+                  "topic": 7,
+                  "confidence_score": 0.5
+                }
+              ]
+            },
+            {
+              "text": "no indexes",
+              "topics": []
+            }
+          ]
+        },
+        "intents": {
+          "segments": [
+            {
+              "text": "hello from acme",
+              "start_word": "0",
+              "end_word": 2,
+              "intents": []
+            },
+            {
+              "text": "hello from acme",
+              "start_word": 0,
+              "end_word": 2,
+              "intents": [
+                {
+                  "intent": "Introduce company",
+                  "confidence_score": 0.72
+                }
+              ]
+            }
+          ]
+        },
+        "sentiments": {
+          "segments": [
+            {
+              "text": "hello from acme",
+              "start_word": 0,
+              "end_word": 2,
+              "sentiment": "positive"
+            },
+            {
+              "text": "hello from acme",
+              "start_word": 0,
+              "end_word": 2,
+              "sentiment": "positive",
+              "sentiment_score": 0.42
+            }
+          ],
+          "average": {
+            "sentiment": "positive"
+          }
+        },
+        "utterances": [
+          {
+            "transcript": "hello from acme",
+            "start": 0.1,
+            "end": 1.1,
+            "speaker": 0
+          },
+          {
+            "transcript": "hello",
+            "start": "0.1",
+            "end": 0.4
+          },
+          null
+        ]
+      }
+    }
+  },
+  {
+    "title": "should leave out a list whose items are all malformed",
+    "expected": {
+      "text": "hello from acme",
+      "metadata": null
+    },
+    "body": {
+      "metadata": {
+        "duration": 1.2
+      },
+      "results": {
+        "channels": [
+          {
+            "alternatives": [
+              {
+                "transcript": "hello from acme",
+                "words": [
+                  {
+                    "word": "hello",
+                    "start": 0.1,
+                    "end": 0.4,
+                    "confidence": 0.99,
+                    "speaker": "zero"
+                  }
+                ],
+                "entities": [
+                  {
+                    "label": "ORGANIZATION",
+                    "value": null
+                  },
+                  42
+                ]
+              }
+            ]
+          }
+        ],
+        "topics": {
+          "segments": [
+            {
+              "text": "hello",
+              "topics": [
+                {
+                  "topic": "Greeting"
+                }
+              ]
+            }
+          ]
+        },
+        "intents": {
+          "segments": [
+            {
+              "text": "hello",
+              "start_word": 0,
+              "end_word": 1,
+              "intents": [
+                {
+                  "intent": 5
+                }
+              ]
+            }
+          ]
+        },
+        "utterances": [
+          {
+            "transcript": "hello"
+          },
+          "unexpected"
+        ]
+      }
+    }
+  },
+  {
+    "title": "should keep empty segment lists, and segments whose own list is empty",
+    "expected": {
+      "metadata": {
+        "deepgram": {
+          "topics": {
+            "segments": [
+              {
+                "text": "hello from acme",
+                "startWord": 0,
+                "endWord": 2,
+                "topics": []
+              }
+            ]
+          },
+          "intents": {
+            "segments": []
+          },
+          "sentiments": {
+            "segments": []
+          }
+        }
+      }
+    },
+    "body": {
+      "metadata": {
+        "duration": 1.2
+      },
+      "results": {
+        "channels": [
+          {
+            "alternatives": [
+              {
+                "transcript": "hello from acme",
+                "confidence": 0.98,
+                "words": [
+                  {
+                    "word": "hello",
+                    "start": 0.1,
+                    "end": 0.4,
+                    "confidence": 0.99
+                  },
+                  {
+                    "word": "from",
+                    "start": 0.5,
+                    "end": 0.7,
+                    "confidence": 0.98
+                  },
+                  {
+                    "word": "acme",
+                    "start": 0.8,
+                    "end": 1.1,
+                    "confidence": 0.97
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "topics": {
+          "segments": [
+            {
+              "text": "hello from acme",
+              "start_word": 0,
+              "end_word": 2,
+              "topics": []
+            }
+          ]
+        },
+        "intents": {
+          "segments": []
+        },
+        "sentiments": {
+          "segments": []
+        }
+      }
+    }
+  },
+  {
+    "title": "should keep an empty intent list on its segment",
+    "expected": {
+      "metadata": {
+        "deepgram": {
+          "intents": {
+            "segments": [
+              {
+                "text": "hello",
+                "startWord": 0,
+                "endWord": 1,
+                "intents": []
+              }
+            ]
+          },
+          "topics": {
+            "segments": []
+          }
+        }
+      }
+    },
+    "body": {
+      "metadata": {
+        "duration": 1.2
+      },
+      "results": {
+        "channels": [
+          {
+            "alternatives": [
+              {
+                "transcript": "hello from acme",
+                "confidence": 0.98,
+                "words": [
+                  {
+                    "word": "hello",
+                    "start": 0.1,
+                    "end": 0.4,
+                    "confidence": 0.99
+                  },
+                  {
+                    "word": "from",
+                    "start": 0.5,
+                    "end": 0.7,
+                    "confidence": 0.98
+                  },
+                  {
+                    "word": "acme",
+                    "start": 0.8,
+                    "end": 1.1,
+                    "confidence": 0.97
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "intents": {
+          "segments": [
+            {
+              "text": "hello",
+              "start_word": 0,
+              "end_word": 1,
+              "intents": []
+            }
+          ]
+        },
+        "topics": {
+          "segments": []
+        }
+      }
+    }
+  },
+  {
+    "title": "should keep a readable sentiment average when no segment is readable",
+    "expected": {
+      "metadata": {
+        "deepgram": {
+          "sentiments": {
+            "segments": [],
+            "average": {
+              "sentiment": "positive",
+              "sentimentScore": 0.42
+            }
+          }
+        }
+      }
+    },
+    "body": {
+      "metadata": {
+        "duration": 1.2
+      },
+      "results": {
+        "channels": [
+          {
+            "alternatives": [
+              {
+                "transcript": "hello from acme",
+                "confidence": 0.98,
+                "words": [
+                  {
+                    "word": "hello",
+                    "start": 0.1,
+                    "end": 0.4,
+                    "confidence": 0.99
+                  },
+                  {
+                    "word": "from",
+                    "start": 0.5,
+                    "end": 0.7,
+                    "confidence": 0.98
+                  },
+                  {
+                    "word": "acme",
+                    "start": 0.8,
+                    "end": 1.1,
+                    "confidence": 0.97
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sentiments": {
+          "segments": [
+            {
+              "text": "hello",
+              "sentiment": "positive"
+            }
+          ],
+          "average": {
+            "sentiment": "positive",
+            "sentiment_score": 0.42
+          }
+        }
+      }
+    }
+  },
+  {
+    "title": "should keep a failure-shaped summary without short",
+    "expected": {
+      "metadata": {
+        "deepgram": {
+          "summary": {
+            "result": "failure"
+          }
+        }
+      }
+    },
+    "body": {
+      "metadata": {
+        "duration": 1.2
+      },
+      "results": {
+        "channels": [
+          {
+            "alternatives": [
+              {
+                "transcript": "hello from acme",
+                "confidence": 0.98,
+                "words": [
+                  {
+                    "word": "hello",
+                    "start": 0.1,
+                    "end": 0.4,
+                    "confidence": 0.99
+                  },
+                  {
+                    "word": "from",
+                    "start": 0.5,
+                    "end": 0.7,
+                    "confidence": 0.98
+                  },
+                  {
+                    "word": "acme",
+                    "start": 0.8,
+                    "end": 1.1,
+                    "confidence": 0.97
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "summary": {
+          "result": "failure"
+        }
+      }
+    }
+  },
+  {
+    "title": "should keep the summary usage when the summary itself is absent",
+    "expected": {
+      "metadata": {
+        "deepgram": {
+          "usage": {
+            "summary": {
+              "modelUuid": "00000000-0000-4000-8000-000000000000",
+              "inputTokens": 0,
+              "outputTokens": 0
+            }
+          }
+        }
+      }
+    },
+    "body": {
+      "metadata": {
+        "duration": 1.2,
+        "summary_info": {
+          "model_uuid": "00000000-0000-4000-8000-000000000000",
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      },
+      "results": {
+        "channels": [
+          {
+            "alternatives": [
+              {
+                "transcript": "hello from acme",
+                "confidence": 0.98,
+                "words": [
+                  {
+                    "word": "hello",
+                    "start": 0.1,
+                    "end": 0.4,
+                    "confidence": 0.99
+                  },
+                  {
+                    "word": "from",
+                    "start": 0.5,
+                    "end": 0.7,
+                    "confidence": 0.98
+                  },
+                  {
+                    "word": "acme",
+                    "start": 0.8,
+                    "end": 1.1,
+                    "confidence": 0.97
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "title": "should report features Deepgram did not run as warnings",
+    "expected": {
+      "text": "hello from acme",
+      "warnings": [
+        {
+          "type": "unsupported",
+          "feature": "providerOptions.deepgram.topics",
+          "details": "Topics are only supported for English."
+        },
+        {
+          "type": "unsupported",
+          "feature": "providerOptions.deepgram.detectEntities",
+          "details": "Entity detection is not supported.\\nfor this audio"
+        },
+        {
+          "type": "other",
+          "message": "Deepgram: An option is deprecated."
+        },
+        {
+          "type": "other",
+          "message": "Deepgram summarize: Slow."
+        },
+        {
+          "type": "unsupported",
+          "feature": "providerOptions.deepgram.intents"
+        }
+      ],
+      "metadata": {
+        "deepgram": {
+          "summary": {
+            "result": "failure",
+            "short": "Summarization is not available for this language."
+          }
+        }
+      }
+    },
+    "body": {
+      "metadata": {
+        "duration": 1.2,
+        "warnings": [
+          {
+            "parameter": "topics",
+            "type": "unsupported_language",
+            "message": "Topics are only supported for English."
+          },
+          {
+            "parameter": "detect_entities",
+            "type": "unsupported_language",
+            "message": "Entity detection is not supported.\nfor this audio"
+          },
+          {
+            "type": "deprecation",
+            "message": "An option is deprecated."
+          },
+          {
+            "parameter": "summarize",
+            "type": "other",
+            "message": "Slow."
+          },
+          {
+            "parameter": "intents",
+            "type": "unsupported_language"
+          },
+          "unexpected",
+          null
+        ]
+      },
+      "results": {
+        "channels": [
+          {
+            "alternatives": [
+              {
+                "transcript": "hello from acme",
+                "confidence": 0.98,
+                "words": [
+                  {
+                    "word": "hello",
+                    "start": 0.1,
+                    "end": 0.4,
+                    "confidence": 0.99
+                  },
+                  {
+                    "word": "from",
+                    "start": 0.5,
+                    "end": 0.7,
+                    "confidence": 0.98
+                  },
+                  {
+                    "word": "acme",
+                    "start": 0.8,
+                    "end": 1.1,
+                    "confidence": 0.97
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "summary": {
+          "result": "failure",
+          "short": "Summarization is not available for this language."
+        }
+      }
+    }
+  },
+  {
+    "title": "should keep an unsupported feature warning whose message is missing, null or not a string",
+    "expected": {
+      "text": "hello from acme",
+      "warnings": [
+        {
+          "type": "unsupported",
+          "feature": "providerOptions.deepgram.summarize"
+        },
+        {
+          "type": "unsupported",
+          "feature": "providerOptions.deepgram.topics"
+        },
+        {
+          "type": "unsupported",
+          "feature": "providerOptions.deepgram.sentiment"
+        }
+      ]
+    },
+    "body": {
+      "metadata": {
+        "duration": 1.2,
+        "warnings": [
+          {
+            "parameter": "summarize",
+            "type": "unsupported_language"
+          },
+          {
+            "parameter": "topics",
+            "type": "unsupported_language",
+            "message": null
+          },
+          {
+            "parameter": "sentiment",
+            "type": "unsupported_language",
+            "message": 7
+          },
+          {
+            "type": "deprecation",
+            "message": null
+          },
+          {
+            "parameter": "intents",
+            "type": "other"
+          }
+        ]
+      },
+      "results": {
+        "channels": [
+          {
+            "alternatives": [
+              {
+                "transcript": "hello from acme",
+                "confidence": 0.98,
+                "words": [
+                  {
+                    "word": "hello",
+                    "start": 0.1,
+                    "end": 0.4,
+                    "confidence": 0.99
+                  },
+                  {
+                    "word": "from",
+                    "start": 0.5,
+                    "end": 0.7,
+                    "confidence": 0.98
+                  },
+                  {
+                    "word": "acme",
+                    "start": 0.8,
+                    "end": 1.1,
+                    "confidence": 0.97
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "title": "should report an unsupported warning without a usable parameter as an other warning",
+    "expected": {
+      "text": "hello from acme",
+      "warnings": [
+        {
+          "type": "other",
+          "message": "Deepgram: Not supported."
+        },
+        {
+          "type": "other",
+          "message": "Deepgram: Empty."
+        },
+        {
+          "type": "other",
+          "message": "Deepgram: Blank."
+        },
+        {
+          "type": "other",
+          "message": "Deepgram: Number."
+        }
+      ]
+    },
+    "body": {
+      "metadata": {
+        "duration": 1.2,
+        "warnings": [
+          {
+            "type": "unsupported_language",
+            "message": "Not supported."
+          },
+          {
+            "parameter": "",
+            "type": "unsupported_language",
+            "message": "Empty."
+          },
+          {
+            "parameter": "  ",
+            "type": "unsupported_language",
+            "message": "Blank."
+          },
+          {
+            "parameter": 3,
+            "type": "unsupported_language",
+            "message": "Number."
+          },
+          {
+            "parameter": "",
+            "type": "unsupported_language"
+          }
+        ]
+      },
+      "results": {
+        "channels": [
+          {
+            "alternatives": [
+              {
+                "transcript": "hello from acme",
+                "confidence": 0.98,
+                "words": [
+                  {
+                    "word": "hello",
+                    "start": 0.1,
+                    "end": 0.4,
+                    "confidence": 0.99
+                  },
+                  {
+                    "word": "from",
+                    "start": 0.5,
+                    "end": 0.7,
+                    "confidence": 0.98
+                  },
+                  {
+                    "word": "acme",
+                    "start": 0.8,
+                    "end": 1.1,
+                    "confidence": 0.97
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "title": "should escape control characters in the feature name",
+    "expected": {
+      "warnings": [
+        {
+          "type": "unsupported",
+          "feature": "providerOptions.deepgram.detectEntities\\nsecondLine",
+          "details": "Not supported."
+        }
+      ]
+    },
+    "body": {
+      "metadata": {
+        "duration": 1.2,
+        "warnings": [
+          {
+            "parameter": "detect_entities\nsecond_line",
+            "type": "unsupported_language",
+            "message": "Not supported."
+          }
+        ]
+      },
+      "results": {
+        "channels": [
+          {
+            "alternatives": [
+              {
+                "transcript": "hello from acme",
+                "confidence": 0.98,
+                "words": [
+                  {
+                    "word": "hello",
+                    "start": 0.1,
+                    "end": 0.4,
+                    "confidence": 0.99
+                  },
+                  {
+                    "word": "from",
+                    "start": 0.5,
+                    "end": 0.7,
+                    "confidence": 0.98
+                  },
+                  {
+                    "word": "acme",
+                    "start": 0.8,
+                    "end": 1.1,
+                    "confidence": 0.97
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "title": "should return request warnings before Deepgram response warnings",
+    "expected": {
+      "warnings": [
+        {
+          "type": "unsupported",
+          "feature": "providerOptions.deepgram.streaming",
+          "details": "Deepgram batch transcription does not support streaming options."
+        },
+        {
+          "type": "unsupported",
+          "feature": "providerOptions.deepgram.topics",
+          "details": "Topics are only supported for English."
+        }
+      ]
+    },
+    "options": {
+      "deepgram": {
+        "streaming": {
+          "interimResults": true
+        }
+      }
+    },
+    "body": {
+      "metadata": {
+        "duration": 1.2,
+        "warnings": [
+          {
+            "parameter": "topics",
+            "type": "unsupported_language",
+            "message": "Topics are only supported for English."
+          }
+        ]
+      },
+      "results": {
+        "channels": [
+          {
+            "alternatives": [
+              {
+                "transcript": "hello from acme",
+                "confidence": 0.98,
+                "words": [
+                  {
+                    "word": "hello",
+                    "start": 0.1,
+                    "end": 0.4,
+                    "confidence": 0.99
+                  },
+                  {
+                    "word": "from",
+                    "start": 0.5,
+                    "end": 0.7,
+                    "confidence": 0.98
+                  },
+                  {
+                    "word": "acme",
+                    "start": 0.8,
+                    "end": 1.1,
+                    "confidence": 0.97
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "title": "should not add warnings when Deepgram reports none",
+    "expected": {
+      "warnings": []
+    },
+    "body": {
+      "metadata": {
+        "duration": 1.2,
+        "warnings": "unexpected"
+      },
+      "results": {
+        "channels": [
+          {
+            "alternatives": [
+              {
+                "transcript": "hello from acme",
+                "confidence": 0.98,
+                "words": [
+                  {
+                    "word": "hello",
+                    "start": 0.1,
+                    "end": 0.4,
+                    "confidence": 0.99
+                  },
+                  {
+                    "word": "from",
+                    "start": 0.5,
+                    "end": 0.7,
+                    "confidence": 0.98
+                  },
+                  {
+                    "word": "acme",
+                    "start": 0.8,
+                    "end": 1.1,
+                    "confidence": 0.97
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "title": "should keep the channel of entities and speaker labels with multichannel audio",
+    "expected": {
+      "metadata": {
+        "deepgram": {
+          "entities": [
+            {
+              "channelIndex": 0,
+              "label": "CARDINAL",
+              "value": "0",
+              "confidence": 0.9,
+              "startWord": 1,
+              "endWord": 2
+            },
+            {
+              "channelIndex": 1,
+              "label": "CARDINAL",
+              "value": "1",
+              "confidence": 0.9,
+              "startWord": 1,
+              "endWord": 2
+            }
+          ],
+          "speakerLabels": [
+            {
+              "channelIndex": 0,
+              "text": "channel",
+              "startSecond": 0.1,
+              "endSecond": 0.5,
+              "speaker": 0
+            },
+            {
+              "channelIndex": 1,
+              "text": "channel",
+              "startSecond": 0.1,
+              "endSecond": 0.5,
+              "speaker": 1
+            }
+          ]
+        }
+      }
+    },
+    "body": {
+      "metadata": {
+        "duration": 1.2
+      },
+      "results": {
+        "channels": [
+          {
+            "alternatives": [
+              {
+                "transcript": "channel 0",
+                "words": [
+                  {
+                    "word": "channel",
+                    "start": 0.1,
+                    "end": 0.5,
+                    "speaker": 0
+                  }
+                ],
+                "entities": [
+                  {
+                    "label": "CARDINAL",
+                    "value": "0",
+                    "confidence": 0.9,
+                    "start_word": 1,
+                    "end_word": 2
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "alternatives": [
+              {
+                "transcript": "channel 1",
+                "words": [
+                  {
+                    "word": "channel",
+                    "start": 0.1,
+                    "end": 0.5,
+                    "speaker": 1
+                  }
+                ],
+                "entities": [
+                  {
+                    "label": "CARDINAL",
+                    "value": "1",
+                    "confidence": 0.9,
+                    "start_word": 1,
+                    "end_word": 2
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+]

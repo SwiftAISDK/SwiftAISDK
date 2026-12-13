@@ -5,7 +5,7 @@ public func deepInfraModelCapabilities(_ modelID: String) -> AIModelCapabilityDe
     publishedModelCatalog.description(for: modelID)
 }
 
-// Source: @ai-sdk/deepinfra@3.0.102 published model capability lookup.
+// Source: @ai-sdk/deepinfra@3.0.107 published model capability lookup.
 private let publishedModelCatalog = try! AIModelCapabilityCatalog(
     provider: "deepinfra",
     groupsJSON: #"""

@@ -65,6 +65,38 @@ struct UmbrellaNativeProviderParityTests {
         #expect(body["response_format"] == nil)
     }
 
+    @Test func klingV4FactoriesKeepKeyOnlyAuthentication() async throws {
+        let transport = RecordingTransport(response: jsonResponse(#"{"code":0,"message":"SUCCEED","data":{"id":"video-task"}}"#))
+        let client = try AIProviders.klingAI(settings: KlingAIProviderSettings(
+            accessKey: "ak", secretKey: "sk", environment: ["KLINGAI_API_KEY": "api-key"], transport: transport
+        ))
+        #expect(AIProviderCapabilities.row(providerID: "klingai")?.supportedCapabilities == client.supportedCapabilities)
+        #expect(try client.imageModel("kling-image-4.0") is KlingAIImageModel)
+        let model = try #require(try client.videoModel("kling-4.0") as? any AsyncVideoModel)
+        let result = try await model.startVideoGeneration(.init(request: .init(prompt: "Camera pan")))
+        #expect(result.operation["apiVersion"] == "v4")
+        #expect(await transport.requests().first?.headers["authorization"] == "Bearer api-key")
+    }
+
+    @Test func inworldAndCohereTranscriptionFactories() async throws {
+        let inworldProvider = AIProviders.inworld(settings: .init(apiKey: "test", environment: [:]))
+        #expect(inworldProvider.transcription().modelID == "inworld/inworld-stt-1")
+        #expect(inworldProvider.speech("inworld-tts-2").providerID == "inworld.speech")
+        #expect(AIProviderCapabilities.row(providerID: "inworld")?.supportedCapabilities == inworldProvider.supportedCapabilities)
+
+        let transport = RecordingTransport(response: jsonResponse(#"{"text":"Hello","duration":1.5}"#))
+        let provider = try AIProviders.cohere(settings: ProviderSettings(apiKey: "key", transport: transport))
+        #expect(AIProviderCapabilities.row(providerID: "cohere")?.supportedCapabilities == provider.supportedCapabilities)
+        let model = try provider.transcriptionModel("cohere-transcribe-2.0")
+        #expect(model is CohereTranscriptionModel)
+        let result = try await model.transcribe(.init(audio: Data([1, 2, 3, 4])))
+        #expect(result.text == "Hello")
+        #expect(result.durationInSeconds == 1.5)
+        let request = try #require(await transport.requests().first)
+        #expect(request.url.absoluteString == "https://api.cohere.com/v2/audio/transcriptions")
+        #expect(request.headers["user-agent"]?.contains("ai-sdk-cohere/4.0.97") == true)
+    }
+
     @Test func byteDanceImagesAndDeepgramStreamingAreAvailable() throws {
         let byteDance = try AIProviders.byteDance(settings: ProviderSettings(apiKey: "key"))
         #expect(byteDance.supportedCapabilities.contains(.image))
@@ -109,7 +141,7 @@ struct UmbrellaNativeProviderParityTests {
         let transport = RecordingTransport(response: jsonResponse(chatResponse))
         let compatible = try AIProviders.openAICompatible(name: "custom", baseURL: "https://example.com/v1", apiKey: "key", transport: transport)
         _ = try await compatible.chatModel("m").generate(LanguageModelRequest(messages: [.user("Hi")]))
-        #expect(await transport.requests().first?.headers["user-agent"] == "ai-sdk-openai-compatible/3.0.100")
+        #expect(await transport.requests().first?.headers["user-agent"] == "ai-sdk-openai-compatible/3.0.105")
 
         let settings = ProviderSettings(apiKey: "key", environment: [:])
         let byteDance = try OpenAICompatibleProvider.buildHeaders(providerID: "bytedance", authorization: .none, settings: settings)

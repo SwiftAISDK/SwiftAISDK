@@ -163,21 +163,21 @@ func anthropicPrepareTools(
             prepared.tools.append(.object(["type": "memory_20250818", "name": "memory"]))
         case "anthropic.web_fetch_20250910":
             addBeta("web-fetch-2025-09-10")
-            prepared.tools.append(anthropicWebTool(type: "web_fetch_20250910", name: "web_fetch", args: args, includeFetchFields: true))
+            prepared.tools.append(try anthropicWebTool(type: "web_fetch_20250910", name: "web_fetch", args: args, includeFetchFields: true))
         case "anthropic.web_fetch_20260209":
             addBeta("code-execution-web-tools-2026-02-09")
-            prepared.tools.append(anthropicWebTool(type: "web_fetch_20260209", name: "web_fetch", args: args, includeFetchFields: true))
+            prepared.tools.append(try anthropicWebTool(type: "web_fetch_20260209", name: "web_fetch", args: args, includeFetchFields: true))
         case "anthropic.web_fetch_20260318":
             try anthropicValidateWebTool20260318ResponseInclusion(args["responseInclusion"], toolName: name)
-            prepared.tools.append(anthropicWebTool(type: "web_fetch_20260318", name: "web_fetch", args: args, includeFetchFields: true))
+            prepared.tools.append(try anthropicWebTool(type: "web_fetch_20260318", name: "web_fetch", args: args, includeFetchFields: true))
         case "anthropic.web_search_20250305":
-            prepared.tools.append(anthropicWebTool(type: "web_search_20250305", name: "web_search", args: args, includeFetchFields: false))
+            prepared.tools.append(try anthropicWebTool(type: "web_search_20250305", name: "web_search", args: args, includeFetchFields: false))
         case "anthropic.web_search_20260209":
             addBeta("code-execution-web-tools-2026-02-09")
-            prepared.tools.append(anthropicWebTool(type: "web_search_20260209", name: "web_search", args: args, includeFetchFields: false))
+            prepared.tools.append(try anthropicWebTool(type: "web_search_20260209", name: "web_search", args: args, includeFetchFields: false))
         case "anthropic.web_search_20260318":
             try anthropicValidateWebTool20260318ResponseInclusion(args["responseInclusion"], toolName: name)
-            prepared.tools.append(anthropicWebTool(type: "web_search_20260318", name: "web_search", args: args, includeFetchFields: false))
+            prepared.tools.append(try anthropicWebTool(type: "web_search_20260318", name: "web_search", args: args, includeFetchFields: false))
         case "anthropic.tool_search_regex_20251119":
             prepared.tools.append(.object(["type": "tool_search_tool_regex_20251119", "name": "tool_search_tool_regex"]))
         case "anthropic.tool_search_bm25_20251119":
@@ -249,11 +249,22 @@ func anthropicComputerTool(type: String, args: [String: JSONValue], includeZoom:
     return .object(tool.compactMapValues { $0 })
 }
 
-func anthropicWebTool(type: String, name: String, args: [String: JSONValue], includeFetchFields: Bool) -> JSONValue {
+func anthropicWebTool(type: String, name: String, args: [String: JSONValue], includeFetchFields: Bool) throws -> JSONValue {
     var tool: [String: JSONValue] = [
         "type": .string(type),
         "name": .string(name)
     ]
+    if let allowedCallers = args["allowedCallers"] {
+        let supported = ["direct", "code_execution_20250825", "code_execution_20260120"]
+        guard let callers = allowedCallers.arrayValue,
+              callers.allSatisfy({ supported.contains($0.stringValue ?? "") }) else {
+            throw AIError.invalidArgument(
+                argument: "tools.\(name).args.allowedCallers",
+                message: "Anthropic web tool callers must be direct, code_execution_20250825 or code_execution_20260120."
+            )
+        }
+        tool["allowed_callers"] = allowedCallers
+    }
     tool["max_uses"] = args["maxUses"]
     tool["allowed_domains"] = args["allowedDomains"]
     tool["blocked_domains"] = args["blockedDomains"]

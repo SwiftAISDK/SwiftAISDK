@@ -5,7 +5,7 @@ public func scaleDownModelCapabilities(_ modelID: String) -> AIModelCapabilityDe
     publishedModelCatalog.description(for: modelID)
 }
 
-// Source: @ai-sdk/scaledown@3.0.8 published model capability lookup.
+// Source: @ai-sdk/scaledown@3.0.12 published model capability lookup.
 private let publishedModelCatalog = try! AIModelCapabilityCatalog(
     provider: "scaledown",
     groupsJSON: #"""

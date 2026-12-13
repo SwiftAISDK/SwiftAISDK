@@ -5,29 +5,11 @@ public func openaiModelCapabilities(_ modelID: String) -> AIModelCapabilityDescr
     publishedModelCatalog.description(for: modelID)
 }
 
-// Source: @ai-sdk/openai@4.0.130 published model capability lookup.
+// Source: @ai-sdk/openai@4.0.134 published model capability lookup.
 private let publishedModelCatalog = try! AIModelCapabilityCatalog(
     provider: "openai",
     groupsJSON: #"""
     [
-      {
-        "endpoints": {
-          "image": {
-            "capabilities": {
-              "fileInput": true,
-              "maskInput": true,
-              "maxImagesPerCall": 10,
-              "sizes": {
-                "description": "Unknown"
-              }
-            },
-            "operation": "image"
-          }
-        },
-        "modelIDs": [
-          "chatgpt-image-latest"
-        ]
-      },
       {
         "endpoints": {
           "image": {
@@ -74,7 +56,8 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
             "capabilities": {
               "inputs": {
                 "audio": false,
-                "image": true
+                "image": true,
+                "video": false
               },
               "objectGeneration": true,
               "promptCache": {
@@ -106,7 +89,8 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
               "configurationUpdates": false,
               "inputs": {
                 "audio": false,
-                "image": true
+                "image": true,
+                "video": false
               },
               "objectGeneration": true,
               "promptCache": {
@@ -129,6 +113,7 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                 "async": false,
                 "streaming": true,
                 "usage": true,
+                "videoRead": false,
                 "withReasoning": false
               }
             },
@@ -278,7 +263,8 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
             "capabilities": {
               "inputs": {
                 "audio": false,
-                "image": true
+                "image": true,
+                "video": false
               },
               "objectGeneration": true,
               "promptCache": {
@@ -310,7 +296,8 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
               "configurationUpdates": false,
               "inputs": {
                 "audio": false,
-                "image": true
+                "image": true,
+                "video": false
               },
               "objectGeneration": true,
               "promptCache": {
@@ -333,6 +320,7 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                 "async": false,
                 "streaming": true,
                 "usage": true,
+                "videoRead": false,
                 "withReasoning": false
               }
             },
@@ -527,7 +515,8 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
             "capabilities": {
               "inputs": {
                 "audio": false,
-                "image": true
+                "image": true,
+                "video": false
               },
               "objectGeneration": true,
               "promptCache": {
@@ -565,7 +554,8 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
               "configurationUpdates": false,
               "inputs": {
                 "audio": false,
-                "image": true
+                "image": true,
+                "video": false
               },
               "objectGeneration": true,
               "promptCache": {
@@ -594,6 +584,7 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                 "async": false,
                 "streaming": true,
                 "usage": true,
+                "videoRead": false,
                 "withReasoning": true
               }
             },
@@ -746,7 +737,8 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
             "capabilities": {
               "inputs": {
                 "audio": false,
-                "image": true
+                "image": true,
+                "video": false
               },
               "objectGeneration": false,
               "promptCache": {
@@ -778,7 +770,8 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
               "configurationUpdates": false,
               "inputs": {
                 "audio": false,
-                "image": true
+                "image": true,
+                "video": false
               },
               "objectGeneration": false,
               "promptCache": {
@@ -801,6 +794,7 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                 "async": false,
                 "streaming": false,
                 "usage": false,
+                "videoRead": false,
                 "withReasoning": false
               }
             },
@@ -944,7 +938,8 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
               "configurationUpdates": false,
               "inputs": {
                 "audio": false,
-                "image": true
+                "image": true,
+                "video": false
               },
               "objectGeneration": true,
               "promptCache": {
@@ -974,6 +969,7 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                 "async": false,
                 "streaming": true,
                 "usage": true,
+                "videoRead": false,
                 "withReasoning": true
               }
             },
@@ -1119,7 +1115,8 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
               "configurationUpdates": false,
               "inputs": {
                 "audio": false,
-                "image": true
+                "image": true,
+                "video": false
               },
               "objectGeneration": true,
               "promptCache": {
@@ -1145,6 +1142,7 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                 "async": false,
                 "streaming": true,
                 "usage": true,
+                "videoRead": false,
                 "withReasoning": true
               }
             },
@@ -1291,7 +1289,8 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
             "capabilities": {
               "inputs": {
                 "audio": false,
-                "image": true
+                "image": true,
+                "video": false
               },
               "objectGeneration": true,
               "promptCache": {
@@ -1335,7 +1334,8 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
               "configurationUpdates": false,
               "inputs": {
                 "audio": false,
-                "image": true
+                "image": true,
+                "video": false
               },
               "objectGeneration": true,
               "promptCache": {
@@ -1370,6 +1370,7 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                 "async": false,
                 "streaming": true,
                 "usage": true,
+                "videoRead": false,
                 "withReasoning": true
               }
             },
@@ -1522,7 +1523,8 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
             "capabilities": {
               "inputs": {
                 "audio": false,
-                "image": true
+                "image": true,
+                "video": false
               },
               "objectGeneration": true,
               "promptCache": {
@@ -1557,7 +1559,8 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
               "configurationUpdates": false,
               "inputs": {
                 "audio": false,
-                "image": true
+                "image": true,
+                "video": false
               },
               "objectGeneration": true,
               "promptCache": {
@@ -1585,6 +1588,7 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                 "async": false,
                 "streaming": true,
                 "usage": true,
+                "videoRead": false,
                 "withReasoning": true
               }
             },
@@ -1732,7 +1736,8 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
               "configurationUpdates": false,
               "inputs": {
                 "audio": false,
-                "image": true
+                "image": true,
+                "video": false
               },
               "objectGeneration": true,
               "promptCache": {
@@ -1767,6 +1772,7 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                 "async": false,
                 "streaming": true,
                 "usage": true,
+                "videoRead": false,
                 "withReasoning": true
               }
             },
@@ -1912,7 +1918,8 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
             "capabilities": {
               "inputs": {
                 "audio": false,
-                "image": true
+                "image": true,
+                "video": false
               },
               "objectGeneration": true,
               "promptCache": {
@@ -1957,7 +1964,8 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
               "configurationUpdates": false,
               "inputs": {
                 "audio": false,
-                "image": true
+                "image": true,
+                "video": false
               },
               "objectGeneration": true,
               "promptCache": {
@@ -1993,6 +2001,7 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                 "async": false,
                 "streaming": true,
                 "usage": true,
+                "videoRead": false,
                 "withReasoning": true
               }
             },
@@ -2146,7 +2155,8 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
               "configurationUpdates": false,
               "inputs": {
                 "audio": false,
-                "image": true
+                "image": true,
+                "video": false
               },
               "objectGeneration": true,
               "promptCache": {
@@ -2174,6 +2184,7 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                 "async": false,
                 "streaming": true,
                 "usage": true,
+                "videoRead": false,
                 "withReasoning": true
               }
             },
@@ -2324,7 +2335,8 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
             "capabilities": {
               "inputs": {
                 "audio": false,
-                "image": true
+                "image": true,
+                "video": false
               },
               "objectGeneration": true,
               "promptCache": {
@@ -2369,7 +2381,8 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
               "configurationUpdates": false,
               "inputs": {
                 "audio": false,
-                "image": true
+                "image": true,
+                "video": false
               },
               "objectGeneration": true,
               "promptCache": {
@@ -2405,6 +2418,7 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                 "async": false,
                 "streaming": true,
                 "usage": true,
+                "videoRead": false,
                 "withReasoning": true
               }
             },
@@ -2558,7 +2572,8 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
               "configurationUpdates": false,
               "inputs": {
                 "audio": false,
-                "image": true
+                "image": true,
+                "video": false
               },
               "objectGeneration": true,
               "promptCache": {
@@ -2586,6 +2601,7 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                 "async": false,
                 "streaming": true,
                 "usage": true,
+                "videoRead": false,
                 "withReasoning": true
               }
             },
@@ -2734,7 +2750,8 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
             "capabilities": {
               "inputs": {
                 "audio": false,
-                "image": true
+                "image": true,
+                "video": false
               },
               "objectGeneration": true,
               "promptCache": {
@@ -2779,7 +2796,8 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
               "configurationUpdates": false,
               "inputs": {
                 "audio": false,
-                "image": true
+                "image": true,
+                "video": false
               },
               "objectGeneration": true,
               "promptCache": {
@@ -2815,6 +2833,7 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                 "async": false,
                 "streaming": true,
                 "usage": true,
+                "videoRead": false,
                 "withReasoning": true
               }
             },
@@ -2967,7 +2986,8 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
             "capabilities": {
               "inputs": {
                 "audio": false,
-                "image": true
+                "image": true,
+                "video": false
               },
               "objectGeneration": true,
               "promptCache": {
@@ -3012,7 +3032,8 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
               "configurationUpdates": true,
               "inputs": {
                 "audio": false,
-                "image": true
+                "image": true,
+                "video": false
               },
               "objectGeneration": true,
               "promptCache": {
@@ -3049,6 +3070,7 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                 "async": false,
                 "streaming": true,
                 "usage": true,
+                "videoRead": false,
                 "withReasoning": true
               }
             },
@@ -3202,7 +3224,8 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
             "capabilities": {
               "inputs": {
                 "audio": false,
-                "image": true
+                "image": true,
+                "video": false
               },
               "objectGeneration": true,
               "promptCache": {
@@ -3240,7 +3263,8 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
               "configurationUpdates": true,
               "inputs": {
                 "audio": false,
-                "image": true
+                "image": true,
+                "video": false
               },
               "objectGeneration": true,
               "promptCache": {
@@ -3270,6 +3294,7 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                 "async": true,
                 "streaming": true,
                 "usage": true,
+                "videoRead": false,
                 "withReasoning": true
               }
             },
@@ -3413,7 +3438,8 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
             "capabilities": {
               "inputs": {
                 "audio": false,
-                "image": true
+                "image": true,
+                "video": false
               },
               "objectGeneration": true,
               "promptCache": {
@@ -3474,7 +3500,8 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
               "configurationUpdates": true,
               "inputs": {
                 "audio": false,
-                "image": true
+                "image": true,
+                "video": false
               },
               "objectGeneration": true,
               "promptCache": {
@@ -3511,6 +3538,7 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                 "async": true,
                 "streaming": true,
                 "usage": true,
+                "videoRead": false,
                 "withReasoning": true
               }
             },
@@ -3657,7 +3685,8 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
             "capabilities": {
               "inputs": {
                 "audio": false,
-                "image": true
+                "image": true,
+                "video": false
               },
               "objectGeneration": true,
               "promptCache": {
@@ -3702,7 +3731,8 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
               "configurationUpdates": true,
               "inputs": {
                 "audio": false,
-                "image": true
+                "image": true,
+                "video": false
               },
               "objectGeneration": true,
               "promptCache": {
@@ -3739,6 +3769,7 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                 "async": true,
                 "streaming": true,
                 "usage": true,
+                "videoRead": false,
                 "withReasoning": true
               }
             },
@@ -3886,7 +3917,8 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
             "capabilities": {
               "inputs": {
                 "audio": false,
-                "image": true
+                "image": true,
+                "video": false
               },
               "objectGeneration": true,
               "promptCache": {
@@ -3924,7 +3956,8 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
               "configurationUpdates": true,
               "inputs": {
                 "audio": false,
-                "image": true
+                "image": true,
+                "video": false
               },
               "objectGeneration": true,
               "promptCache": {
@@ -3954,6 +3987,7 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                 "async": true,
                 "streaming": true,
                 "usage": true,
+                "videoRead": false,
                 "withReasoning": true
               }
             },
@@ -4093,6 +4127,221 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
       },
       {
         "endpoints": {
+          "chat": {
+            "capabilities": {
+              "inputs": {
+                "audio": false,
+                "image": true,
+                "video": false
+              },
+              "objectGeneration": true,
+              "promptCache": {
+                "options": true,
+                "retention": false
+              },
+              "reasoning": {
+                "efforts": [
+                  "low",
+                  "medium",
+                  "high",
+                  "xhigh"
+                ],
+                "support": true
+              },
+              "sampling": {
+                "logprobs": false,
+                "temperature": false,
+                "topP": false
+              },
+              "serviceTiers": {
+                "flex": false,
+                "priority": true
+              },
+              "tools": {
+                "streaming": true,
+                "usage": true,
+                "withReasoning": false
+              }
+            },
+            "operation": "language"
+          },
+          "responses": {
+            "capabilities": {
+              "configurationUpdates": true,
+              "inputs": {
+                "audio": true,
+                "image": true,
+                "video": true
+              },
+              "objectGeneration": true,
+              "promptCache": {
+                "options": true,
+                "retention": false
+              },
+              "reasoning": {
+                "efforts": [
+                  "low",
+                  "medium",
+                  "high",
+                  "xhigh",
+                  "max"
+                ],
+                "support": true
+              },
+              "sampling": {
+                "logprobs": false,
+                "temperature": false,
+                "topP": false
+              },
+              "serviceTiers": {
+                "flex": false,
+                "priority": true
+              },
+              "tools": {
+                "async": true,
+                "streaming": true,
+                "usage": true,
+                "videoRead": true,
+                "withReasoning": true
+              }
+            },
+            "operation": "language",
+            "providerOptions": {
+              "allowedTools": {
+                "description": "Restrict callable tools to a subset.",
+                "support": true
+              },
+              "compactionTrigger": {
+                "description": "Request explicit compaction.",
+                "support": true
+              },
+              "contextManagement": {
+                "description": "Server-side context compaction.",
+                "support": true
+              },
+              "conversation": {
+                "description": "OpenAI Conversation ID to continue.",
+                "support": true
+              },
+              "forceReasoning": {
+                "description": "Treat the model as a reasoning model.",
+                "support": true
+              },
+              "include": {
+                "description": "Extra fields to include in the response.",
+                "support": true
+              },
+              "includeWebSearchSources": {
+                "description": "Include web search action sources.",
+                "support": true
+              },
+              "instructions": {
+                "description": "Instructions for the model.",
+                "support": true
+              },
+              "logprobs": {
+                "description": "Return token log probabilities.",
+                "support": false
+              },
+              "maxToolCalls": {
+                "description": "Maximum number of built-in tool calls.",
+                "support": true
+              },
+              "metadata": {
+                "description": "Metadata to store with the generation.",
+                "support": true
+              },
+              "parallelToolCalls": {
+                "description": "Whether to use parallel tool calls.",
+                "support": true
+              },
+              "passThroughUnsupportedFiles": {
+                "description": "Send non-image file types as generic input files.",
+                "support": true
+              },
+              "previousResponseId": {
+                "description": "Previous response ID to continue.",
+                "support": true
+              },
+              "promptCacheKey": {
+                "description": "Cache key for prompt caching.",
+                "support": true
+              },
+              "promptCacheOptions": {
+                "description": "Prompt cache mode, TTL, prewarm, and diagnostics.",
+                "support": true
+              },
+              "promptCacheRetention": {
+                "description": "Prompt cache retention policy.",
+                "support": false
+              },
+              "reasoningContext": {
+                "description": "Which reasoning items can be used.",
+                "support": true
+              },
+              "reasoningEffort": {
+                "description": "Reasoning effort.",
+                "support": true
+              },
+              "reasoningEffortUpdate": {
+                "description": "Reasoning effort update from this response onward.",
+                "support": true
+              },
+              "reasoningMode": {
+                "description": "Standard or pro reasoning mode.",
+                "support": true
+              },
+              "reasoningSummary": {
+                "description": "Reasoning summary output.",
+                "support": true
+              },
+              "safetyIdentifier": {
+                "description": "Identifier for safety monitoring.",
+                "support": true
+              },
+              "serviceTier": {
+                "description": "Service tier for the request.",
+                "support": {
+                  "condition": "ultrafast is not supported."
+                }
+              },
+              "store": {
+                "description": "Whether to store the generation.",
+                "support": true
+              },
+              "strictJsonSchema": {
+                "description": "Use strict JSON schema validation.",
+                "support": true
+              },
+              "systemMessageMode": {
+                "description": "System message role override.",
+                "support": true
+              },
+              "textFormat": {
+                "description": "Stable request-level text format.",
+                "support": true
+              },
+              "textVerbosity": {
+                "description": "Verbosity of text responses.",
+                "support": true
+              },
+              "truncation": {
+                "description": "Output truncation behavior.",
+                "support": true
+              },
+              "user": {
+                "description": "End-user identifier for abuse monitoring.",
+                "support": true
+              }
+            }
+          }
+        },
+        "modelIDs": [
+          "gpt-6.3-astra"
+        ]
+      },
+      {
+        "endpoints": {
           "image": {
             "capabilities": {
               "fileInput": true,
@@ -4130,9 +4379,7 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
         "modelIDs": [
           "gpt-image-2",
           "gpt-image-2.5-flare",
-          "gpt-image-2.5-flare-2026-09-08",
           "gpt-image-2.5-sunburst",
-          "gpt-image-2.5-sunburst-2026-09-08",
           "gpt-image-2.6-flare",
           "gpt-image-2.6-sunburst"
         ]

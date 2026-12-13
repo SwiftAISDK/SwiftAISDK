@@ -82,12 +82,78 @@ public enum AnthropicTools {
         ]).objectValue ?? [:])
     }
 
-    public static func webFetch_20250910(maxUses: Int? = nil, allowedDomains: [String]? = nil, blockedDomains: [String]? = nil, citations: JSONValue? = nil, maxContentTokens: Int? = nil) -> JSONValue {
-        webTool(id: "anthropic.web_fetch_20250910", name: "web_fetch", maxUses: maxUses, allowedDomains: allowedDomains, blockedDomains: blockedDomains, citations: citations, maxContentTokens: maxContentTokens)
+    public static func webFetch_20250910(
+        maxUses: Int? = nil,
+        allowedDomains: [String]? = nil,
+        blockedDomains: [String]? = nil,
+        citations: JSONValue? = nil,
+        maxContentTokens: Int? = nil
+    ) -> JSONValue {
+        webFetch_20250910(
+            maxUses: maxUses,
+            allowedDomains: allowedDomains,
+            blockedDomains: blockedDomains,
+            citations: citations,
+            maxContentTokens: maxContentTokens,
+            allowedCallers: nil
+        )
     }
 
-    public static func webFetch_20260209(maxUses: Int? = nil, allowedDomains: [String]? = nil, blockedDomains: [String]? = nil, citations: JSONValue? = nil, maxContentTokens: Int? = nil) -> JSONValue {
-        webTool(id: "anthropic.web_fetch_20260209", name: "web_fetch", maxUses: maxUses, allowedDomains: allowedDomains, blockedDomains: blockedDomains, citations: citations, maxContentTokens: maxContentTokens)
+    public static func webFetch_20250910(
+        maxUses: Int? = nil,
+        allowedDomains: [String]? = nil,
+        blockedDomains: [String]? = nil,
+        citations: JSONValue? = nil,
+        maxContentTokens: Int? = nil,
+        allowedCallers: [String]?
+    ) -> JSONValue {
+        webTool(
+            id: "anthropic.web_fetch_20250910",
+            name: "web_fetch",
+            maxUses: maxUses,
+            allowedDomains: allowedDomains,
+            blockedDomains: blockedDomains,
+            allowedCallers: allowedCallers,
+            citations: citations,
+            maxContentTokens: maxContentTokens
+        )
+    }
+
+    public static func webFetch_20260209(
+        maxUses: Int? = nil,
+        allowedDomains: [String]? = nil,
+        blockedDomains: [String]? = nil,
+        citations: JSONValue? = nil,
+        maxContentTokens: Int? = nil
+    ) -> JSONValue {
+        webFetch_20260209(
+            maxUses: maxUses,
+            allowedDomains: allowedDomains,
+            blockedDomains: blockedDomains,
+            citations: citations,
+            maxContentTokens: maxContentTokens,
+            allowedCallers: nil
+        )
+    }
+
+    public static func webFetch_20260209(
+        maxUses: Int? = nil,
+        allowedDomains: [String]? = nil,
+        blockedDomains: [String]? = nil,
+        citations: JSONValue? = nil,
+        maxContentTokens: Int? = nil,
+        allowedCallers: [String]?
+    ) -> JSONValue {
+        webTool(
+            id: "anthropic.web_fetch_20260209",
+            name: "web_fetch",
+            maxUses: maxUses,
+            allowedDomains: allowedDomains,
+            blockedDomains: blockedDomains,
+            allowedCallers: allowedCallers,
+            citations: citations,
+            maxContentTokens: maxContentTokens
+        )
     }
 
     public static func webFetch_20260318(
@@ -99,12 +165,35 @@ public enum AnthropicTools {
         useCache: Bool? = nil,
         responseInclusion: String? = nil
     ) -> JSONValue {
+        webFetch_20260318(
+            maxUses: maxUses,
+            allowedDomains: allowedDomains,
+            blockedDomains: blockedDomains,
+            citations: citations,
+            maxContentTokens: maxContentTokens,
+            useCache: useCache,
+            responseInclusion: responseInclusion,
+            allowedCallers: nil
+        )
+    }
+
+    public static func webFetch_20260318(
+        maxUses: Int? = nil,
+        allowedDomains: [String]? = nil,
+        blockedDomains: [String]? = nil,
+        citations: JSONValue? = nil,
+        maxContentTokens: Int? = nil,
+        useCache: Bool? = nil,
+        responseInclusion: String? = nil,
+        allowedCallers: [String]?
+    ) -> JSONValue {
         webTool(
             id: "anthropic.web_fetch_20260318",
             name: "web_fetch",
             maxUses: maxUses,
             allowedDomains: allowedDomains,
             blockedDomains: blockedDomains,
+            allowedCallers: allowedCallers,
             citations: citations,
             maxContentTokens: maxContentTokens,
             useCache: useCache,
@@ -115,12 +204,70 @@ public enum AnthropicTools {
         )
     }
 
-    public static func webSearch_20250305(maxUses: Int? = nil, allowedDomains: [String]? = nil, blockedDomains: [String]? = nil, userLocation: JSONValue? = nil) -> JSONValue {
-        webTool(id: "anthropic.web_search_20250305", name: "web_search", maxUses: maxUses, allowedDomains: allowedDomains, blockedDomains: blockedDomains, userLocation: userLocation)
+    public static func webSearch_20250305(
+        maxUses: Int? = nil,
+        allowedDomains: [String]? = nil,
+        blockedDomains: [String]? = nil,
+        userLocation: JSONValue? = nil
+    ) -> JSONValue {
+        webSearch_20250305(
+            maxUses: maxUses,
+            allowedDomains: allowedDomains,
+            blockedDomains: blockedDomains,
+            userLocation: userLocation,
+            allowedCallers: nil
+        )
     }
 
-    public static func webSearch_20260209(maxUses: Int? = nil, allowedDomains: [String]? = nil, blockedDomains: [String]? = nil, userLocation: JSONValue? = nil) -> JSONValue {
-        webTool(id: "anthropic.web_search_20260209", name: "web_search", maxUses: maxUses, allowedDomains: allowedDomains, blockedDomains: blockedDomains, userLocation: userLocation)
+    public static func webSearch_20250305(
+        maxUses: Int? = nil,
+        allowedDomains: [String]? = nil,
+        blockedDomains: [String]? = nil,
+        userLocation: JSONValue? = nil,
+        allowedCallers: [String]?
+    ) -> JSONValue {
+        webTool(
+            id: "anthropic.web_search_20250305",
+            name: "web_search",
+            maxUses: maxUses,
+            allowedDomains: allowedDomains,
+            blockedDomains: blockedDomains,
+            allowedCallers: allowedCallers,
+            userLocation: userLocation
+        )
+    }
+
+    public static func webSearch_20260209(
+        maxUses: Int? = nil,
+        allowedDomains: [String]? = nil,
+        blockedDomains: [String]? = nil,
+        userLocation: JSONValue? = nil
+    ) -> JSONValue {
+        webSearch_20260209(
+            maxUses: maxUses,
+            allowedDomains: allowedDomains,
+            blockedDomains: blockedDomains,
+            userLocation: userLocation,
+            allowedCallers: nil
+        )
+    }
+
+    public static func webSearch_20260209(
+        maxUses: Int? = nil,
+        allowedDomains: [String]? = nil,
+        blockedDomains: [String]? = nil,
+        userLocation: JSONValue? = nil,
+        allowedCallers: [String]?
+    ) -> JSONValue {
+        webTool(
+            id: "anthropic.web_search_20260209",
+            name: "web_search",
+            maxUses: maxUses,
+            allowedDomains: allowedDomains,
+            blockedDomains: blockedDomains,
+            allowedCallers: allowedCallers,
+            userLocation: userLocation
+        )
     }
 
     public static func webSearch_20260318(
@@ -130,12 +277,31 @@ public enum AnthropicTools {
         userLocation: JSONValue? = nil,
         responseInclusion: String? = nil
     ) -> JSONValue {
+        webSearch_20260318(
+            maxUses: maxUses,
+            allowedDomains: allowedDomains,
+            blockedDomains: blockedDomains,
+            userLocation: userLocation,
+            responseInclusion: responseInclusion,
+            allowedCallers: nil
+        )
+    }
+
+    public static func webSearch_20260318(
+        maxUses: Int? = nil,
+        allowedDomains: [String]? = nil,
+        blockedDomains: [String]? = nil,
+        userLocation: JSONValue? = nil,
+        responseInclusion: String? = nil,
+        allowedCallers: [String]?
+    ) -> JSONValue {
         webTool(
             id: "anthropic.web_search_20260318",
             name: "web_search",
             maxUses: maxUses,
             allowedDomains: allowedDomains,
             blockedDomains: blockedDomains,
+            allowedCallers: allowedCallers,
             userLocation: userLocation,
             responseInclusion: responseInclusion,
             inputSchema: anthropicWebSearch20260318InputSchema,
@@ -186,6 +352,7 @@ public enum AnthropicTools {
         maxUses: Int?,
         allowedDomains: [String]?,
         blockedDomains: [String]?,
+        allowedCallers: [String]?,
         citations: JSONValue? = nil,
         maxContentTokens: Int? = nil,
         userLocation: JSONValue? = nil,
@@ -199,6 +366,7 @@ public enum AnthropicTools {
             "maxUses": maxUses.map { .number(Double($0)) },
             "allowedDomains": allowedDomains.map { .array($0.map(JSONValue.string)) },
             "blockedDomains": blockedDomains.map { .array($0.map(JSONValue.string)) },
+            "allowedCallers": allowedCallers.map { .array($0.map(JSONValue.string)) },
             "citations": citations,
             "maxContentTokens": maxContentTokens.map { .number(Double($0)) },
             "userLocation": userLocation,

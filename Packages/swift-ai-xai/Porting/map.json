@@ -59,6 +59,7 @@
       "Packages/swift-ai-xai/Tests/SwiftAIXAITests/XAIReleasedResponsesTests.swift",
       "Packages/swift-ai-xai/Tests/SwiftAIXAITests/XAIResponsesInputUpstreamParityTests.swift",
       "Packages/swift-ai-xai/Tests/SwiftAIXAITests/XAIResponsesUpstreamParityTests.swift",
+      "Packages/swift-ai-xai/Tests/SwiftAIXAITests/XAIResponsesUsageReleaseTests.swift",
       "Packages/swift-ai-xai/Tests/SwiftAIXAITests/XAISocketTestSupport.swift"
     ],
     "resources": [

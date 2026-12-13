@@ -74,8 +74,10 @@ let result = try await AI.generateVideo(
 )
 ```
 
-A caller-supplied `Idempotency-Key` header wins. Black Forest Labs FLUX 3, Fal,
-ByteDance, Gateway, Topaz, and [HeyGen](https://swiftaisdk.github.io/SwiftAISDK/providers/heygen/) are operation adapters. Callers can invoke
+A caller-supplied `Idempotency-Key` header wins. [Alibaba](https://swiftaisdk.github.io/SwiftAISDK/providers/alibaba/),
+Black Forest Labs FLUX 3 and 3.1, Fal, ByteDance, Gateway,
+[KlingAI](https://swiftaisdk.github.io/SwiftAISDK/providers/klingai/), Topaz and [HeyGen](https://swiftaisdk.github.io/SwiftAISDK/providers/heygen/)
+support resumable operations. Callers can invoke
 `AI.startVideo` and `AI.getVideoStatus` (or the model-level
 `startVideoGeneration` and `videoGenerationStatus`) and persist the returned
 JSON operation across processes.
@@ -98,8 +100,8 @@ let result = try await AI.generateVideo(
 
 Fal forwards the registration URL through its native `fal_webhook` start
 parameter, while Gateway forwards it as `callbackUrl`. The webhook factory is
-not invoked for providers without native webhook support; Black Forest Labs
-ByteDance, Topaz, and HeyGen emit an unsupported warning and fall back to polling.
+not invoked for providers without native webhook support. Alibaba, Black Forest Labs,
+ByteDance, KlingAI, Topaz and HeyGen emit an unsupported warning and fall back to polling.
 `timeoutMilliseconds` also bounds the webhook wait, and caller cancellation
 closes either path.
 

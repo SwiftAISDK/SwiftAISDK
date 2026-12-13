@@ -38,12 +38,15 @@ public final class DeepgramStreamingTranscriptionModel: StreamingTranscriptionMo
         var url = try deepgramSocketURL(http: http, modelID: modelID, path: flux ? "/v2/listen" : "/v1/listen")
         var query = url.queryItems ?? []
         query += [.init(name: "model", value: modelID), .init(name: "encoding", value: encoding), .init(name: "sample_rate", value: String(sampleRate))]
-        let shared = flux ? ["redact": "redact", "keyterm": "keyterm", "mipOptOut": "mip_opt_out"] :
-            ["language": "language", "smartFormat": "smart_format", "punctuate": "punctuate", "diarize": "diarize", "fillerWords": "filler_words", "redact": "redact", "replace": "replace", "search": "search", "keyterm": "keyterm", "mipOptOut": "mip_opt_out"]
+        let shared = flux ? ["redact": "redact", "keyterm": "keyterm", "mipOptOut": "mip_opt_out", "redactUsage": "redact_usage"] :
+            ["detectEntities": "detect_entities", "language": "language", "smartFormat": "smart_format", "punctuate": "punctuate", "diarize": "diarize", "fillerWords": "filler_words", "redact": "redact", "replace": "replace", "search": "search", "keyterm": "keyterm", "mipOptOut": "mip_opt_out", "redactUsage": "redact_usage"]
         let modelFamily = flux ? "Deepgram Flux" : "Deepgram"
         var warnings: [AIWarning] = []
         func append(_ name: String, _ value: JSONValue) {
-            if let array = value.arrayValue { for item in array { append(name, item) }; return }
+            if let array = value.arrayValue {
+                for item in name == "keyterm" ? deepgramTermList(array) : array { append(name, item) }
+                return
+            }
             let string = value.stringValue ?? value.boolValue.map(String.init) ?? value.doubleValue.map { $0.rounded() == $0 ? String(format: "%.0f", $0) : String($0) }
             if let string { query.append(.init(name: name, value: string)) }
         }
@@ -79,7 +82,7 @@ public final class DeepgramStreamingTranscriptionModel: StreamingTranscriptionMo
                 }
             }
         }
-        url.percentEncodedQuery = query.map { "\(urlQueryEncode($0.name))=\(urlQueryEncode($0.value ?? ""))" }.joined(separator: "&")
+        url.percentEncodedQuery = query.map { "\(urlQueryEncode($0.name))=\(deepgramFormEncode($0.value ?? ""))" }.joined(separator: "&")
         guard let endpoint = url.url else { throw AIError.invalidArgument(argument: "baseURL", message: "Invalid Deepgram WebSocket URL.") }
         let connection = try await webSocketTransport.connect(try await deepgramSocketRequest(endpoint: endpoint, http: http, headers: request.headers, abortSignal: request.abortSignal))
         let pair = AsyncThrowingStream<StreamingTranscriptionPart, Error>.makeStream()
@@ -337,7 +340,10 @@ private actor DeepgramStreamingSession {
             if raw["is_final"] == .bool(true) {
                 if !text.isEmpty { texts.append((text, start, channel, texts.count)) }
                 for word in alternative["words"]?.arrayValue ?? [] { segments.append(.init(text: word["punctuated_word"]?.stringValue ?? word["word"]!.stringValue!, startSecond: word["start"]!.doubleValue!, endSecond: word["end"]!.doubleValue!)) }
-                continuation.yield(.transcriptFinal(id: nil, text: text, startSecond: start, endSecond: end, channelIndex: channelIndex, providerMetadata: metadata))
+                var final = deepgramChannelMetadata(alternative: alternative, channel: channel, live: raw)
+                final["speechFinal"] = speechFinal
+                continuation.yield(.transcriptFinal(id: nil, text: text, startSecond: start, endSecond: end,
+                                                    channelIndex: channelIndex, providerMetadata: ["deepgram": .object(final)]))
             } else { continuation.yield(.transcriptPartial(id: nil, text: text, startSecond: start, durationInSeconds: raw["duration"]?.doubleValue, channelIndex: channelIndex, providerMetadata: metadata)) }
         default: break
         }

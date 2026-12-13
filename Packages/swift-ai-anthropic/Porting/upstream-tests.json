@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "package": "swift-ai-anthropic",
+  "upstream": "@ai-sdk/anthropic",
+  "version": "4.0.120",
+  "testRef": "2c6308e770ace7cbce9d83e953e123571b5119ba",
+  "archiveIntegrity": "sha512-ogDHazz1BaSEmwfi5F+TQSIIPhSIKTZlljmG9+7hjCXkNgl2Ojyy5cwIwA2s8ma02piG2j7i9ljA7mQo9jzWqQ==",
+  "archiveSHA256": "61b76dd112e7f4378501274e4e192dfdc4b738265693d7fd09b2c54a1ce110b9",
+  "scope": "Changed release tests. See Docs/Archive/WeeklyUpstreamAudit20261213.json for unchanged files and previous coverage limits.",
+  "testDispositions": [
+    {
+      "path": "packages/anthropic/src/anthropic-decision.test.ts",
+      "sha256": "64f01968a828530c1603a02ecc8c911eda8aa764e826a394a271fdee571f35a4",
+      "swiftTests": [
+        "Packages/swift-ai-anthropic/Tests/SwiftAIAnthropicTests/AnthropicDecisionReleaseTests.swift"
+      ],
+      "disposition": "ported-historical",
+      "exclusion": "Native Messages and JSON-tool responses use the matching-release fixture, field constraints, thinking, request headers, bounds, and Boolean answers. Swift orders dictionary keys. The alias pins experimentalDecisionModel rather than changing the existing Swift evaluation factory."
+    },
+    {
+      "path": "packages/anthropic/src/anthropic-forced-tool-structured-output.test.ts",
+      "sha256": "8639697e4fd43a7bfc4bd627dc4ec3e68b2fb7cd72065fdb3fe7ff56089c616f",
+      "disposition": "typescript-only-delta",
+      "swiftTests": [],
+      "exclusion": "The release removes TypeScript casts, bindings, import or non-null assertions, or simplifies equivalent expressions. It introduces no changed Swift runtime expectation in this file."
+    },
+    {
+      "path": "packages/anthropic/src/anthropic-json-response-tool-fallback.test.ts",
+      "sha256": "12cb8da3a03698a2c367a19197fbd586f9361420d521fb42d2ab2d5e6a7e17c2",
+      "disposition": "typescript-only-delta",
+      "swiftTests": [],
+      "exclusion": "The release removes TypeScript casts, bindings, import or non-null assertions, or simplifies equivalent expressions. It introduces no changed Swift runtime expectation in this file."
+    },
+    {
+      "path": "packages/anthropic/src/anthropic-language-model.test.ts",
+      "sha256": "78a6c5fed4800ebdf18b613042f1ce97f39ba2111e053b1a80a818c8c7a6a73e",
+      "disposition": "ported-delta",
+      "swiftTests": [
+        "Packages/swift-ai-anthropic/Tests/SwiftAIAnthropicTests/AnthropicWebAndAdvisorTests.swift",
+        "Packages/swift-ai-anthropic/Tests/SwiftAIAnthropicTests/AnthropicStreamingUpstreamParityTests.swift",
+        "Packages/swift-ai-anthropic/Tests/SwiftAIAnthropicTests/AnthropicUsageUpstreamParityTests.swift"
+      ],
+      "exclusion": null
+    },
+    {
+      "path": "packages/anthropic/src/anthropic-prepare-tools.test.ts",
+      "sha256": "1654ed79ece99ed4b600b244c650b64ae487ee56cf4a4f9e5df26e2e26158229",
+      "disposition": "ported-delta",
+      "swiftTests": [
+        "Packages/swift-ai-anthropic/Tests/SwiftAIAnthropicTests/AnthropicWebAndAdvisorTests.swift"
+      ],
+      "exclusion": null
+    },
+    {
+      "path": "packages/anthropic/src/anthropic-provider.test.ts",
+      "sha256": "c1f96714f3c1544a6eda6f1dc9e6ef315c62dcab327841e2476b56aa74fba79a",
+      "disposition": "typescript-only-delta",
+      "swiftTests": [],
+      "exclusion": "The release removes TypeScript casts, bindings, import or non-null assertions, or simplifies equivalent expressions. It introduces no changed Swift runtime expectation in this file."
+    },
+    {
+      "path": "packages/anthropic/src/files/anthropic-files.test.ts",
+      "sha256": "dbb4b3f0472ee5a763698bbf21ca8f0c5f846133ec0c961376e1118750d7f456",
+      "disposition": "typescript-only-delta",
+      "swiftTests": [],
+      "exclusion": "The release removes TypeScript casts, bindings, import or non-null assertions, or simplifies equivalent expressions. It introduces no changed Swift runtime expectation in this file."
+    },
+    {
+      "path": "packages/anthropic/src/has-circular-schema-reference.test.ts",
+      "sha256": "eda45e532d1b9b4a7731f23557864b6946aacd215d305be716f96bd5cd0944e2",
+      "disposition": "typescript-only-delta",
+      "swiftTests": [],
+      "exclusion": "The release removes TypeScript casts, bindings, import or non-null assertions, or simplifies equivalent expressions. It introduces no changed Swift runtime expectation in this file."
+    },
+    {
+      "path": "packages/anthropic/src/map-anthropic-usage-iteration.test.ts",
+      "sha256": "09ad2a57c6cff884c1f9b48a3d7f99f45e329d8fb07715b0fb577ff1d8a6e4aa",
+      "disposition": "ported-delta",
+      "swiftTests": [
+        "Packages/swift-ai-anthropic/Tests/SwiftAIAnthropicTests/AnthropicWebAndAdvisorTests.swift"
+      ],
+      "exclusion": null
+    },
+    {
+      "path": "packages/anthropic/src/supports-native-structured-output-schema.test.ts",
+      "sha256": "eb116ac490ec0d723c7bf985a1c0e4978d3c1948d74e59880ec8e70d463471fb",
+      "disposition": "typescript-only-delta",
+      "swiftTests": [],
+      "exclusion": "The release removes TypeScript casts, bindings, import or non-null assertions, or simplifies equivalent expressions. It introduces no changed Swift runtime expectation in this file."
+    },
+    {
+      "path": "packages/anthropic/src/tool/web-tools-20260318.test-d.ts",
+      "sha256": "2f0a8c4581c882e169ca6c0f65bc69c55c37003222b2d7e070757c6d5ebd23e4",
+      "disposition": "ported-delta",
+      "swiftTests": [
+        "Packages/swift-ai-anthropic/Tests/SwiftAIAnthropicTests/AnthropicWebAndAdvisorTests.swift"
+      ],
+      "exclusion": "Swift overloads accept the upstream examples. Caller values are checked before the request rather than by the TypeScript compiler."
+    }
+  ],
+  "fixtures": [
+    {
+      "upstream": "packages/anthropic/src/__fixtures__/anthropic-advisor-cache-1h.chunks.txt",
+      "swift": "Packages/swift-ai-anthropic/Tests/SwiftAIAnthropicTests/Fixtures/anthropic-advisor-cache-1h.chunks.txt",
+      "sha256": "f46d68850434e7cb5723c9ce20c20b49e7969ac1e6d7d3d0330b0f93bbf2550e"
+    },
+    {
+      "upstream": "packages/anthropic/src/__fixtures__/anthropic-advisor-cache-1h.json",
+      "swift": "Packages/swift-ai-anthropic/Tests/SwiftAIAnthropicTests/Fixtures/anthropic-advisor-cache-1h.json",
+      "sha256": "2bb20324b7e935a498f6c603d21e6febd9ea318e43abfef4ecc6a9271ec802a1"
+    },
+    {
+      "upstream": "packages/anthropic/src/__fixtures__/decision.json",
+      "swift": "Packages/swift-ai-anthropic/Tests/SwiftAIAnthropicTests/Fixtures/decision.json",
+      "sha256": "79cd2a7ac132840b6562d6e0ddaead2bb44c5275c803308f0a94672df3f63054"
+    }
+  ]
+}

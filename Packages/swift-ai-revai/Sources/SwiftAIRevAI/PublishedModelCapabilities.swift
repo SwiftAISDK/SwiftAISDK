@@ -5,7 +5,7 @@ public func revaiModelCapabilities(_ modelID: String) -> AIModelCapabilityDescri
     publishedModelCatalog.description(for: modelID)
 }
 
-// Source: @ai-sdk/revai@3.0.88 published model capability lookup.
+// Source: @ai-sdk/revai@3.0.92 published model capability lookup.
 private let publishedModelCatalog = try! AIModelCapabilityCatalog(
     provider: "revai",
     groupsJSON: #"""

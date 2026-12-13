@@ -8,7 +8,7 @@ public final class KlingAIVideoModel: AsyncVideoModel, @unchecked Sendable {
     public let providerID = "klingai.video"
     public let modelID: String
     public let maxVideosPerCall = 1
-    private let config: KlingAIModelConfiguration
+    let config: KlingAIModelConfiguration
 
     public init(modelID: String, config: KlingAIModelConfiguration) {
         self.modelID = modelID
@@ -16,6 +16,7 @@ public final class KlingAIVideoModel: AsyncVideoModel, @unchecked Sendable {
     }
 
     public func generateVideo(_ request: VideoGenerationRequest) async throws -> VideoGenerationResult {
+        if isKlingV4Video(modelID) { return try await generateV4(request) }
         let prepared = try prepareVideoRequest(request)
         let endpoint = prepared.endpoint
         let options = prepared.options
@@ -72,6 +73,7 @@ public final class KlingAIVideoModel: AsyncVideoModel, @unchecked Sendable {
     public func startVideoGeneration(
         _ operationRequest: VideoGenerationOperationStartRequest
     ) async throws -> VideoGenerationOperationStartResult {
+        if isKlingV4Video(modelID) { return try await startV4(operationRequest).result }
         let request = operationRequest.request
         let prepared = try prepareVideoRequest(request)
         var body = prepared.body
@@ -107,6 +109,9 @@ public final class KlingAIVideoModel: AsyncVideoModel, @unchecked Sendable {
     public func videoGenerationStatus(
         _ operationRequest: VideoGenerationOperationStatusRequest
     ) async throws -> VideoGenerationOperationStatusResult {
+        if operationRequest.operation["apiVersion"] == "v4" {
+            return try await statusV4(operationRequest)
+        }
         guard let operation = operationRequest.operation.objectValue,
               let taskID = operation["taskId"]?.stringValue,
               !taskID.isEmpty,
@@ -234,12 +239,12 @@ public final class KlingAIVideoModel: AsyncVideoModel, @unchecked Sendable {
     }
 }
 
-private struct KlingAIResolvedOptions {
+struct KlingAIResolvedOptions {
     var known: [String: JSONValue]
     var passthrough: [String: JSONValue]
 }
 
-private func klingAIProviderOptions(from request: VideoGenerationRequest) throws -> KlingAIResolvedOptions {
+func klingAIProviderOptions(from request: VideoGenerationRequest) throws -> KlingAIResolvedOptions {
     var output = try klingAIExtraBodyOptions(from: request.extraBody)
     if let providerValue = request.providerOptions["klingai"] {
         guard providerValue != .null else { return output }
@@ -733,7 +738,7 @@ private func klingAIImageTailInput(from request: VideoGenerationRequest, options
     return options["imageTail"]
 }
 
-private func klingAIImageInput(from image: ImageInputFile?) throws -> JSONValue? {
+func klingAIImageInput(from image: ImageInputFile?) throws -> JSONValue? {
     guard let image else { return nil }
     if let url = image.url {
         return .string(url)
@@ -762,7 +767,7 @@ private func formatKlingAIMilliseconds(_ value: Double) -> String {
     value.rounded() == value ? String(Int(value)) : String(value)
 }
 
-private func klingAIHTTPStatusError(provider: String, response: AIHTTPResponse) -> AIError {
+func klingAIHTTPStatusError(provider: String, response: AIHTTPResponse) -> AIError {
     let body = klingAIErrorMessage(from: response.body) ?? response.bodyText
     guard !response.headers.isEmpty else {
         return .apiCall(provider: provider, statusCode: response.statusCode, body: body)

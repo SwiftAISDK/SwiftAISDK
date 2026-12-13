@@ -185,6 +185,7 @@ func openAIResponsesInputMessageJSON(
     systemMessageMode: String? = nil,
     passThroughUnsupportedFiles: Bool = false,
     modelID: String? = nil,
+    video: OpenAIVideoReplay? = nil,
     additionalToolReplay: OpenAIResponsesAdditionalToolReplay? = nil,
     warnings: inout [AIWarning]
 ) throws -> [JSONValue] {
@@ -214,6 +215,9 @@ func openAIResponsesInputMessageJSON(
                 ]))
                 return items
             case let .toolResult(result):
+                if let video, result.toolName == video.name {
+                    return [try video.resultItem(result, hosted: false, itemID: nil)]
+                }
                 guard !openAIResponsesShouldSkipToolResult(result) else { return [] }
                 if openAIResponsesIsExecutionDenied(result),
                    programmaticToolCallIDs.contains(result.toolCallID)
@@ -295,7 +299,11 @@ func openAIResponsesInputMessageJSON(
         var item: [String: JSONValue] = [
             "role": .string("user"),
             "content": .array(try message.content.enumerated().compactMap {
-                try openAIResponsesInputContentPart(
+                if let video, let media = try video.mediaPart(
+                    $0.element, modelID: modelID ?? "", providerID: providerID,
+                    passThrough: passThroughUnsupportedFiles, warnings: &warnings
+                ) { return media }
+                return try openAIResponsesInputContentPart(
                     $0,
                     providerID: providerID,
                     passThroughUnsupportedFiles: passThroughUnsupportedFiles
@@ -312,8 +320,10 @@ func openAIResponsesInputMessageJSON(
         var emittedTextItemIDs: Set<String> = []
         var hasPrecedingReasoning = false
         for part in message.content {
+            let namespace = openAICompatibleProviderMetadataNamespace(providerID)
             switch part {
-            case let .text(text, providerMetadata):
+            case let .text(text, metadata):
+                let providerMetadata = metadata[namespace].map { ["openai": $0] } ?? metadata
                 if hasConversation, openAIResponsesItemID(from: providerMetadata) != nil {
                     break
                 }
@@ -328,7 +338,8 @@ func openAIResponsesInputMessageJSON(
                     store: referenceStoredMessage,
                     explicitMessageItemType: explicitMessageItemType
                 ))
-            case let .reasoning(text, providerMetadata):
+            case let .reasoning(text, metadata):
+                let providerMetadata = metadata[namespace].map { ["openai": $0] } ?? metadata
                 hasPrecedingReasoning = true
                 if (hasConversation || hasPreviousResponseID), openAIResponsesItemID(from: providerMetadata) != nil {
                     break
@@ -342,8 +353,16 @@ func openAIResponsesInputMessageJSON(
                     warnings: &warnings
                 )
             case let .toolCall(call):
-                let itemID = openAIResponsesItemID(from: call.providerMetadata) ?? call.rawValue?["id"]?.stringValue
+                let itemID = call.providerMetadata[namespace]?["itemId"]?.stringValue
+                    ?? openAIResponsesItemID(from: call.providerMetadata) ?? call.rawValue?["id"]?.stringValue
                 if hasConversation, itemID != nil {
+                    break
+                }
+                if let video, call.name == video.name {
+                    let item = try video.callItem(call, itemID: itemID)
+                    if store, let itemID {
+                        if !hasPreviousResponseID { output.append(["type": "item_reference", "id": .string(itemID)]) }
+                    } else { output.append(item) }
                     break
                 }
                 if call.name == toolSearchToolName {
@@ -401,6 +420,15 @@ func openAIResponsesInputMessageJSON(
                 }
                 output.append(.object(openAIResponsesFunctionCallItem(call, toolNamespaces: toolNamespaces)))
             case let .toolResult(result):
+                if let video, result.toolName == video.name {
+                    let itemID = result.providerMetadata[namespace]?["itemId"]?.stringValue ?? result.toolCallID
+                    if store {
+                        if !hasPreviousResponseID { output.append(["type": "item_reference", "id": .string(itemID)]) }
+                    } else if result.result.objectValue != nil || result.modelOutput?["type"] == "json" {
+                        output.append(try video.resultItem(result, hosted: true, itemID: itemID))
+                    }
+                    break
+                }
                 if openAIResponsesShouldSkipAssistantToolResult(result) {
                     break
                 }
@@ -1396,7 +1424,8 @@ func openAIResponsesApplyAutomaticOptions(
     to options: inout [String: JSONValue],
     tools: [String: JSONValue],
     isReasoningModel: Bool,
-    supportsWebSearchSourcesInclude: Bool = true
+    supportsWebSearchSourcesInclude: Bool = true,
+    supportsEncryptedReasoningWithPreviousResponseId: Bool = true
 ) {
     if let logprobs = options.removeValue(forKey: "logprobs") {
         if let count = logprobs.intValue, logprobs.doubleValue == Double(count), count > 0 {
@@ -1419,7 +1448,8 @@ func openAIResponsesApplyAutomaticOptions(
         openAIResponsesAppendInclude("code_interpreter_call.outputs", to: &options)
     }
 
-    if options["store"]?.boolValue == false, isReasoningModel {
+    if options["store"]?.boolValue == false, isReasoningModel,
+       supportsEncryptedReasoningWithPreviousResponseId || options["previous_response_id"]?.stringValue == nil {
         openAIResponsesAppendInclude("reasoning.encrypted_content", to: &options)
     }
 }
@@ -1451,6 +1481,8 @@ public struct OpenAILanguageModelCapabilities: Sendable {
     public var supportsPriorityProcessing = false
     /// Mirrors `capabilities.language.endpoints.chat.temperatureWithoutReasoning`.
     public var supportsChatTemperatureWithoutReasoning = true
+    public var supportsAudioUnderstanding = false
+    public var supportsVideoUnderstanding = false
     var supportsPromptCacheRetention = true
     var responsesLogprobsRequireNonReasoning = false
 }

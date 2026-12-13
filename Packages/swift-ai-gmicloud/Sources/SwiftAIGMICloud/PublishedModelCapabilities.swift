@@ -5,7 +5,7 @@ public func gmicloudModelCapabilities(_ modelID: String) -> AIModelCapabilityDes
     publishedModelCatalog.description(for: modelID)
 }
 
-// Source: @ai-sdk/gmicloud@3.0.73 published model capability lookup.
+// Source: @ai-sdk/gmicloud@3.0.78 published model capability lookup.
 private let publishedModelCatalog = try! AIModelCapabilityCatalog(
     provider: "gmicloud",
     groupsJSON: #"""

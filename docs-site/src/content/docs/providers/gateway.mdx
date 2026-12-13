@@ -249,7 +249,10 @@ formats on input and output: PCM at 16 or 24 kHz, or PCMA or PCMU at 8 kHz. The
 session accepts instructions, voice, audio formats and provider options. For
 OpenAI, `delegation` accepts `{"type":"client"}` or JSON null, `input` accepts
 up to 128 text messages, `store` accepts a Boolean, and `voice` accepts an object
-with a nonempty `id`. `appendContext` accepts `openai.channel` values
+with a nonempty `id`. Each message contains exactly one text part.
+Developer and user messages take `input_text`. Assistant messages take `text`
+or `output_text`. Omit unused settings. Additional message or part fields
+fail validation. `appendContext` accepts `openai.channel` values
 `commentary`, `instructions` and `thinking`.
 
 ## Video, images and batches

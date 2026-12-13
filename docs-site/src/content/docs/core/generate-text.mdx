@@ -128,6 +128,39 @@ history += result.responseMessages
 textual `.reasoning` and `.reasoningFile` parts within the selected scope.
 Ordinary `.file` content is retained.
 
+## Compacting message history
+
+Keep system instructions and the active exchange while summarizing older turns.
+`splitMessages` splits on exchange boundaries so tool calls travel with their
+results and approvals. The token-budget overload takes a token counter for
+message slices. Both overloads keep the current turn by default.
+
+~~~swift
+let groups = splitMessages(history, keepRecentExchanges: 3)
+
+if !groups.older.isEmpty {
+    let summaryText = try await summarize(groups.older)
+    let compacted = groups.system + groups.custom
+        + [createSummaryMessage(summaryText)] + groups.recent
+    let validation = validateModelMessages(compacted, previousMessages: history)
+    if let messages = validation.messages {
+        // Store messages or use them for the next call.
+    }
+}
+~~~
+
+Supply your application’s summarizer as `summarize`. The summary marker is available when you persist a message. Provider requests
+receive its text without the marker. Use `extractSummary` to pick up at the
+latest summary. Use `mapToolResults` to shorten model-visible tool output while
+retaining the original result. Its context includes the tool name, call ID and
+the distance from the most recent exchange containing a tool result.
+
+Use `tokenUsage()` to accumulate reported usage across calls or steps.
+Pass a step to `onStepEnd`, or call `record(_:stepNumber:label:)` directly.
+`totals` includes cache reads, cache writes and reasoning where reported.
+`snapshot()` returns a Codable value that you can supply when restoring the
+accumulator.
+
 ## Experimental steering
 
 Create one `AISteering` for each generation. `steer` queues user text or user content for the next model step, after that step's tool work finishes. It returns a receipt whose async `value` never throws. Reusing an ID returns the original receipt; reusing a steering object in another generation throws.
@@ -164,6 +197,11 @@ that were never delivered.
 ## Tool approval signatures
 
 When `toolApprovalSecret` is configured, human approval requests and automatic approvals carry a signature. Automatic denials are unsigned. The denial and its result can be included in subsequent conversation history. An attempt to resume an unsigned denial as an approved tool call fails signature verification.
+
+Use `fingerprintTools` to store stable hashes of tool names, descriptions,
+titles and input schemas. `detectToolDrift(current:baseline:)` identifies
+added, removed and changed names. Compare the fingerprints before you reuse a
+persisted approval or resume work against a saved tool set.
 
 ## Failed-step callbacks
 

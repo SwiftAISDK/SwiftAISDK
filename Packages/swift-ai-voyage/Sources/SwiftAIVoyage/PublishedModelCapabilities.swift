@@ -5,7 +5,7 @@ public func voyageModelCapabilities(_ modelID: String) -> AIModelCapabilityDescr
     publishedModelCatalog.description(for: modelID)
 }
 
-// Source: @ai-sdk/voyage@2.0.90 published model capability lookup.
+// Source: @ai-sdk/voyage@2.0.94 published model capability lookup.
 private let publishedModelCatalog = try! AIModelCapabilityCatalog(
     provider: "voyage",
     groupsJSON: #"""

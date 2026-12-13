@@ -11,9 +11,9 @@ Each provider page shows its Swift package, credentials, factories, capabilities
 | [Language](../core/generate-text/) | 37 |
 | [Completion](../core/generate-text/) | 7 |
 | [Embedding](../core/embeddings/) | 17 |
-| [Image](../core/generate-image/) | 21 |
-| [Transcription](../core/transcribe/) | 16 |
-| [Speech](../core/generate-speech/) | 15 |
+| [Image](../core/generate-image/) | 22 |
+| [Transcription](../core/transcribe/) | 18 |
+| [Speech](../core/generate-speech/) | 16 |
 | [Audio generation](../core/generate-audio/) | 1 |
 | [Audio transformation](../core/transform-audio/) | 1 |
 | [Dubbing](../core/dubbing/) | 1 |
@@ -40,7 +40,7 @@ Each provider page shows its Swift package, credentials, factories, capabilities
 | [ByteDance (BytePlus ModelArk)](bytedance/) | `bytedance` | `AIProviders.byteDance` | Image, Video |
 | [Cartesia](cartesia/) | `cartesia` | `AIProviders.cartesia` | Transcription, Speech |
 | [Cerebras](cerebras/) | `cerebras` | `AIProviders.cerebras` | Language |
-| [Cohere](cohere/) | `cohere` | `AIProviders.cohere` | Language, Embedding, Reranking |
+| [Cohere](cohere/) | `cohere` | `AIProviders.cohere` | Language, Embedding, Transcription, Reranking |
 | [Deepgram](deepgram/) | `deepgram` | `AIProviders.deepgram` | Transcription, Speech |
 | [DeepInfra](deepinfra/) | `deepinfra` | `AIProviders.deepInfra` | Language, Completion, Embedding, Image |
 | [DeepSeek](deepseek/) | `deepseek` | `AIProviders.deepSeek` | Language, Files |
@@ -60,7 +60,7 @@ Each provider page shows its Swift package, credentials, factories, capabilities
 | [HeyGen](heygen/) | `heygen` | `AIProviders.heyGen`, `createHeyGen`, `heygen` | Video, Decision |
 | [Hugging Face](huggingface/) | `huggingface` | `AIProviders.huggingFace` | Language |
 | [Hume AI](hume/) | `hume` | `AIProviders.hume` | Speech |
-| [Kling AI](klingai/) | `klingai` | `AIProviders.klingAI` | Video |
+| [Kling AI](klingai/) | `klingai` | `AIProviders.klingAI` | Image, Video |
 | [LMNT](lmnt/) | `lmnt` | `AIProviders.lmnt` | Speech |
 | [Luma AI](luma/) | `luma` | `AIProviders.luma` | Image |
 | [MiniMax](minimax/) | `minimax` | `AIProviders.miniMax` | Language, Image, Video |
@@ -86,5 +86,6 @@ Each provider page shows its Swift package, credentials, factories, capabilities
 | [Tencent (TokenHub and Cloud VOD)](tencent/) | `tencent` | `AIProviders.tencent` | Language, Video |
 | [Liquid AI](liquid/) | `liquid` | `AIProviders.liquid`, `createLiquid`, `liquid` | Decision |
 | [Subquadratic](subquadratic/) | `subquadratic` | `AIProviders.subquadratic`, `createSubquadratic`, `subquadratic` | Language, Decision |
+| [Inworld](inworld/) | `inworld` | `AIProviders.inworld`, `createInworld`, `inworld` | Transcription, Speech |
 
 This page is generated from [Porting/packages.json](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Porting/packages.json) by `npm --prefix docs-site run generate`.

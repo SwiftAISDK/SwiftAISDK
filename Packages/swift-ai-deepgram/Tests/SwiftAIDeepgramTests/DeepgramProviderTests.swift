@@ -39,11 +39,11 @@ import Testing
 
     #expect(result.text == "hello world")
     let request = try #require(await transport.requests().first)
-    #expect(request.url.absoluteString == "https://api.deepgram.com/v1/listen?detect_entities=true&detect_language=false&filler_words=true&model=nova-3&search=Codex&smart_format=true&summarize=v2&topics=true&utt_split=0.8&utterances=true&redact=ssn&redact=pci")
+    #expect(request.url.absoluteString == "https://api.deepgram.com/v1/listen?model=nova-3&detect_entities=true&detect_language=false&filler_words=true&redact=ssn&redact=pci&search=Codex&smart_format=true&summarize=v2&topics=true&utterances=true&utt_split=0.8")
     #expect(request.headers["authorization"] == "Token deepgram-key")
     #expect(request.headers["custom-provider-header"] == "provider-header-value")
     #expect(request.headers["Custom-Request-Header"] == "request-header-value")
-    #expect(request.headers["user-agent"] == "ai-sdk-deepgram/3.1.61")
+    #expect(request.headers["user-agent"] == "ai-sdk-deepgram/3.1.66")
     #expect(request.headers["content-type"] == "audio/wav")
     #expect(request.body == Data("wav".utf8))
 }
@@ -82,7 +82,7 @@ import Testing
     #expect(result.segments == [TranscriptionSegment(text: "hej", startSecond: 0, endSecond: 0.5)])
 
     let request = try #require(await transport.requests().first)
-    #expect(request.url.absoluteString == "https://api.deepgram.com/v1/listen?detect_language=true&diarize=false&intents=true&keyterm=SwiftAISDK&language=sv&model=nova-3&paragraphs=true&replace=redacted&sentiment=true&smart_format=true")
+    #expect(request.url.absoluteString == "https://api.deepgram.com/v1/listen?model=nova-3&detect_language=true&diarize=false&intents=true&keyterm=SwiftAISDK&language=sv&paragraphs=true&replace=redacted&sentiment=true&smart_format=true")
     #expect(request.headers["content-type"] == "audio/wav")
     #expect(request.body == Data("wav".utf8))
 }
@@ -101,7 +101,7 @@ import Testing
 
     let requests = await transport.requests()
     #expect(requests[0].url.absoluteString == "https://api.deepgram.com/v1/listen?model=nova-3")
-    #expect(requests[1].url.absoluteString == "https://api.deepgram.com/v1/listen?diarize=true&model=nova-3")
+    #expect(requests[1].url.absoluteString == "https://api.deepgram.com/v1/listen?model=nova-3&diarize=true")
 }
 
 @Test func deepgramAudioModelsUseUpstreamErrorMessageSchema() async throws {
@@ -203,7 +203,7 @@ import Testing
     ))
 
     let request = try #require(await transport.requests().first)
-    #expect(request.url.absoluteString == "https://api.deepgram.com/v1/listen?language=ja&model=nova-3&smart_format=true")
+    #expect(request.url.absoluteString == "https://api.deepgram.com/v1/listen?model=nova-3&language=ja&smart_format=true")
 }
 
 @Test func deepgramTranscriptionIgnoresStandardLanguageLikeUpstream() async throws {
@@ -245,7 +245,7 @@ import Testing
     ))
 
     let transcriptionRequest = try #require(await transcriptionTransport.requests().first)
-    #expect(transcriptionRequest.url.absoluteString == "https://api.deepgram.com/v1/listen?detect_language=true&diarize=false&language=ja&model=nova-3&smart_format=true")
+    #expect(transcriptionRequest.url.absoluteString == "https://api.deepgram.com/v1/listen?model=nova-3&detect_language=true&diarize=false&language=ja&smart_format=true")
 
     let speechTransport = RecordingTransport(response: AIHTTPResponse(statusCode: 200, headers: ["content-type": "audio/mpeg"], body: Data("audio".utf8)))
     let speechProvider = try AIProviders.deepgram(configuration: DeepgramProviderSettings(apiKey: "deepgram-key", transport: speechTransport))
@@ -289,9 +289,9 @@ import Testing
     #expect(result.contentType == "audio/wav")
     #expect(result.providerMetadata == ["deepgram": [:]])
     let request = try #require(await transport.requests().first)
-    #expect(request.url.absoluteString == "https://api.deepgram.com/v1/speak?container=wav&encoding=linear16&mip_opt_out=true&model=aura-2-helena-en&sample_rate=24000&tag=test%2Cswift")
+    #expect(request.url.absoluteString == "https://api.deepgram.com/v1/speak?container=wav&encoding=linear16&mip_opt_out=true&model=aura-2-helena-en&sample_rate=24000&tag=test&tag=swift")
     #expect(request.headers["authorization"] == "Token deepgram-key")
-    #expect(request.headers["user-agent"] == "ai-sdk-deepgram/3.1.61")
+    #expect(request.headers["user-agent"] == "ai-sdk-deepgram/3.1.66")
     let body = try decodeJSONBody(try #require(request.body))
     #expect(body["text"]?.stringValue == "Hello")
 }
@@ -402,7 +402,7 @@ import Testing
     #expect(request.headers["content-type"] == "application/json")
     #expect(request.headers["custom-provider-header"] == "provider-header-value")
     #expect(request.headers["Custom-Request-Header"] == "request-header-value")
-    #expect(request.headers["user-agent"] == "ai-sdk-deepgram/3.1.61")
+    #expect(request.headers["user-agent"] == "ai-sdk-deepgram/3.1.66")
 }
 
 @Test func deepgramSpeechParsesOutputFormatSampleRatesLikeUpstream() async throws {
@@ -481,7 +481,7 @@ import Testing
 
     let request = try #require(await transport.requests().first)
     #expect(request.abortSignal === controller.signal)
-    #expect(request.url.absoluteString == "https://api.deepgram.com/v1/speak?bit_rate=48000&encoding=mp3&mip_opt_out=true&model=aura-2-helena-en&tag=tag1%2Ctag2")
+    #expect(request.url.absoluteString == "https://api.deepgram.com/v1/speak?bit_rate=48000&encoding=mp3&mip_opt_out=true&model=aura-2-helena-en&tag=tag1&tag=tag2")
     let body = try decodeJSONBody(try #require(request.body))
     #expect(body["text"]?.stringValue == "Hello")
 }

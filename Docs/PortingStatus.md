@@ -1,6 +1,6 @@
 # Porting Status
 
-Snapshot date: 2026-12-06
+Snapshot date: 2026-12-13
 
 SwiftAISDK ports the provider-facing parts of Vercel AI SDK into SwiftPM
 packages: a Swift-native facade, provider registry, provider implementations,
@@ -15,12 +15,19 @@ them only when investigating an earlier pass.
 
 ## Release State
 
-- The catalog tracks 59 npm packages across 57 published standalone Swift
-  packages. The current modular release set includes Subquadratic 1.0.0.
+- The source catalog tracks 60 npm packages and 58 Swift packages. The
+  latest published set covers 57 standalone packages. Inworld speech and
+  transcription, Cohere transcription, Mistral reasoning usage, Kling 4,
+  FLUX 3.1 video, HappyWan, Anthropic web callers and Advisor usage,
+  OpenAI Responses audio and video input, Deepgram transcription
+  intelligence, Gemini Nano Banana 3, and signed Google and Vertex
+  Interactions history are in development.
+  The [source review](Archive/WeeklyUpstreamAudit20261213.md)
+  tracks remaining evidence and verification.
 - SwiftAISDK 3.9.0 is the current optional compatibility umbrella. Its tested
   dependency selection is `Releases/umbrella/3.9.0.json`, with the public tag
   checks in [UmbrellaConsumerVerification20261206.json](Archive/UmbrellaConsumerVerification20261206.json).
-- The [current source audit](Archive/WeeklyUpstreamAudit20261206.md) and
+- The [last published audit](Archive/WeeklyUpstreamAudit20261206.md) and
   [modular release set](../Releases/sets/weekly-upstream-20261206.json)
   link to the verified [public refs and CI](Archive/ReleaseVerification20261206.json)
   and [SwiftPM consumer checks](Archive/PublicConsumerVerification20261206.json).
@@ -62,6 +69,12 @@ them only when investigating an earlier pass.
 - Completed text loops expose `stoppedBy`, including in the separately awaitable
   completion from `AI.streamTextResult`. MCP can declare tools without a live
   connection and can use a WebMCP model context supplied by the host app.
+  MCP clients route progress on both protocol generations and can subscribe
+  to resource and list changes after modern protocol discovery.
+- Message history supports marked summaries, atomic exchange splitting, validation
+  of approvals and pending calls, and model-visible tool result rewrites. The
+  usage accumulator records per-step totals and supports Codable snapshots.
+  Native UI can adapt an asynchronous plain text stream into a single text part.
 - Attached citations survive generated/streamed content, typed text output and
   native UI independently of retrieved sources; tool concurrency is configurable.
 - HTTP language-model streaming consumes SSE and Amazon EventStream bodies
@@ -91,7 +104,7 @@ them only when investigating an earlier pass.
 | Provider capabilities | `Porting/packages.json`, generated into `Docs/ProviderCapabilityMatrix.md` |
 | Core AI SDK parity | `Docs/CoreV6Parity.md` |
 | Upstream test inventory | `Docs/UpstreamTestInventory.md` |
-| Latest pass dispositions and retained gaps | `Docs/Archive/WeeklyUpstreamAudit20261206.md` |
+| Latest pass dispositions and retained gaps | `Docs/Archive/WeeklyUpstreamAudit20261213.md` |
 
 ## Active Product Gaps
 
@@ -103,7 +116,7 @@ them only when investigating an earlier pass.
 | P2 | Native Anthropic Messages ends and cancels its body at the first message_stop; the JS codec can consume multiple messages in one body. | Keep the existing single-response cancellation contract. A future multi-message session needs an explicit lifecycle/EOF mode and independent cleanup tests. |
 | P2 | The URLSession byte adapter is now demand-driven, but still produces one Data value per byte; Foundation and higher-level parser/tool-loop buffers do not have a whole-facade memory bound. | Use the offline memory probe before a separate chunked-delegate or low-memory API design; retain injected-session compatibility and cancellation behavior. |
 | P1 | xAI, OpenAI Live, Google and Gateway native WebSocket sessions are represented. Browser WebRTC, client permissions, provider-backed Responses delegation, non-Live OpenAI Realtime and ElevenLabs realtime STT remain deferred. | Extend `AIRealtimeModelV4` one complete transport and provider at a time. |
-| P1 | Batch V4 has Anthropic, OpenAI Responses, Gateway, Google, and xAI adapters. Async Video V4 has Black Forest Labs, Fal, ByteDance, Gateway, Topaz and HeyGen adapters, but other capable providers still use unary or internal-polling paths. | Migrate additional batch/video providers incrementally when persisted operation state, native webhook behavior, and provider-specific cancellation semantics can be translated with focused tests. |
+| P1 | Batch V4 has Anthropic, OpenAI Responses, Gateway, Google, and xAI adapters. Async Video V4 has Alibaba, Black Forest Labs, Fal, ByteDance, Gateway, KlingAI, Topaz and HeyGen adapters, but other capable providers still use unary or internal-polling paths. | Migrate additional batch/video providers incrementally when persisted operation state, native webhook behavior, and provider-specific cancellation semantics can be translated with focused tests. |
 | P1 | Browser HTTP/WebSocket chat framing, Node stream-response helpers, tracing-channel/workflow codecs and legacy EventSource SSE are not native adapters. | Add a complete native public adapter only after lifecycle, replay, auth and serialization behavior are designed and tested. |
 | P1 | Upstream preserves repeated tool-call IDs across explicit UI stream steps; Swift stream parts do not expose step boundaries. | Add a public step-boundary representation, then scope reducer tool-part identity to the active step with backwards lookup for late results. |
 | P1 | The nonoptional Swift stopSequences array cannot distinguish omitted from explicitly empty input for Bedrock warning parity. | Introduce an additive presence-aware request representation before changing this warning behavior. |

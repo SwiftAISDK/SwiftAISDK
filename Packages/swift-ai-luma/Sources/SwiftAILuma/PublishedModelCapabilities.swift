@@ -5,7 +5,7 @@ public func lumaModelCapabilities(_ modelID: String) -> AIModelCapabilityDescrip
     publishedModelCatalog.description(for: modelID)
 }
 
-// Source: @ai-sdk/luma@3.0.91 published model capability lookup.
+// Source: @ai-sdk/luma@3.0.95 published model capability lookup.
 private let publishedModelCatalog = try! AIModelCapabilityCatalog(
     provider: "luma",
     groupsJSON: #"""

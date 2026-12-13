@@ -5,7 +5,7 @@ public func gladiaModelCapabilities(_ modelID: String) -> AIModelCapabilityDescr
     publishedModelCatalog.description(for: modelID)
 }
 
-// Source: @ai-sdk/gladia@3.0.89 published model capability lookup.
+// Source: @ai-sdk/gladia@3.0.93 published model capability lookup.
 private let publishedModelCatalog = try! AIModelCapabilityCatalog(
     provider: "gladia",
     groupsJSON: #"""

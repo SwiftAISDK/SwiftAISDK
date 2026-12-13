@@ -20,17 +20,15 @@ public final class DeepgramTranscriptionModel: TranscriptionModel, @unchecked Se
             throw AIError.invalidArgument(argument: "modelID", message: "Deepgram Flux models are streaming-only. Use streamTranscription.")
         }
         let options = try deepgramProviderOptions(from: request)
-        var query: [String: String] = [
-            "model": modelID
-        ]
-        var mapped = options
-        let redactions = mapped["redact"]?.arrayValue?.compactMap(\.stringValue)
-        if redactions != nil { mapped["redact"] = nil }
-        query.merge(deepgramTranscriptionQuery(from: mapped)) { _, new in new }
-        let queryParts = [queryString(query)] + (redactions ?? []).map { "redact=\(urlQueryEncode($0))" }
+        let query = deepgramTranscriptionQuery(modelID: modelID, options: options)
+        var warnings: [AIWarning] = []
+        if options["streaming"] != nil {
+            warnings.append(.init(type: "unsupported", feature: "providerOptions.deepgram.streaming",
+                                  message: "Deepgram batch transcription does not support streaming options."))
+        }
 
         let response = try await config.transport.send(config.rawRequest(
-            path: "/v1/listen?\(queryParts.joined(separator: "&"))",
+            path: "/v1/listen?\(query)",
             modelID: modelID,
             body: request.audio,
             contentType: request.mimeType,
@@ -43,13 +41,16 @@ public final class DeepgramTranscriptionModel: TranscriptionModel, @unchecked Se
         let raw = try response.jsonValue()
         let text = raw["results"]?["channels"]?[0]?["alternatives"]?[0]?["transcript"]?.stringValue ?? ""
         let segments = deepgramTranscriptionSegments(from: raw)
+        warnings += deepgramResponseWarnings(raw)
+        let metadata = deepgramTranscriptionMetadata(raw)
         return TranscriptionResult(
             text: text,
             rawValue: raw,
             segments: segments,
             language: raw["results"]?["channels"]?[0]?["detected_language"]?.stringValue,
             durationInSeconds: raw["metadata"]?["duration"]?.doubleValue,
-            warnings: options["streaming"] == nil ? [] : [.init(type: "unsupported", feature: "providerOptions.deepgram.streaming", message: "Deepgram batch transcription does not support streaming options.")],
+            warnings: warnings,
+            providerMetadata: metadata.isEmpty ? [:] : ["deepgram": .object(metadata)],
             responseMetadata: aiResponseMetadata(from: raw, response: response, modelID: modelID),
             usage: raw["metadata"]?["duration"]?.doubleValue.map { ["seconds": .number($0)] }
         )
@@ -81,9 +82,11 @@ public final class DeepgramSpeechModel: StreamingSpeechModel, Sendable {
         let prepared = try deepgramSpeechOptions(from: options, current: query, request: request, modelID: modelID)
         query = prepared.query
         query["model"] = prepared.upstreamModelID
+        let tags = options["tag"]?.arrayValue?.compactMap(\.stringValue).filter { !$0.isEmpty } ?? []
+        let parameters = ([queryString(query)] + tags.map { "tag=\(deepgramFormEncode($0))" }).joined(separator: "&")
 
         let response = try await config.transport.send(config.request(
-            path: "/\(flux ? "v2" : "v1")/speak?\(queryString(query))",
+            path: "/\(flux ? "v2" : "v1")/speak?\(parameters)",
             modelID: modelID,
             body: .object(["text": .string(request.text)]),
             headers: request.headers,
@@ -108,33 +111,33 @@ public final class DeepgramSpeechModel: StreamingSpeechModel, Sendable {
     }
 }
 
-private func deepgramTranscriptionQuery(from extraBody: [String: JSONValue]) -> [String: String] {
-    var query: [String: String] = [:]
-    for (key, value) in extraBody {
-        let mappedKey: String
-        switch key {
-        case "detectEntities":
-            mappedKey = "detect_entities"
-        case "detectLanguage":
-            mappedKey = "detect_language"
-        case "fillerWords":
-            mappedKey = "filler_words"
-        case "smartFormat":
-            mappedKey = "smart_format"
-        case "uttSplit":
-            mappedKey = "utt_split"
-        case "mipOptOut":
-            mappedKey = "mip_opt_out"
-        case "language", "punctuate", "paragraphs", "summarize", "topics", "intents", "sentiment", "redact", "replace", "search", "keyterm", "diarize", "utterances":
-            mappedKey = key
-        default:
-            continue
-        }
-        if let scalar = deepgramQueryValue(value) {
-            query[mappedKey] = scalar
+func deepgramFormEncode(_ text: String) -> String {
+    let allowed = CharacterSet(charactersIn: "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ*-._")
+    return (text.addingPercentEncoding(withAllowedCharacters: allowed) ?? text).replacingOccurrences(of: "%20", with: "+")
+}
+
+func deepgramTermList(_ items: [JSONValue]) -> [JSONValue] {
+    items.filter { !($0.stringValue ?? "").trimmingCharacters(in: .whitespacesAndNewlines.union(CharacterSet(charactersIn: "\u{FEFF}"))).isEmpty }
+}
+
+private func deepgramTranscriptionQuery(modelID: String, options: [String: JSONValue]) -> String {
+    let names: KeyValuePairs<String, String> = [
+        "detectEntities": "detect_entities", "detectLanguage": "detect_language", "diarize": "diarize",
+        "fillerWords": "filler_words", "intents": "intents", "keyterm": "keyterm", "language": "language",
+        "mipOptOut": "mip_opt_out", "paragraphs": "paragraphs", "punctuate": "punctuate", "redact": "redact",
+        "redactUsage": "redact_usage", "replace": "replace", "search": "search", "sentiment": "sentiment",
+        "smartFormat": "smart_format", "summarize": "summarize", "topics": "topics", "utterances": "utterances",
+        "uttSplit": "utt_split"
+    ]
+    var query = ["model=\(deepgramFormEncode(modelID))"]
+    for (key, wire) in names {
+        guard let value = options[key], value != .null else { continue }
+        let values = value.arrayValue.map { key == "keyterm" ? deepgramTermList($0) : $0 } ?? [value]
+        for item in values {
+            if let scalar = jsonScalarString(item) { query.append("\(wire)=\(deepgramFormEncode(scalar))") }
         }
     }
-    return query
+    return query.joined(separator: "&")
 }
 
 private func deepgramProviderOptions(from extraBody: [String: JSONValue]) -> [String: JSONValue] {
@@ -205,16 +208,16 @@ func deepgramValidateTranscriptionProviderOptions(_ options: [String: JSONValue]
             }
             output[key] = .object(validated)
             continue
-        case "language", "replace", "search", "keyterm":
+        case "language", "replace", "search":
             try deepgramRequireString(value, argument: "providerOptions.deepgram.\(key)", message: "Deepgram \(key) must be a string.")
-        case "detectLanguage", "smartFormat", "punctuate", "paragraphs", "topics", "intents", "sentiment", "detectEntities", "diarize", "utterances", "fillerWords", "mipOptOut":
+        case "detectLanguage", "smartFormat", "punctuate", "paragraphs", "topics", "intents", "sentiment", "detectEntities", "diarize", "utterances", "fillerWords", "mipOptOut", "redactUsage":
             try deepgramRequireBoolean(value, argument: "providerOptions.deepgram.\(key)", message: "Deepgram \(key) must be a boolean.")
         case "summarize":
             guard value == .bool(false) || value.stringValue == "v2" else {
                 throw AIError.invalidArgument(argument: "providerOptions.deepgram.summarize", message: "Deepgram summarize must be v2 or false.")
             }
-        case "redact":
-            try deepgramRequireStringOrStringArray(value, argument: "providerOptions.deepgram.redact", message: "Deepgram redact must be a string or an array of strings.")
+        case "redact", "keyterm":
+            try deepgramRequireStringOrStringArray(value, argument: "providerOptions.deepgram.\(key)", message: "Deepgram \(key) must be a string or an array of strings.")
         case "uttSplit":
             guard value.doubleValue != nil else {
                 throw AIError.invalidArgument(argument: "providerOptions.deepgram.uttSplit", message: "Deepgram uttSplit must be a number.")
@@ -290,6 +293,7 @@ let deepgramTranscriptionProviderOptionOrder: [String] = [
     "uttSplit",
     "fillerWords",
     "mipOptOut",
+    "redactUsage",
     "streaming"
 ]
 
@@ -388,10 +392,7 @@ private func deepgramSpeechOptions(from extraBody: [String: JSONValue], current:
         case "encoding":
             continue
         case "tag":
-            // Upstream checks `if (tag)`: an empty string is skipped, while an
-            // array (even an empty one) is joined with commas.
-            if value.arrayValue != nil || value.stringValue?.isEmpty == false,
-               let scalar = deepgramQueryValue(value) { query["tag"] = scalar }
+            if let tag = value.stringValue, !tag.isEmpty { query["tag"] = tag }
         default:
             if let scalar = deepgramQueryValue(value) { query[key] = scalar }
         }

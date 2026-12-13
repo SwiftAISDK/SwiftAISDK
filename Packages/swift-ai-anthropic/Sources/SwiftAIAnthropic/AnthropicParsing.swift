@@ -580,6 +580,8 @@ func anthropicProviderMetadataKey(from providerID: String) -> String {
 
 func anthropicProviderMetadataKeys(from providerID: String, requestProviderOptions: [String: JSONValue]) -> [String] {
     let canonicalKey = anthropicProviderMetadataKey(from: providerID)
+    // The AWS adapter also exposes the shared Messages metadata under the upstream key.
+    if canonicalKey == "anthropic-aws" { return ["anthropic", canonicalKey] }
     guard canonicalKey == "anthropic" else { return [canonicalKey] }
     let providerOptionsName = anthropicProviderOptionsName(from: providerID)
     guard providerOptionsName != "anthropic", let customOptions = requestProviderOptions[providerOptionsName], customOptions != .null else {
@@ -601,12 +603,36 @@ func anthropicUsageIterations(from value: JSONValue?) -> JSONValue? {
     return .array(iterations.map { iteration in
         var output: [String: JSONValue] = [:]
         output["type"] = iteration["type"]
-        output["model"] = iteration["model"]
+        if let model = iteration["model"]?.stringValue { output["model"] = .string(model) }
         output["inputTokens"] = iteration["input_tokens"]
         output["outputTokens"] = iteration["output_tokens"]
-        output["cacheReadInputTokens"] = iteration["cache_read_input_tokens"]
-        return .object(output.compactMapValues { $0 })
+        if let writes = iteration["cache_creation_input_tokens"]?.doubleValue, writes != 0 {
+            output["cacheCreationInputTokens"] = .number(writes)
+        }
+        if let reads = iteration["cache_read_input_tokens"]?.doubleValue, reads != 0 {
+            output["cacheReadInputTokens"] = .number(reads)
+        }
+        output["cacheCreation"] = anthropicCacheCreationBreakdown(iteration["cache_creation"])
+        return .object(output)
     })
+}
+
+// A malformed optional split must not invalidate the response or alter raw usage.
+private func anthropicCacheCreationBreakdown(_ value: JSONValue?) -> JSONValue? {
+    guard let counts = value?.objectValue else { return nil }
+    var split: [String: JSONValue] = [:]
+    var hasWrites = false
+    for (field, key) in [
+        ("ephemeral_5m_input_tokens", "ephemeral5mInputTokens"),
+        ("ephemeral_1h_input_tokens", "ephemeral1hInputTokens")
+    ] {
+        guard let raw = counts[field], raw != .null else { continue }
+        guard let count = raw.doubleValue, count >= 0, count <= 9_007_199_254_740_991,
+              count.rounded() == count else { return nil }
+        split[key] = raw
+        hasWrites = hasWrites || count > 0
+    }
+    return hasWrites ? .object(split) : nil
 }
 
 public func anthropicStopDetailsMetadata(from value: JSONValue?) -> JSONValue? {

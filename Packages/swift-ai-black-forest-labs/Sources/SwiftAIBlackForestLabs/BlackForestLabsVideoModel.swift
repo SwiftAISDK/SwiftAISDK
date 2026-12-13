@@ -18,7 +18,7 @@ public final class BlackForestLabsVideoModel: AsyncVideoModel, @unchecked Sendab
         _ operationRequest: VideoGenerationOperationStartRequest
     ) async throws -> VideoGenerationOperationStartResult {
         let request = operationRequest.request
-        let prepared = try blackForestLabsVideoRequest(request)
+        let prepared = try blackForestLabsVideoRequest(request, latest: modelID != "flux-3-video")
         let submitResponse = try await config.transport.send(config.request(
             path: "/\(modelID)",
             modelID: modelID,
@@ -131,7 +131,7 @@ public final class BlackForestLabsVideoModel: AsyncVideoModel, @unchecked Sendab
     }
 
     public func generateVideo(_ request: VideoGenerationRequest) async throws -> VideoGenerationResult {
-        let prepared = try blackForestLabsVideoRequest(request)
+        let prepared = try blackForestLabsVideoRequest(request, latest: modelID != "flux-3-video")
         let submitResponse = try await config.transport.send(config.request(
             path: "/\(modelID)",
             modelID: modelID,
@@ -313,6 +313,7 @@ private struct BlackForestLabsVideoPreparedRequest {
 }
 
 private struct BlackForestLabsVideoOptions {
+    var mode: String?
     var resolution: String?
     var aspectRatio: String?
     var keyframes: JSONValue?
@@ -332,40 +333,48 @@ private let blackForestLabsVideoTerminalFailureStatuses: Set<String> = [
     "Error", "Failed", "Request Moderated", "Content Moderated", "Task not found"
 ]
 
-private func blackForestLabsVideoRequest(_ request: VideoGenerationRequest) throws -> BlackForestLabsVideoPreparedRequest {
-    let options = try blackForestLabsVideoOptions(request)
-    if options.draftCache != nil {
+private func blackForestLabsVideoRequest(_ request: VideoGenerationRequest, latest: Bool) throws -> BlackForestLabsVideoPreparedRequest {
+    let options = try blackForestLabsVideoOptions(request, latest: latest)
+    let label = latest ? "FLUX 3.1 video" : "FLUX 3 video"
+    let tiers = latest ? #""hd", "fhd", "qhd", and "uhd""# : #""hd" and "fhd""#
+    let alternatives = latest ? #""hd", "fhd", "qhd", or "uhd""# : #""hd" or "fhd""#
+    if !latest, options.draftCache != nil {
         return blackForestLabsDraftEnhanceRequest(request, options: options)
     }
 
     var warnings: [AIWarning] = []
+    if !latest, options.mode != nil {
+        warnings.append(bflVideoWarning(type: "unsupported", feature: "mode",
+            message: "FLUX 3 video does not support mode. Use providerOptions.blackForestLabs.draft for a fast preview. The mode option was ignored."))
+    }
     if request.fps != nil {
         warnings.append(bflVideoWarning(
             type: "unsupported",
             feature: "fps",
-            message: "FLUX 3 video does not support a custom frame rate."
+            message: "\(label) does not support a custom frame rate."
         ))
     }
     if request.seed != nil {
         warnings.append(bflVideoWarning(
             type: "unsupported",
             feature: "seed",
-            message: "FLUX 3 video does not accept a seed."
+            message: "\(label) does not accept a seed."
         ))
     }
     if let count = request.count, count > 1 {
-        warnings.append(bflSingleVideoWarning())
+        warnings.append(bflVideoWarning(type: "unsupported", feature: "n",
+            message: "\(label) generates a single video per call. Only 1 video will be generated."))
     }
 
     var resolution = options.resolution
     if let requestedResolution = request.resolution {
-        let resolved = bflVideoResolution(requestedResolution)
+        let resolved = bflVideoResolution(requestedResolution, latest: latest)
         if let resolution {
             if resolved == nil {
                 warnings.append(bflVideoWarning(
                     type: "unsupported",
                     feature: "resolution",
-                    message: "Unrecognized resolution \"\(requestedResolution)\". FLUX 3 video supports \"hd\" and \"fhd\", so providerOptions.blackForestLabs.resolution (\"\(resolution)\") was used instead."
+                    message: "Unrecognized resolution \"\(requestedResolution)\". \(label) supports \(tiers), so providerOptions.blackForestLabs.resolution (\"\(resolution)\") was used instead."
                 ))
             }
         } else if let resolved {
@@ -374,29 +383,69 @@ private func blackForestLabsVideoRequest(_ request: VideoGenerationRequest) thro
                 warnings.append(bflVideoWarning(
                     type: "compatibility",
                     feature: "resolution",
-                    message: "FLUX 3 video renders at \"hd\" or \"fhd\"; the requested resolution \"\(requestedResolution)\" was mapped to \"\(resolved.tier)\"."
+                    message: "\(label) renders at \(alternatives); the requested resolution \"\(requestedResolution)\" was mapped to \"\(resolved.tier)\"."
                 ))
             }
         } else {
             warnings.append(bflVideoWarning(
                 type: "unsupported",
                 feature: "resolution",
-                message: "Unrecognized resolution \"\(requestedResolution)\". FLUX 3 video supports \"hd\" and \"fhd\", or a {width}x{height} value to map onto one."
+                message: "Unrecognized resolution \"\(requestedResolution)\". \(label) supports \(tiers), or a {width}x{height} value to map onto one."
             ))
         }
     }
 
     var aspectRatio = options.aspectRatio
     if aspectRatio == nil, let requestedAspectRatio = request.aspectRatio {
-        if blackForestLabsVideoAspectRatios.contains(requestedAspectRatio) {
+        if blackForestLabsVideoAspectRatios.contains(requestedAspectRatio) || (latest && requestedAspectRatio == "9:21") {
             aspectRatio = requestedAspectRatio
         } else {
             warnings.append(bflVideoWarning(
                 type: "unsupported",
                 feature: "aspectRatio",
-                message: "FLUX 3 video does not support the aspect ratio \"\(requestedAspectRatio)\". Using the provider default (auto)."
+                message: "\(label) does not support the aspect ratio \"\(requestedAspectRatio)\". Using the provider default (auto)."
             ))
         }
+    }
+
+    var duration = request.durationSeconds
+    if let requestedDuration = request.durationSeconds {
+        if requestedDuration.rounded(.towardZero) != requestedDuration {
+            duration = floor(requestedDuration + 0.5)
+            warnings.append(bflVideoWarning(
+                type: "unsupported",
+                feature: "duration",
+                message: "\(label) requires a whole number of seconds. The requested duration of \(formatDuration(requestedDuration)) was rounded to \(formatDuration(duration!))."
+            ))
+        }
+        if duration! > 20 {
+            duration = 20
+            warnings.append(bflVideoWarning(
+                type: "unsupported",
+                feature: "duration",
+                message: "\(label) supports at most 20 seconds. The requested duration of \(formatDuration(requestedDuration)) was clamped to 20."
+            ))
+        } else if duration! < 5 {
+            duration = 5
+            warnings.append(bflVideoWarning(
+                type: "unsupported",
+                feature: "duration",
+                message: "\(label) requires at least 5 seconds. The requested duration of \(formatDuration(requestedDuration)) was clamped to 5."
+            ))
+        }
+    }
+
+    if latest {
+        var body: [String: JSONValue] = ["prompt": .string(request.prompt)]
+        body["mode"] = options.mode.map(JSONValue.string)
+        body["aspect_ratio"] = aspectRatio.map(JSONValue.string)
+        body["duration"] = duration.map(JSONValue.number)
+        body["resolution"] = resolution.map(JSONValue.string)
+        body["version"] = options.version.map(JSONValue.string)
+        body["safety_tolerance"] = options.safetyTolerance.map { .number(Double($0)) }
+        bflLatestVideoInputs(request, options: options, body: &body, warnings: &warnings)
+        return .init(body: body, warnings: warnings, pollIntervalMillis: options.pollIntervalMillis ?? 2_000,
+                     pollTimeoutMillis: options.pollTimeoutMillis ?? 600_000)
     }
 
     let firstFrameImage = request.frameImages.first { $0.frameType == .firstFrame }?.image
@@ -501,33 +550,6 @@ private func blackForestLabsVideoRequest(_ request: VideoGenerationRequest) thro
         }
     }
 
-    var duration = request.durationSeconds
-    if let requestedDuration = request.durationSeconds {
-        if requestedDuration.rounded(.towardZero) != requestedDuration {
-            duration = floor(requestedDuration + 0.5)
-            warnings.append(bflVideoWarning(
-                type: "unsupported",
-                feature: "duration",
-                message: "FLUX 3 video requires a whole number of seconds. The requested duration of \(formatDuration(requestedDuration)) was rounded to \(formatDuration(duration!))."
-            ))
-        }
-        if duration! > 20 {
-            duration = 20
-            warnings.append(bflVideoWarning(
-                type: "unsupported",
-                feature: "duration",
-                message: "FLUX 3 video supports at most 20 seconds. The requested duration of \(formatDuration(requestedDuration)) was clamped to 20."
-            ))
-        } else if duration! < 5 {
-            duration = 5
-            warnings.append(bflVideoWarning(
-                type: "unsupported",
-                feature: "duration",
-                message: "FLUX 3 video requires at least 5 seconds. The requested duration of \(formatDuration(requestedDuration)) was clamped to 5."
-            ))
-        }
-    }
-
     if duration == nil,
        let keyframeValues = keyframes?.arrayValue,
        keyframeValues.count >= 3,
@@ -613,7 +635,7 @@ private func blackForestLabsDraftEnhanceRequest(
     )
 }
 
-private func blackForestLabsVideoOptions(_ request: VideoGenerationRequest) throws -> BlackForestLabsVideoOptions {
+private func blackForestLabsVideoOptions(_ request: VideoGenerationRequest, latest: Bool) throws -> BlackForestLabsVideoOptions {
     var values = request.extraBody["blackForestLabs"]?.objectValue ?? request.extraBody
     values.removeValue(forKey: "blackForestLabs")
     if let providerValue = request.providerOptions["blackForestLabs"] {
@@ -631,18 +653,18 @@ private func blackForestLabsVideoOptions(_ request: VideoGenerationRequest) thro
     let resolution = try bflVideoOptionalString(
         values["resolution"],
         key: "resolution",
-        allowed: blackForestLabsVideoResolutions
+        allowed: latest ? blackForestLabsVideoResolutions.union(["qhd", "uhd"]) : blackForestLabsVideoResolutions
     )
     let aspectRatio = try bflVideoOptionalString(
         values["aspectRatio"],
         key: "aspectRatio",
-        allowed: blackForestLabsVideoAspectRatios
+        allowed: latest ? blackForestLabsVideoAspectRatios.union(["9:21"]) : blackForestLabsVideoAspectRatios
     )
     let keyframes = try bflVideoKeyframes(values["keyframes"])
     let safetyTolerance = try bflVideoOptionalInteger(
         values["safetyTolerance"],
         key: "safetyTolerance",
-        range: 0...4
+        range: 0...(latest ? 6 : 4)
     )
     let draft = try bflVideoOptionalBool(values["draft"], key: "draft")
     let draftCache = try bflVideoOptionalString(values["draftCache"], key: "draftCache")
@@ -651,6 +673,7 @@ private func blackForestLabsVideoOptions(_ request: VideoGenerationRequest) thro
     let pollTimeoutMillis = try bflVideoOptionalPositiveInteger(values["pollTimeoutMillis"], key: "pollTimeoutMillis")
 
     return BlackForestLabsVideoOptions(
+        mode: try bflVideoOptionalString(values["mode"], key: "mode", allowed: ["fast", "quality"]),
         resolution: resolution,
         aspectRatio: aspectRatio,
         keyframes: keyframes,
@@ -740,9 +763,9 @@ private func bflVideoInvalidOption(_ key: String, _ message: String) -> AIError 
     )
 }
 
-private func bflVideoResolution(_ value: String) -> (tier: String, derived: Bool)? {
+private func bflVideoResolution(_ value: String, latest: Bool) -> (tier: String, derived: Bool)? {
     let named = value.lowercased()
-    if blackForestLabsVideoResolutions.contains(named) {
+    if blackForestLabsVideoResolutions.contains(named) || (latest && ["qhd", "uhd"].contains(named)) {
         return (named, false)
     }
     let parts = value.split(separator: "x", omittingEmptySubsequences: false)
@@ -751,6 +774,12 @@ private func bflVideoResolution(_ value: String) -> (tier: String, derived: Bool
           let width = Int(parts[0]),
           let height = Int(parts[1]) else {
         return nil
+    }
+    if latest {
+        let pixels = Double(width) * Double(height)
+        let tiers: [(String, Double)] = [("hd", 921600), ("fhd", 2073600), ("qhd", 3686400), ("uhd", 8294400)]
+        guard let nearest = tiers.min(by: { abs($0.1 - pixels) < abs($1.1 - pixels) }) else { return nil }
+        return (nearest.0, nearest.1 != pixels)
     }
     let shorterSide = min(width, height)
     return (shorterSide <= 720 ? "hd" : "fhd", shorterSide != 720 && shorterSide != 1080)
@@ -819,4 +848,61 @@ private func bflSingleVideoWarning() -> AIWarning {
         feature: "n",
         message: "FLUX 3 video generates a single video per call. Only 1 video will be generated."
     )
+}
+private func bflLatestVideoInputs(
+    _ request: VideoGenerationRequest,
+    options: BlackForestLabsVideoOptions,
+    body: inout [String: JSONValue],
+    warnings: inout [AIWarning]
+) {
+    func warn(_ feature: String, _ message: String, type: String = "unsupported") {
+        warnings.append(bflVideoWarning(type: type, feature: feature, message: message))
+    }
+    if request.generateAudio == false {
+        warn("generateAudio", "FLUX 3.1 video always renders synchronized audio. generateAudio: false was ignored.")
+    }
+    if options.keyframes != nil {
+        warn("keyframes", "FLUX 3.1 video takes a single start frame instead of keyframes. Pass it as `image` or a `first_frame` frameImage. providerOptions.blackForestLabs.keyframes was ignored.")
+    }
+    if options.draft == true {
+        warn("draft", "FLUX 3.1 video has no draft pass. Set providerOptions.blackForestLabs.mode to 'fast' for a quicker render. The draft option was ignored.")
+    }
+    if options.draftCache != nil {
+        warn("draftCache", "FLUX 3.1 video cannot enhance a FLUX 3 draft. The draftCache option was ignored.")
+    }
+    let frame = request.frameImages.first { $0.frameType == .firstFrame }?.image
+    if let start = frame ?? request.image {
+        if let type = bflVideoNonImageMediaType(start) {
+            warn(frame == nil ? "image" : "frameImages", "FLUX 3.1 video only accepts an image as the start frame; the \"\(start.mediaType ?? type)\" file was ignored. Pass videos and audio as inputReferences instead.")
+        } else {
+            body["start_frame"] = .string(bflVideoFileString(start))
+        }
+    }
+    if request.frameImages.contains(where: { $0.frameType == .lastFrame }) {
+        warn("frameImages", "FLUX 3.1 video does not support a last_frame. The last_frame was ignored.")
+    }
+    var references: [JSONValue] = []
+    for file in request.inputReferences {
+        let type = file.mediaType.map { topLevelMediaType($0.lowercased()) } ?? "image"
+        if file.mediaType == nil {
+            warn("inputReferences", "FLUX 3.1 video needs the type of each reference, so the reference with no mediaType was sent as an image. Pass { url, mediaType } to send a video or audio reference.", type: "compatibility")
+        }
+        guard ["image", "audio", "video"].contains(type) else {
+            warn("inputReferences", "FLUX 3.1 video accepts image, video, and audio references; the \"\(file.mediaType ?? type)\" reference was ignored.")
+            continue
+        }
+        if let url = file.url {
+            references.append(["type": .string(type), "url": .string(url)])
+        } else {
+            let uri = "data:\(file.mediaType ?? "image/png");base64,\(bflVideoFileString(file))"
+            references.append(["type": .string(type), "base64": .string(uri)])
+        }
+    }
+    if !references.isEmpty {
+        if body["start_frame"] == nil {
+            body["references"] = .array(references)
+        } else {
+            warn("inputReferences", "FLUX 3.1 video cannot combine a start frame with references. The references were ignored.")
+        }
+    }
 }

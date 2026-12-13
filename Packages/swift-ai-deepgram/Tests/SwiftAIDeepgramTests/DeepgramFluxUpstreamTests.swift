@@ -217,7 +217,7 @@ import Testing
     }
 }
 
-private let deepgramCloseTranscription = #"{"type":"CloseStream"}"#
+let deepgramCloseTranscription = #"{"type":"CloseStream"}"#
 
 private func flux(_ sockets: ParitySockets, model: String = "flux-general-en", audio: AIStreamingAudioInput = .chunks([]),
                   format: AIStreamingAudioFormat = .init(mediaType: "audio/pcm", sampleRate: 16000), raw: Bool = false,

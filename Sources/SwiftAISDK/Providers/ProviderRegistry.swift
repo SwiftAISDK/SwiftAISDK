@@ -3,6 +3,7 @@ import SwiftAIProvider
 import SwiftAITransport
 import SwiftAIProviderUtilities
 import SwiftAI
+import SwiftAIInworld
 
 
 extension AIProviders {
@@ -16,7 +17,7 @@ extension AIProviders {
         if let project = settings.project {
             settings.headers["OpenAI-Project"] = settings.headers["OpenAI-Project"] ?? project
         }
-        return try OpenAICompatibleProvider(providerID: providerID, defaultBaseURL: "https://api.openai.com/v1", authorization: .bearer(environmentVariables: ["OPENAI_API_KEY"]), supportedCapabilities: [.language, .completion, .embedding, .image, .transcription, .speech], settings: settings, routesLikeOpenAI: true, userAgentSuffix: "ai-sdk-openai/4.0.130", supportsProviderOwnedBatch: true)
+        return try OpenAICompatibleProvider(providerID: providerID, defaultBaseURL: "https://api.openai.com/v1", authorization: .bearer(environmentVariables: ["OPENAI_API_KEY"]), supportedCapabilities: [.language, .completion, .embedding, .image, .transcription, .speech], settings: settings, routesLikeOpenAI: true, userAgentSuffix: "ai-sdk-openai/4.0.134", supportsProviderOwnedBatch: true)
     }
 
     public static func anthropic(settings: ProviderSettings = ProviderSettings()) throws -> AnthropicProvider {
@@ -145,7 +146,7 @@ extension AIProviders {
             authorization: apiKey == nil ? .none : .bearer(environmentVariables: []),
             supportedCapabilities: [.language, .completion, .embedding, .image],
             settings: settings,
-            userAgentSuffix: "ai-sdk-openai-compatible/3.0.100",
+            userAgentSuffix: "ai-sdk-openai-compatible/3.0.105",
             usesOpenAICompatibleSurfaceIDs: true
         )
     }
@@ -175,7 +176,7 @@ extension AIProviders {
             authorization: apiKey == nil ? .none : .bearer(environmentVariables: []),
             supportedCapabilities: [.language, .completion, .embedding, .image],
             settings: settings,
-            userAgentSuffix: "ai-sdk-openai-compatible/3.0.100",
+            userAgentSuffix: "ai-sdk-openai-compatible/3.0.105",
             usesOpenAICompatibleSurfaceIDs: true
         )
     }
@@ -198,8 +199,12 @@ extension AIProviders {
         return try OpenAICompatibleProvider(providerID: "togetherai", defaultBaseURL: "https://api.together.xyz/v1", authorization: .bearer(environmentVariables: ["TOGETHER_API_KEY", "TOGETHER_AI_API_KEY"]), supportedCapabilities: [.language, .completion, .embedding, .image, .reranking], settings: settings)
     }
 
+    public static func inworld(settings: InworldProviderSettings = .init()) -> InworldProvider {
+        InworldProvider(configuration: settings)
+    }
+
     public static func cohere(settings: ProviderSettings = ProviderSettings()) throws -> OpenAICompatibleProvider {
-        try OpenAICompatibleProvider(providerID: "cohere", defaultBaseURL: "https://api.cohere.com/v2", authorization: .bearer(environmentVariables: ["COHERE_API_KEY"]), supportedCapabilities: [.language, .embedding, .reranking], settings: settings)
+        try OpenAICompatibleProvider(providerID: "cohere", defaultBaseURL: "https://api.cohere.com/v2", authorization: .bearer(environmentVariables: ["COHERE_API_KEY"]), supportedCapabilities: [.language, .embedding, .reranking, .transcription], settings: settings)
     }
 
     public static func amazonBedrock(settings: AmazonBedrockProviderSettings = AmazonBedrockProviderSettings()) throws -> AmazonBedrockProvider {
@@ -349,7 +354,7 @@ extension AIProviders {
             headers: headers,
             transport: settings.transport,
             dynamicHeaders: dynamicHeaders,
-            userAgentSuffix: userAgentSuffix ?? "ai-sdk-open-responses/2.0.94",
+            userAgentSuffix: userAgentSuffix ?? "ai-sdk-open-responses/2.0.99",
             includeUsage: settings.includeUsage,
             queryParams: settings.queryParams,
             supportsStructuredOutputs: structuredOutputs,
@@ -439,15 +444,16 @@ extension AIProviders {
         return try OpenAICompatibleProvider(
             providerID: "topaz", defaultBaseURL: "https://api.topazlabs.com",
             authorization: .apiKeyHeader(name: "x-api-key", environmentVariables: ["TOPAZ_API_KEY"]),
-            supportedCapabilities: [.image, .video], settings: settings, userAgentSuffix: "ai-sdk-topaz/3.0.35"
+            supportedCapabilities: [.image, .video], settings: settings, userAgentSuffix: "ai-sdk-topaz/3.0.39"
         )
     }
 
     public static func klingAI(settings: KlingAIProviderSettings = KlingAIProviderSettings()) throws -> OpenAICompatibleProvider {
         let native = try KlingAIModelConfiguration(settings: settings)
-        return OpenAICompatibleProvider(providerID: "klingai", supportedCapabilities: [.video],
-            config: ModelHTTPConfig(providerID: "klingai", baseURL: native.baseURL,
-                                    headers: native.headers, transport: native.transport, url: native.url))
+        var config = ModelHTTPConfig(providerID: "klingai", baseURL: native.baseURL,
+                                     headers: native.headers, transport: native.transport, url: native.url)
+        config.klingAIConfiguration = native
+        return OpenAICompatibleProvider(providerID: "klingai", supportedCapabilities: [.image, .video], config: config)
     }
 
     public static func klingAI(settings: ProviderSettings) throws -> OpenAICompatibleProvider {
@@ -486,5 +492,5 @@ private func perplexityHeaders(settings: ProviderSettings) throws -> [String: St
         throw AIError.missingAPIKey(provider: "perplexity", environmentVariables: ["PERPLEXITY_API_KEY"])
     }
     headers["Authorization"] = headers["Authorization"] ?? "Bearer \(key)"
-    return withUserAgentSuffix(headers, "ai-sdk-perplexity/5.0.42")
+    return withUserAgentSuffix(headers, "ai-sdk-perplexity/5.0.47")
 }

@@ -1,0 +1,226 @@
+{
+  "schemaVersion": 1,
+  "package": "swift-ai-cohere",
+  "upstream": "@ai-sdk/cohere",
+  "version": "4.0.97",
+  "testRef": "2c6308e770ace7cbce9d83e953e123571b5119ba",
+  "archiveIntegrity": "sha512-8iTd1/Ubsr6AKTgdEvsCHgDjKvkfvnrZLKavxhntKRbPdXyLbLMrwIh2Sp2uMUCnpdZLmKQ3y1AvJmHTYYohkQ==",
+  "archiveSHA256": "2fccca993f3706a1136f4356245fd630c91ed2559c0d7480c5893e1c44924dac",
+  "testDispositions": [
+    {
+      "path": "packages/cohere/src/cohere-chat-language-model.test.ts",
+      "sha256": "1d67c88da0ba61aa29f75b43fcb3e2a4e28a1f9d081c5fa6b85646e4e3e50abf",
+      "disposition": "ported-delta",
+      "swiftTests": [
+        "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/CohereDecemberUpstreamTests.swift",
+        "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/CohereTests.swift",
+        "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/CohereStreamingAndOptionsTests.swift",
+        "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/CohereProviderOptionSchemaTests.swift",
+        "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/CohereChatSnapshotTests.swift"
+      ],
+      "exclusion": "Swift preserves native sequential citation IDs, an extra HTTP response head and legacy toolCallDelta mirrors. The snapshot tests compare the release request and response bodies, headers, billing, usage and ordered content and stream parts."
+    },
+    {
+      "path": "packages/cohere/src/cohere-chat-provider-metadata.test.ts",
+      "sha256": "a4e8fb749ebb819f5e2f12a3439836c9ee651e473da22cb7af9cee5c8a76b626",
+      "disposition": "ported-delta",
+      "swiftTests": [
+        "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/CohereDecemberUpstreamTests.swift",
+        "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/CohereTests.swift",
+        "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/CohereStreamingAndOptionsTests.swift",
+        "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/CohereProviderOptionSchemaTests.swift"
+      ],
+      "exclusion": null
+    },
+    {
+      "path": "packages/cohere/src/cohere-citations.test.ts",
+      "sha256": "b5bcce4271b7fbda13181ca13a8c58e2193ab61de29ea6b2267cc24678f9989f",
+      "disposition": "existing-coverage-not-reaudited",
+      "swiftTests": [
+        "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/CohereUpstreamParityTests.swift",
+        "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/CohereTests.swift",
+        "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/Weekly20261108CitationTests.swift"
+      ],
+      "exclusion": null
+    },
+    {
+      "path": "packages/cohere/src/cohere-embedding-model.test.ts",
+      "sha256": "d2ebed69e6d13545e41bdefbf86a84946a520fdbcd16d53c5e54da25ea98d9fd",
+      "disposition": "ported-delta",
+      "swiftTests": [
+        "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/CohereDecemberUpstreamTests.swift",
+        "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/CohereTests.swift",
+        "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/CohereStreamingAndOptionsTests.swift",
+        "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/CohereProviderOptionSchemaTests.swift"
+      ],
+      "exclusion": null
+    },
+    {
+      "path": "packages/cohere/src/cohere-model-capabilities.test.ts",
+      "sha256": "57cf062f21450817a57c31e6a3cf4c99af41641e37eee5c251f2aa838d1e6c9d",
+      "disposition": "ported-delta",
+      "swiftTests": [
+        "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/CohereDecemberUpstreamTests.swift",
+        "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/CohereTests.swift",
+        "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/CohereStreamingAndOptionsTests.swift",
+        "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/CohereProviderOptionSchemaTests.swift"
+      ],
+      "exclusion": null
+    },
+    {
+      "path": "packages/cohere/src/cohere-prepare-tools.test.ts",
+      "sha256": "7a630e23e5c26d7ac550895d2bdeb1cfb9834b8199a1c00708702ffdd74824b0",
+      "disposition": "existing-coverage-not-reaudited",
+      "swiftTests": [
+        "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/CohereUpstreamParityTests.swift",
+        "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/CohereTests.swift",
+        "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/Weekly20261108CitationTests.swift"
+      ],
+      "exclusion": null
+    },
+    {
+      "path": "packages/cohere/src/convert-to-cohere-chat-prompt.test.ts",
+      "sha256": "72ab86915eb186318ba67bdafd3a3f3c2689fa7919b4cbb27fc70ef8f28caa3d",
+      "disposition": "existing-coverage-not-reaudited",
+      "swiftTests": [
+        "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/CohereUpstreamParityTests.swift",
+        "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/CohereTests.swift",
+        "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/Weekly20261108CitationTests.swift"
+      ],
+      "exclusion": null
+    },
+    {
+      "path": "packages/cohere/src/lazy-schemas.test.ts",
+      "sha256": "229fd2f747cfd44639bfb682bd24ba2c8b61251a808938c4d2d064e9419fe857",
+      "disposition": "out-of-scope",
+      "swiftTests": [],
+      "exclusion": "The JavaScript test instruments import-time Zod factories. Swift uses compiled decoding."
+    },
+    {
+      "path": "packages/cohere/src/reranking/cohere-reranking-model.test.ts",
+      "sha256": "9249aaabc6478a8d389435007ad4a4e85c16a9b76ce453c0495e16b462d1b8ca",
+      "disposition": "ported-delta",
+      "swiftTests": [
+        "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/CohereDecemberUpstreamTests.swift",
+        "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/CohereTests.swift",
+        "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/CohereStreamingAndOptionsTests.swift",
+        "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/CohereProviderOptionSchemaTests.swift"
+      ],
+      "exclusion": null
+    },
+    {
+      "path": "packages/cohere/src/transcription/cohere-transcription-model.test.ts",
+      "sha256": "72e0caff408e2ce74a82b67964e77e197e11ce092ff7ad1929f95c7716c7776a",
+      "disposition": "ported-delta",
+      "swiftTests": [
+        "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/CohereTranscriptionTests.swift",
+        "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/CohereDecemberUpstreamTests.swift"
+      ],
+      "exclusion": "JavaScript Workflow symbol serialization of fetch has no Swift equivalent. The Nano model ID and native request are covered."
+    }
+  ],
+  "fixtures": [
+    {
+      "upstream": "packages/cohere/src/__fixtures__/cohere-embedding-image-v3.json",
+      "swift": "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/Fixtures/cohere-embedding-image-v3.json",
+      "sha256": "a0e4e48ef963553fa7f29744c76c888af2f5858c3c3eec50793390cbdc300eb0"
+    },
+    {
+      "upstream": "packages/cohere/src/__fixtures__/cohere-embedding-image.json",
+      "swift": "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/Fixtures/cohere-embedding-image.json",
+      "sha256": "891663839f37e43779c853c02ba2d871dead55d81c6091d3a9b245ec7abd0fb0"
+    },
+    {
+      "upstream": "packages/cohere/src/__fixtures__/cohere-logprobs-reasoning.chunks.txt",
+      "swift": "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/Fixtures/cohere-logprobs-reasoning.chunks.txt",
+      "sha256": "94c0be8c5877c499ff9f2139b43e5ae9bbc688934dd1d18ba71cda77ee2f7599"
+    },
+    {
+      "upstream": "packages/cohere/src/__fixtures__/cohere-logprobs.chunks.txt",
+      "swift": "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/Fixtures/cohere-logprobs.chunks.txt",
+      "sha256": "1d121ff2054d79daa54b858187457a841aab8cd1cc33f83af5de54e563c23db1"
+    },
+    {
+      "upstream": "packages/cohere/src/__fixtures__/cohere-logprobs.json",
+      "swift": "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/Fixtures/cohere-logprobs.json",
+      "sha256": "39027cfa24209322b1fe8c83207de32313f6851e29910db8f93d4a8e0a108627"
+    },
+    {
+      "upstream": "packages/cohere/src/__fixtures__/cohere-text.chunks.txt",
+      "swift": "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/Fixtures/cohere-text.chunks.txt",
+      "sha256": "4d95ce42b62369c8e268edd20a09bd2990d9bed9c3e73ded96115508da9ef6ea"
+    },
+    {
+      "upstream": "packages/cohere/src/__fixtures__/cohere-text.json",
+      "swift": "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/Fixtures/cohere-text.json",
+      "sha256": "47d250b60e363e9064f776903bdfafb42734d756af27a9cccdaa0be7afb3f53d"
+    },
+    {
+      "upstream": "packages/cohere/src/reranking/__fixtures__/cohere-reranking-relevant-spans.1.json",
+      "swift": "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/Fixtures/cohere-reranking-relevant-spans.1.json",
+      "sha256": "43501acacadb587c38a4cc3eb2317dd7dd95c764af26ed8afeab04a5b885d570"
+    },
+    {
+      "upstream": "packages/cohere/src/reranking/__fixtures__/cohere-reranking.1.json",
+      "swift": "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/Fixtures/cohere-reranking.1.json",
+      "sha256": "b70235dc3bb752a700751210ce4c0400f133ba67b58cd8004781f90e78743580"
+    },
+    {
+      "upstream": "packages/cohere/src/transcription/__fixtures__/cohere-transcription-language.json",
+      "swift": "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/Fixtures/cohere-transcription-language.json",
+      "sha256": "7611548a4e506616239ab4b2ba24f1e7d320e5e367c4e491fcf71b152fba9bd8"
+    },
+    {
+      "upstream": "packages/cohere/src/transcription/__fixtures__/cohere-transcription-verbose.json",
+      "swift": "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/Fixtures/cohere-transcription-verbose.json",
+      "sha256": "8d1200b50d7079fbecb69e9c455d9e12e193e9e5fa8bc8dcc5bc3d66fe5dd470"
+    },
+    {
+      "upstream": "packages/cohere/src/transcription/__fixtures__/cohere-transcription-word-timestamps.json",
+      "swift": "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/Fixtures/cohere-transcription-word-timestamps.json",
+      "sha256": "8e7844190ca6e5ae7f9aecfdebf37c2881e5fca389a433ca0a799e25663595d2"
+    },
+    {
+      "upstream": "packages/cohere/src/transcription/__fixtures__/cohere-transcription.json",
+      "swift": "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/Fixtures/cohere-transcription.json",
+      "sha256": "95661199cbc35ca6a64314596f13b84b5f6a87136bc54604b16ba432576e7346"
+    },
+    {
+      "upstream": "packages/cohere/src/__fixtures__/cohere-citations.json",
+      "swift": "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/Fixtures/cohere-citations.json",
+      "sha256": "275c5304b9646cabb7b7336b30442fbf55c7e365d1093162cafcecf8db1a0663"
+    },
+    {
+      "upstream": "packages/cohere/src/__fixtures__/cohere-reasoning.json",
+      "swift": "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/Fixtures/cohere-reasoning.json",
+      "sha256": "2100fe4e4b71453cd124f035c310fca51ce2fe1f1d9e870980b9c3fa1834bfdb"
+    },
+    {
+      "upstream": "packages/cohere/src/__fixtures__/cohere-tool-call.json",
+      "swift": "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/Fixtures/cohere-tool-call.json",
+      "sha256": "2e92c2eaec2de546717d82318d0f02c99300aef179d970367f4d85b6aa49e504"
+    },
+    {
+      "upstream": "packages/cohere/src/__fixtures__/cohere-empty-tool-call.chunks.txt",
+      "swift": "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/Fixtures/cohere-empty-tool-call.chunks.txt",
+      "sha256": "9bac6bb609b480f24946aedbfca1ce7cc6376b43ee7f32f86c6f391a1c08b747"
+    },
+    {
+      "upstream": "packages/cohere/src/__fixtures__/cohere-reasoning.chunks.txt",
+      "swift": "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/Fixtures/cohere-reasoning.chunks.txt",
+      "sha256": "35ed3f27c2a968d67b969c8461a377256bf27802dd066aea4eca2eb058ce9b8c"
+    },
+    {
+      "upstream": "packages/cohere/src/__fixtures__/cohere-tool-call.chunks.txt",
+      "swift": "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/Fixtures/cohere-tool-call.chunks.txt",
+      "sha256": "c39c11db8a2569f35a19b6729322f993ab2d405c4e6befe0bdbfdfcee18bfff4"
+    },
+    {
+      "upstream": "packages/cohere/src/__snapshots__/cohere-chat-language-model.test.ts.snap",
+      "swift": "Packages/swift-ai-cohere/Tests/SwiftAICohereTests/Fixtures/cohere-snapshot-expectations.json",
+      "sha256": "4e57948c0de673467badf6fe7b3e068f178fdf34ea1e35259468f42efd092679",
+      "sourceGitBlob": "01e9a0cc7f8fa5427b111df4c26f63a03b0ac05c",
+      "adaptation": "Eight changed Vitest expectations. Omit JavaScript undefined properties and encode multi-line strings and JSON arguments as JSON strings."
+    }
+  ]
+}

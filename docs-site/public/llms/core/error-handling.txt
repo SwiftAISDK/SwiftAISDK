@@ -146,6 +146,8 @@ Streams add two controls on top of `retryPolicy`:
 - `AIStreamTimeoutConfiguration` sets total, per-step, first-output and
 between-output deadlines; stalls throw `AIStreamTimeoutError`. See
 [Semantic stream timeouts](https://swiftaisdk.github.io/SwiftAISDK/core/stream-text/#semantic-stream-timeouts).
+- Before provider output, retryable stream errors share the request retry budget
+and backoff with transient failures while opening the stream.
 - `streamRetries` opts into retrying retryable in-band provider errors after
 output has started. By default a stream is retried only before its first
 emitted part. See [Retry behavior](https://swiftaisdk.github.io/SwiftAISDK/core/stream-text/#retry-behavior).
@@ -154,7 +156,7 @@ emitted part. See [Retry behavior](https://swiftaisdk.github.io/SwiftAISDK/core/
 
 Language streams distinguish provider-reported error events from failures that stop the transport or parser:
 
-- `.error(message:rawValue:)` is a repeatable in-band `LanguageStreamPart`. The full stream forwards every such part and records `error` as the provisional step outcome; a later explicit provider terminal reason remains authoritative. Read `part.streamProviderError` to normalize its message, provider type/code, status, retryability, and original payload into `AIStreamProviderError`.
+- `.error(message:rawValue:)` is a repeatable in-band `LanguageStreamPart`. The full stream forwards failures that survive retry handling and records `error` as the provisional step outcome; a later explicit provider terminal reason remains authoritative. Read `part.streamProviderError` to normalize its message, provider type/code, status, retryability, and original payload into `AIStreamProviderError`.
 - setup, HTTP, framing, and network failures are thrown by the async sequence;
 - if a provider closes after an in-band error without its own terminal part, the facade supplies one `finishMetadata` with finish reason `error`;
 - `toTextStream()` intentionally skips in-band error parts, matching its text-only role, but still throws stream-stopping failures.

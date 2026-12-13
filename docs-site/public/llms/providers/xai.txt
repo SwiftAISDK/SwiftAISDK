@@ -87,6 +87,11 @@ Responses options go under `providerOptions["xai"]`:
 Streams emit each citation source once, even when xAI repeats incremental annotations
 in the final output item.
 
+Responses preserve the final raw usage object on `usage.rawValue`, including
+nested detail fields and provider extensions. The SDK still exposes the
+normalized input, cache and reasoning counts. The same usage mapping applies
+to unary generation and the final streaming part.
+
 ## Reasoning
 
 Portable `reasoning` on Responses uses the model's declared effort levels.

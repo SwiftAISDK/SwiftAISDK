@@ -5,7 +5,7 @@ public func typeSafeAiModelCapabilities(_ modelID: String) -> AIModelCapabilityD
     publishedModelCatalog.description(for: modelID)
 }
 
-// Source: @ai-sdk/typesafe-ai@3.0.47 published model capability lookup.
+// Source: @ai-sdk/typesafe-ai@3.0.51 published model capability lookup.
 private let publishedModelCatalog = try! AIModelCapabilityCatalog(
     provider: "typesafe-ai",
     groupsJSON: #"""

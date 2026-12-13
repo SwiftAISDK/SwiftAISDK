@@ -71,6 +71,13 @@ Streaming transcription and managed voice sessions exist only on the native
 
 ## Chat models
 
+For both chat responses and the final stream event, `usage.outputTokens`
+includes reasoning. A response with 731 completion tokens and 92 reasoning
+tokens reports 639 in `outputTextTokens` and 92 in `outputReasoningTokens`.
+If the model omits the reasoning count or returns null, the reasoning field
+stays nil and all completion tokens count as text. The original usage object
+is available in `usage.rawValue`.
+
 `languageModel(_:)` and `chatModel(_:)` use `/v1/chat/completions`. Provider
 options go under `providerOptions["mistral"]`:
 

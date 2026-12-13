@@ -260,6 +260,7 @@
     "Tests/SwiftAISDKTests/LiveProviderSmokeTests.swift",
     "Tests/SwiftAISDKTests/MCPClientTestSupport.swift",
     "Tests/SwiftAISDKTests/MCPOAuthTestSupport.swift",
+    "Tests/SwiftAISDKTests/MediaOperationCompatibilityTests.swift",
     "Tests/SwiftAISDKTests/MediaStatusRedirectUpstreamTests.swift",
     "Tests/SwiftAISDKTests/MediaTypeTests.swift",
     "Tests/SwiftAISDKTests/MiddlewareTests.swift",

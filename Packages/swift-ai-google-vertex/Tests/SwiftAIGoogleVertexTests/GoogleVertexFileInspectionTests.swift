@@ -67,6 +67,37 @@ import SwiftAIGoogle
         #expect(answer.warnings.isEmpty)
     }
 
+    @Test func vertexReplaysSignedMCPCallsWithGoogleToolNames() async throws {
+        // Shared Google Interactions converter, 4.0.139 / Vertex 5.0.161.
+        let transport = RecordingTransport(response: jsonResponse(#"""
+        {"id":"interaction-1","status":"completed","steps":[
+          {"type":"mcp_server_tool_call","id":"mcp-collision-1","name":"file_search","server_name":"docs",
+           "arguments":{"query":"readme"},"signature":"mcp-call-sig"},
+          {"type":"mcp_server_tool_result","call_id":"mcp-collision-1","name":"file_search",
+           "result":{"matches":["README.md"]},"signature":"mcp-res-sig"}
+        ]}
+        """#))
+        let model = try makeProvider(transport).interactionsModel("gemini-4-hydrogen")
+        let first = try await model.generate(.init(messages: [.user("Search docs")]))
+        guard case let .toolCall(call) = first.content.first, case let .toolResult(result) = first.content.last else {
+            Issue.record("Expected MCP call and result")
+            return
+        }
+        #expect(call.providerMetadata["google"]?["serverName"] == "docs")
+        #expect(result.providerMetadata["google"]?["interactionId"] == "interaction-1")
+        let answer = try await model.generate(.init(messages: [
+            .user("Search docs"), .init(role: .assistant, content: [.toolCall(call), .toolResult(result)]), .user("Continue")
+        ]))
+        let body = try decodeJSONBody(try #require((await transport.requests()).last?.body))
+        let expectedCall: JSONValue = ["type": "mcp_server_tool_call", "id": "mcp-collision-1", "name": "file_search",
+                                        "server_name": "docs", "arguments": ["query": "readme"], "signature": "mcp-call-sig"]
+        let expectedResult: JSONValue = ["type": "mcp_server_tool_result", "call_id": "mcp-collision-1", "name": "file_search",
+                                          "server_name": "docs", "result": ["matches": ["README.md"]], "signature": "mcp-res-sig"]
+        #expect(body["input"]?[1] == expectedCall)
+        #expect(body["input"]?[2] == expectedResult)
+        #expect(answer.warnings.isEmpty)
+    }
+
     private func makeProvider(_ transport: RecordingTransport) throws -> GoogleVertexProvider {
         try AIProviders.googleVertex(configuration: .init(
             project: "test-project", location: "us-central1", accessToken: "token", transport: transport

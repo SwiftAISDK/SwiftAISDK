@@ -5,7 +5,7 @@ public func humeModelCapabilities(_ modelID: String) -> AIModelCapabilityDescrip
     publishedModelCatalog.description(for: modelID)
 }
 
-// Source: @ai-sdk/hume@3.0.88 published model capability lookup.
+// Source: @ai-sdk/hume@3.0.92 published model capability lookup.
 private let publishedModelCatalog = try! AIModelCapabilityCatalog(
     provider: "hume",
     groupsJSON: #"""

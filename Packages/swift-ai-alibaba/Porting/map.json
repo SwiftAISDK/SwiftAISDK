@@ -9,8 +9,10 @@
         "packages/alibaba/src"
       ],
       "tests": [
+        "packages/alibaba/src/alibaba-chat-language-model-options.test-d.ts",
         "packages/alibaba/src/alibaba-chat-language-model.test.ts",
         "packages/alibaba/src/alibaba-embedding-model.test.ts",
+        "packages/alibaba/src/alibaba-model-catalog.test.ts",
         "packages/alibaba/src/alibaba-prepare-tools.test.ts",
         "packages/alibaba/src/alibaba-provider.test.ts",
         "packages/alibaba/src/alibaba-video-model.test.ts",
@@ -40,11 +42,14 @@
       "Packages/swift-ai-alibaba/Tests/SwiftAIAlibabaTests/AlibabaProviderTests.swift",
       "Packages/swift-ai-alibaba/Tests/SwiftAIAlibabaTests/AlibabaReasoningAndCacheUpstreamTests.swift",
       "Packages/swift-ai-alibaba/Tests/SwiftAIAlibabaTests/AlibabaUpstreamParityTests.swift",
+      "Packages/swift-ai-alibaba/Tests/SwiftAIAlibabaTests/AlibabaVideoTaskUpstreamTests.swift",
       "Packages/swift-ai-alibaba/Tests/SwiftAIAlibabaTests/FixtureDownloadTransport.swift",
       "Packages/swift-ai-alibaba/Tests/SwiftAIAlibabaTests/TestSupport.swift",
       "Packages/swift-ai-alibaba/Tests/SwiftAIAlibabaTests/Weekly20261101CredentialsTests.swift"
     ],
-    "resources": []
+    "resources": [
+      "Packages/swift-ai-alibaba/Tests/SwiftAIAlibabaTests/Fixtures/alibaba-video-model.json"
+    ]
   },
   "differences": [
     {

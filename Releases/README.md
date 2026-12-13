@@ -1,7 +1,7 @@
 # Swift package release records
 
 Release records describe Swift versions. npm baselines remain independent in
-`Porting/upstream-lock.json`. All 55 packages are published.
+`Porting/upstream-lock.json`. The latest umbrella selection lists the published versions it uses.
 `sets/modular-pilot.json` preserves the four initial releases;
 `sets/modular-3.json` records 48 initial packages plus core/Anthropic 1.1.0.
 `umbrella/3.0.0.json` records the complete tested selection without imposing an

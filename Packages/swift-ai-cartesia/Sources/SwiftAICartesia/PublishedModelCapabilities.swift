@@ -5,7 +5,7 @@ public func cartesiaModelCapabilities(_ modelID: String) -> AIModelCapabilityDes
     publishedModelCatalog.description(for: modelID)
 }
 
-// Source: @ai-sdk/cartesia@3.0.83 published model capability lookup.
+// Source: @ai-sdk/cartesia@3.0.87 published model capability lookup.
 private let publishedModelCatalog = try! AIModelCapabilityCatalog(
     provider: "cartesia",
     groupsJSON: #"""

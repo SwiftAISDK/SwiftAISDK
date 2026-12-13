@@ -37,6 +37,9 @@ let result = try await model.transcribe(
         "diarize": true,
         "detectLanguage": true,
         "utterances": true,
+        "keyterm": ["Jane Doe", "Acme"],
+        "redactUsage": true,
+        "detectEntities": true,
     ]]
 )
 ```
@@ -44,13 +47,23 @@ let result = try await model.transcribe(
 Supported keys: `language`, `detectLanguage`, `smartFormat`, `punctuate`,
 `paragraphs`, `summarize` (`"v2"` or `false`), `topics`, `intents`, `sentiment`,
 `detectEntities`, `redact` (string or array), `replace`, `search`, `keyterm`,
-`diarize`, `utterances`, `uttSplit` and `fillerWords`. Invalid values fail before
+`diarize`, `utterances`, `uttSplit` `fillerWords`, `mipOptOut` and `redactUsage`. Invalid values fail before
 the request is sent. Diarization is off unless you set `diarize: true`.
 
 Results include text, word segments, the detected language (when Deepgram
 returns `detected_language`) and the duration from `metadata.duration`. Usage is
 reported in audio seconds (`result.usage?["seconds"]`), not tokens; both are
 omitted when the response has no metadata duration.
+
+For Nova-3 and Flux, pass `keyterm` as a string or a list. Each nonblank
+list entry becomes a separate query parameter. `redactUsage` hides supplied
+terms in Deepgram usage records. Use `redact` to redact transcript content.
+
+Read `result.providerMetadata["deepgram"]` for `summary`, `topics`, `intents`,
+`sentiments`, `utterances`, `entities` and `speakerLabels` when returned.
+Speaker labels and entities include `channelIndex`. Per-feature model IDs and
+token counts appear under `usage` in that object. Malformed optional records
+are skipped. Response warnings follow request warnings in `result.warnings`.
 
 ## Speech
 
@@ -77,7 +90,7 @@ With a family ID, `voice` is required and the model becomes
   combinations Deepgram rejects.
 - `speed` is forwarded. `instructions` are not supported and produce a warning.
 - `providerOptions["deepgram"]` accepts `encoding`, `container`, `sampleRate`,
-  `bitRate`, `mipOptOut` and `tag`.
+  `bitRate`, `mipOptOut` and `tag`. Pass several tags as an array to send repeated `tag` parameters.
 - `callback` is rejected before the request, because a callback response contains
   no audio. `callbackMethod` alone is ignored with a warning. Call the REST API
   directly if you need asynchronous callbacks.
@@ -89,6 +102,11 @@ ID to receive audio as text arrives. Set the raw encoding and rate with
 `StreamingSpeechRequest.outputFormat`.
 
 ## Streaming transcription
+
+On final Nova transcript parts, `providerMetadata["deepgram"]` includes the
+returned `entities` and `speakerLabels`. Partial parts only carry `speechFinal`.
+Set `detectEntities` for Nova or Enhanced. Base supports this option for
+batch transcription only. Flux omits it and warns when enabled.
 
 Nova streams over the v1 `/listen` WebSocket. Send raw PCM16
 (`audio/pcm`), μ-law (`audio/pcmu`) or A-law (`audio/pcma`) with a positive sample

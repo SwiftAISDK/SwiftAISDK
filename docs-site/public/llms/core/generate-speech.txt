@@ -84,11 +84,17 @@ non-retryable error while retaining the raw response for diagnostics. See the
 
 - `audio`
 - `contentType`
+- `format` (read with `try`)
 - `usage`
 - `warnings`
 - `providerMetadata`
 - `requestMetadata`
 - `responseMetadata`
+
+`format` returns `mp3` for `audio/mpeg` or when no format can be inferred
+from a missing or unqualified media type. For a media type such as `audio/wav`
+it returns `wav`. A type with an empty subtype such as `audio/` throws.
+The returned audio bytes retain their original encoding.
 
 The optional `usage` is native provider JSON, such as Deepgram character
 counts or Gateway usage. Speech telemetry records the byte length and content

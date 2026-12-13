@@ -52,6 +52,7 @@
       "Packages/swift-ai-mistral/Tests/SwiftAIMistralTests/MistralChatUpstreamParityTests.swift",
       "Packages/swift-ai-mistral/Tests/SwiftAIMistralTests/MistralLanguageAndEmbeddingTests.swift",
       "Packages/swift-ai-mistral/Tests/SwiftAIMistralTests/MistralMultimodalToolResultUpstreamTests.swift",
+      "Packages/swift-ai-mistral/Tests/SwiftAIMistralTests/MistralReasoningUsageTests.swift",
       "Packages/swift-ai-mistral/Tests/SwiftAIMistralTests/MistralStreamingAndOptionsTests.swift",
       "Packages/swift-ai-mistral/Tests/SwiftAIMistralTests/MistralTests.swift",
       "Packages/swift-ai-mistral/Tests/SwiftAIMistralTests/TestSupport.swift",
@@ -60,7 +61,10 @@
       "Packages/swift-ai-mistral/Tests/SwiftAIMistralTests/Weekly20261108ProviderSelectorCompatibilityTests.swift",
       "Packages/swift-ai-mistral/Tests/SwiftAIMistralTests/WeeklyMistral20261011Tests.swift"
     ],
-    "resources": []
+    "resources": [
+      "Packages/swift-ai-mistral/Tests/SwiftAIMistralTests/Fixtures/mistral-usage-details.chunks.txt",
+      "Packages/swift-ai-mistral/Tests/SwiftAIMistralTests/Fixtures/mistral-usage-details.json"
+    ]
   },
   "differences": [
     {

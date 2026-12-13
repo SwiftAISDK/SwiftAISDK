@@ -536,6 +536,28 @@ import Testing
     #expect(await transport.requests().count == 1)
 }
 
+// Matching-release mistral-embedding-model-options.test.ts.
+@Test(arguments: ["float", "int8", "uint8", "binary", "ubinary", "base64"])
+func mistralEmbeddingValidatesEveryPublishedDtype(_ dtype: String) async throws {
+    let transport = RecordingTransport(response: jsonResponse(#"{"data":[{"embedding":[0.1,0.2]}],"usage":{"prompt_tokens":1}}"#))
+    let provider = try AIProviders.mistral(configuration: MistralProviderSettings(apiKey: "mistral-key", transport: transport))
+    let model = try provider.embeddingModel("mistral-embed")
+    let request = EmbeddingRequest(values: ["hello"], providerOptions: ["mistral": [
+        "metadata": ["source": "test"], "outputDimension": 1024, "outputDtype": .string(dtype)
+    ]])
+    if dtype == "base64" {
+        await #expect(throws: AIError.self) { try await model.embed(request) }
+        #expect(await transport.requests().isEmpty)
+    } else {
+        _ = try await model.embed(request)
+        let httpRequest = try #require(await transport.requests().first)
+        let body = try decodeJSONBody(try #require(httpRequest.body))
+        #expect(body["output_dtype"] == .string(dtype))
+        #expect(body["output_dimension"] == 1024)
+        #expect(body["metadata"] == ["source": "test"])
+    }
+}
+
 @Test func mistralSpeechPostsAudioSpeechRequestAndDecodesBase64() async throws {
     let transport = RecordingTransport(response: jsonResponse(#"{"audio_data":"AQIDBA=="}"#, headers: ["x-mistral": "speech"]))
     let provider = try AIProviders.mistral(configuration: MistralProviderSettings(apiKey: "mistral-key", transport: transport))
@@ -557,7 +579,7 @@ import Testing
     let request = try #require(await transport.requests().first)
     #expect(request.url.absoluteString == "https://api.mistral.ai/v1/audio/speech")
     #expect(request.headers["authorization"] == "Bearer mistral-key")
-    #expect(request.headers["user-agent"] == "ai-sdk-mistral/4.0.95")
+    #expect(request.headers["user-agent"] == "ai-sdk-mistral/4.0.99")
     let body = try decodeJSONBody(try #require(request.body))
     #expect(body["model"]?.stringValue == "voxtral-mini-tts-2603")
     #expect(body["input"]?.stringValue == "Hello")

@@ -148,6 +148,11 @@
       "remote": "https://github.com/SwiftAISDK/swift-ai-hume.git"
     },
     {
+      "identity": "swift-ai-inworld",
+      "path": "Packages/swift-ai-inworld",
+      "remote": "https://github.com/SwiftAISDK/swift-ai-inworld.git"
+    },
+    {
       "identity": "swift-ai-klingai",
       "path": "Packages/swift-ai-klingai",
       "remote": "https://github.com/SwiftAISDK/swift-ai-klingai.git"
@@ -320,6 +325,7 @@
     "swift-ai-heygen",
     "swift-ai-huggingface",
     "swift-ai-hume",
+    "swift-ai-inworld",
     "swift-ai-klingai",
     "swift-ai-liquid",
     "swift-ai-lmnt",

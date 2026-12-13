@@ -5,7 +5,7 @@ public func cerebrasModelCapabilities(_ modelID: String) -> AIModelCapabilityDes
     publishedModelCatalog.description(for: modelID)
 }
 
-// Source: @ai-sdk/cerebras@3.0.101 published model capability lookup.
+// Source: @ai-sdk/cerebras@3.0.106 published model capability lookup.
 private let publishedModelCatalog = try! AIModelCapabilityCatalog(
     provider: "cerebras",
     groupsJSON: #"""

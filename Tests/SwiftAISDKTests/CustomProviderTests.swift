@@ -650,3 +650,38 @@ private let customProviderModelCapabilities: Set<ModelCapability> = [
     .video,
     .reranking
 ]
+
+// ai 7.1.5, custom-provider.test.ts. Swift dictionaries treat these as
+// ordinary names. The provider resolves an explicit entry before its fallback.
+@Test(arguments: ["constructor", "toString", "valueOf", "__proto__"])
+func customProviderTreatsJavaScriptInheritedNamesAsOrdinaryModelIDs(_ id: String) throws {
+    let primary = customProvider(providerID: "app", languageModels: ["known": CustomLanguageModel(modelID: "configured")])
+    #expect(throws: AIError.unsupportedModel(provider: "app", capability: .language, modelID: id)) { try primary.languageModel(id) }
+    #expect(throws: AIError.unsupportedModel(provider: "app", capability: .embedding, modelID: id)) { try primary.embeddingModel(id) }
+    #expect(throws: AIError.unsupportedModel(provider: "app", capability: .image, modelID: id)) { try primary.imageModel(id) }
+    #expect(throws: AIError.unsupportedModel(provider: "app", capability: .transcription, modelID: id)) { try primary.transcriptionModel(id) }
+    #expect(throws: AIError.unsupportedModel(provider: "app", capability: .speech, modelID: id)) { try primary.speechModel(id) }
+    #expect(throws: AIError.unsupportedModel(provider: "app", capability: .video, modelID: id)) { try primary.videoModel(id) }
+    #expect(throws: AIError.unsupportedModel(provider: "app", capability: .reranking, modelID: id)) { try primary.rerankingModel(id) }
+
+    let fallback = customProvider(
+        providerID: "fallback",
+        languageModels: [id: CustomLanguageModel(modelID: "fallback-language")],
+        embeddingModels: [id: CustomEmbeddingModel(modelID: "fallback-embedding")],
+        imageModels: [id: CustomImageModel(modelID: "fallback-image")],
+        transcriptionModels: [id: CustomTranscriptionModel(modelID: "fallback-transcription")],
+        speechModels: [id: CustomSpeechModel(modelID: "fallback-speech")],
+        videoModels: [id: CustomVideoModel(modelID: "fallback-video")],
+        rerankingModels: [id: CustomRerankingModel(modelID: "fallback-reranking")]
+    )
+    let resolved = customProvider(providerID: "app", languageModels: ["known": CustomLanguageModel(modelID: "configured")], fallbackProvider: fallback)
+    #expect(try resolved.languageModel(id).modelID == "fallback-language")
+    #expect(try resolved.embeddingModel(id).modelID == "fallback-embedding")
+    #expect(try resolved.imageModel(id).modelID == "fallback-image")
+    #expect(try resolved.transcriptionModel(id).modelID == "fallback-transcription")
+    #expect(try resolved.speechModel(id).modelID == "fallback-speech")
+    #expect(try resolved.videoModel(id).modelID == "fallback-video")
+    #expect(try resolved.rerankingModel(id).modelID == "fallback-reranking")
+    let own = customProvider(languageModels: [id: CustomLanguageModel(modelID: "explicit")], fallbackProvider: fallback)
+    #expect(try own.languageModel(id).modelID == "explicit")
+}

@@ -59,6 +59,34 @@ option descriptions before creating an authenticated provider.
 wall-clock deadline that aborts a hung request. Submission cost is returned in the
 provider metadata.
 
+## FLUX 3.1 video
+
+```swift
+let latest = try provider.videoModel("flux-3.1-video")
+let clip = try await latest.generateVideo(.init(
+    prompt: "Track the cyclist as the music builds",
+    aspectRatio: "9:21",
+    inputReferences: [
+        ImageInputFile(url: "https://example.com/cyclist.jpg", mediaType: "image/jpeg"),
+        ImageInputFile(url: "https://example.com/track.mp3", mediaType: "audio/mpeg")
+    ],
+    resolution: "2560x1440",
+    providerOptions: ["blackForestLabs": ["mode": "fast"]]
+))
+print(clip.urls)
+```
+
+FLUX 3.1 and unlisted video IDs take a single start image or up to eight
+ordered references. Specify each reference's media type. The model treats an
+untyped URL as an image and emits a warning. A start frame takes precedence
+over references. The model ignores a last frame, keyframes and draft options
+and always generates synchronized audio.
+
+Choose `fast` or `quality` mode. Resolution tiers are `hd`, `fhd`,
+`qhd` and `uhd`. Pixel dimensions map to the nearest tier by area.
+You can also use `9:21` alongside the aspect ratios below. The provider
+accepts `safetyTolerance` up to 6 with an approved policy, otherwise up to 4.
+
 ## Video (FLUX 3)
 
 ```swift

@@ -130,6 +130,11 @@ reject transcription intent. Google parsers are per session; `generationComplete
 does not close a turn, and late transcripts retain the preceding turn identity.
 Unassociated usage snapshots remain separate from completion.
 
+Realtime frame writes are serialized. The queue accepts up to 512 outstanding
+writes, including the active write. Failed encoding or sending reports an
+error to that call and the queue remains available. Closing a session drops
+pending writes and prevents a frame prepared after close from being sent.
+
 ## Scope
 
 Realtime sessions are separate from `StreamingTranscriptionModel`, which only

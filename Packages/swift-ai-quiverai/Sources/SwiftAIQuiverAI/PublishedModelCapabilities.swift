@@ -5,7 +5,7 @@ public func quiveraiModelCapabilities(_ modelID: String) -> AIModelCapabilityDes
     publishedModelCatalog.description(for: modelID)
 }
 
-// Source: @ai-sdk/quiverai@2.0.90 published model capability lookup.
+// Source: @ai-sdk/quiverai@2.0.95 published model capability lookup.
 private let publishedModelCatalog = try! AIModelCapabilityCatalog(
     provider: "quiverai",
     groupsJSON: #"""

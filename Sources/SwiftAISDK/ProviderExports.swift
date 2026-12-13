@@ -31,6 +31,7 @@
 @_exported import SwiftAIHeyGen
 @_exported import SwiftAIHuggingFace
 @_exported import SwiftAIHume
+@_exported import SwiftAIInworld
 @_exported import SwiftAIKlingAI
 @_exported import SwiftAILiquid
 @_exported import SwiftAILMNT

@@ -5,7 +5,7 @@ public func groqModelCapabilities(_ modelID: String) -> AIModelCapabilityDescrip
     publishedModelCatalog.description(for: modelID)
 }
 
-// Source: @ai-sdk/groq@4.0.91 published model capability lookup.
+// Source: @ai-sdk/groq@4.0.95 published model capability lookup.
 private let publishedModelCatalog = try! AIModelCapabilityCatalog(
     provider: "groq",
     groupsJSON: #"""

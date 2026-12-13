@@ -5,7 +5,7 @@ public func blackForestLabsModelCapabilities(_ modelID: String) -> AIModelCapabi
     publishedModelCatalog.description(for: modelID)
 }
 
-// Source: @ai-sdk/black-forest-labs@2.0.92 published model capability lookup.
+// Source: @ai-sdk/black-forest-labs@2.0.96 published model capability lookup.
 private let publishedModelCatalog = try! AIModelCapabilityCatalog(
     provider: "black-forest-labs",
     groupsJSON: #"""
@@ -965,27 +965,31 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
             "operation": "video",
             "providerOptions": {
               "aspectRatio": {
-                "description": "Aspect ratio of the generated video. Takes precedence over the top-level `aspectRatio`, and unlike it can be set to `auto`.",
+                "description": "Aspect ratio of the generated video. Takes precedence over the top-level `aspectRatio`, and unlike it can be set to `auto`. `9:21` requires FLUX 3.1 video.",
                 "support": "unknown"
               },
               "draft": {
-                "description": "Render a fast, lower-quality preview instead of the finished video. Defaults to `false`.",
+                "description": "Render a fast, lower-quality preview instead of the finished video. Defaults to `false`. `flux-3-video` only; use `mode: 'fast'` on FLUX 3.1 video.",
                 "support": "unknown"
               },
               "draftCache": {
-                "description": "Encrypted draft-cache bundle from a prior `draft` generation, which switches the request to draft-enhance mode: the bundle is replayed at full quality. Either the base64-encoded `.bin` downloaded from the draft's `draftCache` URL, or that URL itself while it is still in its expiry window.",
+                "description": "Encrypted draft-cache bundle from a prior `draft` generation, which switches the request to draft-enhance mode: the bundle is replayed at full quality. `flux-3-video` only. Either the base64-encoded `.bin` downloaded from the draft's `draftCache` URL, or that URL itself while it is still in its expiry window.",
                 "support": "unknown"
               },
               "keyframes": {
-                "description": "Keyframes for image-to-video generation, for the shapes the top-level `image` and `frameImages` options cannot express: more than two images, or images pinned to a specific second. Takes precedence over both. One image opens the clip, two open and close it, and with more the extras are spaced evenly in between. Three or more plain images require an explicit `duration`.",
+                "description": "Keyframes for image-to-video generation, for the shapes the top-level `image` and `frameImages` options cannot express: more than two images, or images pinned to a specific second. Takes precedence over both. One image opens the clip, two open and close it, and with more the extras are spaced evenly in between. Three or more plain images require an explicit `duration`. `flux-3-video` only.",
+                "support": "unknown"
+              },
+              "mode": {
+                "description": "Speed and quality trade-off for FLUX 3.1 video: `fast` returns sooner, `quality` gives the highest fidelity. Defaults to `quality`. Not supported by `flux-3-video`.",
                 "support": "unknown"
               },
               "resolution": {
-                "description": "Output resolution tier. Takes precedence over the top-level `resolution`, which is expressed as `{width}x{height}` and has to be mapped onto a tier.",
+                "description": "Output resolution tier: `hd` or `fhd`, plus `qhd` and `uhd` on FLUX 3.1 video. Takes precedence over the top-level `resolution`, which is expressed as `{width}x{height}` and has to be mapped onto a tier.",
                 "support": "unknown"
               },
               "safetyTolerance": {
-                "description": "Moderation strictness from 0 (strictest) to 4. Defaults to 2. Sexual content is capped at 3 and hate content at 2 regardless of the request, and any request carrying conditioning media is capped at 2.",
+                "description": "Moderation strictness from 0 (strictest). Defaults to 2. FLUX 3 video accepts up to 4. FLUX 3.1 video accepts up to 6 with an approved organization moderation policy, and up to 4 otherwise. On FLUX 3 video, sexual content is capped at 3 and hate content at 2 regardless of the request, and any request carrying conditioning media is capped at 2.",
                 "support": "unknown"
               },
               "version": {
@@ -1130,6 +1134,70 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
         },
         "modelIDs": [
           "flux-3.1-image"
+        ]
+      },
+      {
+        "endpoints": {
+          "video": {
+            "capabilities": {
+              "aspectRatio": true,
+              "description": "Up to 4K and 20 seconds, with synchronized audio, in fast or quality mode. Text-to-video, a start frame, and up to eight image, video, and audio references.",
+              "duration": true,
+              "fps": false,
+              "generateAudio": {
+                "condition": "Audio is always generated; disabling it is unsupported."
+              },
+              "inputs": {
+                "firstFrame": true,
+                "image": true,
+                "lastFrame": false,
+                "referenceImage": true,
+                "referenceVideo": true,
+                "text": true
+              },
+              "maxVideosPerCall": 1,
+              "resolution": true,
+              "seed": false
+            },
+            "operation": "video",
+            "providerOptions": {
+              "aspectRatio": {
+                "description": "Aspect ratio of the generated video. Takes precedence over the top-level `aspectRatio`, and unlike it can be set to `auto`. `9:21` requires FLUX 3.1 video.",
+                "support": "unknown"
+              },
+              "draft": {
+                "description": "Render a fast, lower-quality preview instead of the finished video. Defaults to `false`. `flux-3-video` only; use `mode: 'fast'` on FLUX 3.1 video.",
+                "support": "unknown"
+              },
+              "draftCache": {
+                "description": "Encrypted draft-cache bundle from a prior `draft` generation, which switches the request to draft-enhance mode: the bundle is replayed at full quality. `flux-3-video` only. Either the base64-encoded `.bin` downloaded from the draft's `draftCache` URL, or that URL itself while it is still in its expiry window.",
+                "support": "unknown"
+              },
+              "keyframes": {
+                "description": "Keyframes for image-to-video generation, for the shapes the top-level `image` and `frameImages` options cannot express: more than two images, or images pinned to a specific second. Takes precedence over both. One image opens the clip, two open and close it, and with more the extras are spaced evenly in between. Three or more plain images require an explicit `duration`. `flux-3-video` only.",
+                "support": "unknown"
+              },
+              "mode": {
+                "description": "Speed and quality trade-off for FLUX 3.1 video: `fast` returns sooner, `quality` gives the highest fidelity. Defaults to `quality`. Not supported by `flux-3-video`.",
+                "support": "unknown"
+              },
+              "resolution": {
+                "description": "Output resolution tier: `hd` or `fhd`, plus `qhd` and `uhd` on FLUX 3.1 video. Takes precedence over the top-level `resolution`, which is expressed as `{width}x{height}` and has to be mapped onto a tier.",
+                "support": "unknown"
+              },
+              "safetyTolerance": {
+                "description": "Moderation strictness from 0 (strictest). Defaults to 2. FLUX 3 video accepts up to 4. FLUX 3.1 video accepts up to 6 with an approved organization moderation policy, and up to 4 otherwise. On FLUX 3 video, sexual content is capped at 3 and hate content at 2 regardless of the request, and any request carrying conditioning media is capped at 2.",
+                "support": "unknown"
+              },
+              "version": {
+                "description": "Model version to pin. Only `latest` is available today.",
+                "support": "unknown"
+              }
+            }
+          }
+        },
+        "modelIDs": [
+          "flux-3.1-video"
         ]
       },
       {

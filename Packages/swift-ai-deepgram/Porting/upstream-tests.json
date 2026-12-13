@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "package": "swift-ai-deepgram",
+  "upstream": "@ai-sdk/deepgram",
+  "version": "3.1.66",
+  "testRef": "2c6308e770ace7cbce9d83e953e123571b5119ba",
+  "archiveIntegrity": "sha512-ASjBfUx4MWjcXviNIDY1kHVh+vzddQJgDMbIx1hz65zWhr/DgqBrCECB8Jy6oA4qAP1nvMfodXdnFk0PNE7cvA==",
+  "archiveSHA256": "52a33cbe23644a58b025942507cf51e2af5566b54a966a9dac394bed69f4687b",
+  "scope": "Changed release tests. See Docs/Archive/WeeklyUpstreamAudit20261213.json for unchanged files and previous coverage limits.",
+  "testDispositions": [
+    {
+      "path": "packages/deepgram/src/deepgram-flux-streaming-transcription.test.ts",
+      "sha256": "5b8fa68e4c123c4fa6710dbb6299eb5d818b21092e97363ea12ba57e59013975",
+      "disposition": "ported-delta",
+      "swiftTests": [
+        "Packages/swift-ai-deepgram/Tests/SwiftAIDeepgramTests/DeepgramIntelligenceTests.swift"
+      ],
+      "exclusion": null
+    },
+    {
+      "path": "packages/deepgram/src/deepgram-model-catalog.test.ts",
+      "sha256": "0a36aeb21841ad6709397dbd9cc71d1059a8e8af9afdfbaa28a79c5372d05ba1",
+      "disposition": "ported-delta",
+      "swiftTests": [
+        "Packages/swift-ai-deepgram/Tests/SwiftAIDeepgramTests/DeepgramIntelligenceTests.swift"
+      ],
+      "exclusion": "The public Swift catalog returns nil for an unlisted model. The internal TypeScript lookup reports unknown support."
+    },
+    {
+      "path": "packages/deepgram/src/deepgram-speech-model.test.ts",
+      "sha256": "ac9a3273a3b16d6f66dfda416a54f181acb76a3cf5d3f321688f3d8bfa63f6c0",
+      "disposition": "ported-delta",
+      "swiftTests": [
+        "Packages/swift-ai-deepgram/Tests/SwiftAIDeepgramTests/DeepgramIntelligenceTests.swift"
+      ],
+      "exclusion": null
+    },
+    {
+      "path": "packages/deepgram/src/deepgram-streaming-transcription.test.ts",
+      "sha256": "f53de13e58b18c8b89edcd87209969eccb7777480ccda0cb6026c53444e29bbf",
+      "disposition": "ported-delta",
+      "swiftTests": [
+        "Packages/swift-ai-deepgram/Tests/SwiftAIDeepgramTests/DeepgramIntelligenceTests.swift"
+      ],
+      "exclusion": null
+    },
+    {
+      "path": "packages/deepgram/src/deepgram-transcription-model.test.ts",
+      "sha256": "c0f76fa5cf11b514ed4dfd4219c7011d26022f59570e490b28335229f102447f",
+      "disposition": "ported-delta",
+      "swiftTests": [
+        "Packages/swift-ai-deepgram/Tests/SwiftAIDeepgramTests/DeepgramIntelligenceTests.swift",
+        "Packages/swift-ai-deepgram/Tests/SwiftAIDeepgramTests/DeepgramUpstreamParityTests.swift"
+      ],
+      "exclusion": null
+    }
+  ],
+  "fixtures": [
+    {
+      "upstream": "packages/deepgram/src/__fixtures__/deepgram-transcription.json",
+      "swift": "Packages/swift-ai-deepgram/Tests/SwiftAIDeepgramTests/Fixtures/deepgram-transcription.json",
+      "sha256": "2556aa4916d874c3c373ee73db2b25da5d2ffff3485a5c49864a7df10a13cb2b"
+    },
+    {
+      "upstream": "packages/deepgram/src/deepgram-transcription-model.test.ts",
+      "swift": "Packages/swift-ai-deepgram/Tests/SwiftAIDeepgramTests/Fixtures/deepgram-intelligence.json",
+      "sha256": "a926a19b8cbef39e99a6cc7a9b285935df5b87fca73cb9df60b91ea911caad40"
+    }
+  ]
+}

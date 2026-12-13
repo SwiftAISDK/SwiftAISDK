@@ -32,7 +32,8 @@ func openAIResponsesTools(
     from tools: [String: JSONValue],
     supportsAsyncToolCalling: Bool = true,
     normalizeSchemas: Bool = true,
-    providerOptionsName: String = "openai"
+    providerOptionsName: String = "openai",
+    supportsVideoUnderstanding: Bool = false
 ) throws -> (
     tools: [JSONValue],
     customToolNames: Set<String>,
@@ -49,6 +50,15 @@ func openAIResponsesTools(
     for (name, schema) in tools {
         let object = schema.objectValue
         if let providerToolID = openAIResponsesRegisteredProviderToolID(name: name, tool: schema) {
+            if providerToolID == "openai.video_read" {
+                guard supportsVideoUnderstanding else { throw OpenAIVideoReplay.unsupported }
+                guard !mapped.contains(where: { $0["type"] == "video_read" }) else {
+                    throw AIError.invalidArgument(argument: "tools", message: "Supply the openai.video_read tool at most once per request.")
+                }
+                let execution = try OpenAIVideoReplay.executionMode(object?["args"]?["execution"]) ?? "server"
+                mapped.append(["type": "video_read", "execution": .string(execution)])
+                continue
+            }
             if let tool = try openAIResponsesProviderTool(
                 name: object?["name"]?.stringValue ?? name,
                 id: providerToolID,
@@ -225,6 +235,8 @@ func openAIResponsesProviderToolNameAliases(from tools: [String: JSONValue]) -> 
             aliases["apply_patch"] = toolName
         case "openai.computer":
             aliases["computer"] = toolName
+        case "openai.video_read":
+            aliases["video_read"] = name
         case "openai.tool_search":
             aliases["tool_search"] = toolName
         case "openai.programmatic_tool_calling":

@@ -5,7 +5,7 @@ public func mistralModelCapabilities(_ modelID: String) -> AIModelCapabilityDesc
     publishedModelCatalog.description(for: modelID)
 }
 
-// Source: @ai-sdk/mistral@4.0.95 published model capability lookup.
+// Source: @ai-sdk/mistral@4.0.99 published model capability lookup.
 private let publishedModelCatalog = try! AIModelCapabilityCatalog(
     provider: "mistral",
     groupsJSON: #"""

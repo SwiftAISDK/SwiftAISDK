@@ -141,9 +141,44 @@ protocol is chosen from the Wan version in the model ID:
 
 Video provider options: `negativePrompt`, `audioUrl`, `promptExtend`, `watermark`,
 `audio`, `shotType` (`"single"` or `"multi"`), `referenceUrls`, `media`, `ratio`
-(`adaptive`, `16:9`, `9:16`, `1:1`, `4:3`, `3:4`), `pollIntervalMs` (default
+(`adaptive`, `21:9`, `16:9`, `9:16`, `1:1`, `4:3`, `3:4`), `pollIntervalMs` (default
 5 seconds) and `pollTimeoutMs` (default 10 minutes). Custom `fps` and more than
 one video per call produce warnings. See [Generate video](../../core/generate-video/).
+
+### HappyWan and resumable tasks
+
+`happywan`, `happywan-prime` and `happywan-prime-us` use the Wan 3
+protocol. Give each reference a media type, especially for signed URLs without
+an extension. Images and audio accept inline data. Videos require URLs.
+An explicit `media` array overrides automatic reference and frame mapping.
+
+```swift
+let editor = try provider.videoModel("happywan")
+let job = try await AI.startVideo(model: editor, request: .init(
+    prompt: "Change the sky to sunset",
+    durationSeconds: -1,
+    inputReferences: [
+        ImageInputFile(url: "https://example.com/scene.mp4", mediaType: "video/mp4")
+    ],
+    providerOptions: ["alibaba": [
+        "ratio": "adaptive", "referenceTaskType": "edit",
+        "returnLastFrame": true, "outputFormat": "mov"
+    ]]
+))
+let status = try await AI.getVideoStatus(model: editor, operation: job.operation)
+if case .completed(let clip) = status {
+    print(clip.urls, clip.providerMetadata["alibaba"]?["lastFrameUrl"] as Any)
+}
+```
+
+Save `job.operation` and check it again while the status is pending. Each
+status call makes one request. `referenceTaskType` accepts `auto`,
+`reference`, `edit` or `extend`. Use `adaptive` for edits and extensions. An edit also
+requires `durationSeconds: -1`. Text and image generation use `auto`.
+`outputFormat` accepts `mp4` or
+`mov`. MOV video has media type `video/quicktime`. Older protocols warn
+and skip the task type, last-frame and format options. Wan 2.7 also skips
+audio references.
 
 ## Rotating credentials
 

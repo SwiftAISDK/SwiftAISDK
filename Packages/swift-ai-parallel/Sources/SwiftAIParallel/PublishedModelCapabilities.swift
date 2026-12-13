@@ -5,7 +5,7 @@ public func parallelModelCapabilities(_ modelID: String) -> AIModelCapabilityDes
     publishedModelCatalog.description(for: modelID)
 }
 
-// Source: @ai-sdk/parallel@3.0.16 published model capability lookup.
+// Source: @ai-sdk/parallel@3.0.20 published model capability lookup.
 private let publishedModelCatalog = try! AIModelCapabilityCatalog(
     provider: "parallel",
     groupsJSON: #"""

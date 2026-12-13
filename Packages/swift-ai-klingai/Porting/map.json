@@ -10,7 +10,9 @@
       ],
       "tests": [
         "packages/klingai/src/klingai-auth.test.ts",
+        "packages/klingai/src/klingai-image-model.test.ts",
         "packages/klingai/src/klingai-provider.test.ts",
+        "packages/klingai/src/klingai-v4-video.test.ts",
         "packages/klingai/src/klingai-video-model.test.ts",
         "packages/klingai/src/lazy-schemas.test.ts"
       ]
@@ -18,18 +20,25 @@
   ],
   "swift": {
     "sources": [
+      "Packages/swift-ai-klingai/Sources/SwiftAIKlingAI/KlingAIImageModel.swift",
       "Packages/swift-ai-klingai/Sources/SwiftAIKlingAI/KlingAIMediaModels.swift",
       "Packages/swift-ai-klingai/Sources/SwiftAIKlingAI/KlingAIProvider.swift",
       "Packages/swift-ai-klingai/Sources/SwiftAIKlingAI/KlingAIProviderSettings.swift",
+      "Packages/swift-ai-klingai/Sources/SwiftAIKlingAI/KlingAITasks.swift",
+      "Packages/swift-ai-klingai/Sources/SwiftAIKlingAI/KlingAIV4Video.swift",
       "Packages/swift-ai-klingai/Sources/SwiftAIKlingAI/PublishedModelCapabilities.swift"
     ],
     "tests": [
       "Packages/swift-ai-klingai/Tests/SwiftAIKlingAITests/FixtureDownloadTransport.swift",
       "Packages/swift-ai-klingai/Tests/SwiftAIKlingAITests/KlingAIProviderTests.swift",
+      "Packages/swift-ai-klingai/Tests/SwiftAIKlingAITests/KlingAIV4Tests.swift",
       "Packages/swift-ai-klingai/Tests/SwiftAIKlingAITests/TestSupport.swift",
       "Packages/swift-ai-klingai/Tests/SwiftAIKlingAITests/Weekly20261101CredentialsTests.swift"
     ],
-    "resources": []
+    "resources": [
+      "Packages/swift-ai-klingai/Tests/SwiftAIKlingAITests/Fixtures/klingai-image-model.json",
+      "Packages/swift-ai-klingai/Tests/SwiftAIKlingAITests/Fixtures/klingai-v4-video.json"
+    ]
   },
   "differences": [
     {

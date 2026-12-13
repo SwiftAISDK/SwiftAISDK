@@ -87,6 +87,9 @@
           ],
           "testDependencies": [
             "swift-ai-core/SwiftAI"
+          ],
+          "testResources": [
+            "Fixtures"
           ]
         }
       ],
@@ -125,7 +128,7 @@
               "description": "Fallback API key, read when `ALIBABA_API_KEY` is not set."
             }
           ],
-          "notes": "Qwen chat models, DashScope text embeddings and Wan video generation through Alibaba Cloud's international DashScope endpoint. Supports thinking controls, JSON Schema output on newer Qwen models, and asynchronous video tasks that are polled until completion."
+          "notes": "Qwen chat with thinking controls and JSON Schema, DashScope text embeddings and resumable Wan video tasks including HappyWan audio references and last-frame output."
         }
       ],
       "guides": [
@@ -347,6 +350,9 @@
           ],
           "testDependencies": [
             "swift-ai-core/SwiftAI"
+          ],
+          "testResources": [
+            "Fixtures"
           ]
         }
       ],
@@ -424,7 +430,7 @@
         },
         {
           "package": "swift-ai-anthropic",
-          "from": "1.6.0"
+          "from": "1.8.0"
         }
       ],
       "capabilityRows": [
@@ -738,7 +744,7 @@
               "description": "Fallback API key, read when `BFL_API_KEY` is not set."
             }
           ],
-          "notes": "FLUX image generation and editing and FLUX 3 video generation from Black Forest Labs. Jobs are submitted and polled until the result is ready; the request protocol and available options depend on the model family."
+          "notes": "FLUX image generation and editing, FLUX 3 video with draft enhancement, and FLUX 3.1 video with typed audio, video and image references. Video tasks support start and status calls."
         }
       ],
       "guides": [
@@ -937,6 +943,9 @@
           ],
           "testDependencies": [
             "swift-ai-core/SwiftAI"
+          ],
+          "testResources": [
+            "Fixtures"
           ]
         }
       ],
@@ -961,7 +970,8 @@
           "capabilities": [
             "language",
             "embedding",
-            "reranking"
+            "reranking",
+            "transcription"
           ],
           "files": false,
           "skills": false,
@@ -971,7 +981,7 @@
               "description": "API key, sent as a bearer token. Required unless `apiKey` or `apiKeyProvider` is set in settings."
             }
           ],
-          "notes": "Command chat models with reasoning, document grounding and citations, plus Embed models (float, integer and binary vectors) and Rerank models, through Cohere's v2 API."
+          "notes": "Command chat with reasoning, citations and billed units, text and image embeddings, Rerank 5 relevant spans and batch transcription with optional word timings."
         }
       ],
       "guides": [
@@ -1038,6 +1048,9 @@
           ],
           "testDependencies": [
             "swift-ai-core/SwiftAI"
+          ],
+          "testResources": [
+            "Fixtures"
           ]
         }
       ],
@@ -1071,7 +1084,7 @@
               "description": "API key, sent as a `Token` authorization header. Required unless passed in settings."
             }
           ],
-          "notes": "Nova and Flux streaming transcription, file transcription, and Aura and Flux text-to-speech over HTTP and WebSocket."
+          "notes": "Batch transcription with audio intelligence and per-channel speakers, Nova and Flux streaming transcription, and Aura and Flux speech over HTTP and WebSocket."
         }
       ],
       "guides": [
@@ -1701,7 +1714,7 @@
               "description": "Alternative API key variable, read when neither of the variables above is set."
             }
           ],
-          "notes": "Gemini API text, embeddings, image, speech, Video, unary and Live transcription, streaming speech translation, files, decisions, extraction, realtime and batches."
+          "notes": "Gemini GenerateContent, signed Interactions history, embeddings, image editing with base and mask parts, speech, video, unary and Live transcription, streaming speech translation, files, decisions, extraction, realtime and batches."
         }
       ],
       "guides": [
@@ -1742,7 +1755,7 @@
         },
         {
           "package": "swift-ai-google",
-          "from": "1.7.0"
+          "from": "1.8.0"
         },
         {
           "package": "swift-ai-anthropic",
@@ -1810,7 +1823,7 @@
               "description": "Optional service-account key ID added to the signed JWT."
             }
           ],
-          "notes": "Gemini language, embedding, image, speech, transcription and Veo video models on Google Cloud Vertex AI. Authenticate with an Express Mode API key, an OAuth access token, or a service account; OAuth and service accounts also need a project and location."
+          "notes": "Gemini language, signed Interactions history, embedding, image, speech, transcription and Veo video models on Google Cloud Vertex AI. Authenticate with an Express Mode API key, an OAuth access token, or a service account; OAuth and service accounts also need a project and location."
         },
         {
           "order": 26,
@@ -2153,6 +2166,64 @@
       "umbrellaFrom": "1.3.0"
     },
     {
+      "id": "swift-ai-inworld",
+      "kind": "provider",
+      "directory": "Packages/swift-ai-inworld",
+      "repository": "https://github.com/SwiftAISDK/swift-ai-inworld.git",
+      "state": "extracted",
+      "modules": [
+        {
+          "name": "SwiftAIInworld",
+          "dependencies": [
+            "swift-ai-core/SwiftAIProvider",
+            "swift-ai-core/SwiftAITransport",
+            "swift-ai-core/SwiftAIProviderUtilities"
+          ],
+          "testResources": [
+            "Fixtures"
+          ]
+        }
+      ],
+      "upstream": [
+        "@ai-sdk/inworld"
+      ],
+      "dependencies": [
+        {
+          "package": "swift-ai-core",
+          "from": "1.9.0"
+        }
+      ],
+      "capabilityRows": [
+        {
+          "order": 65,
+          "providerID": "inworld",
+          "displayName": "Inworld",
+          "upstreamPackage": "@ai-sdk/inworld",
+          "factoryNames": [
+            "AIProviders.inworld",
+            "createInworld",
+            "inworld"
+          ],
+          "capabilities": [
+            "speech",
+            "transcription"
+          ],
+          "files": false,
+          "skills": false,
+          "credentials": [
+            {
+              "env": "INWORLD_API_KEY",
+              "description": "Base64 key from the Inworld Portal for Basic authentication."
+            }
+          ],
+          "notes": "Inworld TTS 2 and Flash speech synthesis with optional alignment and STT 1 batch transcription with word timings."
+        }
+      ],
+      "guides": [
+        "docs-site/scripts/provider-guides/inworld.md"
+      ]
+    },
+    {
       "id": "swift-ai-klingai",
       "kind": "provider",
       "directory": "Packages/swift-ai-klingai",
@@ -2168,6 +2239,9 @@
           ],
           "testDependencies": [
             "swift-ai-core/SwiftAI"
+          ],
+          "testResources": [
+            "Fixtures"
           ]
         }
       ],
@@ -2177,7 +2251,7 @@
       "dependencies": [
         {
           "package": "swift-ai-core",
-          "from": "1.9.0"
+          "from": "1.10.0"
         }
       ],
       "capabilityRows": [
@@ -2190,6 +2264,7 @@
             "AIProviders.klingAI"
           ],
           "capabilities": [
+            "image",
             "video"
           ],
           "files": false,
@@ -2197,18 +2272,18 @@
           "credentials": [
             {
               "env": "KLINGAI_API_KEY",
-              "description": "API key sent as a bearer token. Required unless passed in settings or a legacy key pair is used."
+              "description": "Bearer token for image and video requests. Required for Kling 4 and later."
             },
             {
               "env": "KLINGAI_ACCESS_KEY",
-              "description": "Legacy access key; used with KLINGAI_SECRET_KEY to sign a JWT when no API key is set."
+              "description": "Access key for legacy video models only. Pair with KLINGAI_SECRET_KEY."
             },
             {
               "env": "KLINGAI_SECRET_KEY",
               "description": "Legacy secret key paired with KLINGAI_ACCESS_KEY."
             }
           ],
-          "notes": "Kling video generation: text-to-video, image-to-video, multi-image reference video and motion control, selected by the model ID suffix. Jobs are polled until the MP4 URL is ready."
+          "notes": "Kling Image 4.0 with reference files and series output, Kling 4 video with keyframes and Omni inputs, and legacy suffix-based video and motion control. Version 4 requires an API key."
         }
       ],
       "guides": [
@@ -2498,6 +2573,9 @@
           ],
           "testDependencies": [
             "swift-ai-core/SwiftAI"
+          ],
+          "testResources": [
+            "Fixtures"
           ]
         }
       ],
@@ -2727,7 +2805,7 @@
               "description": "Optional base URL override. Defaults to https://api.openai.com/v1."
             }
           ],
-          "notes": "OpenAI Responses and Chat Completions, embeddings, images, speech and transcription, realtime speech translation, Decisions, extraction, files, skills and batch."
+          "notes": "Responses with GPT-6.3 Astra audio and hosted or client video input, Chat Completions, embeddings, images, speech, transcription, realtime speech translation, Decisions, extraction, files, skills and batch."
         }
       ],
       "guides": [

@@ -9,9 +9,9 @@ Each provider page shows its Swift package, credentials, factories, capabilities
 | [Language](https://swiftaisdk.github.io/SwiftAISDK/core/generate-text/) | 37 |
 | [Completion](https://swiftaisdk.github.io/SwiftAISDK/core/generate-text/) | 7 |
 | [Embedding](https://swiftaisdk.github.io/SwiftAISDK/core/embeddings/) | 17 |
-| [Image](https://swiftaisdk.github.io/SwiftAISDK/core/generate-image/) | 21 |
-| [Transcription](https://swiftaisdk.github.io/SwiftAISDK/core/transcribe/) | 16 |
-| [Speech](https://swiftaisdk.github.io/SwiftAISDK/core/generate-speech/) | 15 |
+| [Image](https://swiftaisdk.github.io/SwiftAISDK/core/generate-image/) | 22 |
+| [Transcription](https://swiftaisdk.github.io/SwiftAISDK/core/transcribe/) | 18 |
+| [Speech](https://swiftaisdk.github.io/SwiftAISDK/core/generate-speech/) | 16 |
 | [Audio generation](https://swiftaisdk.github.io/SwiftAISDK/core/generate-audio/) | 1 |
 | [Audio transformation](https://swiftaisdk.github.io/SwiftAISDK/core/transform-audio/) | 1 |
 | [Dubbing](https://swiftaisdk.github.io/SwiftAISDK/core/dubbing/) | 1 |
@@ -38,7 +38,7 @@ Each provider page shows its Swift package, credentials, factories, capabilities
 | [ByteDance (BytePlus ModelArk)](https://swiftaisdk.github.io/SwiftAISDK/providers/bytedance/) | `bytedance` | `AIProviders.byteDance` | Image, Video |
 | [Cartesia](https://swiftaisdk.github.io/SwiftAISDK/providers/cartesia/) | `cartesia` | `AIProviders.cartesia` | Transcription, Speech |
 | [Cerebras](https://swiftaisdk.github.io/SwiftAISDK/providers/cerebras/) | `cerebras` | `AIProviders.cerebras` | Language |
-| [Cohere](https://swiftaisdk.github.io/SwiftAISDK/providers/cohere/) | `cohere` | `AIProviders.cohere` | Language, Embedding, Reranking |
+| [Cohere](https://swiftaisdk.github.io/SwiftAISDK/providers/cohere/) | `cohere` | `AIProviders.cohere` | Language, Embedding, Transcription, Reranking |
 | [Deepgram](https://swiftaisdk.github.io/SwiftAISDK/providers/deepgram/) | `deepgram` | `AIProviders.deepgram` | Transcription, Speech |
 | [DeepInfra](https://swiftaisdk.github.io/SwiftAISDK/providers/deepinfra/) | `deepinfra` | `AIProviders.deepInfra` | Language, Completion, Embedding, Image |
 | [DeepSeek](https://swiftaisdk.github.io/SwiftAISDK/providers/deepseek/) | `deepseek` | `AIProviders.deepSeek` | Language, Files |
@@ -58,7 +58,7 @@ Each provider page shows its Swift package, credentials, factories, capabilities
 | [HeyGen](https://swiftaisdk.github.io/SwiftAISDK/providers/heygen/) | `heygen` | `AIProviders.heyGen`, `createHeyGen`, `heygen` | Video, Decision |
 | [Hugging Face](https://swiftaisdk.github.io/SwiftAISDK/providers/huggingface/) | `huggingface` | `AIProviders.huggingFace` | Language |
 | [Hume AI](https://swiftaisdk.github.io/SwiftAISDK/providers/hume/) | `hume` | `AIProviders.hume` | Speech |
-| [Kling AI](https://swiftaisdk.github.io/SwiftAISDK/providers/klingai/) | `klingai` | `AIProviders.klingAI` | Video |
+| [Kling AI](https://swiftaisdk.github.io/SwiftAISDK/providers/klingai/) | `klingai` | `AIProviders.klingAI` | Image, Video |
 | [LMNT](https://swiftaisdk.github.io/SwiftAISDK/providers/lmnt/) | `lmnt` | `AIProviders.lmnt` | Speech |
 | [Luma AI](https://swiftaisdk.github.io/SwiftAISDK/providers/luma/) | `luma` | `AIProviders.luma` | Image |
 | [MiniMax](https://swiftaisdk.github.io/SwiftAISDK/providers/minimax/) | `minimax` | `AIProviders.miniMax` | Language, Image, Video |
@@ -84,5 +84,6 @@ Each provider page shows its Swift package, credentials, factories, capabilities
 | [Tencent (TokenHub and Cloud VOD)](https://swiftaisdk.github.io/SwiftAISDK/providers/tencent/) | `tencent` | `AIProviders.tencent` | Language, Video |
 | [Liquid AI](https://swiftaisdk.github.io/SwiftAISDK/providers/liquid/) | `liquid` | `AIProviders.liquid`, `createLiquid`, `liquid` | Decision |
 | [Subquadratic](https://swiftaisdk.github.io/SwiftAISDK/providers/subquadratic/) | `subquadratic` | `AIProviders.subquadratic`, `createSubquadratic`, `subquadratic` | Language, Decision |
+| [Inworld](https://swiftaisdk.github.io/SwiftAISDK/providers/inworld/) | `inworld` | `AIProviders.inworld`, `createInworld`, `inworld` | Transcription, Speech |
 
 This page is generated from [Porting/packages.json](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Porting/packages.json) by `npm --prefix docs-site run generate`.

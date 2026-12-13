@@ -7,7 +7,7 @@ Generated from `Porting/packages.json`. All package states are explicit; planned
 | [swift-ai-alibaba](https://github.com/SwiftAISDK/swift-ai-alibaba) | extracted | `SwiftAIAlibaba` | `@ai-sdk/alibaba` | `swift-ai-core` from `1.9.0` |
 | [swift-ai-amazon-bedrock](https://github.com/SwiftAISDK/swift-ai-amazon-bedrock) | extracted | `SwiftAIAmazonBedrock` | `@ai-sdk/amazon-bedrock` | `swift-ai-core` from `1.6.0`, `swift-ai-anthropic` from `1.6.0`, `swift-ai-openai` from `1.2.0`, `swift-ai-openai-compatible` from `1.4.0` |
 | [swift-ai-anthropic](https://github.com/SwiftAISDK/swift-ai-anthropic) | extracted | `SwiftAIAnthropic` | `@ai-sdk/anthropic` | `swift-ai-core` from `1.9.0` |
-| [swift-ai-anthropic-aws](https://github.com/SwiftAISDK/swift-ai-anthropic-aws) | extracted | `SwiftAIAnthropicAWS` | `@ai-sdk/anthropic-aws` | `swift-ai-core` from `1.9.0`, `swift-ai-anthropic` from `1.6.0` |
+| [swift-ai-anthropic-aws](https://github.com/SwiftAISDK/swift-ai-anthropic-aws) | extracted | `SwiftAIAnthropicAWS` | `@ai-sdk/anthropic-aws` | `swift-ai-core` from `1.9.0`, `swift-ai-anthropic` from `1.8.0` |
 | [swift-ai-assemblyai](https://github.com/SwiftAISDK/swift-ai-assemblyai) | extracted | `SwiftAIAssemblyAI` | `@ai-sdk/assemblyai` | `swift-ai-core` from `1.9.0` |
 | [swift-ai-azure](https://github.com/SwiftAISDK/swift-ai-azure) | extracted | `SwiftAIAzure` | `@ai-sdk/azure` | `swift-ai-core` from `1.3.0`, `swift-ai-openai` from `1.6.0`, `swift-ai-openai-compatible` from `1.2.0`, `swift-ai-deepseek` from `1.1.1` |
 | [swift-ai-baseten](https://github.com/SwiftAISDK/swift-ai-baseten) | extracted | `SwiftAIBaseten` | `@ai-sdk/baseten` | `swift-ai-core` from `1.9.0`, `swift-ai-openai-compatible` from `1.4.0` |
@@ -28,12 +28,13 @@ Generated from `Porting/packages.json`. All package states are explicit; planned
 | [swift-ai-gladia](https://github.com/SwiftAISDK/swift-ai-gladia) | extracted | `SwiftAIGladia` | `@ai-sdk/gladia` | `swift-ai-core` from `1.9.0` |
 | [swift-ai-gmicloud](https://github.com/SwiftAISDK/swift-ai-gmicloud) | extracted | `SwiftAIGMICloud` | `@ai-sdk/gmicloud` | `swift-ai-core` from `1.9.0`, `swift-ai-openai-compatible` from `1.4.0` |
 | [swift-ai-google](https://github.com/SwiftAISDK/swift-ai-google) | extracted | `SwiftAIGoogle` | `@ai-sdk/google` | `swift-ai-core` from `1.9.0` |
-| [swift-ai-google-vertex](https://github.com/SwiftAISDK/swift-ai-google-vertex) | extracted | `SwiftAIGoogleVertex` | `@ai-sdk/google-vertex` | `swift-ai-core` from `1.4.0`, `swift-ai-google` from `1.7.0`, `swift-ai-anthropic` from `1.4.0`, `swift-ai-openai-compatible` from `1.4.0`, `swift-ai-openai` from `1.0.0` |
+| [swift-ai-google-vertex](https://github.com/SwiftAISDK/swift-ai-google-vertex) | extracted | `SwiftAIGoogleVertex` | `@ai-sdk/google-vertex` | `swift-ai-core` from `1.4.0`, `swift-ai-google` from `1.8.0`, `swift-ai-anthropic` from `1.4.0`, `swift-ai-openai-compatible` from `1.4.0`, `swift-ai-openai` from `1.0.0` |
 | [swift-ai-groq](https://github.com/SwiftAISDK/swift-ai-groq) | extracted | `SwiftAIGroq` | `@ai-sdk/groq` | `swift-ai-core` from `1.9.0` |
 | [swift-ai-heygen](https://github.com/SwiftAISDK/swift-ai-heygen) | extracted | `SwiftAIHeyGen` | `@ai-sdk/heygen` | `swift-ai-core` from `1.9.0` |
 | [swift-ai-huggingface](https://github.com/SwiftAISDK/swift-ai-huggingface) | extracted | `SwiftAIHuggingFace` | `@ai-sdk/huggingface` | `swift-ai-core` from `1.9.0` |
 | [swift-ai-hume](https://github.com/SwiftAISDK/swift-ai-hume) | extracted | `SwiftAIHume` | `@ai-sdk/hume` | `swift-ai-core` from `1.9.0` |
-| [swift-ai-klingai](https://github.com/SwiftAISDK/swift-ai-klingai) | extracted | `SwiftAIKlingAI` | `@ai-sdk/klingai` | `swift-ai-core` from `1.9.0` |
+| [swift-ai-inworld](https://github.com/SwiftAISDK/swift-ai-inworld) | extracted | `SwiftAIInworld` | `@ai-sdk/inworld` | `swift-ai-core` from `1.9.0` |
+| [swift-ai-klingai](https://github.com/SwiftAISDK/swift-ai-klingai) | extracted | `SwiftAIKlingAI` | `@ai-sdk/klingai` | `swift-ai-core` from `1.10.0` |
 | [swift-ai-liquid](https://github.com/SwiftAISDK/swift-ai-liquid) | extracted | `SwiftAILiquid` | `@ai-sdk/liquid` | `swift-ai-core` from `1.9.0` |
 | [swift-ai-lmnt](https://github.com/SwiftAISDK/swift-ai-lmnt) | extracted | `SwiftAILMNT` | `@ai-sdk/lmnt` | `swift-ai-core` from `1.1.0` |
 | [swift-ai-luma](https://github.com/SwiftAISDK/swift-ai-luma) | extracted | `SwiftAILuma` | `@ai-sdk/luma` | `swift-ai-core` from `1.9.0` |

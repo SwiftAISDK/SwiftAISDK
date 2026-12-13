@@ -122,7 +122,7 @@ import SwiftAI
 
     let request = try #require(await transport.requests().first)
     #expect(request.headers["authorization"] == "Bearer mistral-key")
-    #expect(request.headers["user-agent"] == "custom-client/1.0 ai-sdk-mistral/4.0.95")
+    #expect(request.headers["user-agent"] == "custom-client/1.0 ai-sdk-mistral/4.0.99")
 }
 @Test func mistralMissingFinishReasonMapsToOtherAndUsageCountsCache() async throws {
     let transport = RecordingTransport(response: jsonResponse("""
@@ -137,7 +137,9 @@ import SwiftAI
     #expect(result.usage?.inputTokens == 10)
     #expect(result.usage?.inputTokensNoCache == 7)
     #expect(result.usage?.inputTokensCacheRead == 3)
-    #expect(result.usage?.outputTextTokens == 2)
+    #expect(result.usage?.outputTokens == 2)
+    #expect(result.usage?.outputTextTokens == 1)
+    #expect(result.usage?.outputReasoningTokens == 1)
     #expect(result.usage?.rawValue?["num_cached_tokens"]?.intValue == 3)
     #expect(result.usage?.rawValue?["prompt_audio_seconds"]?.doubleValue == 1.5)
     #expect(result.usage?.rawValue?["completion_tokens_details"]?["future"]?.stringValue == "kept")

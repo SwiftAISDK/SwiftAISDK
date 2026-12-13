@@ -98,7 +98,7 @@
         },
         {
           "package": "swift-ai-anthropic",
-          "from": "1.6.0"
+          "from": "1.8.0"
         }
       ]
     },
@@ -576,7 +576,7 @@
         },
         {
           "package": "swift-ai-google",
-          "from": "1.7.0"
+          "from": "1.8.0"
         },
         {
           "package": "swift-ai-anthropic",
@@ -677,6 +677,27 @@
       ]
     },
     {
+      "package": "swift-ai-inworld",
+      "repository": "https://github.com/SwiftAISDK/swift-ai-inworld.git",
+      "releaseReady": false,
+      "gate": "Committed source, reviewed evidence, M4 rehearsal and M5 remote publication verification required",
+      "inputs": [
+        "Packages/swift-ai-inworld/Package.swift",
+        "Packages/swift-ai-inworld/Sources/SwiftAIInworld",
+        "Packages/swift-ai-inworld/Tests/SwiftAIInworldTests",
+        "Packages/swift-ai-inworld/README.md",
+        "Packages/swift-ai-inworld/Porting/map.json",
+        "LICENSE",
+        ".github/workflows/package-check.yml"
+      ],
+      "dependencies": [
+        {
+          "package": "swift-ai-core",
+          "from": "1.9.0"
+        }
+      ]
+    },
+    {
       "package": "swift-ai-klingai",
       "repository": "https://github.com/SwiftAISDK/swift-ai-klingai.git",
       "releaseReady": false,
@@ -693,7 +714,7 @@
       "dependencies": [
         {
           "package": "swift-ai-core",
-          "from": "1.9.0"
+          "from": "1.10.0"
         }
       ]
     },

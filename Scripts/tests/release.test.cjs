@@ -45,6 +45,9 @@ function fixture(t) {
     });
   seedPilot(dir);
   release.git(["init", "-q", "--initial-branch=main"], dir);
+  // A large snapshot can trigger background repacking after commit. Keep
+  // the disposable repository idle when the test hook removes it.
+  release.git(["config", "maintenance.auto", "false"], dir);
   release.git(["add", "."], dir);
   release.git(["commit", "-q", "-m", "Disposable canonical snapshot"], dir);
   return { dir, parent };

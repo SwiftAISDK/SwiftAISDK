@@ -64,6 +64,9 @@ public struct OpenAIModelConfiguration: Sendable {
     public var getResponseErrorMetadata: (@Sendable (JSONValue) -> OpenResponsesErrorMetadata)?
     public var openResponsesCustomToolID: String?
     public var supportsWebSearchSourcesInclude = true
+    /// Key for Responses options and returned metadata. Falls back to the provider default.
+    public var providerOptionsName: String?
+    public var supportsEncryptedReasoningWithPreviousResponseId = true
     public var explicitMessageItemType = false
     public var supportsStructuredOutputs = false
     public var errorHandler: (@Sendable (AIHTTPResponse) -> AIError)?

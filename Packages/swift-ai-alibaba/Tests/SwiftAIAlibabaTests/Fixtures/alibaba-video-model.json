@@ -1,0 +1,3100 @@
+{
+  "cases": [
+    {
+      "title": "should use the tiered reference protocol for %s \"wan2.7-r2v\"",
+      "inputs": [
+        {
+          "modelId": "wan2.7-r2v",
+          "input": {
+            "prompt": "A serene mountain lake at sunset with gentle ripples",
+            "n": 1,
+            "inputReferences": [
+              {
+                "type": "url",
+                "url": "https://example.com/ref.jpg"
+              }
+            ],
+            "aspectRatio": "16:9",
+            "resolution": "1280x720",
+            "providerOptions": {}
+          }
+        }
+      ],
+      "checks": [
+        {
+          "path": "0.body.input.media",
+          "assert": "toEqual",
+          "neg": false,
+          "value": [
+            {
+              "type": "reference_image",
+              "url": "https://example.com/ref.jpg"
+            }
+          ]
+        },
+        {
+          "path": "0.body.input.reference_urls",
+          "assert": "toBeUndefined",
+          "neg": false
+        },
+        {
+          "path": "0.body.parameters",
+          "assert": "toMatchObject",
+          "neg": false,
+          "value": {
+            "resolution": "720P",
+            "ratio": "16:9"
+          }
+        },
+        {
+          "path": "0.body.parameters.size",
+          "assert": "toBeUndefined",
+          "neg": false
+        }
+      ]
+    },
+    {
+      "title": "should use the tiered reference protocol for %s \"wan2.8-r2v\"",
+      "inputs": [
+        {
+          "modelId": "wan2.8-r2v",
+          "input": {
+            "prompt": "A serene mountain lake at sunset with gentle ripples",
+            "n": 1,
+            "inputReferences": [
+              {
+                "type": "url",
+                "url": "https://example.com/ref.jpg"
+              }
+            ],
+            "aspectRatio": "16:9",
+            "resolution": "1280x720",
+            "providerOptions": {}
+          }
+        }
+      ],
+      "checks": [
+        {
+          "path": "0.body.input.media",
+          "assert": "toEqual",
+          "neg": false,
+          "value": [
+            {
+              "type": "reference_image",
+              "url": "https://example.com/ref.jpg"
+            }
+          ]
+        },
+        {
+          "path": "0.body.input.reference_urls",
+          "assert": "toBeUndefined",
+          "neg": false
+        },
+        {
+          "path": "0.body.parameters",
+          "assert": "toMatchObject",
+          "neg": false,
+          "value": {
+            "resolution": "720P",
+            "ratio": "16:9"
+          }
+        },
+        {
+          "path": "0.body.parameters.size",
+          "assert": "toBeUndefined",
+          "neg": false
+        }
+      ]
+    },
+    {
+      "title": "should use the tiered reference protocol for %s \"wan2.10-r2v\"",
+      "inputs": [
+        {
+          "modelId": "wan2.10-r2v",
+          "input": {
+            "prompt": "A serene mountain lake at sunset with gentle ripples",
+            "n": 1,
+            "inputReferences": [
+              {
+                "type": "url",
+                "url": "https://example.com/ref.jpg"
+              }
+            ],
+            "aspectRatio": "16:9",
+            "resolution": "1280x720",
+            "providerOptions": {}
+          }
+        }
+      ],
+      "checks": [
+        {
+          "path": "0.body.input.media",
+          "assert": "toEqual",
+          "neg": false,
+          "value": [
+            {
+              "type": "reference_image",
+              "url": "https://example.com/ref.jpg"
+            }
+          ]
+        },
+        {
+          "path": "0.body.input.reference_urls",
+          "assert": "toBeUndefined",
+          "neg": false
+        },
+        {
+          "path": "0.body.parameters",
+          "assert": "toMatchObject",
+          "neg": false,
+          "value": {
+            "resolution": "720P",
+            "ratio": "16:9"
+          }
+        },
+        {
+          "path": "0.body.parameters.size",
+          "assert": "toBeUndefined",
+          "neg": false
+        }
+      ]
+    },
+    {
+      "title": "should use the legacy size protocol for %s \"wan2.6-t2v\"",
+      "inputs": [
+        {
+          "modelId": "wan2.6-t2v",
+          "input": {
+            "prompt": "A serene mountain lake at sunset with gentle ripples",
+            "n": 1,
+            "resolution": "1280x720",
+            "providerOptions": {}
+          }
+        }
+      ],
+      "checks": [
+        {
+          "path": "0.body.parameters.size",
+          "assert": "toBe",
+          "neg": false,
+          "value": "1280*720"
+        },
+        {
+          "path": "0.body.parameters.resolution",
+          "assert": "toBeUndefined",
+          "neg": false
+        }
+      ]
+    },
+    {
+      "title": "should use the legacy size protocol for %s \"wan2.2-t2v-plus\"",
+      "inputs": [
+        {
+          "modelId": "wan2.2-t2v-plus",
+          "input": {
+            "prompt": "A serene mountain lake at sunset with gentle ripples",
+            "n": 1,
+            "resolution": "1280x720",
+            "providerOptions": {}
+          }
+        }
+      ],
+      "checks": [
+        {
+          "path": "0.body.parameters.size",
+          "assert": "toBe",
+          "neg": false,
+          "value": "1280*720"
+        },
+        {
+          "path": "0.body.parameters.resolution",
+          "assert": "toBeUndefined",
+          "neg": false
+        }
+      ]
+    },
+    {
+      "title": "should use the legacy size protocol for %s \"wanx2.1-t2v-turbo\"",
+      "inputs": [
+        {
+          "modelId": "wanx2.1-t2v-turbo",
+          "input": {
+            "prompt": "A serene mountain lake at sunset with gentle ripples",
+            "n": 1,
+            "resolution": "1280x720",
+            "providerOptions": {}
+          }
+        }
+      ],
+      "checks": [
+        {
+          "path": "0.body.parameters.size",
+          "assert": "toBe",
+          "neg": false,
+          "value": "1280*720"
+        },
+        {
+          "path": "0.body.parameters.resolution",
+          "assert": "toBeUndefined",
+          "neg": false
+        }
+      ]
+    },
+    {
+      "title": "should use the latest all-in-one protocol for %s \"wan4.0-video\"",
+      "inputs": [
+        {
+          "modelId": "wan4.0-video",
+          "input": {
+            "prompt": "A serene mountain lake at sunset with gentle ripples",
+            "n": 1,
+            "image": {
+              "type": "url",
+              "url": "https://example.com/first.jpg"
+            },
+            "inputReferences": [
+              {
+                "type": "url",
+                "url": "https://example.com/ref.jpg"
+              }
+            ],
+            "aspectRatio": "16:9",
+            "resolution": "832x480",
+            "generateAudio": false,
+            "providerOptions": {}
+          }
+        }
+      ],
+      "checks": [
+        {
+          "path": "0.body.input.media",
+          "assert": "toEqual",
+          "neg": false,
+          "value": [
+            {
+              "type": "reference_image",
+              "url": "https://example.com/ref.jpg"
+            },
+            {
+              "type": "first_frame",
+              "url": "https://example.com/first.jpg"
+            }
+          ]
+        },
+        {
+          "path": "0.body.input.img_url",
+          "assert": "toBeUndefined",
+          "neg": false
+        },
+        {
+          "path": "0.body.input.reference_urls",
+          "assert": "toBeUndefined",
+          "neg": false
+        },
+        {
+          "path": "0.body.parameters",
+          "assert": "toMatchObject",
+          "neg": false,
+          "value": {
+            "resolution": "480P",
+            "ratio": "16:9",
+            "audio": false
+          }
+        },
+        {
+          "path": "0.body.parameters.size",
+          "assert": "toBeUndefined",
+          "neg": false
+        }
+      ]
+    },
+    {
+      "title": "should use the latest all-in-one protocol for %s \"wan10.0-video\"",
+      "inputs": [
+        {
+          "modelId": "wan10.0-video",
+          "input": {
+            "prompt": "A serene mountain lake at sunset with gentle ripples",
+            "n": 1,
+            "image": {
+              "type": "url",
+              "url": "https://example.com/first.jpg"
+            },
+            "inputReferences": [
+              {
+                "type": "url",
+                "url": "https://example.com/ref.jpg"
+              }
+            ],
+            "aspectRatio": "16:9",
+            "resolution": "832x480",
+            "generateAudio": false,
+            "providerOptions": {}
+          }
+        }
+      ],
+      "checks": [
+        {
+          "path": "0.body.input.media",
+          "assert": "toEqual",
+          "neg": false,
+          "value": [
+            {
+              "type": "reference_image",
+              "url": "https://example.com/ref.jpg"
+            },
+            {
+              "type": "first_frame",
+              "url": "https://example.com/first.jpg"
+            }
+          ]
+        },
+        {
+          "path": "0.body.input.img_url",
+          "assert": "toBeUndefined",
+          "neg": false
+        },
+        {
+          "path": "0.body.input.reference_urls",
+          "assert": "toBeUndefined",
+          "neg": false
+        },
+        {
+          "path": "0.body.parameters",
+          "assert": "toMatchObject",
+          "neg": false,
+          "value": {
+            "resolution": "480P",
+            "ratio": "16:9",
+            "audio": false
+          }
+        },
+        {
+          "path": "0.body.parameters.size",
+          "assert": "toBeUndefined",
+          "neg": false
+        }
+      ]
+    },
+    {
+      "title": "should use the latest all-in-one protocol for %s \"wan-next-video\"",
+      "inputs": [
+        {
+          "modelId": "wan-next-video",
+          "input": {
+            "prompt": "A serene mountain lake at sunset with gentle ripples",
+            "n": 1,
+            "image": {
+              "type": "url",
+              "url": "https://example.com/first.jpg"
+            },
+            "inputReferences": [
+              {
+                "type": "url",
+                "url": "https://example.com/ref.jpg"
+              }
+            ],
+            "aspectRatio": "16:9",
+            "resolution": "832x480",
+            "generateAudio": false,
+            "providerOptions": {}
+          }
+        }
+      ],
+      "checks": [
+        {
+          "path": "0.body.input.media",
+          "assert": "toEqual",
+          "neg": false,
+          "value": [
+            {
+              "type": "reference_image",
+              "url": "https://example.com/ref.jpg"
+            },
+            {
+              "type": "first_frame",
+              "url": "https://example.com/first.jpg"
+            }
+          ]
+        },
+        {
+          "path": "0.body.input.img_url",
+          "assert": "toBeUndefined",
+          "neg": false
+        },
+        {
+          "path": "0.body.input.reference_urls",
+          "assert": "toBeUndefined",
+          "neg": false
+        },
+        {
+          "path": "0.body.parameters",
+          "assert": "toMatchObject",
+          "neg": false,
+          "value": {
+            "resolution": "480P",
+            "ratio": "16:9",
+            "audio": false
+          }
+        },
+        {
+          "path": "0.body.parameters.size",
+          "assert": "toBeUndefined",
+          "neg": false
+        }
+      ]
+    },
+    {
+      "title": "should send correct request body for T2V",
+      "inputs": [
+        {
+          "modelId": "wan2.6-t2v",
+          "input": {
+            "prompt": "A serene mountain lake at sunset with gentle ripples",
+            "n": 1,
+            "providerOptions": {}
+          }
+        }
+      ],
+      "checks": [
+        {
+          "path": "0.body",
+          "assert": "toStrictEqual",
+          "neg": false,
+          "value": {
+            "model": "wan2.6-t2v",
+            "input": {
+              "prompt": "A serene mountain lake at sunset with gentle ripples"
+            },
+            "parameters": {}
+          }
+        }
+      ]
+    },
+    {
+      "title": "should send size parameter for T2V resolution (x converted to *)",
+      "inputs": [
+        {
+          "modelId": "wan2.6-t2v",
+          "input": {
+            "prompt": "A serene mountain lake at sunset with gentle ripples",
+            "n": 1,
+            "resolution": "1920x1080",
+            "providerOptions": {}
+          }
+        }
+      ],
+      "checks": [
+        {
+          "path": "0.body",
+          "assert": "toMatchObject",
+          "neg": false,
+          "value": {
+            "parameters": {
+              "size": "1920*1080"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "title": "should send duration parameter",
+      "inputs": [
+        {
+          "modelId": "wan2.6-t2v",
+          "input": {
+            "prompt": "A serene mountain lake at sunset with gentle ripples",
+            "n": 1,
+            "duration": 10,
+            "providerOptions": {}
+          }
+        }
+      ],
+      "checks": [
+        {
+          "path": "0.body",
+          "assert": "toMatchObject",
+          "neg": false,
+          "value": {
+            "parameters": {
+              "duration": 10
+            }
+          }
+        }
+      ]
+    },
+    {
+      "title": "should send seed parameter",
+      "inputs": [
+        {
+          "modelId": "wan2.6-t2v",
+          "input": {
+            "prompt": "A serene mountain lake at sunset with gentle ripples",
+            "n": 1,
+            "seed": 42,
+            "providerOptions": {}
+          }
+        }
+      ],
+      "checks": [
+        {
+          "path": "0.body",
+          "assert": "toMatchObject",
+          "neg": false,
+          "value": {
+            "parameters": {
+              "seed": 42
+            }
+          }
+        }
+      ]
+    },
+    {
+      "title": "should send provider options (negativePrompt, promptExtend, shotType, watermark)",
+      "inputs": [
+        {
+          "modelId": "wan2.6-t2v",
+          "input": {
+            "prompt": "A serene mountain lake at sunset with gentle ripples",
+            "n": 1,
+            "providerOptions": {
+              "alibaba": {
+                "negativePrompt": "blurry, low quality",
+                "promptExtend": true,
+                "shotType": "multi",
+                "watermark": false
+              }
+            }
+          }
+        }
+      ],
+      "checks": [
+        {
+          "path": "0.body",
+          "assert": "toMatchObject",
+          "neg": false,
+          "value": {
+            "input": {
+              "prompt": "A serene mountain lake at sunset with gentle ripples",
+              "negative_prompt": "blurry, low quality"
+            },
+            "parameters": {
+              "prompt_extend": true,
+              "shot_type": "multi",
+              "watermark": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "title": "should send audioUrl in input",
+      "inputs": [
+        {
+          "modelId": "wan2.6-t2v",
+          "input": {
+            "prompt": "A serene mountain lake at sunset with gentle ripples",
+            "n": 1,
+            "providerOptions": {
+              "alibaba": {
+                "audioUrl": "https://example.com/audio.mp3"
+              }
+            }
+          }
+        }
+      ],
+      "checks": [
+        {
+          "path": "0.body",
+          "assert": "toMatchObject",
+          "neg": false,
+          "value": {
+            "input": {
+              "prompt": "A serene mountain lake at sunset with gentle ripples",
+              "audio_url": "https://example.com/audio.mp3"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "title": "should send img_url from URL-based image for I2V model",
+      "inputs": [
+        {
+          "modelId": "wan2.6-i2v",
+          "input": {
+            "prompt": "A serene mountain lake at sunset with gentle ripples",
+            "n": 1,
+            "image": {
+              "type": "url",
+              "url": "https://example.com/image.jpg"
+            },
+            "providerOptions": {}
+          }
+        }
+      ],
+      "checks": [
+        {
+          "path": "0.body",
+          "assert": "toMatchObject",
+          "neg": false,
+          "value": {
+            "model": "wan2.6-i2v",
+            "input": {
+              "prompt": "A serene mountain lake at sunset with gentle ripples",
+              "img_url": "https://example.com/image.jpg"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "title": "should send img_url as base64 from file data",
+      "inputs": [
+        {
+          "modelId": "wan2.6-i2v-flash",
+          "input": {
+            "prompt": "A serene mountain lake at sunset with gentle ripples",
+            "n": 1,
+            "image": {
+              "type": "file",
+              "data": [
+                137,
+                80,
+                78,
+                71
+              ],
+              "mediaType": "image/png"
+            },
+            "providerOptions": {}
+          }
+        }
+      ],
+      "checks": [
+        {
+          "path": "0.body",
+          "assert": "toMatchObject",
+          "neg": false,
+          "value": {
+            "model": "wan2.6-i2v-flash",
+            "input": {
+              "img_url": "iVBORw=="
+            }
+          }
+        }
+      ]
+    },
+    {
+      "title": "should map resolution to I2V format (WxH -> \"720P\"/\"1080P\")",
+      "inputs": [
+        {
+          "modelId": "wan2.6-i2v",
+          "input": {
+            "prompt": "A serene mountain lake at sunset with gentle ripples",
+            "n": 1,
+            "resolution": "1920x1080",
+            "providerOptions": {}
+          }
+        }
+      ],
+      "checks": [
+        {
+          "path": "0.body",
+          "assert": "toMatchObject",
+          "neg": false,
+          "value": {
+            "parameters": {
+              "resolution": "1080P"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "title": "should map 720p resolution for I2V",
+      "inputs": [
+        {
+          "modelId": "wan2.6-i2v",
+          "input": {
+            "prompt": "A serene mountain lake at sunset with gentle ripples",
+            "n": 1,
+            "resolution": "1280x720",
+            "providerOptions": {}
+          }
+        }
+      ],
+      "checks": [
+        {
+          "path": "0.body",
+          "assert": "toMatchObject",
+          "neg": false,
+          "value": {
+            "parameters": {
+              "resolution": "720P"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "title": "should not send img_url for T2V model even if image provided",
+      "inputs": [
+        {
+          "modelId": "wan2.6-t2v",
+          "input": {
+            "prompt": "A serene mountain lake at sunset with gentle ripples",
+            "n": 1,
+            "image": {
+              "type": "url",
+              "url": "https://example.com/image.jpg"
+            },
+            "providerOptions": {}
+          }
+        }
+      ],
+      "checks": [
+        {
+          "path": "0.body.input",
+          "assert": "toHaveProperty",
+          "neg": true,
+          "value": "img_url"
+        }
+      ]
+    },
+    {
+      "title": "should send audio provider option for I2V",
+      "inputs": [
+        {
+          "modelId": "wan2.6-i2v-flash",
+          "input": {
+            "prompt": "A serene mountain lake at sunset with gentle ripples",
+            "n": 1,
+            "providerOptions": {
+              "alibaba": {
+                "audio": false
+              }
+            }
+          }
+        }
+      ],
+      "checks": [
+        {
+          "path": "0.body",
+          "assert": "toMatchObject",
+          "neg": false,
+          "value": {
+            "parameters": {
+              "audio": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "title": "should send reference_urls for R2V model",
+      "inputs": [
+        {
+          "modelId": "wan2.6-r2v-flash",
+          "input": {
+            "prompt": "A serene mountain lake at sunset with gentle ripples",
+            "n": 1,
+            "providerOptions": {
+              "alibaba": {
+                "referenceUrls": [
+                  "https://example.com/ref-image.jpg",
+                  "https://example.com/ref-video.mp4"
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "checks": [
+        {
+          "path": "0.body",
+          "assert": "toMatchObject",
+          "neg": false,
+          "value": {
+            "model": "wan2.6-r2v-flash",
+            "input": {
+              "prompt": "A serene mountain lake at sunset with gentle ripples",
+              "reference_urls": [
+                "https://example.com/ref-image.jpg",
+                "https://example.com/ref-video.mp4"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "title": "should send size parameter for R2V resolution (x converted to *)",
+      "inputs": [
+        {
+          "modelId": "wan2.6-r2v",
+          "input": {
+            "prompt": "A serene mountain lake at sunset with gentle ripples",
+            "n": 1,
+            "resolution": "1280x720",
+            "providerOptions": {}
+          }
+        }
+      ],
+      "checks": [
+        {
+          "path": "0.body",
+          "assert": "toMatchObject",
+          "neg": false,
+          "value": {
+            "parameters": {
+              "size": "1280*720"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "title": "should not send reference_urls for non-R2V model",
+      "inputs": [
+        {
+          "modelId": "wan2.6-t2v",
+          "input": {
+            "prompt": "A serene mountain lake at sunset with gentle ripples",
+            "n": 1,
+            "providerOptions": {
+              "alibaba": {
+                "referenceUrls": [
+                  "https://example.com/ref.jpg"
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "checks": [
+        {
+          "path": "0.body.input",
+          "assert": "toHaveProperty",
+          "neg": true,
+          "value": "reference_urls"
+        }
+      ]
+    },
+    {
+      "title": "should send a bare prompt with no media for text-to-video",
+      "inputs": [
+        {
+          "modelId": "wan3.0-video",
+          "input": {
+            "prompt": "A serene mountain lake at sunset with gentle ripples",
+            "n": 1,
+            "providerOptions": {}
+          }
+        }
+      ],
+      "checks": [
+        {
+          "path": "0.body",
+          "assert": "toMatchObject",
+          "neg": false,
+          "value": {
+            "model": "wan3.0-video",
+            "input": {
+              "prompt": "A serene mountain lake at sunset with gentle ripples"
+            }
+          }
+        },
+        {
+          "path": "0.body.input",
+          "assert": "toHaveProperty",
+          "neg": true,
+          "value": "media"
+        },
+        {
+          "path": "0.body.input",
+          "assert": "toHaveProperty",
+          "neg": true,
+          "value": "img_url"
+        }
+      ]
+    },
+    {
+      "title": "should carry the start image in input.media instead of img_url",
+      "inputs": [
+        {
+          "modelId": "wan3.0-video",
+          "input": {
+            "prompt": "A serene mountain lake at sunset with gentle ripples",
+            "n": 1,
+            "image": {
+              "type": "url",
+              "url": "https://example.com/first.jpg"
+            },
+            "providerOptions": {}
+          }
+        }
+      ],
+      "checks": [
+        {
+          "path": "0.body.input",
+          "assert": "toMatchObject",
+          "neg": false,
+          "value": {
+            "media": [
+              {
+                "type": "first_frame",
+                "url": "https://example.com/first.jpg"
+              }
+            ]
+          }
+        },
+        {
+          "path": "0.body.input",
+          "assert": "toHaveProperty",
+          "neg": true,
+          "value": "img_url"
+        }
+      ]
+    },
+    {
+      "title": "should send both frame images without warning",
+      "inputs": [
+        {
+          "modelId": "wan3.0-video",
+          "input": {
+            "prompt": "A serene mountain lake at sunset with gentle ripples",
+            "n": 1,
+            "frameImages": [
+              {
+                "frameType": "first_frame",
+                "image": {
+                  "type": "url",
+                  "url": "https://example.com/first.jpg"
+                }
+              },
+              {
+                "frameType": "last_frame",
+                "image": {
+                  "type": "url",
+                  "url": "https://example.com/last.jpg"
+                }
+              }
+            ],
+            "providerOptions": {}
+          }
+        }
+      ],
+      "checks": [
+        {
+          "path": "0.body.input",
+          "assert": "toMatchObject",
+          "neg": false,
+          "value": {
+            "media": [
+              {
+                "type": "first_frame",
+                "url": "https://example.com/first.jpg"
+              },
+              {
+                "type": "last_frame",
+                "url": "https://example.com/last.jpg"
+              }
+            ]
+          }
+        },
+        {
+          "path": "0.warnings",
+          "assert": "toContainEqual",
+          "neg": true,
+          "value": {
+            "feature": "frameImages"
+          }
+        }
+      ]
+    },
+    {
+      "title": "should map inputReferences to media without a dedicated r2v id",
+      "inputs": [
+        {
+          "modelId": "wan3.0-video",
+          "input": {
+            "prompt": "A serene mountain lake at sunset with gentle ripples",
+            "n": 1,
+            "inputReferences": [
+              {
+                "type": "url",
+                "url": "https://example.com/ref.jpg"
+              },
+              {
+                "type": "url",
+                "url": "https://example.com/ref.mp4"
+              }
+            ],
+            "providerOptions": {}
+          }
+        }
+      ],
+      "checks": [
+        {
+          "path": "0.body.input",
+          "assert": "toMatchObject",
+          "neg": false,
+          "value": {
+            "media": [
+              {
+                "type": "reference_image",
+                "url": "https://example.com/ref.jpg"
+              },
+              {
+                "type": "reference_video",
+                "url": "https://example.com/ref.mp4"
+              }
+            ]
+          }
+        },
+        {
+          "path": "0.warnings",
+          "assert": "toContainEqual",
+          "neg": true,
+          "value": {
+            "feature": "inputReferences"
+          }
+        }
+      ]
+    },
+    {
+      "title": "should send resolution tiers, including 480P",
+      "inputs": [
+        {
+          "modelId": "wan3.0-video",
+          "input": {
+            "prompt": "A serene mountain lake at sunset with gentle ripples",
+            "n": 1,
+            "resolution": "832x480",
+            "providerOptions": {}
+          }
+        }
+      ],
+      "checks": [
+        {
+          "path": "0.body",
+          "assert": "toMatchObject",
+          "neg": false,
+          "value": {
+            "parameters": {
+              "resolution": "480P"
+            }
+          }
+        },
+        {
+          "path": "0.warnings",
+          "assert": "toContainEqual",
+          "neg": true,
+          "value": {
+            "feature": "resolution"
+          }
+        }
+      ]
+    },
+    {
+      "title": "should warn on a resolution outside the three tiers",
+      "inputs": [
+        {
+          "modelId": "wan3.0-video",
+          "input": {
+            "prompt": "A serene mountain lake at sunset with gentle ripples",
+            "n": 1,
+            "resolution": "3840x2160",
+            "providerOptions": {}
+          }
+        }
+      ],
+      "checks": [
+        {
+          "path": "0.body.parameters",
+          "assert": "toHaveProperty",
+          "neg": true,
+          "value": "resolution"
+        },
+        {
+          "path": "0.warnings",
+          "assert": "toContainEqual",
+          "neg": false,
+          "value": {
+            "type": "unsupported",
+            "feature": "resolution"
+          }
+        }
+      ]
+    },
+    {
+      "title": "should send the audio toggle, adaptive ratio, and smart duration",
+      "inputs": [
+        {
+          "modelId": "wan3.0-video",
+          "input": {
+            "prompt": "A serene mountain lake at sunset with gentle ripples",
+            "n": 1,
+            "duration": -1,
+            "generateAudio": false,
+            "providerOptions": {
+              "alibaba": {
+                "ratio": "adaptive"
+              }
+            }
+          }
+        }
+      ],
+      "checks": [
+        {
+          "path": "0.body",
+          "assert": "toMatchObject",
+          "neg": false,
+          "value": {
+            "parameters": {
+              "audio": false,
+              "ratio": "adaptive",
+              "duration": -1
+            }
+          }
+        },
+        {
+          "path": "0.warnings",
+          "assert": "toContainEqual",
+          "neg": true,
+          "value": {
+            "feature": "generateAudio"
+          }
+        }
+      ]
+    },
+    {
+      "title": "should pass through wan3-only media types from providerOptions",
+      "inputs": [
+        {
+          "modelId": "wan3.0-video",
+          "input": {
+            "prompt": "A serene mountain lake at sunset with gentle ripples",
+            "n": 1,
+            "providerOptions": {
+              "alibaba": {
+                "media": [
+                  {
+                    "type": "reference_audio",
+                    "url": "https://example.com/voice.mp3"
+                  },
+                  {
+                    "type": "file",
+                    "url": "https://example.com/deck.pdf"
+                  },
+                  {
+                    "type": "link",
+                    "url": "https://example.com/article"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "checks": [
+        {
+          "path": "0.body.input",
+          "assert": "toMatchObject",
+          "neg": false,
+          "value": {
+            "media": [
+              {
+                "type": "reference_audio",
+                "url": "https://example.com/voice.mp3"
+              },
+              {
+                "type": "file",
+                "url": "https://example.com/deck.pdf"
+              },
+              {
+                "type": "link",
+                "url": "https://example.com/article"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "should map inputReferences to typed media, including audio",
+      "inputs": [
+        {
+          "modelId": "happywan",
+          "input": {
+            "prompt": "A serene mountain lake at sunset with gentle ripples",
+            "n": 1,
+            "inputReferences": [
+              {
+                "type": "url",
+                "url": "https://example.com/cast",
+                "mediaType": "image/png"
+              },
+              {
+                "type": "url",
+                "url": "https://example.com/scene",
+                "mediaType": "video/mp4"
+              },
+              {
+                "type": "url",
+                "url": "https://example.com/voice",
+                "mediaType": "audio/mpeg"
+              },
+              {
+                "type": "url",
+                "url": "https://example.com/theme.wav?sig=1"
+              },
+              {
+                "type": "file",
+                "mediaType": "audio/wav",
+                "data": "UklGRg=="
+              }
+            ],
+            "providerOptions": {}
+          }
+        }
+      ],
+      "checks": [
+        {
+          "path": "0.body.input.media",
+          "assert": "toStrictEqual",
+          "neg": false,
+          "value": [
+            {
+              "type": "reference_image",
+              "url": "https://example.com/cast"
+            },
+            {
+              "type": "reference_video",
+              "url": "https://example.com/scene"
+            },
+            {
+              "type": "reference_audio",
+              "url": "https://example.com/voice"
+            },
+            {
+              "type": "reference_audio",
+              "url": "https://example.com/theme.wav?sig=1"
+            },
+            {
+              "type": "reference_audio",
+              "url": "data:audio/wav;base64,UklGRg=="
+            }
+          ]
+        },
+        {
+          "path": "0.warnings",
+          "assert": "toStrictEqual",
+          "neg": false,
+          "value": []
+        }
+      ]
+    },
+    {
+      "title": "should skip audio references on wan2.7, which does not take them",
+      "inputs": [
+        {
+          "modelId": "wan2.7-r2v",
+          "input": {
+            "prompt": "A serene mountain lake at sunset with gentle ripples",
+            "n": 1,
+            "inputReferences": [
+              {
+                "type": "url",
+                "url": "https://example.com/ref.jpg"
+              },
+              {
+                "type": "url",
+                "url": "https://example.com/voice.mp3"
+              }
+            ],
+            "providerOptions": {}
+          }
+        }
+      ],
+      "checks": [
+        {
+          "path": "0.body.input.media",
+          "assert": "toStrictEqual",
+          "neg": false,
+          "value": [
+            {
+              "type": "reference_image",
+              "url": "https://example.com/ref.jpg"
+            }
+          ]
+        },
+        {
+          "path": "0.warnings",
+          "assert": "toContainEqual",
+          "neg": false,
+          "value": {
+            "type": "unsupported",
+            "feature": "inputReferences"
+          }
+        }
+      ]
+    },
+    {
+      "title": "should send the task type, last frame, and output format options",
+      "inputs": [
+        {
+          "modelId": "happywan",
+          "input": {
+            "prompt": "A serene mountain lake at sunset with gentle ripples",
+            "n": 1,
+            "inputReferences": [
+              {
+                "type": "url",
+                "url": "https://example.com/clip.mp4"
+              }
+            ],
+            "duration": -1,
+            "providerOptions": {
+              "alibaba": {
+                "ratio": "adaptive",
+                "referenceTaskType": "edit",
+                "returnLastFrame": true,
+                "outputFormat": "mov"
+              }
+            }
+          }
+        }
+      ],
+      "checks": [
+        {
+          "path": "0.body.parameters",
+          "assert": "toStrictEqual",
+          "neg": false,
+          "value": {
+            "duration": -1,
+            "ratio": "adaptive",
+            "reference_task_type": "edit",
+            "return_last_frame": true,
+            "output_format": "mov"
+          }
+        }
+      ]
+    },
+    {
+      "title": "should accept the 21:9 ratio",
+      "inputs": [
+        {
+          "modelId": "happywan-prime",
+          "input": {
+            "prompt": "A serene mountain lake at sunset with gentle ripples",
+            "n": 1,
+            "providerOptions": {
+              "alibaba": {
+                "ratio": "21:9"
+              }
+            }
+          }
+        }
+      ],
+      "checks": [
+        {
+          "path": "0.body.parameters.ratio",
+          "assert": "toBe",
+          "neg": false,
+          "value": "21:9"
+        }
+      ]
+    },
+    {
+      "title": "should warn about wan3-only options on older models",
+      "inputs": [
+        {
+          "modelId": "wan2.7-t2v",
+          "input": {
+            "prompt": "A serene mountain lake at sunset with gentle ripples",
+            "n": 1,
+            "providerOptions": {
+              "alibaba": {
+                "referenceTaskType": "extend",
+                "returnLastFrame": true,
+                "outputFormat": "mov"
+              }
+            }
+          }
+        }
+      ],
+      "checks": [
+        {
+          "path": "0.body.parameters",
+          "assert": "toHaveProperty",
+          "neg": true,
+          "value": "reference_task_type"
+        },
+        {
+          "path": "0.body.parameters",
+          "assert": "toHaveProperty",
+          "neg": true,
+          "value": "return_last_frame"
+        },
+        {
+          "path": "0.body.parameters",
+          "assert": "toHaveProperty",
+          "neg": true,
+          "value": "output_format"
+        },
+        {
+          "path": "0.warnings",
+          "assert": "toContainEqual",
+          "neg": false,
+          "value": {
+            "type": "unsupported",
+            "feature": "referenceTaskType"
+          }
+        },
+        {
+          "path": "0.warnings",
+          "assert": "toContainEqual",
+          "neg": false,
+          "value": {
+            "type": "unsupported",
+            "feature": "returnLastFrame"
+          }
+        },
+        {
+          "path": "0.warnings",
+          "assert": "toContainEqual",
+          "neg": false,
+          "value": {
+            "type": "unsupported",
+            "feature": "outputFormat"
+          }
+        }
+      ]
+    },
+    {
+      "title": "should warn about shotType, which wan3 dropped",
+      "inputs": [
+        {
+          "modelId": "wan3.0-video",
+          "input": {
+            "prompt": "A serene mountain lake at sunset with gentle ripples",
+            "n": 1,
+            "providerOptions": {
+              "alibaba": {
+                "shotType": "multi"
+              }
+            }
+          }
+        }
+      ],
+      "checks": [
+        {
+          "path": "0.body.parameters",
+          "assert": "toHaveProperty",
+          "neg": true,
+          "value": "shot_type"
+        },
+        {
+          "path": "0.warnings",
+          "assert": "toContainEqual",
+          "neg": false,
+          "value": {
+            "type": "unsupported",
+            "feature": "shotType"
+          }
+        }
+      ]
+    },
+    {
+      "title": "should prefer frameImages first_frame over the legacy image option",
+      "inputs": [
+        {
+          "modelId": "wan3.0-video",
+          "input": {
+            "prompt": "A serene mountain lake at sunset with gentle ripples",
+            "n": 1,
+            "image": {
+              "type": "url",
+              "url": "https://example.com/legacy.jpg"
+            },
+            "frameImages": [
+              {
+                "frameType": "first_frame",
+                "image": {
+                  "type": "url",
+                  "url": "https://example.com/first.jpg"
+                }
+              }
+            ],
+            "providerOptions": {}
+          }
+        }
+      ],
+      "checks": [
+        {
+          "path": "0.body.input",
+          "assert": "toMatchObject",
+          "neg": false,
+          "value": {
+            "media": [
+              {
+                "type": "first_frame",
+                "url": "https://example.com/first.jpg"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "should send last_frame alone without warning",
+      "inputs": [
+        {
+          "modelId": "wan3.0-video",
+          "input": {
+            "prompt": "A serene mountain lake at sunset with gentle ripples",
+            "n": 1,
+            "frameImages": [
+              {
+                "frameType": "last_frame",
+                "image": {
+                  "type": "url",
+                  "url": "https://example.com/last.jpg"
+                }
+              }
+            ],
+            "providerOptions": {}
+          }
+        }
+      ],
+      "checks": [
+        {
+          "path": "0.body.input",
+          "assert": "toMatchObject",
+          "neg": false,
+          "value": {
+            "media": [
+              {
+                "type": "last_frame",
+                "url": "https://example.com/last.jpg"
+              }
+            ]
+          }
+        },
+        {
+          "path": "0.warnings",
+          "assert": "toContainEqual",
+          "neg": true,
+          "value": {
+            "feature": "frameImages"
+          }
+        }
+      ]
+    },
+    {
+      "title": "should combine inputReferences with first and last frames",
+      "inputs": [
+        {
+          "modelId": "wan3.0-video",
+          "input": {
+            "prompt": "A serene mountain lake at sunset with gentle ripples",
+            "n": 1,
+            "frameImages": [
+              {
+                "frameType": "first_frame",
+                "image": {
+                  "type": "url",
+                  "url": "https://example.com/first.jpg"
+                }
+              },
+              {
+                "frameType": "last_frame",
+                "image": {
+                  "type": "url",
+                  "url": "https://example.com/last.jpg"
+                }
+              }
+            ],
+            "inputReferences": [
+              {
+                "type": "url",
+                "url": "https://example.com/character.png"
+              },
+              {
+                "type": "url",
+                "url": "https://example.com/role.mp4"
+              }
+            ],
+            "providerOptions": {}
+          }
+        }
+      ],
+      "checks": [
+        {
+          "path": "0.body.input",
+          "assert": "toMatchObject",
+          "neg": false,
+          "value": {
+            "media": [
+              {
+                "type": "reference_image",
+                "url": "https://example.com/character.png"
+              },
+              {
+                "type": "reference_video",
+                "url": "https://example.com/role.mp4"
+              },
+              {
+                "type": "first_frame",
+                "url": "https://example.com/first.jpg"
+              },
+              {
+                "type": "last_frame",
+                "url": "https://example.com/last.jpg"
+              }
+            ]
+          }
+        },
+        {
+          "path": "0.warnings",
+          "assert": "toContainEqual",
+          "neg": true,
+          "value": {
+            "feature": "frameImages"
+          }
+        },
+        {
+          "path": "0.warnings",
+          "assert": "toContainEqual",
+          "neg": true,
+          "value": {
+            "feature": "inputReferences"
+          }
+        }
+      ]
+    },
+    {
+      "title": "should map resolution %s to %s [\"1280x720\",\"720P\"]",
+      "inputs": [
+        {
+          "modelId": "wan3.0-video",
+          "input": {
+            "prompt": "A serene mountain lake at sunset with gentle ripples",
+            "n": 1,
+            "resolution": "1280x720",
+            "providerOptions": {}
+          }
+        }
+      ],
+      "checks": [
+        {
+          "path": "0.body.parameters",
+          "assert": "toMatchObject",
+          "neg": false,
+          "value": {
+            "resolution": "720P"
+          }
+        },
+        {
+          "path": "0.body.parameters",
+          "assert": "toHaveProperty",
+          "neg": true,
+          "value": "size"
+        },
+        {
+          "path": "0.warnings",
+          "assert": "toContainEqual",
+          "neg": true,
+          "value": {
+            "feature": "resolution"
+          }
+        }
+      ]
+    },
+    {
+      "title": "should map resolution %s to %s [\"1920x1080\",\"1080P\"]",
+      "inputs": [
+        {
+          "modelId": "wan3.0-video",
+          "input": {
+            "prompt": "A serene mountain lake at sunset with gentle ripples",
+            "n": 1,
+            "resolution": "1920x1080",
+            "providerOptions": {}
+          }
+        }
+      ],
+      "checks": [
+        {
+          "path": "0.body.parameters",
+          "assert": "toMatchObject",
+          "neg": false,
+          "value": {
+            "resolution": "1080P"
+          }
+        },
+        {
+          "path": "0.body.parameters",
+          "assert": "toHaveProperty",
+          "neg": true,
+          "value": "size"
+        },
+        {
+          "path": "0.warnings",
+          "assert": "toContainEqual",
+          "neg": true,
+          "value": {
+            "feature": "resolution"
+          }
+        }
+      ]
+    },
+    {
+      "title": "should map resolution %s to %s [\"720x1280\",\"720P\"]",
+      "inputs": [
+        {
+          "modelId": "wan3.0-video",
+          "input": {
+            "prompt": "A serene mountain lake at sunset with gentle ripples",
+            "n": 1,
+            "resolution": "720x1280",
+            "providerOptions": {}
+          }
+        }
+      ],
+      "checks": [
+        {
+          "path": "0.body.parameters",
+          "assert": "toMatchObject",
+          "neg": false,
+          "value": {
+            "resolution": "720P"
+          }
+        },
+        {
+          "path": "0.body.parameters",
+          "assert": "toHaveProperty",
+          "neg": true,
+          "value": "size"
+        },
+        {
+          "path": "0.warnings",
+          "assert": "toContainEqual",
+          "neg": true,
+          "value": {
+            "feature": "resolution"
+          }
+        }
+      ]
+    },
+    {
+      "title": "should map resolution %s to %s [\"832x480\",\"480P\"]",
+      "inputs": [
+        {
+          "modelId": "wan3.0-video",
+          "input": {
+            "prompt": "A serene mountain lake at sunset with gentle ripples",
+            "n": 1,
+            "resolution": "832x480",
+            "providerOptions": {}
+          }
+        }
+      ],
+      "checks": [
+        {
+          "path": "0.body.parameters",
+          "assert": "toMatchObject",
+          "neg": false,
+          "value": {
+            "resolution": "480P"
+          }
+        },
+        {
+          "path": "0.body.parameters",
+          "assert": "toHaveProperty",
+          "neg": true,
+          "value": "size"
+        },
+        {
+          "path": "0.warnings",
+          "assert": "toContainEqual",
+          "neg": true,
+          "value": {
+            "feature": "resolution"
+          }
+        }
+      ]
+    },
+    {
+      "title": "should derive a supported ratio from the resolution",
+      "inputs": [
+        {
+          "modelId": "wan3.0-video",
+          "input": {
+            "prompt": "A serene mountain lake at sunset with gentle ripples",
+            "n": 1,
+            "resolution": "720x1280",
+            "providerOptions": {}
+          }
+        }
+      ],
+      "checks": [
+        {
+          "path": "0.body.parameters",
+          "assert": "toMatchObject",
+          "neg": false,
+          "value": {
+            "resolution": "720P",
+            "ratio": "9:16"
+          }
+        }
+      ]
+    },
+    {
+      "title": "should map aspectRatio, including adaptive, without warning",
+      "inputs": [
+        {
+          "modelId": "wan3.0-video",
+          "input": {
+            "prompt": "A serene mountain lake at sunset with gentle ripples",
+            "n": 1,
+            "aspectRatio": "adaptive",
+            "providerOptions": {}
+          }
+        }
+      ],
+      "checks": [
+        {
+          "path": "0.body.parameters",
+          "assert": "toMatchObject",
+          "neg": false,
+          "value": {
+            "ratio": "adaptive"
+          }
+        },
+        {
+          "path": "0.warnings",
+          "assert": "toContainEqual",
+          "neg": true,
+          "value": {
+            "feature": "aspectRatio"
+          }
+        }
+      ]
+    },
+    {
+      "title": "should prefer providerOptions.alibaba.ratio over aspectRatio",
+      "inputs": [
+        {
+          "modelId": "wan3.0-video",
+          "input": {
+            "prompt": "A serene mountain lake at sunset with gentle ripples",
+            "n": 1,
+            "aspectRatio": "9:16",
+            "providerOptions": {
+              "alibaba": {
+                "ratio": "1:1"
+              }
+            }
+          }
+        }
+      ],
+      "checks": [
+        {
+          "path": "0.body.parameters",
+          "assert": "toMatchObject",
+          "neg": false,
+          "value": {
+            "ratio": "1:1"
+          }
+        }
+      ]
+    },
+    {
+      "title": "should let generateAudio override the legacy audio option",
+      "inputs": [
+        {
+          "modelId": "wan3.0-video",
+          "input": {
+            "prompt": "A serene mountain lake at sunset with gentle ripples",
+            "n": 1,
+            "generateAudio": false,
+            "providerOptions": {
+              "alibaba": {
+                "audio": true
+              }
+            }
+          }
+        }
+      ],
+      "checks": [
+        {
+          "path": "0.body.parameters",
+          "assert": "toMatchObject",
+          "neg": false,
+          "value": {
+            "audio": false
+          }
+        },
+        {
+          "path": "0.warnings",
+          "assert": "toContainEqual",
+          "neg": true,
+          "value": {
+            "feature": "generateAudio"
+          }
+        }
+      ]
+    },
+    {
+      "title": "should send the legacy audio option when generateAudio is omitted",
+      "inputs": [
+        {
+          "modelId": "wan3.0-video",
+          "input": {
+            "prompt": "A serene mountain lake at sunset with gentle ripples",
+            "n": 1,
+            "providerOptions": {
+              "alibaba": {
+                "audio": false
+              }
+            }
+          }
+        }
+      ],
+      "checks": [
+        {
+          "path": "0.body.parameters",
+          "assert": "toMatchObject",
+          "neg": false,
+          "value": {
+            "audio": false
+          }
+        }
+      ]
+    },
+    {
+      "title": "should still send audio_url, prompt rewrite, watermark, and seed",
+      "inputs": [
+        {
+          "modelId": "wan3.0-video",
+          "input": {
+            "prompt": "A serene mountain lake at sunset with gentle ripples",
+            "n": 1,
+            "duration": 8,
+            "seed": 42,
+            "providerOptions": {
+              "alibaba": {
+                "audioUrl": "https://example.com/soundtrack.mp3",
+                "negativePrompt": "blurry, low quality",
+                "promptExtend": false,
+                "watermark": true
+              }
+            }
+          }
+        }
+      ],
+      "checks": [
+        {
+          "path": "0.body",
+          "assert": "toMatchObject",
+          "neg": false,
+          "value": {
+            "input": {
+              "prompt": "A serene mountain lake at sunset with gentle ripples",
+              "audio_url": "https://example.com/soundtrack.mp3",
+              "negative_prompt": "blurry, low quality"
+            },
+            "parameters": {
+              "seed": 42,
+              "duration": 8,
+              "prompt_extend": false,
+              "watermark": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "title": "should send file images as data URIs for frames and references",
+      "inputs": [
+        {
+          "modelId": "wan3.0-video",
+          "input": {
+            "prompt": "A serene mountain lake at sunset with gentle ripples",
+            "n": 1,
+            "frameImages": [
+              {
+                "frameType": "first_frame",
+                "image": {
+                  "type": "file",
+                  "data": [
+                    137,
+                    80,
+                    78,
+                    71
+                  ],
+                  "mediaType": "image/png"
+                }
+              }
+            ],
+            "inputReferences": [
+              {
+                "type": "file",
+                "data": [
+                  137,
+                  80,
+                  78,
+                  71
+                ],
+                "mediaType": "image/png"
+              }
+            ],
+            "providerOptions": {}
+          }
+        }
+      ],
+      "checks": [
+        {
+          "path": "0.body.input",
+          "assert": "toMatchObject",
+          "neg": false,
+          "value": {
+            "media": [
+              {
+                "type": "reference_image",
+                "url": "data:image/png;base64,iVBORw=="
+              },
+              {
+                "type": "first_frame",
+                "url": "data:image/png;base64,iVBORw=="
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "should warn and skip non-URL video references",
+      "inputs": [
+        {
+          "modelId": "wan3.0-video",
+          "input": {
+            "prompt": "A serene mountain lake at sunset with gentle ripples",
+            "n": 1,
+            "inputReferences": [
+              {
+                "type": "file",
+                "data": [
+                  0,
+                  0,
+                  0,
+                  24
+                ],
+                "mediaType": "video/mp4"
+              }
+            ],
+            "providerOptions": {}
+          }
+        }
+      ],
+      "checks": [
+        {
+          "path": "0.body.input",
+          "assert": "toHaveProperty",
+          "neg": true,
+          "value": "media"
+        },
+        {
+          "path": "0.warnings",
+          "assert": "toContainEqual",
+          "neg": false,
+          "value": {
+            "type": "unsupported",
+            "feature": "inputReferences"
+          }
+        }
+      ]
+    },
+    {
+      "title": "should use providerOptions.alibaba.media as an override",
+      "inputs": [
+        {
+          "modelId": "wan3.0-video",
+          "input": {
+            "prompt": "A serene mountain lake at sunset with gentle ripples",
+            "n": 1,
+            "frameImages": [
+              {
+                "frameType": "first_frame",
+                "image": {
+                  "type": "url",
+                  "url": "https://example.com/ignored-first.jpg"
+                }
+              }
+            ],
+            "inputReferences": [
+              {
+                "type": "url",
+                "url": "https://example.com/ignored.png"
+              }
+            ],
+            "providerOptions": {
+              "alibaba": {
+                "media": [
+                  {
+                    "type": "reference_video",
+                    "url": "https://example.com/character.mp4",
+                    "referenceVoice": "https://example.com/voice.mp3"
+                  },
+                  {
+                    "type": "last_frame",
+                    "url": "https://example.com/closing.png"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "checks": [
+        {
+          "path": "0.body.input",
+          "assert": "toMatchObject",
+          "neg": false,
+          "value": {
+            "media": [
+              {
+                "type": "reference_video",
+                "url": "https://example.com/character.mp4",
+                "reference_voice": "https://example.com/voice.mp3"
+              },
+              {
+                "type": "last_frame",
+                "url": "https://example.com/closing.png"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "should still warn about unsupported fps and n > 1",
+      "inputs": [
+        {
+          "modelId": "wan3.0-video",
+          "input": {
+            "prompt": "A serene mountain lake at sunset with gentle ripples",
+            "n": 3,
+            "fps": 24,
+            "providerOptions": {}
+          }
+        }
+      ],
+      "checks": [
+        {
+          "path": "0.warnings",
+          "assert": "toContainEqual",
+          "neg": false,
+          "value": {
+            "type": "unsupported",
+            "feature": "fps"
+          }
+        },
+        {
+          "path": "0.warnings",
+          "assert": "toContainEqual",
+          "neg": false,
+          "value": {
+            "type": "unsupported",
+            "feature": "n"
+          }
+        }
+      ]
+    },
+    {
+      "title": "should send %s tier %s exactly as %s [\"wan2.6-i2v\",\"720p\",\"720P\"]",
+      "inputs": [
+        {
+          "modelId": "wan2.6-i2v",
+          "input": {
+            "prompt": "A serene mountain lake at sunset with gentle ripples",
+            "n": 1,
+            "resolution": "720p",
+            "providerOptions": {}
+          }
+        },
+        {
+          "modelId": "wan2.6-i2v",
+          "input": {
+            "prompt": "A serene mountain lake at sunset with gentle ripples",
+            "n": 1,
+            "resolution": "720P",
+            "providerOptions": {}
+          }
+        }
+      ],
+      "checks": [
+        {
+          "path": "0.body.parameters.resolution",
+          "assert": "toBe",
+          "neg": false,
+          "value": "720P"
+        },
+        {
+          "path": "0.body",
+          "assert": "toEqual",
+          "neg": false,
+          "value": {
+            "sameAs": "1.body"
+          }
+        },
+        {
+          "path": "0.warnings",
+          "assert": "toEqual",
+          "neg": false,
+          "value": {
+            "sameAs": "1.warnings"
+          }
+        },
+        {
+          "path": "0.warnings",
+          "assert": "toContainEqual",
+          "neg": true,
+          "value": {
+            "feature": "resolution"
+          }
+        }
+      ]
+    },
+    {
+      "title": "should send %s tier %s exactly as %s [\"wan2.6-i2v\",\"1080p\",\"1080P\"]",
+      "inputs": [
+        {
+          "modelId": "wan2.6-i2v",
+          "input": {
+            "prompt": "A serene mountain lake at sunset with gentle ripples",
+            "n": 1,
+            "resolution": "1080p",
+            "providerOptions": {}
+          }
+        },
+        {
+          "modelId": "wan2.6-i2v",
+          "input": {
+            "prompt": "A serene mountain lake at sunset with gentle ripples",
+            "n": 1,
+            "resolution": "1080P",
+            "providerOptions": {}
+          }
+        }
+      ],
+      "checks": [
+        {
+          "path": "0.body.parameters.resolution",
+          "assert": "toBe",
+          "neg": false,
+          "value": "1080P"
+        },
+        {
+          "path": "0.body",
+          "assert": "toEqual",
+          "neg": false,
+          "value": {
+            "sameAs": "1.body"
+          }
+        },
+        {
+          "path": "0.warnings",
+          "assert": "toEqual",
+          "neg": false,
+          "value": {
+            "sameAs": "1.warnings"
+          }
+        },
+        {
+          "path": "0.warnings",
+          "assert": "toContainEqual",
+          "neg": true,
+          "value": {
+            "feature": "resolution"
+          }
+        }
+      ]
+    },
+    {
+      "title": "should send %s tier %s exactly as %s [\"wan2.7-t2v\",\"720p\",\"720P\"]",
+      "inputs": [
+        {
+          "modelId": "wan2.7-t2v",
+          "input": {
+            "prompt": "A serene mountain lake at sunset with gentle ripples",
+            "n": 1,
+            "resolution": "720p",
+            "providerOptions": {}
+          }
+        },
+        {
+          "modelId": "wan2.7-t2v",
+          "input": {
+            "prompt": "A serene mountain lake at sunset with gentle ripples",
+            "n": 1,
+            "resolution": "720P",
+            "providerOptions": {}
+          }
+        }
+      ],
+      "checks": [
+        {
+          "path": "0.body.parameters.resolution",
+          "assert": "toBe",
+          "neg": false,
+          "value": "720P"
+        },
+        {
+          "path": "0.body",
+          "assert": "toEqual",
+          "neg": false,
+          "value": {
+            "sameAs": "1.body"
+          }
+        },
+        {
+          "path": "0.warnings",
+          "assert": "toEqual",
+          "neg": false,
+          "value": {
+            "sameAs": "1.warnings"
+          }
+        },
+        {
+          "path": "0.warnings",
+          "assert": "toContainEqual",
+          "neg": true,
+          "value": {
+            "feature": "resolution"
+          }
+        }
+      ]
+    },
+    {
+      "title": "should send %s tier %s exactly as %s [\"wan2.7-t2v\",\"1080p\",\"1080P\"]",
+      "inputs": [
+        {
+          "modelId": "wan2.7-t2v",
+          "input": {
+            "prompt": "A serene mountain lake at sunset with gentle ripples",
+            "n": 1,
+            "resolution": "1080p",
+            "providerOptions": {}
+          }
+        },
+        {
+          "modelId": "wan2.7-t2v",
+          "input": {
+            "prompt": "A serene mountain lake at sunset with gentle ripples",
+            "n": 1,
+            "resolution": "1080P",
+            "providerOptions": {}
+          }
+        }
+      ],
+      "checks": [
+        {
+          "path": "0.body.parameters.resolution",
+          "assert": "toBe",
+          "neg": false,
+          "value": "1080P"
+        },
+        {
+          "path": "0.body",
+          "assert": "toEqual",
+          "neg": false,
+          "value": {
+            "sameAs": "1.body"
+          }
+        },
+        {
+          "path": "0.warnings",
+          "assert": "toEqual",
+          "neg": false,
+          "value": {
+            "sameAs": "1.warnings"
+          }
+        },
+        {
+          "path": "0.warnings",
+          "assert": "toContainEqual",
+          "neg": true,
+          "value": {
+            "feature": "resolution"
+          }
+        }
+      ]
+    },
+    {
+      "title": "should send %s tier %s exactly as %s [\"wan3.0-video\",\"480p\",\"480P\"]",
+      "inputs": [
+        {
+          "modelId": "wan3.0-video",
+          "input": {
+            "prompt": "A serene mountain lake at sunset with gentle ripples",
+            "n": 1,
+            "resolution": "480p",
+            "providerOptions": {}
+          }
+        },
+        {
+          "modelId": "wan3.0-video",
+          "input": {
+            "prompt": "A serene mountain lake at sunset with gentle ripples",
+            "n": 1,
+            "resolution": "480P",
+            "providerOptions": {}
+          }
+        }
+      ],
+      "checks": [
+        {
+          "path": "0.body.parameters.resolution",
+          "assert": "toBe",
+          "neg": false,
+          "value": "480P"
+        },
+        {
+          "path": "0.body",
+          "assert": "toEqual",
+          "neg": false,
+          "value": {
+            "sameAs": "1.body"
+          }
+        },
+        {
+          "path": "0.warnings",
+          "assert": "toEqual",
+          "neg": false,
+          "value": {
+            "sameAs": "1.warnings"
+          }
+        },
+        {
+          "path": "0.warnings",
+          "assert": "toContainEqual",
+          "neg": true,
+          "value": {
+            "feature": "resolution"
+          }
+        }
+      ]
+    },
+    {
+      "title": "should send %s tier %s exactly as %s [\"wan3.0-video\",\"720p\",\"720P\"]",
+      "inputs": [
+        {
+          "modelId": "wan3.0-video",
+          "input": {
+            "prompt": "A serene mountain lake at sunset with gentle ripples",
+            "n": 1,
+            "resolution": "720p",
+            "providerOptions": {}
+          }
+        },
+        {
+          "modelId": "wan3.0-video",
+          "input": {
+            "prompt": "A serene mountain lake at sunset with gentle ripples",
+            "n": 1,
+            "resolution": "720P",
+            "providerOptions": {}
+          }
+        }
+      ],
+      "checks": [
+        {
+          "path": "0.body.parameters.resolution",
+          "assert": "toBe",
+          "neg": false,
+          "value": "720P"
+        },
+        {
+          "path": "0.body",
+          "assert": "toEqual",
+          "neg": false,
+          "value": {
+            "sameAs": "1.body"
+          }
+        },
+        {
+          "path": "0.warnings",
+          "assert": "toEqual",
+          "neg": false,
+          "value": {
+            "sameAs": "1.warnings"
+          }
+        },
+        {
+          "path": "0.warnings",
+          "assert": "toContainEqual",
+          "neg": true,
+          "value": {
+            "feature": "resolution"
+          }
+        }
+      ]
+    },
+    {
+      "title": "should send %s tier %s exactly as %s [\"wan3.0-video\",\"1080p\",\"1080P\"]",
+      "inputs": [
+        {
+          "modelId": "wan3.0-video",
+          "input": {
+            "prompt": "A serene mountain lake at sunset with gentle ripples",
+            "n": 1,
+            "resolution": "1080p",
+            "providerOptions": {}
+          }
+        },
+        {
+          "modelId": "wan3.0-video",
+          "input": {
+            "prompt": "A serene mountain lake at sunset with gentle ripples",
+            "n": 1,
+            "resolution": "1080P",
+            "providerOptions": {}
+          }
+        }
+      ],
+      "checks": [
+        {
+          "path": "0.body.parameters.resolution",
+          "assert": "toBe",
+          "neg": false,
+          "value": "1080P"
+        },
+        {
+          "path": "0.body",
+          "assert": "toEqual",
+          "neg": false,
+          "value": {
+            "sameAs": "1.body"
+          }
+        },
+        {
+          "path": "0.warnings",
+          "assert": "toEqual",
+          "neg": false,
+          "value": {
+            "sameAs": "1.warnings"
+          }
+        },
+        {
+          "path": "0.warnings",
+          "assert": "toContainEqual",
+          "neg": true,
+          "value": {
+            "feature": "resolution"
+          }
+        }
+      ]
+    },
+    {
+      "title": "should still warn on and drop the unsupported %s resolution %s [\"wan2.7-t2v\",\"480p\"]",
+      "inputs": [
+        {
+          "modelId": "wan2.7-t2v",
+          "input": {
+            "prompt": "A serene mountain lake at sunset with gentle ripples",
+            "n": 1,
+            "resolution": "480p",
+            "providerOptions": {}
+          }
+        }
+      ],
+      "checks": [
+        {
+          "path": "0.body.parameters",
+          "assert": "toHaveProperty",
+          "neg": true,
+          "value": "resolution"
+        },
+        {
+          "path": "0.warnings",
+          "assert": "toContainEqual",
+          "neg": false,
+          "value": {
+            "type": "unsupported",
+            "feature": "resolution",
+            "details": {
+              "substring": "The resolution \"480p\" was ignored."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "title": "should still warn on and drop the unsupported %s resolution %s [\"wan2.7-t2v\",\"4k\"]",
+      "inputs": [
+        {
+          "modelId": "wan2.7-t2v",
+          "input": {
+            "prompt": "A serene mountain lake at sunset with gentle ripples",
+            "n": 1,
+            "resolution": "4k",
+            "providerOptions": {}
+          }
+        }
+      ],
+      "checks": [
+        {
+          "path": "0.body.parameters",
+          "assert": "toHaveProperty",
+          "neg": true,
+          "value": "resolution"
+        },
+        {
+          "path": "0.warnings",
+          "assert": "toContainEqual",
+          "neg": false,
+          "value": {
+            "type": "unsupported",
+            "feature": "resolution",
+            "details": {
+              "substring": "The resolution \"4k\" was ignored."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "title": "should still warn on and drop the unsupported %s resolution %s [\"wan2.7-t2v\",\"832x480\"]",
+      "inputs": [
+        {
+          "modelId": "wan2.7-t2v",
+          "input": {
+            "prompt": "A serene mountain lake at sunset with gentle ripples",
+            "n": 1,
+            "resolution": "832x480",
+            "providerOptions": {}
+          }
+        }
+      ],
+      "checks": [
+        {
+          "path": "0.body.parameters",
+          "assert": "toHaveProperty",
+          "neg": true,
+          "value": "resolution"
+        },
+        {
+          "path": "0.warnings",
+          "assert": "toContainEqual",
+          "neg": false,
+          "value": {
+            "type": "unsupported",
+            "feature": "resolution",
+            "details": {
+              "substring": "The resolution \"832x480\" was ignored."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "title": "should still warn on and drop the unsupported %s resolution %s [\"wan3.0-video\",\"4k\"]",
+      "inputs": [
+        {
+          "modelId": "wan3.0-video",
+          "input": {
+            "prompt": "A serene mountain lake at sunset with gentle ripples",
+            "n": 1,
+            "resolution": "4k",
+            "providerOptions": {}
+          }
+        }
+      ],
+      "checks": [
+        {
+          "path": "0.body.parameters",
+          "assert": "toHaveProperty",
+          "neg": true,
+          "value": "resolution"
+        },
+        {
+          "path": "0.warnings",
+          "assert": "toContainEqual",
+          "neg": false,
+          "value": {
+            "type": "unsupported",
+            "feature": "resolution",
+            "details": {
+              "substring": "The resolution \"4k\" was ignored."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "title": "should send the unsupported I2V resolution %s as given \"480p\"",
+      "inputs": [
+        {
+          "modelId": "wan2.6-i2v",
+          "input": {
+            "prompt": "A serene mountain lake at sunset with gentle ripples",
+            "n": 1,
+            "resolution": "480p",
+            "providerOptions": {}
+          }
+        }
+      ],
+      "checks": [
+        {
+          "path": "0.body.parameters",
+          "assert": "toMatchObject",
+          "neg": false,
+          "value": {
+            "resolution": "480p"
+          }
+        }
+      ]
+    },
+    {
+      "title": "should send the unsupported I2V resolution %s as given \"4k\"",
+      "inputs": [
+        {
+          "modelId": "wan2.6-i2v",
+          "input": {
+            "prompt": "A serene mountain lake at sunset with gentle ripples",
+            "n": 1,
+            "resolution": "4k",
+            "providerOptions": {}
+          }
+        }
+      ],
+      "checks": [
+        {
+          "path": "0.body.parameters",
+          "assert": "toMatchObject",
+          "neg": false,
+          "value": {
+            "resolution": "4k"
+          }
+        }
+      ]
+    },
+    {
+      "title": "should still warn on and drop the non-tier %s resolution %s [\"wan2.7-t2v\",\"constructor\",\"wan2.7 models only support the 720P, 1080P\"]",
+      "inputs": [
+        {
+          "modelId": "wan2.7-t2v",
+          "input": {
+            "prompt": "A serene mountain lake at sunset with gentle ripples",
+            "n": 1,
+            "resolution": "constructor",
+            "providerOptions": {}
+          }
+        }
+      ],
+      "checks": [
+        {
+          "path": "0.body.parameters",
+          "assert": "toEqual",
+          "neg": false,
+          "value": {}
+        },
+        {
+          "path": "0.warnings",
+          "assert": "toEqual",
+          "neg": false,
+          "value": [
+            {
+              "type": "unsupported",
+              "feature": "resolution",
+              "details": "wan2.7 models only support the 720P, 1080P resolution tiers. The resolution \"constructor\" was ignored."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "should still warn on and drop the non-tier %s resolution %s [\"wan2.7-t2v\",\"toString\",\"wan2.7 models only support the 720P, 1080P\"]",
+      "inputs": [
+        {
+          "modelId": "wan2.7-t2v",
+          "input": {
+            "prompt": "A serene mountain lake at sunset with gentle ripples",
+            "n": 1,
+            "resolution": "toString",
+            "providerOptions": {}
+          }
+        }
+      ],
+      "checks": [
+        {
+          "path": "0.body.parameters",
+          "assert": "toEqual",
+          "neg": false,
+          "value": {}
+        },
+        {
+          "path": "0.warnings",
+          "assert": "toEqual",
+          "neg": false,
+          "value": [
+            {
+              "type": "unsupported",
+              "feature": "resolution",
+              "details": "wan2.7 models only support the 720P, 1080P resolution tiers. The resolution \"toString\" was ignored."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "should still warn on and drop the non-tier %s resolution %s [\"wan2.7-t2v\",\"__proto__\",\"wan2.7 models only support the 720P, 1080P\"]",
+      "inputs": [
+        {
+          "modelId": "wan2.7-t2v",
+          "input": {
+            "prompt": "A serene mountain lake at sunset with gentle ripples",
+            "n": 1,
+            "resolution": "__proto__",
+            "providerOptions": {}
+          }
+        }
+      ],
+      "checks": [
+        {
+          "path": "0.body.parameters",
+          "assert": "toEqual",
+          "neg": false,
+          "value": {}
+        },
+        {
+          "path": "0.warnings",
+          "assert": "toEqual",
+          "neg": false,
+          "value": [
+            {
+              "type": "unsupported",
+              "feature": "resolution",
+              "details": "wan2.7 models only support the 720P, 1080P resolution tiers. The resolution \"__proto__\" was ignored."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "should still warn on and drop the non-tier %s resolution %s [\"wan3.0-video\",\"constructor\",\"wan3 models only support the 480P, 720P, 1080P\"]",
+      "inputs": [
+        {
+          "modelId": "wan3.0-video",
+          "input": {
+            "prompt": "A serene mountain lake at sunset with gentle ripples",
+            "n": 1,
+            "resolution": "constructor",
+            "providerOptions": {}
+          }
+        }
+      ],
+      "checks": [
+        {
+          "path": "0.body.parameters",
+          "assert": "toEqual",
+          "neg": false,
+          "value": {}
+        },
+        {
+          "path": "0.warnings",
+          "assert": "toEqual",
+          "neg": false,
+          "value": [
+            {
+              "type": "unsupported",
+              "feature": "resolution",
+              "details": "wan3 models only support the 480P, 720P, 1080P resolution tiers. The resolution \"constructor\" was ignored."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "should still warn on and drop the non-tier %s resolution %s [\"wan3.0-video\",\"__proto__\",\"wan3 models only support the 480P, 720P, 1080P\"]",
+      "inputs": [
+        {
+          "modelId": "wan3.0-video",
+          "input": {
+            "prompt": "A serene mountain lake at sunset with gentle ripples",
+            "n": 1,
+            "resolution": "__proto__",
+            "providerOptions": {}
+          }
+        }
+      ],
+      "checks": [
+        {
+          "path": "0.body.parameters",
+          "assert": "toEqual",
+          "neg": false,
+          "value": {}
+        },
+        {
+          "path": "0.warnings",
+          "assert": "toEqual",
+          "neg": false,
+          "value": [
+            {
+              "type": "unsupported",
+              "feature": "resolution",
+              "details": "wan3 models only support the 480P, 720P, 1080P resolution tiers. The resolution \"__proto__\" was ignored."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "should warn about unsupported aspectRatio",
+      "inputs": [
+        {
+          "modelId": "wan2.6-t2v",
+          "input": {
+            "prompt": "A serene mountain lake at sunset with gentle ripples",
+            "n": 1,
+            "aspectRatio": "16:9",
+            "providerOptions": {}
+          }
+        }
+      ],
+      "checks": [
+        {
+          "path": "0.warnings",
+          "assert": "toContainEqual",
+          "neg": false,
+          "value": {
+            "type": "unsupported",
+            "feature": "aspectRatio"
+          }
+        }
+      ]
+    },
+    {
+      "title": "should warn about unsupported fps",
+      "inputs": [
+        {
+          "modelId": "wan2.6-t2v",
+          "input": {
+            "prompt": "A serene mountain lake at sunset with gentle ripples",
+            "n": 1,
+            "fps": 30,
+            "providerOptions": {}
+          }
+        }
+      ],
+      "checks": [
+        {
+          "path": "0.warnings",
+          "assert": "toContainEqual",
+          "neg": false,
+          "value": {
+            "type": "unsupported",
+            "feature": "fps"
+          }
+        }
+      ]
+    },
+    {
+      "title": "should warn when n > 1",
+      "inputs": [
+        {
+          "modelId": "wan2.6-t2v",
+          "input": {
+            "prompt": "A serene mountain lake at sunset with gentle ripples",
+            "n": 3,
+            "providerOptions": {}
+          }
+        }
+      ],
+      "checks": [
+        {
+          "path": "0.warnings",
+          "assert": "toContainEqual",
+          "neg": false,
+          "value": {
+            "type": "unsupported",
+            "feature": "n"
+          }
+        }
+      ]
+    },
+    {
+      "title": "should not warn when n is 1",
+      "inputs": [
+        {
+          "modelId": "wan2.6-t2v",
+          "input": {
+            "prompt": "A serene mountain lake at sunset with gentle ripples",
+            "n": 1,
+            "providerOptions": {}
+          }
+        }
+      ],
+      "checks": [
+        {
+          "path": "0.warnings",
+          "assert": "toContainEqual",
+          "neg": true,
+          "value": {
+            "feature": "n"
+          }
+        }
+      ]
+    },
+    {
+      "title": "should return empty warnings for supported features",
+      "inputs": [
+        {
+          "modelId": "wan2.6-t2v",
+          "input": {
+            "prompt": "A serene mountain lake at sunset with gentle ripples",
+            "n": 1,
+            "providerOptions": {}
+          }
+        }
+      ],
+      "checks": [
+        {
+          "path": "0.warnings",
+          "assert": "toStrictEqual",
+          "neg": false,
+          "value": []
+        }
+      ]
+    }
+  ],
+  "createTaskResponse": {
+    "output": {
+      "task_status": "PENDING",
+      "task_id": "task-abc-123"
+    },
+    "request_id": "req-001"
+  },
+  "succeededTaskResponse": {
+    "output": {
+      "task_id": "task-abc-123",
+      "task_status": "SUCCEEDED",
+      "video_url": "https://dashscope-result.oss.aliyuncs.com/output/video-001.mp4",
+      "submit_time": "2024-01-01 00:00:00.000",
+      "scheduled_time": "2024-01-01 00:00:01.000",
+      "end_time": "2024-01-01 00:01:00.000",
+      "orig_prompt": "A serene mountain lake at sunset with gentle ripples",
+      "actual_prompt": "An enhanced prompt with more cinematic details"
+    },
+    "usage": {
+      "duration": 5,
+      "output_video_duration": 5,
+      "SR": 1080,
+      "size": "1920x1080"
+    },
+    "request_id": "req-002"
+  }
+}

@@ -5,7 +5,7 @@ public func fishAudioModelCapabilities(_ modelID: String) -> AIModelCapabilityDe
     publishedModelCatalog.description(for: modelID)
 }
 
-// Source: @ai-sdk/fish-audio@3.0.66 published model capability lookup.
+// Source: @ai-sdk/fish-audio@3.0.70 published model capability lookup.
 private let publishedModelCatalog = try! AIModelCapabilityCatalog(
     provider: "fish-audio",
     groupsJSON: #"""

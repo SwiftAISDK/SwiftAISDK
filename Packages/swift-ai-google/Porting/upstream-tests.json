@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "package": "swift-ai-google",
+  "upstream": "@ai-sdk/google",
+  "version": "4.0.139",
+  "testRef": "2c6308e770ace7cbce9d83e953e123571b5119ba",
+  "archiveIntegrity": "sha512-VXhPsCwVp/vX5RRCR00/Y3i0l77QiKBW/2ZAHGBOrQAZAAlC05VnPBQoqN1o82rmW7Yq4qF3z6sGTdpEJ5TzWg==",
+  "archiveSHA256": "e9c62631fd05c474a8bb4067d1cf16b3acfc6ae89362272515c80c4eef903a0d",
+  "scope": "Changed release tests. See Docs/Archive/WeeklyUpstreamAudit20261213.json for unchanged files and previous coverage limits.",
+  "testDispositions": [
+    {
+      "path": "packages/google/src/convert-to-google-messages.test.ts",
+      "sha256": "e067a6f44231f28552a1d6e88cfaefffc83d6a67d5258a1a575d3d8ae39fc015",
+      "disposition": "ported-delta",
+      "swiftTests": [
+        "Packages/swift-ai-google/Tests/SwiftAIGoogleTests/GoogleNanoBananaTests.swift"
+      ],
+      "exclusion": null
+    },
+    {
+      "path": "packages/google/src/google-files.test.ts",
+      "sha256": "6ca8cb55d986462d927c0f48222ff9c5555987dd34ce3f69793c1d4b4588d7c5",
+      "disposition": "typescript-only-delta",
+      "swiftTests": [],
+      "exclusion": "The release removes TypeScript casts, bindings, import or non-null assertions, or simplifies equivalent expressions. It introduces no changed Swift runtime expectation in this file."
+    },
+    {
+      "path": "packages/google/src/google-language-model.test.ts",
+      "sha256": "4b73fc4f60056f392e919ce5254984e42977770c01f8928a6bd166a63e922e85",
+      "disposition": "ported-delta",
+      "swiftTests": [
+        "Packages/swift-ai-google/Tests/SwiftAIGoogleTests/GoogleNanoBananaTests.swift",
+        "Packages/swift-ai-google/Tests/SwiftAIGoogleTests/GoogleModelRoutingCurrentReleaseTests.swift"
+      ],
+      "exclusion": null
+    },
+    {
+      "path": "packages/google/src/google-tools.test.ts",
+      "sha256": "c2b7043e001d8be8dd915a97c79c2feacb6cc5c0a14216fa894ccfd475b81d8a",
+      "disposition": "ported-delta",
+      "swiftTests": [
+        "Packages/swift-ai-google/Tests/SwiftAIGoogleTests/GoogleSignedInteractionTests.swift"
+      ],
+      "exclusion": "Swift uses open JSON objects for provider-executed inputs. The translated assertions check the raw and decoded arguments. Zod object identity is specific to JavaScript."
+    },
+    {
+      "path": "packages/google/src/interactions/build-google-interactions-stream-transform.test.ts",
+      "sha256": "3dc40c4f6a113328ada213bcddbc5a627eeff5e8c907906260a9708773413945",
+      "disposition": "ported-delta",
+      "swiftTests": [
+        "Packages/swift-ai-google/Tests/SwiftAIGoogleTests/GoogleSignedInteractionTests.swift"
+      ],
+      "exclusion": null
+    },
+    {
+      "path": "packages/google/src/interactions/convert-to-google-interactions-input.test.ts",
+      "sha256": "8f5c97c9811f6f9f630aa5c23a8590e56ce9b9400abcb2ddde797590446217d7",
+      "disposition": "ported-delta",
+      "swiftTests": [
+        "Packages/swift-ai-google/Tests/SwiftAIGoogleTests/GoogleSignedInteractionTests.swift"
+      ],
+      "exclusion": null
+    },
+    {
+      "path": "packages/google/src/interactions/google-interactions-language-model.test.ts",
+      "sha256": "a59f415352bc8fedf3ad39eff68d534009b5bc0335136fc71fd6482bda1bc049",
+      "disposition": "ported-delta",
+      "swiftTests": [
+        "Packages/swift-ai-google/Tests/SwiftAIGoogleTests/GoogleNanoBananaTests.swift"
+      ],
+      "exclusion": null
+    },
+    {
+      "path": "packages/google/src/interactions/parse-google-interactions-outputs.test.ts",
+      "sha256": "2b3cab56fa1192643935a5a988905e30cc6bfb5436100cac9453af97f6069b6e",
+      "disposition": "ported-delta",
+      "swiftTests": [
+        "Packages/swift-ai-google/Tests/SwiftAIGoogleTests/GoogleSignedInteractionTests.swift"
+      ],
+      "exclusion": null
+    },
+    {
+      "path": "packages/google/src/realtime/google-realtime-event-mapper.test.ts",
+      "sha256": "413603b14e0bf2510cc73acf912ae640382dbc8047d5e22896397669a751f255",
+      "disposition": "typescript-only-delta",
+      "swiftTests": [],
+      "exclusion": "The release removes TypeScript casts, bindings, import or non-null assertions, or simplifies equivalent expressions. It introduces no changed Swift runtime expectation in this file."
+    },
+    {
+      "path": "packages/google/src/transcription/google-transcription-model.test.ts",
+      "sha256": "68fbe31fdd8b17499f6945f9f346ae85f827327f7de995ef93b99ecdf69ef6fb",
+      "disposition": "typescript-only-delta",
+      "swiftTests": [],
+      "exclusion": "The release removes TypeScript casts, bindings, import or non-null assertions, or simplifies equivalent expressions. It introduces no changed Swift runtime expectation in this file."
+    }
+  ],
+  "fixtures": [
+    {
+      "upstream": "packages/google/src/__fixtures__/google-text.json",
+      "swift": "Packages/swift-ai-google/Tests/SwiftAIGoogleTests/Fixtures/google-text.json",
+      "sha256": "5eb4115eea1aa9e212ee423526f9ea71ca7a70ce88d3108fb506f9ac09648a9c"
+    },
+    {
+      "upstream": "packages/google/src/interactions/convert-to-google-interactions-input.test.ts",
+      "swift": "Packages/swift-ai-google/Tests/SwiftAIGoogleTests/Fixtures/convert-to-google-interactions-input.json",
+      "sha256": "5da5a2d678fecc023c31a3bc778dcf42f08fe7e9c4b447e890e6befae26f7be2"
+    },
+    {
+      "upstream": "packages/google/src/interactions/parse-google-interactions-outputs.test.ts",
+      "swift": "Packages/swift-ai-google/Tests/SwiftAIGoogleTests/Fixtures/parse-google-interactions-outputs.json",
+      "sha256": "ebcf49d769a409999e931c59728fdde70ea739dba238c457cd9bd87e46070b11"
+    },
+    {
+      "upstream": "packages/google/src/interactions/build-google-interactions-stream-transform.test.ts",
+      "swift": "Packages/swift-ai-google/Tests/SwiftAIGoogleTests/Fixtures/build-google-interactions-stream-transform.json",
+      "sha256": "31dc471ed9d1a6bd86291c0444a19a96c7dcc5c597f01a9d439249fea8815dda"
+    }
+  ]
+}

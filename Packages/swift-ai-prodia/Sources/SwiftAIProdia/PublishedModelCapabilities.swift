@@ -5,7 +5,7 @@ public func prodiaModelCapabilities(_ modelID: String) -> AIModelCapabilityDescr
     publishedModelCatalog.description(for: modelID)
 }
 
-// Source: @ai-sdk/prodia@2.0.91 published model capability lookup.
+// Source: @ai-sdk/prodia@2.0.95 published model capability lookup.
 private let publishedModelCatalog = try! AIModelCapabilityCatalog(
     provider: "prodia",
     groupsJSON: #"""

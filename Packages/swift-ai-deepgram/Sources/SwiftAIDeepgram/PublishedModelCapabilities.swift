@@ -5,7 +5,7 @@ public func deepgramModelCapabilities(_ modelID: String) -> AIModelCapabilityDes
     publishedModelCatalog.description(for: modelID)
 }
 
-// Source: @ai-sdk/deepgram@3.1.61 published model capability lookup.
+// Source: @ai-sdk/deepgram@3.1.66 published model capability lookup.
 private let publishedModelCatalog = try! AIModelCapabilityCatalog(
     provider: "deepgram",
     groupsJSON: #"""
@@ -103,8 +103,8 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                 }
               },
               "keyterm": {
-                "description": "Key term to identify in the transcript.",
-                "support": true
+                "description": "Key terms to boost recognition of. Each list entry is sent as a separate `keyterm` parameter; a single string is one term.",
+                "support": false
               },
               "language": {
                 "description": "Language to use for transcription. If not specified, Deepgram defaults to English. Use `detectLanguage: true` to enable automatic language detection.",
@@ -128,8 +128,12 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                 "description": "Specify terms or patterns to redact from the transcript. Can be a string or array of strings.",
                 "support": true
               },
+              "redactUsage": {
+                "description": "Store `[REDACTED]` in Deepgram's usage records in place of the user-supplied text parameters (such as `keyterm`, `replace` and `search`). Does not change the transcription or the response.",
+                "support": true
+              },
               "replace": {
-                "description": "String to replace redacted content with.",
+                "description": "Find and replace terms in the transcript, as `find:replacement`.",
                 "support": true
               },
               "search": {
@@ -187,7 +191,129 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
           "base-meeting",
           "base-phonecall",
           "base-video",
-          "base-voicemail",
+          "base-voicemail"
+        ]
+      },
+      {
+        "endpoints": {
+          "transcription": {
+            "capabilities": {
+              "duration": true,
+              "language": {
+                "condition": "Returned when automatic language detection is enabled and the API supplies detected_language."
+              },
+              "segments": true,
+              "streaming": true,
+              "transcription": true
+            },
+            "operation": "transcription",
+            "providerOptions": {
+              "detectEntities": {
+                "description": "Whether to detect and tag named entities in the transcript.",
+                "support": true
+              },
+              "detectLanguage": {
+                "description": "Whether to enable automatic language detection. When true, Deepgram will detect the language of the audio.",
+                "support": {
+                  "condition": "Batch transcription only."
+                }
+              },
+              "diarize": {
+                "description": "Whether to identify different speakers in the audio.",
+                "support": true
+              },
+              "fillerWords": {
+                "description": "Whether to include filler words (um, uh, etc.) in the transcript.",
+                "support": true
+              },
+              "intents": {
+                "description": "Whether to identify intents in the transcript.",
+                "support": {
+                  "condition": "Batch transcription only."
+                }
+              },
+              "keyterm": {
+                "description": "Key terms to boost recognition of. Each list entry is sent as a separate `keyterm` parameter; a single string is one term.",
+                "support": false
+              },
+              "language": {
+                "description": "Language to use for transcription. If not specified, Deepgram defaults to English. Use `detectLanguage: true` to enable automatic language detection.",
+                "support": true
+              },
+              "mipOptOut": {
+                "description": "Opts out requests from the Deepgram Model Improvement Program.",
+                "support": true
+              },
+              "paragraphs": {
+                "description": "Whether to format the transcript into paragraphs.",
+                "support": {
+                  "condition": "Batch transcription only."
+                }
+              },
+              "punctuate": {
+                "description": "Whether to add punctuation to the transcript.",
+                "support": true
+              },
+              "redact": {
+                "description": "Specify terms or patterns to redact from the transcript. Can be a string or array of strings.",
+                "support": true
+              },
+              "redactUsage": {
+                "description": "Store `[REDACTED]` in Deepgram's usage records in place of the user-supplied text parameters (such as `keyterm`, `replace` and `search`). Does not change the transcription or the response.",
+                "support": true
+              },
+              "replace": {
+                "description": "Find and replace terms in the transcript, as `find:replacement`.",
+                "support": true
+              },
+              "search": {
+                "description": "Term or phrase to search for in the transcript.",
+                "support": true
+              },
+              "sentiment": {
+                "description": "Whether to analyze sentiment in the transcript.",
+                "support": {
+                  "condition": "Batch transcription only."
+                }
+              },
+              "smartFormat": {
+                "description": "Whether to use smart formatting, which formats written-out numbers, dates, times, etc.",
+                "support": true
+              },
+              "streaming": {
+                "description": "Options for live transcription over the /v1/listen (Nova) and /v2/listen (Flux) WebSockets.",
+                "support": {
+                  "condition": "Streaming transcription only; the Flux turn options are ignored."
+                }
+              },
+              "summarize": {
+                "description": "Whether to generate a summary of the transcript. Use 'v2' for the latest version or false to disable.",
+                "support": {
+                  "condition": "Batch transcription only."
+                }
+              },
+              "topics": {
+                "description": "Whether to identify topics in the transcript.",
+                "support": {
+                  "condition": "Batch transcription only."
+                }
+              },
+              "uttSplit": {
+                "description": "Minimum duration of silence (in seconds) to trigger a new utterance.",
+                "support": {
+                  "condition": "Batch transcription only."
+                }
+              },
+              "utterances": {
+                "description": "Whether to segment the transcript into utterances.",
+                "support": {
+                  "condition": "Batch transcription only."
+                }
+              }
+            }
+          }
+        },
+        "modelIDs": [
           "enhanced",
           "enhanced-finance",
           "enhanced-general",
@@ -206,9 +332,6 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
           "nova-2-phonecall",
           "nova-2-video",
           "nova-2-voicemail",
-          "nova-3",
-          "nova-3-general",
-          "nova-3-medical",
           "nova-general",
           "nova-medical",
           "nova-phonecall"
@@ -300,7 +423,7 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                 "support": false
               },
               "keyterm": {
-                "description": "Key term to identify in the transcript.",
+                "description": "Key terms to boost recognition of. Each list entry is sent as a separate `keyterm` parameter; a single string is one term.",
                 "support": true
               },
               "language": {
@@ -325,8 +448,12 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                   "condition": "Number redaction only (numbers, aggressive_numbers)."
                 }
               },
+              "redactUsage": {
+                "description": "Store `[REDACTED]` in Deepgram's usage records in place of the user-supplied text parameters (such as `keyterm`, `replace` and `search`). Does not change the transcription or the response.",
+                "support": true
+              },
               "replace": {
-                "description": "String to replace redacted content with.",
+                "description": "Find and replace terms in the transcript, as `find:replacement`.",
                 "support": false
               },
               "search": {
@@ -407,7 +534,7 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                 "support": false
               },
               "keyterm": {
-                "description": "Key term to identify in the transcript.",
+                "description": "Key terms to boost recognition of. Each list entry is sent as a separate `keyterm` parameter; a single string is one term.",
                 "support": true
               },
               "language": {
@@ -434,8 +561,12 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                   "condition": "Number redaction only (numbers, aggressive_numbers)."
                 }
               },
+              "redactUsage": {
+                "description": "Store `[REDACTED]` in Deepgram's usage records in place of the user-supplied text parameters (such as `keyterm`, `replace` and `search`). Does not change the transcription or the response.",
+                "support": true
+              },
               "replace": {
-                "description": "String to replace redacted content with.",
+                "description": "Find and replace terms in the transcript, as `find:replacement`.",
                 "support": false
               },
               "search": {
@@ -477,6 +608,131 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
         },
         "modelIDs": [
           "flux-general-multi"
+        ]
+      },
+      {
+        "endpoints": {
+          "transcription": {
+            "capabilities": {
+              "duration": true,
+              "language": {
+                "condition": "Returned when automatic language detection is enabled and the API supplies detected_language."
+              },
+              "segments": true,
+              "streaming": true,
+              "transcription": true
+            },
+            "operation": "transcription",
+            "providerOptions": {
+              "detectEntities": {
+                "description": "Whether to detect and tag named entities in the transcript.",
+                "support": true
+              },
+              "detectLanguage": {
+                "description": "Whether to enable automatic language detection. When true, Deepgram will detect the language of the audio.",
+                "support": {
+                  "condition": "Batch transcription only."
+                }
+              },
+              "diarize": {
+                "description": "Whether to identify different speakers in the audio.",
+                "support": true
+              },
+              "fillerWords": {
+                "description": "Whether to include filler words (um, uh, etc.) in the transcript.",
+                "support": true
+              },
+              "intents": {
+                "description": "Whether to identify intents in the transcript.",
+                "support": {
+                  "condition": "Batch transcription only."
+                }
+              },
+              "keyterm": {
+                "description": "Key terms to boost recognition of. Each list entry is sent as a separate `keyterm` parameter; a single string is one term.",
+                "support": true
+              },
+              "language": {
+                "description": "Language to use for transcription. If not specified, Deepgram defaults to English. Use `detectLanguage: true` to enable automatic language detection.",
+                "support": true
+              },
+              "mipOptOut": {
+                "description": "Opts out requests from the Deepgram Model Improvement Program.",
+                "support": true
+              },
+              "paragraphs": {
+                "description": "Whether to format the transcript into paragraphs.",
+                "support": {
+                  "condition": "Batch transcription only."
+                }
+              },
+              "punctuate": {
+                "description": "Whether to add punctuation to the transcript.",
+                "support": true
+              },
+              "redact": {
+                "description": "Specify terms or patterns to redact from the transcript. Can be a string or array of strings.",
+                "support": true
+              },
+              "redactUsage": {
+                "description": "Store `[REDACTED]` in Deepgram's usage records in place of the user-supplied text parameters (such as `keyterm`, `replace` and `search`). Does not change the transcription or the response.",
+                "support": true
+              },
+              "replace": {
+                "description": "Find and replace terms in the transcript, as `find:replacement`.",
+                "support": true
+              },
+              "search": {
+                "description": "Term or phrase to search for in the transcript.",
+                "support": true
+              },
+              "sentiment": {
+                "description": "Whether to analyze sentiment in the transcript.",
+                "support": {
+                  "condition": "Batch transcription only."
+                }
+              },
+              "smartFormat": {
+                "description": "Whether to use smart formatting, which formats written-out numbers, dates, times, etc.",
+                "support": true
+              },
+              "streaming": {
+                "description": "Options for live transcription over the /v1/listen (Nova) and /v2/listen (Flux) WebSockets.",
+                "support": {
+                  "condition": "Streaming transcription only; the Flux turn options are ignored."
+                }
+              },
+              "summarize": {
+                "description": "Whether to generate a summary of the transcript. Use 'v2' for the latest version or false to disable.",
+                "support": {
+                  "condition": "Batch transcription only."
+                }
+              },
+              "topics": {
+                "description": "Whether to identify topics in the transcript.",
+                "support": {
+                  "condition": "Batch transcription only."
+                }
+              },
+              "uttSplit": {
+                "description": "Minimum duration of silence (in seconds) to trigger a new utterance.",
+                "support": {
+                  "condition": "Batch transcription only."
+                }
+              },
+              "utterances": {
+                "description": "Whether to segment the transcript into utterances.",
+                "support": {
+                  "condition": "Batch transcription only."
+                }
+              }
+            }
+          }
+        },
+        "modelIDs": [
+          "nova-3",
+          "nova-3-general",
+          "nova-3-medical"
         ]
       }
     ]

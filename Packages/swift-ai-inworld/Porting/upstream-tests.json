@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "package": "swift-ai-inworld",
+  "upstream": "@ai-sdk/inworld",
+  "version": "3.0.1",
+  "testRef": "2c6308e770ace7cbce9d83e953e123571b5119ba",
+  "archiveIntegrity": "sha512-bq/9qSvFcv6nHAabVTG1khJdrLK5iEQSwMgCaQFirNrjAKJUXhva8GfFg3tsqQ9IEA6UJJQck/GdACnPeJpQMQ==",
+  "archiveSHA256": "9b07a13aad49b3add677ea7953e6750d55c7303957e056c9a3e0696bf2606e6d",
+  "testDispositions": [
+    {
+      "path": "packages/inworld/src/inworld-error.test.ts",
+      "sha256": "c97853fa7be3bf4f34b6309a78f3a49be6ffb15df6f4ef2807bfc278327a4eca",
+      "disposition": "ported",
+      "swiftTests": [
+        "Packages/swift-ai-inworld/Tests/SwiftAIInworldTests/InworldProviderTests.swift"
+      ]
+    },
+    {
+      "path": "packages/inworld/src/inworld-provider.test.ts",
+      "sha256": "c3d8a35fa0d0b40a9fa3e8e6758a5a3b256b776bbea1a4759f4aca554282e818",
+      "disposition": "ported",
+      "swiftTests": [
+        "Packages/swift-ai-inworld/Tests/SwiftAIInworldTests/InworldProviderTests.swift"
+      ]
+    },
+    {
+      "path": "packages/inworld/src/inworld-speech-model.test.ts",
+      "sha256": "1b0c76f1cc3d72df6ce3d4a9484616fffae7bcf859176ba1818fb26bf7fc6314",
+      "disposition": "ported-with-platform-exclusion",
+      "swiftTests": [
+        "Packages/swift-ai-inworld/Tests/SwiftAIInworldTests/InworldProviderTests.swift",
+        "Packages/swift-ai-inworld/Tests/SwiftAIInworldTests/InworldSpeechTests.swift"
+      ],
+      "exclusion": "Vercel Workflow symbol serialization of the JS fetch function is not exposed. Native URL and credential overrides are tested directly."
+    },
+    {
+      "path": "packages/inworld/src/inworld-transcription-model.test.ts",
+      "sha256": "f961de23dd3306711ab303e7c463d15c1af6b9d71883468012db298e0869f873",
+      "disposition": "ported-with-platform-exclusion",
+      "swiftTests": [
+        "Packages/swift-ai-inworld/Tests/SwiftAIInworldTests/InworldProviderTests.swift",
+        "Packages/swift-ai-inworld/Tests/SwiftAIInworldTests/InworldTranscriptionTests.swift"
+      ],
+      "exclusion": "Vercel Workflow symbol serialization of the JS fetch function is not exposed. Native URL and credential overrides are tested directly."
+    },
+    {
+      "path": "packages/inworld/src/lazy-schemas.test.ts",
+      "sha256": "c62bfc6d8bfe07d1723bd674101cdc867057dda229c403cbd1e0fdc83c09afce",
+      "disposition": "out-of-scope",
+      "swiftTests": [],
+      "exclusion": "Zod factory spies and JavaScript import caching have no native Swift surface."
+    }
+  ],
+  "fixtures": [
+    {
+      "upstream": "packages/inworld/src/__fixtures__/stt-error-unsupported-format.json",
+      "swift": "Packages/swift-ai-inworld/Tests/SwiftAIInworldTests/Fixtures/stt-error-unsupported-format.json",
+      "sha256": "4577823098ab74a67d1d8aa958be46a44e1bab8a69d1c70bc8496500c8c8384b"
+    },
+    {
+      "upstream": "packages/inworld/src/__fixtures__/stt-no-word-timestamps.json",
+      "swift": "Packages/swift-ai-inworld/Tests/SwiftAIInworldTests/Fixtures/stt-no-word-timestamps.json",
+      "sha256": "26dcd81c8bbbcab9f2006fa79fea2917eba3716ec23086b9d88f988121a9b0c2"
+    },
+    {
+      "upstream": "packages/inworld/src/__fixtures__/stt-silence.json",
+      "swift": "Packages/swift-ai-inworld/Tests/SwiftAIInworldTests/Fixtures/stt-silence.json",
+      "sha256": "ac7b4c2410fc8b9089b131ec9b5acf46bdff520755abc18d0f6b2680a99b2e2a"
+    },
+    {
+      "upstream": "packages/inworld/src/__fixtures__/stt-voice-profile.json",
+      "swift": "Packages/swift-ai-inworld/Tests/SwiftAIInworldTests/Fixtures/stt-voice-profile.json",
+      "sha256": "7f6ab974ff68cf5565f66ba41e65d57e4d503002b075d9937f4c83536804859c"
+    },
+    {
+      "upstream": "packages/inworld/src/__fixtures__/stt-word-timestamps.json",
+      "swift": "Packages/swift-ai-inworld/Tests/SwiftAIInworldTests/Fixtures/stt-word-timestamps.json",
+      "sha256": "cdfcfc92449fdf5f37a632797a3fc6a3c0a06fd5e2ed8399c40d82db2b3eec13"
+    },
+    {
+      "upstream": "packages/inworld/src/__fixtures__/tts-character-timestamps.json",
+      "swift": "Packages/swift-ai-inworld/Tests/SwiftAIInworldTests/Fixtures/tts-character-timestamps.json",
+      "sha256": "28dbd53ba91830d2fe37caffd9f68d631c66e2e3f9af524e309f78b2dc7f07c0"
+    },
+    {
+      "upstream": "packages/inworld/src/__fixtures__/tts-default.json",
+      "swift": "Packages/swift-ai-inworld/Tests/SwiftAIInworldTests/Fixtures/tts-default.json",
+      "sha256": "555183c898004c4599a4eb6d778b32054a273a191dc9a52dad2623af10421584"
+    },
+    {
+      "upstream": "packages/inworld/src/__fixtures__/tts-error-unknown-voice.json",
+      "swift": "Packages/swift-ai-inworld/Tests/SwiftAIInworldTests/Fixtures/tts-error-unknown-voice.json",
+      "sha256": "135f359eba937075768471607ae84f8247490b4a4985d7294d41b148a47229da"
+    },
+    {
+      "upstream": "packages/inworld/src/__fixtures__/tts-lipsync-reasoning.json",
+      "swift": "Packages/swift-ai-inworld/Tests/SwiftAIInworldTests/Fixtures/tts-lipsync-reasoning.json",
+      "sha256": "e4c3d6ad66fb295b1175ab80e671d3da3ed614649313b7e8fff3333f469cedea"
+    },
+    {
+      "upstream": "packages/inworld/src/__fixtures__/tts-no-speakable-text.json",
+      "swift": "Packages/swift-ai-inworld/Tests/SwiftAIInworldTests/Fixtures/tts-no-speakable-text.json",
+      "sha256": "ab1e8e21cf1c100169426d92a4982312cd3b51de446f96f59fe2895979aa4df9"
+    },
+    {
+      "upstream": "packages/inworld/src/__fixtures__/tts-word-timestamps.json",
+      "swift": "Packages/swift-ai-inworld/Tests/SwiftAIInworldTests/Fixtures/tts-word-timestamps.json",
+      "sha256": "ce653339c585006b6c1f8ff3060218b4bb335411398e917053d05580c3484582"
+    }
+  ]
+}

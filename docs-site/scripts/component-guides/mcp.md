@@ -38,7 +38,75 @@ endpoint and receives responses on the event stream. Its `onError` callback
 reports stream parse failures and rejected posts. It requires a streaming
 `AITransport`; managed event adapters receive `.custom` transport metadata for it.
 
+## Notifications and progress
+
+Use `onNotification` to observe incoming notifications, including extension
+methods. The closure it returns unregisters just that observer. Parse standard
+envelopes with `MCPNotification(json:)`. A throwing callback reports its error
+to the client's `onUncaughtError`. Each observer processes messages in order,
+independently of the transport's response reader.
+
+```swift
+let stop = await client.onNotification { message in
+    print(message["method"]?.stringValue ?? "unknown")
+}
+let result = try await client.callTool(
+    name: "summarize",
+    options: MCPRequestOptions(
+        timeoutMilliseconds: 1_000,
+        maxTotalTimeoutMilliseconds: 5_000,
+        onProgress: { update in print(update.progress, update.message ?? "") },
+        resetTimeoutOnProgress: true
+    )
+)
+await stop()
+```
+
+A progress callback adds a request-specific token to the outgoing metadata on
+both protocol generations. Matching updates can restart the inactivity timer.
+The five-second total deadline in this example stays fixed across input rounds.
+Unmatched and late updates still reach global observers.
+
+When an abort signal fires or a deadline expires, stdio and legacy SSE send a
+best-effort `notifications/cancelled`. Modern streamable HTTP cancels the reader
+and drops late responses. A terminal response ends the HTTP read even when the
+server leaves its stream open. Custom transports can implement
+`setInboundHandler(_:)` for incoming notifications and unmatched replies, and
+declare `sendsCancellationNotification` and `dropsAbortedResponses` as appropriate.
+
+## Change subscriptions
+
+A connection negotiated with MCP `2026-07-28` can listen for changes.
+`subscribe` waits for the server's acknowledgment. Its timeout applies to that
+handshake. Check `subscription.notifications` for the accepted filter.
+
+```swift
+let subscription = try await client.subscribe(
+    notifications: MCPSubscriptionFilter(
+        toolsListChanged: true, resourceSubscriptions: ["file:///example.txt"]
+    ),
+    options: MCPRequestOptions(timeoutMilliseconds: 5_000)
+) { change in
+    switch change.method {
+    case .resourceUpdated: print(change.uri ?? "")
+    default: print(change.method.rawValue)
+    }
+}
+// Keep the handle while the view needs updates.
+await subscription.close()
+let outcome = await subscription.closed
+```
+
+Multiple subscriptions share the client. Each receives changes for its own
+acknowledged ID. A normal terminal result sets `outcome.graceful` to true.
+Cancellation carries an optional reason. Connection failure carries an error.
+Use the separate MCP events guide for event adapters and webhooks.
+
 ## Tools
+
+Both tool discovery helpers reject repeated cursors and stop after 100 pages.
+For a longer list, call `listTools(cursor:)` yourself and pass each page to
+`toolsFromDefinitions(_:)`.
 
 `tools()` returns dynamic tools whose `title` and `metadata` mirror upstream
 `McpProviderMetadata` (`clientName`, `toolName`, `title`, known annotations and
