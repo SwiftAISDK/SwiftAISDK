@@ -6788,7 +6788,7 @@
           "swiftTests": [
             "Packages/swift-ai-mcp/Tests/SwiftAIMCPTests/MCPNotificationTests.swift"
           ],
-          "detail": "Ported the inline progress, notification, cancellation, pagination and subscriptions/listen exchanges. Unknown replies reach onUncaughtError on the asynchronous Swift transport. The bounded retention test advances a monotonic clock."
+          "detail": "Ported the inline progress, notification, cancellation, pagination and subscriptions/listen exchanges. Unknown replies reach onUncaughtError on the asynchronous Swift transport. The bounded retention test advances a monotonic clock. The progress timeout test advances a task-local clock to verify the 100 ms inactivity reset and the fixed 250 ms total limit. Both standalone attempts for MCP 1.6.0 failed the former wall-clock version of the test."
         },
         {
           "path": "packages/mcp/src/tool/mcp-event-webhook.test.ts",
