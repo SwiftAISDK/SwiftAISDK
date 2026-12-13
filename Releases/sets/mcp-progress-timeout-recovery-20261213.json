@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "mcp-progress-timeout-recovery-20261213",
+  "status": "published",
+  "sourceCommit": "8fa7ea8ba68fa46dd91879835d28bb55d0910aaf",
+  "changeIDs": [
+    "mcp-progress-timeout-recovery-20261213"
+  ],
+  "packages": [
+    {
+      "package": "swift-ai-mcp",
+      "version": "1.6.1",
+      "sourceCommit": "8fa7ea8ba68fa46dd91879835d28bb55d0910aaf",
+      "exportSHA256": "5833e30b94ef1445464d3d507577684425007cc16abea05595ec2344074b4183",
+      "exportCommit": "66e505f0fa7612e4c30f220d0119fd49d33890e2",
+      "tagObject": "14ca0f8c02e1d7014d92412c922b8bfbfb5064a4",
+      "dependencies": [
+        {
+          "package": "swift-ai-core",
+          "from": "1.3.0"
+        }
+      ]
+    }
+  ],
+  "consumerVerificationSHA256": "0fa65fb050d20e6fcf6be15ccda2c629e7afa434e856c10a3f7227d0ffbef3ca"
+}

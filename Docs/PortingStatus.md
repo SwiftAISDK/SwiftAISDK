@@ -15,22 +15,17 @@ them only when investigating an earlier pass.
 
 ## Release State
 
-- The source catalog tracks 60 npm packages and 58 Swift packages. The
-  latest published set covers 57 standalone packages. Inworld speech and
-  transcription, Cohere transcription, Mistral reasoning usage, Kling 4,
-  FLUX 3.1 video, HappyWan, Anthropic web callers and Advisor usage,
-  OpenAI Responses audio and video input, Deepgram transcription
-  intelligence, Gemini Nano Banana 3, and signed Google and Vertex
-  Interactions history are in development.
-  The [source review](Archive/WeeklyUpstreamAudit20261213.md)
-  tracks remaining evidence and verification.
+- The source catalog tracks 60 npm packages and 58 Swift packages. All 58
+  Swift packages are available as standalone releases. The latest update
+  verified 54 new versions, including Inworld 1.0.0 and MCP 1.6.1.
+  See the [upstream audit](Archive/WeeklyUpstreamAudit20261213.md),
+  [modular release set](../Releases/sets/weekly-upstream-20261213.json),
+  [MCP release set](../Releases/sets/mcp-progress-timeout-recovery-20261213.json),
+  [public refs and CI](Archive/ReleaseVerification20261213.json), and
+  [SwiftPM consumer checks](Archive/PublicConsumerVerification20261213.json).
 - SwiftAISDK 3.9.0 is the current optional compatibility umbrella. Its tested
   dependency selection is `Releases/umbrella/3.9.0.json`, with the public tag
   checks in [UmbrellaConsumerVerification20261206.json](Archive/UmbrellaConsumerVerification20261206.json).
-- The [last published audit](Archive/WeeklyUpstreamAudit20261206.md) and
-  [modular release set](../Releases/sets/weekly-upstream-20261206.json)
-  link to the verified [public refs and CI](Archive/ReleaseVerification20261206.json)
-  and [SwiftPM consumer checks](Archive/PublicConsumerVerification20261206.json).
 - The later `parity-repairs-20261115` set (`Releases/sets/parity-repairs-20261115.json`)
   publishes Prodia, Rev.ai and Together AI 1.2.0 with their reviewed upstream
   tests translated; its public consumer evidence is
