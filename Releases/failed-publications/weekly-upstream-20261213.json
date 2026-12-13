@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "weekly-upstream-20261213",
+  "originalChangeID": "weekly-upstream-20261213",
+  "recoveryChangeID": "mcp-progress-timeout-recovery-20261213",
+  "predecessor": {
+    "package": "swift-ai-mcp",
+    "version": "1.6.0",
+    "sourceCommit": "3952c6803df060bf4bbf729b0908717f1228a11b",
+    "exportCommit": "80afe4e7e80df4863480496bcdaf70032c453e6b",
+    "tagObject": "cdbfa2df43459c652d4fba32d34b9be5c3a6cadd",
+    "exportSHA256": "c79bd783505b7cf27988b2cb6ac8e54ec15023b0a4d831f037d701a59ca8b2f2",
+    "dependencies": [
+      { "package": "swift-ai-core", "from": "1.3.0" }
+    ]
+  },
+  "githubReleaseID": "480013508",
+  "standaloneFailure": {
+    "runID": "49054703569",
+    "attempt": "2",
+    "jobID": "150895051678"
+  }
+}

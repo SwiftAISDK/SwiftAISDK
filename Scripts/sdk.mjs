@@ -166,7 +166,7 @@ function addPackage() {
 try {
   if (!args.length || args.includes("--help"))
     console.log(
-      `SwiftAISDK package and release tooling\n\n  dev <build|test|run|package> [args]    Use canonical sources and local package dependencies\n  dev examples <build|run> [args]      Build canonical examples locally\n  generate [--check]                     Validate and generate metadata/manifests\n  catalog validate                       Check schema, paths, ownership and dependency cycles\n  package add --upstream @ai-sdk/name [--module SwiftAIName]\n  upstream check [legacy version-check options]\n  upstream prepare [legacy diff options]\n  verify --affected --files path1,path2   Select checks; does not execute Swift tests\n\n--root <checkout> selects an isolated checkout for tooling rehearsals.\nRelease rehearsal commands (local only):\n  release plan [--id release-id] [--output plan.json]\n  release export --dry-run --plan plan.json --output new-directory\n  release rehearse --export export-directory --staging new-or-resumed-directory\n    [--baseline prior-staging] [--stop-after N] [--interrupt-after-push N]\nProduction publication:\n  release export --publication --plan plan.json --output new-directory\n  release publish --export export-directory --staging attempt-directory --ci-run completed-run-id`,
+      `SwiftAISDK package and release tooling\n\n  dev <build|test|run|package> [args]    Use canonical sources and local package dependencies\n  dev examples <build|run> [args]      Build canonical examples locally\n  generate [--check]                     Validate and generate metadata/manifests\n  catalog validate                       Check schema, paths, ownership and dependency cycles\n  package add --upstream @ai-sdk/name [--module SwiftAIName]\n  upstream check [legacy version-check options]\n  upstream prepare [legacy diff options]\n  verify --affected --files path1,path2   Select checks; does not execute Swift tests\n\n--root <checkout> selects an isolated checkout for tooling rehearsals.\nRelease rehearsal commands (local only):\n  release plan [--id release-id] [--recover publication-id] [--output plan.json]\n  release export --dry-run --plan plan.json --output new-directory\n  release rehearse --export export-directory --staging new-or-resumed-directory\n    [--baseline prior-staging] [--stop-after N] [--interrupt-after-push N]\nProduction publication:\n  release export --publication --plan plan.json --output new-directory\n  release publish --export export-directory --staging attempt-directory --ci-run completed-run-id`,
     );
   else if (args[0] === "dev") {
     ensure(args.length >= 2, "Usage: sdk.mjs dev <build|test|run|package> [Swift arguments]");
@@ -203,10 +203,11 @@ try {
       ),
     );
   } else if (args[0] === "release" && args[1] === "plan") {
-    options(2, { "--id": true, "--output": true });
+    options(2, { "--id": true, "--output": true, "--recover": true });
     const result = releases.plan(
       root,
       args.includes("--id") ? value("--id") : "modular-pilot",
+      { recover: args.includes("--recover") ? value("--recover") : undefined },
     );
     if (args.includes("--output")) {
       const output = path.resolve(value("--output"));

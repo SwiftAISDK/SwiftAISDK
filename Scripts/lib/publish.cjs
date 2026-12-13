@@ -49,6 +49,24 @@ function github(root, canonical) {
         repo.permissions?.push && repo.default_branch === "main", "Destination is not a writable public distribution repository");
       return { url: `git@github.com:${match[1]}.git`, name: match[1], id: repo.id };
     },
+    verifyFailedStandalone(destination, { predecessor, githubReleaseID, standaloneFailure }) {
+      const repo = `repos/${destination.name}`;
+      const { runID, attempt, jobID } = standaloneFailure;
+      const exported = api(`${repo}/releases/tags/${predecessor.version}`);
+      ensure(String(exported.id) === githubReleaseID && exported.tag_name === predecessor.version &&
+        exported.target_commitish === predecessor.exportCommit && !exported.draft && !exported.prerelease,
+      "The predecessor GitHub Release differs from the failed publication record");
+      const run = api(`${repo}/actions/runs/${runID}`);
+      const { jobs } = api(`${repo}/actions/runs/${runID}/attempts/${attempt}/jobs`);
+      const job = jobs.find((item) => String(item.id) === jobID);
+      ensure(String(run.id) === runID && String(run.run_attempt) === attempt &&
+        run.head_sha === predecessor.exportCommit && run.head_branch === "main" && run.event === "push" &&
+        run.path === ".github/workflows/ci.yml" && run.status === "completed" && run.conclusion === "failure" &&
+        job?.name === "package / test" && job.head_sha === predecessor.exportCommit &&
+        job.status === "completed" && job.conclusion === "failure" &&
+        job.steps.some((step) => step.name === "Build and test package" && step.conclusion === "failure"),
+      "The predecessor has no matching failed standalone attempt");
+    },
     release(destination, receipt, notes, notesFile) {
       // Listing a repository is unambiguous: auth/server failures must not be
       // mistaken for a missing release and retried as a write.
@@ -91,6 +109,16 @@ function publish(root, directory, staging, { ciRun, canonical = "SwiftAISDK/Swif
     "Publication staging overlaps through a symlink");
   const transport = backend || github(root, canonical);
   const ci = transport.verifyCI(candidate.source.commit, ciRun);
+  const recovery = candidate.recovery;
+  if (recovery) {
+    const originalChange = `Releases/changes/${recovery.originalChangeID}.json`;
+    const originalSource = recovery.predecessor.sourceCommit;
+    run("git", ["merge-base", "--is-ancestor", originalSource, candidate.source.commit], root);
+    ensure(originalSource !== candidate.source.commit &&
+      run("git", ["show", `${originalSource}:${originalChange}`], root) ===
+        fs.readFileSync(path.join(root, originalChange), "utf8").trim(),
+    "The original reviewed change differs from the failed canonical source");
+  }
   const identity = {
     name: run("git", ["show", "-s", "--format=%an", candidate.source.commit], root),
     email: run("git", ["show", "-s", "--format=%ae", candidate.source.commit], root),
@@ -123,11 +151,15 @@ function publish(root, directory, staging, { ciRun, canonical = "SwiftAISDK/Swif
         verifyRefs(refs(dest.url, verified.version, staging, identity), verified);
       }
       const destination = destinations.get(entry.package);
-      const previous = history.filter((p) => p.package === entry.package)
+      const previous = recovery?.predecessor ?? history.filter((p) => p.package === entry.package)
         .sort((a, b) => compare(b.version, a.version))[0];
       const repository = path.join(staging, "repositories", entry.package);
       const candidateFile = path.join(staging, `${entry.package}.json`);
       let remote = refs(destination.url, entry.version, staging, identity);
+      if (recovery) {
+        verifyRefs(refs(destination.url, previous.version, staging, identity), previous);
+        transport.verifyFailedStandalone(destination, recovery);
+      }
       if (!fs.existsSync(candidateFile)) {
         ensure(!remote[`refs/tags/${entry.version}`] &&
           (previous ? remote["refs/heads/main"] === previous.exportCommit : !remote["refs/heads/main"]),
@@ -159,6 +191,17 @@ function publish(root, directory, staging, { ciRun, canonical = "SwiftAISDK/Swif
         git(["rev-parse", `${entry.version}^{}`], repository, identity) === receipt.exportCommit &&
         git(["rev-parse", `refs/tags/${entry.version}`], repository, identity) === receipt.tagObject &&
         json(committedFiles(repository, receipt.exportCommit)) === json(entry.files), "Local candidate payload/tag changed");
+      if (recovery) {
+        const priorFiles = committedFiles(repository, previous.exportCommit);
+        const provenance = JSON.parse(git(["show", `${previous.exportCommit}:PROVENANCE.json`], repository, identity));
+        ensure(git(["rev-parse", `${receipt.exportCommit}^`], repository, identity) === previous.exportCommit &&
+          hash(json(priorFiles)) === previous.exportSHA256 &&
+          provenance.package === previous.package && provenance.version === previous.version &&
+          provenance.releaseID === recovery.id && provenance.source.commit === previous.sourceCommit &&
+          provenance.source.workingTree === false && json(provenance.dependencies) === json(previous.dependencies),
+        "The failed predecessor payload or recovery commit parent differs");
+        verifyRefs(refs(destination.url, previous.version, staging, identity), previous);
+      }
       if (!remote[`refs/tags/${entry.version}`]) {
         ensure(previous ? remote["refs/heads/main"] === previous.exportCommit : !remote["refs/heads/main"],
           "Destination main changed before publication");

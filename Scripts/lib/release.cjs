@@ -139,7 +139,63 @@ function packageInputs(data, p) {
     if (fs.existsSync(path.join(data.root, name))) roots.push(name);
   return [...new Set(roots.flatMap((r) => filesIn(data.root, r)))].sort();
 }
-function plan(root, id = "modular-pilot") {
+const failedPublications = "Releases/failed-publications";
+
+function checkAppendOnly(root, directory, label) {
+  const committed = git(["ls-tree", "-r", "--name-only", "HEAD", directory], root)
+    .split("\n").filter((file) => file.endsWith(".json"));
+  for (const file of committed) {
+    const prior = spawnSync("git", ["show", `HEAD:${file}`], { cwd: root });
+    ensure(prior.status === 0 && fs.existsSync(path.join(root, file)) &&
+      prior.stdout.equals(fs.readFileSync(path.join(root, file))),
+    `${label} record was modified or deleted: ${file}`);
+  }
+}
+
+function recoveryFor(failures, changes, consumed, known, latest, requestedID) {
+  const originals = new Set(), fixes = new Set(), open = [];
+  for (const record of failures) {
+    const { originalChangeID, recoveryChangeID, predecessor } = record;
+    const { package: unit, version, sourceCommit } = predecessor;
+    ensure(!originals.has(originalChangeID) && !fixes.has(recoveryChangeID),
+      `Duplicate recovery change linkage: ${record.id}`);
+    originals.add(originalChangeID);
+    fixes.add(recoveryChangeID);
+    ensure(!known.has(`${unit}@${version}`),
+      `Failed publication is listed as accepted: ${unit}@${version}`);
+    const original = changes.find((c) => c.id === originalChangeID && c.status === "reviewed");
+    const fix = changes.find((c) => c.id === recoveryChangeID && c.status === "reviewed");
+    const delivered = original?.packages.find((p) => p.package === unit);
+    ensure(original !== fix && delivered && fix?.packages.length === 1 &&
+      fix.packages[0].package === unit && fix.packages[0].bump === "patch",
+    `Recovery requires the original reviewed change and one corrective patch: ${record.id}`);
+    const originalSet = consumed.get(originalChangeID), successorSet = consumed.get(recoveryChangeID);
+    if (originalSet || successorSet) {
+      const unaffected = original.packages.filter((p) => p.package !== unit);
+      const peersAccepted = unaffected.length === 0 ? originalSet === successorSet
+        : originalSet?.sourceCommit === sourceCommit && originalSet.packages.length === unaffected.length &&
+          unaffected.every((p) => originalSet.packages.some((q) => p.package === q.package));
+      ensure(peersAccepted &&
+        successorSet?.packages.length === 1 && successorSet.packages[0].package === unit &&
+        successorSet.packages[0].version === versionAfter(version, "patch") &&
+        successorSet.sourceCommit !== sourceCommit,
+      `Recovery acceptance must cover the original peers and repaired successor: ${record.id}`);
+    } else {
+      ensure(versionAfter(latest.get(unit)?.version, delivered.bump) === version,
+        `Failed publication differs from the reviewed release version: ${record.id}`);
+      open.push(record);
+    }
+  }
+  if (requestedID) {
+    const record = open.find((r) => r.id === requestedID);
+    ensure(record, `No pending failed publication to recover: ${requestedID}`);
+    return record;
+  }
+  ensure(open.length === 0, `Pending failed publication: use --recover ${open[0]?.id}`);
+  return null;
+}
+
+function plan(root, id = "modular-pilot", { recover } = {}) {
   ensure(/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id), "Invalid release id");
   const data = readCatalog(root),
     defs = read(localPath(root, "Releases/schema.json", true)).$defs;
@@ -149,24 +205,11 @@ function plan(root, id = "modular-pilot") {
     !sets.some((set) => set.id === id),
     "Release id already belongs to a published set",
   );
-  // A previously committed release record is append-only. New records are
-  // produced only after the real publication/consumer gate in M5.
-  const committedRecords = git(
-    ["ls-tree", "-r", "--name-only", "HEAD", "Releases/sets"],
-    root,
-  )
-    .split("\n")
-    .filter((file) => file.endsWith(".json"));
-  for (const file of committedRecords) {
-    const prior = spawnSync("git", ["show", `HEAD:${file}`], { cwd: root });
-    ensure(
-      prior.status === 0 &&
-        fs.existsSync(path.join(root, file)) &&
-        prior.stdout.equals(fs.readFileSync(path.join(root, file))),
-      `Published release record was modified or deleted: ${file}`,
-    );
-  }
-  const consumed = new Set(),
+  checkAppendOnly(root, "Releases/sets", "Published release");
+  checkAppendOnly(root, failedPublications, "Failed publication");
+  const failures = fs.existsSync(path.join(root, failedPublications))
+    ? records(root, failedPublications, "failedPublication", defs) : [];
+  const consumed = new Map(),
     latest = new Map(),
     known = new Set();
   for (const set of sets) {
@@ -180,7 +223,7 @@ function plan(root, id = "modular-pilot") {
     );
     for (const change of set.changeIDs) {
       ensure(!consumed.has(change), `Change consumed twice: ${change}`);
-      consumed.add(change);
+      consumed.set(change, set);
     }
     for (const p of set.packages) {
       ensure(
@@ -203,8 +246,10 @@ function plan(root, id = "modular-pilot") {
         latest.set(p.package, p);
     }
   }
+  const recovery = recoveryFor(failures, changes, consumed, known, latest, recover);
   const pending = changes.filter(
-      (c) => c.status === "reviewed" && !consumed.has(c.id),
+      (c) => c.status === "reviewed" && !consumed.has(c.id) &&
+        (!recovery || c.id === recovery.recoveryChangeID),
     ),
     selected = new Map();
   for (const change of pending) {
@@ -260,7 +305,7 @@ function plan(root, id = "modular-pilot") {
         change = selected.get(id);
       return {
         package: id,
-        version: versionAfter(latest.get(id)?.version, change.bump),
+        version: versionAfter(recovery?.predecessor.version ?? latest.get(id)?.version, change.bump),
         bump: change.bump,
         repository: p.repository,
         dependencies: p.dependencies,
@@ -275,7 +320,7 @@ function plan(root, id = "modular-pilot") {
   for (const p of data.catalog.packages.filter(
     (p) => p.state === "extracted",
   )) {
-    if (latest.has(p.id) && !selected.has(p.id))
+    if (!recovery && latest.has(p.id) && !selected.has(p.id))
       ensure(
         json(p.dependencies) === json(latest.get(p.id).dependencies),
         `Changed dependency requirements need a release entry: ${p.id}`,
@@ -321,6 +366,7 @@ function plan(root, id = "modular-pilot") {
       "Releases/schema.json",
       ...filesIn(root, "Releases/changes"),
       ...filesIn(root, "Releases/sets"),
+      ...(failures.length ? filesIn(root, failedPublications) : []),
       ...filesIn(root, "Scripts/lib"),
       "Scripts/sdk.mjs",
     ]),
@@ -337,6 +383,7 @@ function plan(root, id = "modular-pilot") {
     id,
     status: "candidate",
     publicationReady: false,
+    ...(recovery ? { recovery } : {}),
     source: {
       commit: dirty ? null : baseCommit,
       baseCommit,
@@ -369,7 +416,7 @@ function validatePlan(root, candidate) {
     candidate.status === "candidate" && candidate.schemaVersion === 1,
     "Not a release candidate plan",
   );
-  const fresh = plan(root, candidate.id);
+  const fresh = plan(root, candidate.id, { recover: candidate.recovery?.id });
   ensure(
     json(fresh) === json(candidate),
     "Release plan is stale: source, changes, dependency graph or Git state changed",

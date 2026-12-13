@@ -132,6 +132,32 @@ No per-provider publication workflow or hand-edited distribution source is neede
 public consumer checks, retain their evidence, then finalize the published set.
 No new canonical root tag is made while its manifest depends on local packages.
 
+## Recover a failed standalone release
+
+An immutable tag with a failed standalone run belongs in
+`failed-publications/<publication-id>.json`. Record the original reviewed change,
+the annotated tag and export receipt, the GitHub Release ID, and the failed
+run, attempt and job. Link one reviewed patch for the affected package. Commit
+this record before generating the recovery plan.
+
+```sh
+node Scripts/sdk.mjs release plan --id recovery-id --recover publication-id \
+  --output .build/release/recovery-plan.json
+```
+
+The candidate contains one package at the next patch version. Production
+publication verifies the failed attempt, the predecessor's remote refs and
+export bytes, and the new commit's parent. Compatible dependencies still come
+from accepted releases. Use a new staging directory for the corrective export
+and keep the original publication journal. Resume an interrupted correction
+with its own staging directory.
+
+After the patch passes standalone CI and public consumer checks, append the
+accepted peer packages and the corrective patch in the same canonical commit.
+Use a separate release set for each source SHA. If the original change had only
+one package, record both change IDs in the patch's set. The failed tag stays in
+publication history with its failure record.
+
 ## Optional tooling verification
 
 These expensive rehearsals run locally when changing publication or synchronization

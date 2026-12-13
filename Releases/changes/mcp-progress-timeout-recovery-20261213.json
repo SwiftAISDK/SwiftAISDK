@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "mcp-progress-timeout-recovery-20261213",
+  "status": "reviewed",
+  "summary": "Verify MCP progress timeouts with a controlled clock.",
+  "packages": [
+    {
+      "package": "swift-ai-mcp",
+      "bump": "patch",
+      "notes": "Exercise the 100 ms inactivity reset and fixed total limit with controlled time, matching the @ai-sdk/mcp 2.0.115 fake-timer scenario.",
+      "compatibility": "Retains all 1.6.0 protocol changes, production timeout behavior, and the Core 1.3.0 minimum."
+    }
+  ]
+}

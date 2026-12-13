@@ -413,6 +413,92 @@ test("production rejects dirty source and conflicting public tags before depende
   assert.equal(release.git(["rev-parse", "1.0.0"], remote), tag);
 });
 
+test("a failed standalone tag is a verified recovery parent and remains outside accepted sets", (t) => {
+  const { publish } = require("../lib/publish.cjs");
+  const { dir, parent } = fixture(t);
+  const commit = (message) => {
+    release.git(["add", "."], dir);
+    release.git(["commit", "-q", "-m", message], dir);
+  };
+  const change = (id, packages) => write(dir, `Releases/changes/${id}.json`, {
+    schemaVersion: 1, id, status: "reviewed", summary: "Fixture release",
+    packages: packages.map((unit) => ({
+      package: unit, bump: "patch", notes: "Fixture correction", compatibility: "No API change",
+    })),
+  });
+  const receipt = ({ githubRelease, repository, ...p }) => p;
+  const accepted = (id, journal, packages, changeIDs = [id]) => write(dir, `Releases/sets/${id}.json`, {
+    schemaVersion: 1, id, status: "published", sourceCommit: journal.sourceCommit, changeIDs,
+    packages: packages.map(receipt), consumerVerificationSHA256: "e".repeat(64),
+  });
+  const remotes = new Map();
+  let verifyFailure = false;
+  const backend = {
+    verifyCI: (sourceCommit) => ({ sourceCommit, id: 1 }),
+    remote: (p) => ({ name: p.package, url: remotes.get(p.package) }),
+    release: (_, p) => ({ id: 2, target: p.exportCommit }),
+    verifyFailedStandalone(destination, recovery) {
+      assert.equal(destination.name, recovery.predecessor.package);
+      assert(verifyFailure, "failed attempt required");
+    },
+  };
+  const prepare = (id, recover) => {
+    const candidate = release.plan(dir, id, { recover });
+    const output = path.join(parent, `${id}-export`);
+    release.exportRelease(dir, candidate, output, { publication: true });
+    return { candidate, output, stage: path.join(parent, `${id}-staging`) };
+  };
+  const initial = prepare("modular-pilot");
+  for (const p of initial.candidate.packages) {
+    const remote = path.join(parent, `${p.package}.git`);
+    release.git(["init", "--bare", "-q", "--initial-branch=main", remote], dir);
+    remotes.set(p.package, remote);
+  }
+  const base = publish(dir, initial.output, initial.stage, { backend });
+  accepted("modular-pilot", base, base.packages);
+  const unit = "swift-ai-openai", sibling = "swift-ai-anthropic";
+  change("two-patches", [unit, sibling]);
+  commit("Record accepted base and review next packages");
+  const original = prepare("two-patches");
+  const published = publish(dir, original.output, original.stage, { backend });
+  const predecessor = receipt(published.packages.find((p) => p.package === unit));
+  const remote = remotes.get(unit);
+  const failureFile = "Releases/failed-publications/two-patches.json";
+  const failure = {
+    schemaVersion: 1, id: "two-patches", originalChangeID: "two-patches",
+    recoveryChangeID: "openai-repair", predecessor, githubReleaseID: "2",
+    standaloneFailure: { runID: "3", attempt: "2", jobID: "4" },
+  };
+  write(dir, failureFile, failure);
+  change("openai-repair", [unit]);
+  assert.throws(() => release.plan(dir), /already belongs/);
+  assert.throws(() => release.plan(dir, "unrelated"), /Pending failed publication/);
+  commit("Record failed standalone and review corrective change");
+  assert.throws(() => release.plan(dir, "wrong", { recover: "unrelated" }), /No pending failed publication/);
+  const fix = prepare("openai-repair", failure.id);
+  assert.deepEqual(fix.candidate.packages.map((p) => [p.package, p.version]), [[unit, "1.0.2"]]);
+  assert.throws(() => publish(dir, fix.output, fix.stage, { backend }), /failed attempt required/);
+  assert.equal(release.git(["rev-parse", "refs/heads/main"], remote), predecessor.exportCommit);
+  verifyFailure = true;
+  assert.throws(() => publish(dir, fix.output, fix.stage, { backend, afterPush: () => {
+    throw Error("interrupted before readback");
+  } }), /interrupted before readback/);
+  const repaired = publish(dir, fix.output, fix.stage, { backend });
+  const [successor] = repaired.packages;
+  assert.equal(release.git(["rev-parse", `${successor.exportCommit}^`], remote), predecessor.exportCommit);
+  assert.equal(release.git(["rev-parse", "refs/tags/1.0.1"], remote), predecessor.tagObject);
+  assert.equal(release.git(["rev-parse", "refs/heads/main"], remotes.get(sibling)),
+    published.packages.find((p) => p.package === sibling).exportCommit);
+  accepted("two-patches", published, published.packages);
+  assert.throws(() => release.plan(dir, "next"), /Failed publication is listed as accepted/);
+  accepted("two-patches", published, published.packages.filter((p) => p.package !== unit));
+  assert.throws(() => release.plan(dir, "next"), /must cover the original peers and repaired successor/);
+  accepted("openai-repair", repaired, repaired.packages);
+  assert.deepEqual(release.plan(dir, "next").packages, []);
+  fs.unlinkSync(path.join(dir, failureFile));
+  assert.throws(() => release.plan(dir, "next"), /Failed publication record was modified or deleted/);
+});
+
 
 test("rehearsal fixtures remain usable after production changes are consumed", (t) => {
   assert.throws(() => seedPilot(root), /canonical checkout/);

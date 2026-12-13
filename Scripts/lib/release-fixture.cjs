@@ -17,7 +17,7 @@ function seedPilot(snapshot) {
   }
   fs.writeFileSync(path.join(snapshot, "Porting/packages.json"), json(data.catalog));
   require("./generate.cjs").generate(snapshot);
-  for (const sub of ["changes", "sets"]) {
+  for (const sub of ["changes", "sets", "failed-publications"]) {
     const directory = path.join(snapshot, "Releases", sub);
     fs.mkdirSync(directory, { recursive: true });
     for (const name of fs.readdirSync(directory).filter((f) => f.endsWith(".json")))
