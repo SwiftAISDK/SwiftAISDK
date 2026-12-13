@@ -2,7 +2,13 @@
   "schemaVersion": 1,
   "date": "2026-12-13",
   "baseline": "6c4ac0b504ab596aada938265e890b3c4aba6636",
-  "status": "local-verified",
+  "status": "verified-and-published",
+  "publication": {
+    "modularReleaseVerification": "Docs/Archive/ReleaseVerification20261213.json",
+    "modularConsumerVerification": "Docs/Archive/PublicConsumerVerification20261213.json",
+    "umbrellaVersion": "3.10.0",
+    "umbrellaConsumerVerification": "Docs/Archive/UmbrellaConsumerVerification20261213.json"
+  },
   "trackedPackages": [
     {
       "package": "@ai-sdk/alibaba",

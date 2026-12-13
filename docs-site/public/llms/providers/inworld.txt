@@ -8,7 +8,25 @@ Provider ID: `inworld` · Upstream package: `@ai-sdk/inworld`
 
 ## Package
 
-This provider is available through the complete `SwiftAISDK` umbrella (`import SwiftAISDK`).
+The complete `SwiftAISDK` umbrella (`import SwiftAISDK`) already includes this provider.
+For a smaller dependency graph, add only core and `swift-ai-inworld`:
+
+```swift
+// Package.swift
+.package(url: "https://github.com/SwiftAISDK/swift-ai-core.git", from: "1.10.0"),
+.package(url: "https://github.com/SwiftAISDK/swift-ai-inworld.git", from: "1.0.0"),
+
+// Target dependencies
+.product(name: "SwiftAI", package: "swift-ai-core"),
+.product(name: "SwiftAIInworld", package: "swift-ai-inworld"),
+```
+
+```swift
+import SwiftAI
+import SwiftAIInworld
+```
+
+Versions shown are from the tested 3.10.0 release set. See [Install](https://swiftaisdk.github.io/SwiftAISDK/getting-started/install/) for credentials and native factory settings.
 
 ## Credentials
 

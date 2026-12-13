@@ -1,6 +1,6 @@
 # Weekly upstream audit, 2026-12-13
 
-**Local verification passed.** The audit and draft Swift selections are prepared. Publication requires hosted verification. The [machine-readable audit](WeeklyUpstreamAudit20261213.json) records matching-release refs, archive digests, file dispositions, remaining gaps and draft Swift versions. Local tests cover the indicated deltas only. Earlier missing case translations remain open.
+**Publication and public package verification passed.** The [54 modular releases](ReleaseVerification20261213.json) passed standalone CI, and [65 public clients and 58 minimum graphs](PublicConsumerVerification20261213.json) passed. The [umbrella checks](UmbrellaConsumerVerification20261213.json) passed for SwiftAISDK 3.10.0, the preserved 2.8.1 client and the 58-package minimum graph. The [machine-readable audit](WeeklyUpstreamAudit20261213.json) records matching-release refs, archive digests, file dispositions and retained gaps. Earlier missing case translations remain open.
 
 The registry prefix, search and explicit names yielded 101 published packages including ai. Four example names returned HTTP 404 (@ai-sdk/example, @ai-sdk/maintenance-fixture, @ai-sdk/migration-fixture, @ai-sdk/name). Inworld is a new provider. Meta is a new empty seed. Inception, SpaceXAI, specification and tools remain seeds.
 

@@ -23,9 +23,11 @@ them only when investigating an earlier pass.
   [MCP release set](../Releases/sets/mcp-progress-timeout-recovery-20261213.json),
   [public refs and CI](Archive/ReleaseVerification20261213.json), and
   [SwiftPM consumer checks](Archive/PublicConsumerVerification20261213.json).
-- SwiftAISDK 3.9.0 is the current optional compatibility umbrella. Its tested
-  dependency selection is `Releases/umbrella/3.9.0.json`, with the public tag
-  checks in [UmbrellaConsumerVerification20261206.json](Archive/UmbrellaConsumerVerification20261206.json).
+- SwiftAISDK 3.10.0 is the current optional compatibility umbrella. Its
+  [tested dependency selection](../Releases/umbrella/3.10.0.json) covers 58
+  packages. The [public tag checks](Archive/UmbrellaConsumerVerification20261213.json)
+  cover the 3.10.0 and 2.8.1 clients, the exact minimum graph and 1,771 tests
+  against the public 3.10.0 tag.
 - The later `parity-repairs-20261115` set (`Releases/sets/parity-repairs-20261115.json`)
   publishes Prodia, Rev.ai and Together AI 1.2.0 with their reviewed upstream
   tests translated; its public consumer evidence is
