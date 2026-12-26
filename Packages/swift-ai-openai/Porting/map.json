@@ -39,6 +39,7 @@
         "packages/openai/src/realtime/openai-realtime-model.test.ts",
         "packages/openai/src/realtime/realtime-model-v4.test-d.ts",
         "packages/openai/src/responses/convert-to-openai-responses-input-tool-search.test.ts",
+        "packages/openai/src/remove-unsupported-prompt-cache-breakpoints.test.ts",
         "packages/openai/src/responses/convert-to-openai-responses-input.test.ts",
         "packages/openai/src/responses/expand-parallel-tool-call.test.ts",
         "packages/openai/src/responses/openai-responses-api.test.ts",
@@ -75,6 +76,7 @@
       "Packages/swift-ai-openai/Sources/SwiftAIOpenAI/OpenAIModelCapabilities.swift",
       "Packages/swift-ai-openai/Sources/SwiftAIOpenAI/OpenAIOptions.swift",
       "Packages/swift-ai-openai/Sources/SwiftAIOpenAI/OpenAIProvider.swift",
+      "Packages/swift-ai-openai/Sources/SwiftAIOpenAI/OpenAIRealtimeModel.swift",
       "Packages/swift-ai-openai/Sources/SwiftAIOpenAI/OpenAIResponsesAdditionalTools.swift",
       "Packages/swift-ai-openai/Sources/SwiftAIOpenAI/OpenAIResponsesBatchLanguageModel.swift",
       "Packages/swift-ai-openai/Sources/SwiftAIOpenAI/OpenAIResponsesInput.swift",
@@ -94,7 +96,8 @@
       "Packages/swift-ai-openai/Sources/SwiftAIOpenAI/OpenAITelemetryRedaction.swift",
       "Packages/swift-ai-openai/Sources/SwiftAIOpenAI/OpenAITools.swift",
       "Packages/swift-ai-openai/Sources/SwiftAIOpenAI/PublishedModelCapabilities.swift",
-      "Sources/SwiftAISDK/Models/OpenAICompatibleConfig.swift"
+      "Sources/SwiftAISDK/Models/OpenAICompatibleConfig.swift",
+      "Packages/swift-ai-openai/Sources/SwiftAIOpenAI/OpenResponsesExtensions.swift"
     ],
     "tests": [
       "Packages/swift-ai-openai/Tests/SwiftAIOpenAITests/FixtureDownloadTransport.swift",
@@ -103,6 +106,7 @@
       "Packages/swift-ai-openai/Tests/SwiftAIOpenAITests/OpenAILiveModelTests.swift",
       "Packages/swift-ai-openai/Tests/SwiftAIOpenAITests/OpenAIMediaTests.swift",
       "Packages/swift-ai-openai/Tests/SwiftAIOpenAITests/OpenAIProgrammaticAndForwardCompatibilityTests.swift",
+      "Packages/swift-ai-openai/Tests/SwiftAIOpenAITests/OpenAIRealtimeModelTests.swift",
       "Packages/swift-ai-openai/Tests/SwiftAIOpenAITests/OpenAIReleasedBatchRetentionTests.swift",
       "Packages/swift-ai-openai/Tests/SwiftAIOpenAITests/OpenAIReleasedModelCapabilitiesTests.swift",
       "Packages/swift-ai-openai/Tests/SwiftAIOpenAITests/OpenAIReleasedStreamingTests.swift",

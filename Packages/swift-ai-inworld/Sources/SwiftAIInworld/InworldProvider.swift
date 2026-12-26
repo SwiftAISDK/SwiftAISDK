@@ -48,7 +48,7 @@ public struct InworldProviderSettings: Sendable {
         }
         let client = AIProviderHTTPClient(
             providerID: provider, headers: auth, transport: transport,
-            userAgentSuffix: "ai-sdk-inworld/3.0.1",
+            userAgentSuffix: "ai-sdk-inworld/3.0.8",
             url: { _, path in try providerURL(base + path, queryParams: [:]) }
         )
         let request = try client.request(path: path, modelID: modelID, body: body, headers: callHeaders, abortSignal: abortSignal)

@@ -5,7 +5,7 @@ import SwiftAIProviderUtilities
 
 
 /// The published `@ai-sdk/fish-audio` package version mirrored by this port.
-public let fishAudioProviderVersion = "3.0.70"
+public let fishAudioProviderVersion = "3.0.78"
 
 /// Creates a Fish Audio provider using the same defaults as
 /// `createFishAudio` from `@ai-sdk/fish-audio`.
@@ -68,8 +68,7 @@ public final class FishAudioProvider: AIProvider, @unchecked Sendable {
         try speechModel(modelID)
     }
 
-    /// Fish Audio currently exposes a single ASR model. The model ID is a
-    /// local routing label and is not sent to `/v1/asr`.
+    /// Sends the selected ASR model as the `model` header to `/v1/asr`.
     public func transcriptionModel(
         _ modelID: String = "transcribe-1"
     ) throws -> any TranscriptionModel {

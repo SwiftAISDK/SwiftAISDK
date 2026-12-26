@@ -25,6 +25,20 @@ import SwiftAITransport
         #expect(image["quality"] == "high"); #expect(image["background"] == "opaque")
     }
 
+    @Test(arguments: ["mai-transcribe-2.5", "MAI-Transcribe-2.5"])
+    func azureSpeechTranscribe25DefaultsToSegments(_ modelID: String) async throws {
+        let transport = RecordingTransport(response: jsonResponse(#"{"combinedPhrases":[{"text":"Hello"}],"phrases":[]}"#))
+        let provider = try AzureOpenAIProvider(resourceName: "test", configuration: .init(apiKey: "key", transport: transport))
+        _ = try await provider.transcriptionModel(modelID).transcribe(.init(audio: Data([1]), mimeType: "audio/wav"))
+        let request = try #require(await transport.requests().first)
+        #expect(request.url.path == "/speechtotext/transcriptions:transcribe")
+        let body = String(decoding: try #require(request.body), as: UTF8.self)
+        let json = try #require(body.components(separatedBy: "name=\"definition\"\r\n\r\n").last?.components(separatedBy: "\r\n").first)
+        #expect(try decodeJSONBody(Data(json.utf8)) == [
+            "enhancedMode": ["enabled": true, "model": "MAI-Transcribe-2.5", "modelOptions": ["timestamps": "segment"]]
+        ])
+    }
+
     @Test func azureSpeechSharedTimingsAndWordResultsMatchPublishedBehavior() async throws {
         let transport = RecordingTransport(response: jsonResponse(#"{"combinedPhrases":[{"text":"Um"}],"phrases":[{"text":"Um","offsetMilliseconds":120,"durationMilliseconds":220,"words":[{"text":"Um","offsetMilliseconds":120,"durationMilliseconds":220}]}]}"#))
         let provider = try AzureOpenAIProvider(resourceName: "test", configuration: .init(apiKey: "key", transport: transport))

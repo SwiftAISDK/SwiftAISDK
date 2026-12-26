@@ -153,7 +153,7 @@ struct VoyageUpstreamEmbeddingTests {
         #expect(headers["content-type"] == "application/json")
         #expect(headers["custom-provider-header"] == "provider-header-value")
         #expect(headers["custom-request-header"] == "request-header-value")
-        #expect(headers["user-agent"]?.contains("ai-sdk-voyage/2.0.94") == true)
+        #expect(headers["user-agent"]?.contains("ai-sdk-voyage/2.0.101") == true)
     }
 
     @Test func usesDetailAsTheErrorMessage() async throws {

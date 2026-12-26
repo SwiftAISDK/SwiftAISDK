@@ -272,15 +272,25 @@ func alibabaUserContentParts(
             object = ["type": .string("image_url"), "image_url": .object(["url": .string(url)])]
         case let .data(mimeType, data, _), let .file(mimeType, data, _, _):
             let topLevel = topLevelMediaType(mimeType)
-            guard topLevel == "image" || topLevel == "video" else {
-                throw alibabaUnsupportedFunctionality("Only image and video file parts are supported")
+            guard ["image", "audio", "video"].contains(topLevel) else {
+                throw alibabaUnsupportedFunctionality("Only image, audio, and video file parts are supported")
             }
             let mediaType = try resolveFullMediaType(mediaType: mimeType, data: data)
-            let kind = topLevel + "_url"
-            object = [
-                "type": .string(kind),
-                kind: .object(["url": .string("data:\(mediaType);base64,\(data.base64EncodedString())")])
-            ]
+            if topLevel == "audio" {
+                object = alibabaAudioPart("data:;base64," + data.base64EncodedString(), mediaType: mediaType)
+            } else {
+                let kind = topLevel + "_url"
+                object = [
+                    "type": .string(kind),
+                    kind: .object(["url": .string("data:\(mediaType);base64,\(data.base64EncodedString())")])
+                ]
+            }
+        case let .providerReference(mimeType, reference, _, _) where topLevelMediaType(mimeType) == "audio":
+            guard let url = reference["alibaba"] ?? reference["openaiCompatible"],
+                  url.hasPrefix("https://") || url.hasPrefix("http://"), isFullMediaType(mimeType) else {
+                throw alibabaUnsupportedFunctionality("file parts with provider references")
+            }
+            object = alibabaAudioPart(url, mediaType: mimeType)
         case let .providerReference(mimeType, reference, _, _) where topLevelMediaType(mimeType) == "video" && reference["openaiCompatible"] != nil:
             object = ["type": "video_url", "video_url": ["url": .string(reference["openaiCompatible"] ?? "")]]
         case .providerReference:
@@ -296,6 +306,16 @@ func alibabaUserContentParts(
         parts.append(.object(object))
     }
     return AlibabaPreparedMessageParts(parts: parts, warnings: warnings)
+}
+
+private func alibabaAudioPart(_ data: String, mediaType: String) -> [String: JSONValue] {
+    let format: String
+    switch mediaType.lowercased() {
+    case "audio/mp3", "audio/mpeg": format = "mp3"
+    case "audio/vnd.wave", "audio/wave", "audio/x-wav": format = "wav"
+    default: format = String(mediaType.dropFirst("audio/".count))
+    }
+    return ["type": "input_audio", "input_audio": ["data": .string(data), "format": .string(format)]]
 }
 
 func alibabaUserPartFeature(_ part: AIContentPart) -> String {

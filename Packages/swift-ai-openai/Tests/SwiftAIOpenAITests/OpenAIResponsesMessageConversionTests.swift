@@ -46,7 +46,7 @@ import Testing
     #expect(request.headers["authorization"] == "Bearer test-key")
     #expect(request.headers["openai-organization"] == "org-123")
     #expect(request.headers["openai-project"] == "proj-123")
-    #expect(request.headers["user-agent"] == "ai-sdk-openai/4.0.134")
+    #expect(request.headers["user-agent"] == "ai-sdk-openai/4.0.144")
     let body = try decodeJSONBody(try #require(request.body))
     #expect(body["model"]?.stringValue == "gpt-5-mini")
     #expect(body["temperature"] == nil)
@@ -110,7 +110,7 @@ import Testing
 @Test func openAIResponsesConvertsProviderReferencesInToolResultContentLikeUpstream() async throws {
     let transport = RecordingTransport(response: jsonResponse(#"{"id":"resp-1","status":"completed","output_text":"done"}"#))
     let provider = try AIProviders.openAI(configuration: OpenAIProviderSettings(apiKey: "test-key", transport: transport))
-    let model = try provider.languageModel("gpt-4.1")
+    let model = try provider.languageModel("gpt-5.6")
     let promptCacheBreakpoint: JSONValue = ["mode": "explicit"]
 
     let result = try await model.generate(LanguageModelRequest(

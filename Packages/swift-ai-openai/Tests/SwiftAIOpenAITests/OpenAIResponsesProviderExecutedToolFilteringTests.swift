@@ -7,6 +7,36 @@ import Foundation
 import Testing
 @testable import SwiftAIOpenAI
 
+@Test(arguments: [true, false])
+func openAIWebSearchReplaysImageResultsWithoutStorage(_ includeAction: Bool) async throws {
+    let action: JSONValue = ["type": "search", "query": "Golden Gate Bridge sunset", "queries": ["Golden Gate Bridge sunset"]]
+    let id = includeAction ? "ws_image_results" : "ws_results_only"
+    let image: JSONValue = includeAction ? [
+        "type": "imageResult", "imageUrl": "https://cdn.example/golden-gate.jpg", "sourceWebsiteUrl": "https://example.com/golden-gate",
+        "thumbnailUrl": "https://cdn.example/golden-gate-thumb.jpg", "caption": "Golden Gate Bridge at sunset",
+        "imageWidth": 2400, "imageHeight": 1600, "thumbnailWidth": 640, "thumbnailHeight": 427
+    ] : ["type": "imageResult", "imageUrl": "https://cdn.example/eiffel.jpg", "sourceWebsiteUrl": "https://example.com/eiffel", "caption": "Eiffel Tower at sunset"]
+    let text: JSONValue = ["type": "textResult", "url": "https://example.com/article", "title": "Golden Gate Bridge", "snippet": "Scenic sunset viewpoints."]
+    var payload: [String: JSONValue] = ["results": includeAction ? [image, text] : [image]]
+    if includeAction { payload["action"] = action }
+    let value: JSONValue = .object(payload)
+    let tool = AIToolResult(toolCallID: id, toolName: "web_search", result: ["type": "json", "value": value])
+    let transport = RecordingTransport(response: jsonResponse(#"{"id":"resp-1","status":"completed","output_text":"done"}"#))
+    let model = try OpenAIProvider(configuration: .init(apiKey: "key", transport: transport)).responses("gpt-6-luna")
+    let result = try await model.generate(.init(messages: [.init(role: .assistant, content: [.toolResult(tool)])], extraBody: ["store": false]))
+    #expect(result.warnings.isEmpty)
+    let body = try decodeJSONBody(#require(await transport.requests().first?.body))
+    let wire: JSONValue = includeAction ? [
+        ["type": "image_result", "image_url": "https://cdn.example/golden-gate.jpg", "source_website_url": "https://example.com/golden-gate",
+         "thumbnail_url": "https://cdn.example/golden-gate-thumb.jpg", "caption": "Golden Gate Bridge at sunset",
+         "image_width": 2400, "image_height": 1600, "thumbnail_width": 640, "thumbnail_height": 427],
+        ["type": "text_result", "url": "https://example.com/article", "title": "Golden Gate Bridge", "snippet": "Scenic sunset viewpoints."]
+    ] : [["type": "image_result", "image_url": "https://cdn.example/eiffel.jpg", "source_website_url": "https://example.com/eiffel", "caption": "Eiffel Tower at sunset"]]
+    var expected: [String: JSONValue] = ["type": "web_search_call", "id": .string(id), "status": "completed", "results": wire]
+    if includeAction { expected["action"] = action }
+    #expect(body["input"] == [.object(expected)])
+}
+
 @Test func openAIResponsesReplaysProviderExecutedSearchWithStorageDisabledLikeUpstream() async throws {
     let transport = RecordingTransport(response: jsonResponse(#"{"id":"resp-1","status":"completed","output_text":"done"}"#))
     let provider = try AIProviders.openAI(configuration: OpenAIProviderSettings(apiKey: "test-key", transport: transport))

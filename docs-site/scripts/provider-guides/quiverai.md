@@ -13,12 +13,17 @@ let svg = Data(base64Encoded: result.base64Images[0]).map { String(decoding: $0,
 For the modular packages, use `import SwiftAI` and `import SwiftAIQuiverAI`, then
 `try AIProviders.quiverAI(configuration: QuiverAIProviderSettings(...))`. The native
 factory requires a configuration argument. `QuiverAIProviderSettings()` reads the
-environment. The standalone package requires SwiftAI Core 1.9.0 and SwiftAI Open
-Responses 1.2.0 or later within their 1.x ranges.
+environment. The standalone package requires SwiftAI Core 2.0.0 and SwiftAI Open
+Responses 1.3.0.
 
-Image models produce SVG documents. Each entry in `base64Images` is the base64-encoded
-SVG markup. Known models are `arrow-1`, `arrow-1.1`, `arrow-1.1-max`, `arrow-2` and
-`arrow-2-telos`; other IDs are forwarded unchanged.
+Image models produce SVG documents. Read each document's MIME type from the
+corresponding index in `mediaTypes`. Each entry in `base64Images` is the base64-encoded
+SVG markup. Known models are `arrow-1`, `arrow-1.1`, `arrow-1.1-max`, `arrow-2`, `arrow-2-telos`,
+`arrow-2.5` and `arrow-2.5-telos`; other IDs are forwarded unchanged.
+
+Arrow 2.5 supports temperature, top-P and presence penalty. Arrow 2.5 Telos
+rejects these settings for SVG generation and omits them with warnings for
+language requests. Both models support up to 65,536 SVG output tokens.
 
 ## SVG operations
 
@@ -28,8 +33,8 @@ Select the operation with `providerOptions["quiverai"]["operation"]`:
 | --- | --- | --- |
 | `generate` (default) | `/svgs/generations` | Nonempty prompt; up to 16 reference images in `files` (4 for `arrow-1` and `arrow-1.1`); `count` up to 16. |
 | `vectorize` | `/svgs/vectorizations` | Exactly one raster image in `files`; one SVG per call. |
-| `animate` | `/svgs/animations` | `arrow-2` / `arrow-2-telos` only; one source SVG in `files`; optional prompt. |
-| `edit` | `/svgs/edits` | `arrow-2` / `arrow-2-telos` only; one source SVG and an instruction of at most 4000 characters. |
+| `animate` | `/svgs/animations` | Arrow 2 or 2.5, including Telos; one source SVG in `files`; optional prompt. |
+| `edit` | `/svgs/edits` | Arrow 2 or 2.5, including Telos; one source SVG and an instruction of at most 4000 characters. |
 
 ```swift
 let vector = try await model.generateImage(

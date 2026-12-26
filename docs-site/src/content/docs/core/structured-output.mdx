@@ -108,3 +108,30 @@ Typed object and array streams accept the same `streamRetries` option as raw
 ## Repair Hooks
 
 The object facades and `Output` strategies can use `repairText` to make one model output repair attempt after invalid JSON, schema validation, or decoding failures. Errors carry `AIObjectGenerationError` context including the strategy, failure kind, generated text, and whether repair was attempted.
+
+## Persisting typed values
+
+Use `AISerializableValue` for values that need to survive a JSON round trip,
+such as a byte view, a signed zero, an arbitrary-precision integer or an
+undefined field. The encoder tags these values and escapes objects that
+already contain the reserved tag. Byte views store only their visible bytes.
+
+```swift
+import Foundation
+import SwiftAIProvider
+import SwiftAIProviderUtilities
+
+let value = AISerializableValue.object([
+    "offset": .bigInt("12345678901234567890"),
+    "chunk": .arrayBufferView(.uint8, Data([1, 2, 3]))
+])
+let data = try JSONEncoder().encode(jsonEncodeSerializableValue(value))
+let wire = try JSONDecoder().decode(JSONValue.self, from: data)
+let restored = try jsonDecodeSerializableValue(wire)
+```
+
+Use `isSerializableValue` to check supported native values. SDK trees use
+value semantics, so a copy from `cloneSerializableValue` can be edited
+independently. Use `validateTypes` with an explicit `.json` schema or a
+`.standard` validator. `safeValidateTypes` returns the original input alongside
+the validated value or the error description.

@@ -98,6 +98,21 @@ To resume a video task, keep the complete operation returned by
 `startVideoGeneration`, including `apiVersion`. Status includes billing and
 numeric input and output durations when available.
 
+### Kling 4.5 Preview
+
+Use `kling-4.5-preview` for text or first-frame video at 480p or 1080p.
+An optional last frame follows the first. Set `promptMode` to `director` or
+use `precision` with enterprise access. For a final render, pass the 480p
+draft's output ID as `draftId` and an empty prompt. The final request reuses
+the draft settings and accepts 1080p as its only explicit resolution.
+
+```swift
+let model = try provider.videoModel("kling-4.5-preview")
+let final = try await model.generateVideo(.init(
+    prompt: "", providerOptions: ["klingai": ["draftId": draftID, "resolution": "1080p"]]
+))
+```
+
 ## Legacy video models
 
 The suffix of the model ID selects the endpoint:

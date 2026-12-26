@@ -11,9 +11,10 @@
       "tests": [
         "packages/quiverai/src/lazy-schemas.test.ts",
         "packages/quiverai/src/prepare-quiverai-image-reference.test.ts",
-        "packages/quiverai/src/quiverai-generate-image.test.ts",
+        "packages/quiverai/src/quiverai-image-model-options.test-d.ts",
         "packages/quiverai/src/quiverai-image-model.test.ts",
         "packages/quiverai/src/quiverai-language-model.test.ts",
+        "packages/quiverai/src/quiverai-provider.test-d.ts",
         "packages/quiverai/src/quiverai-provider.test.ts"
       ]
     }
@@ -46,5 +47,5 @@
       "reason": "2026-11-01: integrity-verified @ai-sdk/quiverai 2.0.69 -> 2.0.73 source/declarations reviewed with exact matching-release tests 612be2311464804d1e4897afacbf8f3fc2f6d9e3 -> 9b603d36186b75e58d5479445a96c76f6e2d2700; focused Weekly20261101 assertions cover the published deltas and native credential settings. Existing coarse/imported mappings and earlier gaps remain unpromoted. Portable none/minimal maps to low and max to xhigh with compatibility warnings in generation/stream-start; explicit canonical provider effort retains priority through the shared Responses adapter. Add lazy apiKeyProvider for language and image requests; existing auth/header and provider-reference policies retained."
     }
   ],
-  "reviewNote": "M6: provider runtime, configuration and focused tests extracted. Existing upstream baseline, capability boundaries and gaps retained. 2026-11-01: integrity-verified @ai-sdk/quiverai 2.0.69 -> 2.0.73 source/declarations reviewed with exact matching-release tests 612be2311464804d1e4897afacbf8f3fc2f6d9e3 -> 9b603d36186b75e58d5479445a96c76f6e2d2700; focused Weekly20261101 assertions cover the published deltas and native credential settings. Existing coarse/imported mappings and earlier gaps remain unpromoted. 2026-11-14: each changed published source/declaration and exact-release test delta is reviewed separately in Docs/WeeklyUpstreamAudit20261114.json; native catalog policies retained where equivalent, headers synchronized and TogetherAI schema routing extended. Existing gaps remain."
+  "reviewNote": "M6: provider runtime, configuration and focused tests extracted. Existing upstream baseline, capability boundaries and gaps retained. 2026-11-01: integrity-verified @ai-sdk/quiverai 2.0.69 -> 2.0.73 source/declarations reviewed with exact matching-release tests 612be2311464804d1e4897afacbf8f3fc2f6d9e3 -> 9b603d36186b75e58d5479445a96c76f6e2d2700; focused Weekly20261101 assertions cover the published deltas and native credential settings. Existing coarse/imported mappings and earlier gaps remain unpromoted. 2026-11-14: each changed published source/declaration and exact-release test delta is reviewed separately in Docs/WeeklyUpstreamAudit20261114.json; native catalog policies retained where equivalent, headers synchronized and TogetherAI schema routing extended. Existing gaps remain. Add Arrow 2.5 and Telos, model-specific sampling, per-image MIME types, SVG animation and editing, and error metadata in generation and streaming. Native configuration replaces JS workflow serialization."
 }

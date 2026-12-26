@@ -39,6 +39,7 @@
   "Packages/swift-ai-lmnt/Package.swift",
   "Packages/swift-ai-luma/Package.swift",
   "Packages/swift-ai-mcp/Package.swift",
+  "Packages/swift-ai-meta/Package.swift",
   "Packages/swift-ai-minimax/Package.swift",
   "Packages/swift-ai-mistral/Package.swift",
   "Packages/swift-ai-moonshotai/Package.swift",

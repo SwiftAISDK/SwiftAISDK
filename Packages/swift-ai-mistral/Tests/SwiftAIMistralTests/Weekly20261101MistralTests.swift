@@ -17,7 +17,7 @@ import SwiftAITransport
     @Test func glm53ReasoningUsesSupportedEffortsAndWarnsForFallback() async throws {
         let transport = RecordingTransport(response: jsonResponse(#"{"choices":[{"message":{"content":"done"},"finish_reason":"stop"}]}"#))
         let provider = try MistralProvider(configuration: .init(apiKey: "test", transport: transport))
-        for modelID in ["zai-glm-5-3", "zai-glm-5", "zai-glm-latest", "zai-glm-5-3-flash"] {
+        for modelID in ["mistral-5-flash", "mistral-5-nano", "zai-glm-5-3", "zai-glm-5", "zai-glm-latest", "zai-glm-5-3-flash"] {
             let model = try provider.chatModel(modelID)
             for (reasoning, expected) in [("none", "low"), ("minimal", "low"), ("low", "low"), ("medium", "low"), ("high", "high"), ("xhigh", "high"), ("max", "max")] {
                 let result = try await model.generate(.init(messages: [.user("Hello")], reasoning: reasoning))
@@ -45,7 +45,7 @@ import SwiftAITransport
     }
 
     @Test func conversationReasoningRetainsItsOwnKnownModelBoundary() throws {
-        for modelID in ["zai-glm-5-3", "custom-future", "codestral-latest"] {
+        for modelID in ["mistral-5-flash", "mistral-5-nano", "zai-glm-5-3", "custom-future", "codestral-latest"] {
             let prepared = try mistralConversationPreparedCall(.init(messages: [.user("Hello")], reasoning: "high"), modelID: modelID, stream: false)
             #expect(prepared.body["completion_args"]?["reasoning_effort"] == nil)
             #expect(prepared.warnings.contains { $0.type == "unsupported" && $0.feature == "reasoning" })

@@ -5,7 +5,7 @@ public func anthropicModelCapabilities(for modelID: String) -> AIModelCapability
     publishedModelCatalog.description(for: modelID)
 }
 
-// Source: @ai-sdk/anthropic@4.0.120 published model capability lookup.
+// Source: @ai-sdk/anthropic@4.0.128 published model capability lookup.
 private let publishedModelCatalog = try! AIModelCapabilityCatalog(
     provider: "anthropic",
     groupsJSON: #"""
@@ -33,7 +33,8 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                   "xhigh",
                   "max"
                 ],
-                "support": true
+                "support": true,
+                "supportsXhighEffort": true
               },
               "sampling": {
                 "logprobs": false,
@@ -45,6 +46,7 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                 "native": true
               },
               "tools": {
+                "async": true,
                 "computerUse": {
                   "condition": "Requires computer_20251124 or computer_toolset_20260801."
                 },
@@ -175,7 +177,8 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                   "xhigh",
                   "max"
                 ],
-                "support": true
+                "support": true,
+                "supportsXhighEffort": true
               },
               "sampling": {
                 "logprobs": false,
@@ -187,6 +190,7 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                 "native": true
               },
               "tools": {
+                "async": true,
                 "computerUse": {
                   "condition": "Requires computer_20251124 or computer_toolset_20260801."
                 },
@@ -319,7 +323,8 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                   "xhigh",
                   "max"
                 ],
-                "support": true
+                "support": true,
+                "supportsXhighEffort": true
               },
               "sampling": {
                 "logprobs": false,
@@ -331,6 +336,7 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                 "native": true
               },
               "tools": {
+                "async": true,
                 "computerUse": {
                   "condition": "Requires computer_toolset_20260801."
                 },
@@ -438,7 +444,8 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
         },
         "modelIDs": [
           "claude-fable-5-2",
-          "claude-opus-5-5"
+          "claude-opus-5-5",
+          "claude-opus-5-6"
         ]
       },
       {
@@ -458,7 +465,8 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                 "canDisable": true,
                 "canDisableAboveHighEffort": true,
                 "efforts": [],
-                "support": true
+                "support": true,
+                "supportsXhighEffort": false
               },
               "sampling": {
                 "logprobs": false,
@@ -476,6 +484,7 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                 "native": true
               },
               "tools": {
+                "async": false,
                 "computerUse": {
                   "condition": "Requires computer_20250124."
                 },
@@ -609,7 +618,8 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                   "xhigh",
                   "max"
                 ],
-                "support": true
+                "support": true,
+                "supportsXhighEffort": true
               },
               "sampling": {
                 "logprobs": false,
@@ -621,6 +631,7 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                 "native": true
               },
               "tools": {
+                "async": true,
                 "computerUse": {
                   "condition": "Requires computer_toolset_20260801."
                 },
@@ -749,7 +760,8 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                   "medium",
                   "high"
                 ],
-                "support": true
+                "support": true,
+                "supportsXhighEffort": false
               },
               "sampling": {
                 "logprobs": false,
@@ -767,6 +779,7 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                 "native": true
               },
               "tools": {
+                "async": false,
                 "computerUse": {
                   "condition": "Requires computer_20250124 or computer_20251124."
                 },
@@ -898,7 +911,8 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                   "high",
                   "max"
                 ],
-                "support": true
+                "support": true,
+                "supportsXhighEffort": false
               },
               "sampling": {
                 "logprobs": false,
@@ -916,6 +930,7 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                 "native": true
               },
               "tools": {
+                "async": false,
                 "computerUse": {
                   "condition": "Requires computer_20251124."
                 },
@@ -1046,7 +1061,8 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                   "xhigh",
                   "max"
                 ],
-                "support": true
+                "support": true,
+                "supportsXhighEffort": true
               },
               "sampling": {
                 "logprobs": false,
@@ -1058,6 +1074,7 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                 "native": true
               },
               "tools": {
+                "async": false,
                 "computerUse": {
                   "condition": "Requires computer_20251124."
                 },
@@ -1188,7 +1205,8 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                   "xhigh",
                   "max"
                 ],
-                "support": true
+                "support": true,
+                "supportsXhighEffort": true
               },
               "sampling": {
                 "logprobs": false,
@@ -1200,6 +1218,7 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                 "native": true
               },
               "tools": {
+                "async": true,
                 "computerUse": {
                   "condition": "Requires computer_20251124 or computer_toolset_20260801."
                 },
@@ -1330,7 +1349,8 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                   "xhigh",
                   "max"
                 ],
-                "support": true
+                "support": true,
+                "supportsXhighEffort": true
               },
               "sampling": {
                 "logprobs": false,
@@ -1342,6 +1362,7 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                 "native": true
               },
               "tools": {
+                "async": true,
                 "computerUse": {
                   "condition": "Requires computer_20251124 or computer_toolset_20260801."
                 },
@@ -1471,7 +1492,8 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                   "high",
                   "max"
                 ],
-                "support": true
+                "support": true,
+                "supportsXhighEffort": false
               },
               "sampling": {
                 "logprobs": false,
@@ -1489,6 +1511,7 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                 "native": true
               },
               "tools": {
+                "async": false,
                 "computerUse": {
                   "condition": "Requires computer_20251124."
                 },
@@ -1619,7 +1642,8 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                   "xhigh",
                   "max"
                 ],
-                "support": true
+                "support": true,
+                "supportsXhighEffort": true
               },
               "sampling": {
                 "logprobs": false,
@@ -1631,6 +1655,7 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                 "native": true
               },
               "tools": {
+                "async": true,
                 "computerUse": {
                   "condition": "Requires computer_20251124 or computer_toolset_20260801."
                 },
@@ -1761,7 +1786,8 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                   "xhigh",
                   "max"
                 ],
-                "support": true
+                "support": true,
+                "supportsXhighEffort": true
               },
               "sampling": {
                 "logprobs": false,
@@ -1773,6 +1799,7 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                 "native": true
               },
               "tools": {
+                "async": true,
                 "computerUse": {
                   "condition": "Requires computer_toolset_20260801."
                 },
@@ -1880,6 +1907,152 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
         },
         "modelIDs": [
           "claude-sonnet-5-5"
+        ]
+      },
+      {
+        "endpoints": {
+          "messages": {
+            "capabilities": {
+              "compaction": true,
+              "inputs": {
+                "audio": false,
+                "image": true
+              },
+              "objectGeneration": true,
+              "reasoning": {
+                "adaptive": true,
+                "betweenTools": false,
+                "budget": false,
+                "canDisable": false,
+                "canDisableAboveHighEffort": false,
+                "efforts": [
+                  "low",
+                  "medium",
+                  "high",
+                  "xhigh",
+                  "max"
+                ],
+                "support": true,
+                "supportsXhighEffort": true
+              },
+              "sampling": {
+                "logprobs": false,
+                "temperature": false,
+                "topK": false,
+                "topP": false
+              },
+              "structuredOutput": {
+                "native": true
+              },
+              "tools": {
+                "async": true,
+                "computerUse": {
+                  "condition": "Requires computer_toolset_20260801."
+                },
+                "forcedChoice": false,
+                "streaming": true,
+                "toolSearch": true,
+                "usage": true,
+                "webSearch": true
+              }
+            },
+            "operation": "language",
+            "providerOptions": {
+              "anthropicBeta": {
+                "description": "Additional beta features to enable.",
+                "support": true
+              },
+              "cacheControl": {
+                "description": "Prompt cache control settings.",
+                "support": true
+              },
+              "compaction": {
+                "description": "On-demand conversation summary.",
+                "support": true
+              },
+              "container": {
+                "description": "Container and Agent Skills configuration.",
+                "support": true
+              },
+              "contextManagement": {
+                "description": "Server-side context management.",
+                "support": true
+              },
+              "disableParallelToolUse": {
+                "description": "Use at most one tool per response.",
+                "support": true
+              },
+              "effort": {
+                "description": "Effort spent on thinking, text, and tool calls.",
+                "support": true
+              },
+              "fallbacks": {
+                "description": "Server-side fallback models.",
+                "support": true
+              },
+              "includePings": {
+                "description": "Include transient ping events in streams.",
+                "support": true
+              },
+              "inferenceGeo": {
+                "description": "Where model inference runs.",
+                "support": true
+              },
+              "mcpServers": {
+                "description": "MCP servers to use in the request.",
+                "support": true
+              },
+              "metadata": {
+                "description": "Request metadata, such as a user ID.",
+                "support": true
+              },
+              "midConversationSystemMessages": {
+                "description": "Keep later system messages in the conversation.",
+                "support": true
+              },
+              "safeguards": {
+                "description": "Server-side safeguards to run.",
+                "support": true
+              },
+              "sendReasoning": {
+                "description": "Whether to send reasoning to the model.",
+                "support": true
+              },
+              "serviceTier": {
+                "description": "Service tier for the request.",
+                "support": true
+              },
+              "speed": {
+                "description": "Fast mode for faster output token speeds.",
+                "support": false
+              },
+              "structuredOutputMode": {
+                "description": "How structured outputs are generated.",
+                "support": {
+                  "condition": "Use auto or outputFormat; jsonTool is converted to outputFormat."
+                }
+              },
+              "taskBudget": {
+                "description": "Advisory token budget for an agentic task.",
+                "support": "unknown"
+              },
+              "thinking": {
+                "description": "Extended thinking configuration.",
+                "support": true
+              },
+              "thread": {
+                "description": "Create or continue a short-lived message thread.",
+                "support": true
+              },
+              "toolStreaming": {
+                "description": "Fine-grained streaming of tool inputs and outputs.",
+                "support": true
+              }
+            }
+          }
+        },
+        "modelIDs": [
+          "claude-sonnet-5-6"
         ]
       }
     ]

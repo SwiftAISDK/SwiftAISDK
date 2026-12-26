@@ -65,7 +65,7 @@ func mistralSupportsReasoningEffort(_ modelID: String, conversation: Bool = fals
 
 func mistralReasoningEffort(_ reasoning: String?, modelID: String? = nil, warnings: inout [AIWarning]) -> JSONValue? {
     guard isCustomReasoning(reasoning), let reasoning else { return nil }
-    let efforts = ["zai-glm-5", "zai-glm-5-3", "zai-glm-5-3-flash", "zai-glm-latest"].contains(modelID ?? "")
+    let efforts = ["mistral-5-flash", "mistral-5-nano", "zai-glm-5", "zai-glm-5-3", "zai-glm-5-3-flash", "zai-glm-latest"].contains(modelID ?? "")
         ? ["low", "high", "max"] : (["mistral-large-4", "mistral-large-4-0"].contains(modelID ?? "") ? ["low", "medium", "high"] : ["none", "high"])
     return mapReasoningToProviderEffort(
         reasoning: reasoning,

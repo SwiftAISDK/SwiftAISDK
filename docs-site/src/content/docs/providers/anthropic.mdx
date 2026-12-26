@@ -93,6 +93,11 @@ let provider = try AIProviders.anthropic(configuration: AnthropicProviderSetting
 Pass options under `providerOptions["anthropic"]`. Invalid values throw before
 any network request.
 
+SDK telemetry replaces each MCP server's `authorizationToken` with
+`[redacted]` in Messages and batch requests. Anthropic receives the original
+token. Request metadata and API errors can contain it, including when a custom
+request transform is in use.
+
 ```swift
 let result = try await model.generateText(
     "Prove that there are infinitely many primes.",
@@ -126,10 +131,30 @@ Portable `reasoning` is mapped per model: adaptive-thinking models receive
 adaptive thinking with summarized display, older models receive a token budget,
 and `xhigh` is lowered to `high` on models that do not support it.
 
+### Claude Opus and Sonnet 5.6
+
+Both models use adaptive thinking with a default `blockBinding` prefix mismatch
+behavior of `drop_block`. Set `thinking.display` to `titles` for short progress
+titles. Reasoning deltas may include `providerMetadata["anthropic"]["estimatedTokens"]`.
+These increments are estimates. Use the final usage for billing.
+
+Strict tool schemas are sanitized before transmission. The provider waits for the
+final stop reason before returning strict calls. A `schema_enforcement_failed`
+response produces an error finish reason and omits the failed text and calls.
+
+### Background tool calls
+
+On supported Claude models, add `AnthropicTools.wait_20261101(maxWaitSeconds: 30)`
+under the `wait` key in `request.tools`. Set the executable tool's
+`providerOptions` to `["anthropic": ["async": true]]` and allow multiple steps.
+The next turn can receive a running status while the tool executes. The model
+can call `wait` to receive completed results. At the step limit, new calls run
+inline. The wait timeout limits the wait itself.
+
 ### Model-specific limits
 
 The adapter knows the capabilities of current Claude families (Opus, Sonnet,
-Haiku and Fable generations up to 5.5) and adjusts requests instead of failing:
+Haiku and Fable generations up to 5.6) and adjusts requests instead of failing:
 
 - Models that reject sampling parameters drop `temperature`, `topP` and `topK`
   with a warning.

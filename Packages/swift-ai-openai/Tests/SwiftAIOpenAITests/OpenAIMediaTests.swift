@@ -513,7 +513,7 @@ import Testing
     let request = try #require(await transport.requests().first)
     #expect(request.url.absoluteString == "https://api.openai.com/v1/images/edits")
     #expect(request.headers["authorization"] == "Bearer test-key")
-    #expect(request.headers["user-agent"] == "ai-sdk-openai/4.0.134")
+    #expect(request.headers["user-agent"] == "ai-sdk-openai/4.0.144")
     #expect(request.headers["content-type"]?.hasPrefix("multipart/form-data; boundary=SwiftAISDK-") == true)
     let body = try #require(request.body)
     #expect(body.range(of: Data(#"name="model""#.utf8)) != nil)
@@ -605,5 +605,76 @@ private actor OpenAIImageEditDownloadAbortTransport: FixtureDownloadTransport {
         }
         _ = await downloadSignal.waitUntilAborted()
         throw AIAbortError(reason: downloadSignal.reason, reasonName: downloadSignal.reasonName)
+    }
+}
+
+
+@Test func openAISVGImagesAndEdits() async throws {
+    let svg = Data(#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><rect width="10" height="10"/></svg>"#.utf8).base64EncodedString()
+    let response = jsonResponse("""
+    {"created":1770935200,"data":[{"b64_json":"\(svg)"}],"output_format":"svg",
+     "svg_usage":{"model":"gpt-5.4","input_tokens":120,"output_tokens":450,"reasoning_tokens":50,"total_tokens":570}}
+    """)
+    let transport = RecordingTransport(responses: [response, response])
+    let model = try AIProviders.openAI(configuration: .init(apiKey: "test-key", transport: transport)).imageModel("gpt-image-2.6-flare")
+    var request = ImageGenerationRequest(prompt: "A cute baby sea otter", size: "1024x1024", count: 1, providerOptions: [
+        "openai": ["outputFormat": "svg", "svg": ["model": "gpt-5.4", "reasoning": ["effort": "low"]]]
+    ])
+    let result = try await model.generateImage(request)
+    let calls = await transport.requests()
+    #expect(try decodeJSONBody(#require(calls.first?.body)) == [
+        "model": "gpt-image-2.6-flare", "prompt": "A cute baby sea otter", "n": 1, "size": "1024x1024", "output_format": "svg",
+        "svg": ["model": "gpt-5.4", "reasoning": ["effort": "low"]]
+    ])
+    #expect(result.base64Images == [svg])
+    #expect(result.mediaTypes == ["image/svg+xml"])
+    #expect(result.providerMetadata["openai"]?["images"]?[0]?["svgUsage"] == [
+        "model": "gpt-5.4", "inputTokens": 120, "outputTokens": 450, "reasoningTokens": 50, "totalTokens": 570
+    ])
+    request.files = [.init(data: Data([137, 80, 78, 71]), mediaType: "image/png")]
+    request.providerOptions["openai"] = ["outputFormat": "svg", "svg": ["model": "gpt-5.4", "reasoning": ["effort": "medium"]]]
+    let edit = try await model.generateImage(request)
+    let editCall = try #require(await transport.requests().last)
+    #expect(editCall.url.path == "/v1/images/edits")
+    let multipart = String(decoding: try #require(editCall.body), as: UTF8.self)
+    #expect(multipart.contains("name=\"svg[model]\"\r\n\r\ngpt-5.4"))
+    #expect(multipart.contains("name=\"svg[reasoning][effort]\"\r\n\r\nmedium"))
+    #expect(edit.mediaTypes == ["image/svg+xml"])
+    request.count = 2
+    for files in [request.files, []] {
+        request.files = files
+        do {
+            _ = try await model.generateImage(request)
+            Issue.record("Expected an SVG count error")
+        } catch AIError.invalidArgument(let argument, let message) {
+            #expect(argument == "n")
+            #expect(message.contains("OpenAI SVG output only supports `n: 1` per request"))
+        }
+    }
+    #expect(await transport.requests().count == 2)
+}
+
+@Test func openAIImageMediaTypeFallback() async throws {
+    let response = jsonResponse(#"{"data":[{"b64_json":"AA=="},{"b64_json":"AQ=="}]}"#)
+    let transport = RecordingTransport(responses: [response, response, response, response])
+    let model = try AIProviders.openAI(configuration: .init(apiKey: "test-key", transport: transport)).imageModel("gpt-image-2.6-flare")
+    for files: [ImageInputFile] in [[], [.init(data: Data([137, 80, 78, 71]), mediaType: "image/png")]] {
+        let raster = try await model.generateImage(.init(prompt: "A cute baby sea otter", files: files, providerOptions: ["openai": ["outputFormat": "png"]]))
+        #expect(raster.mediaTypes == nil)
+        let svg = try await model.generateImage(.init(prompt: "A cute baby sea otter", files: files, providerOptions: ["openai": ["outputFormat": "svg"]]))
+        #expect(svg.mediaTypes == ["image/svg+xml", "image/svg+xml"])
+    }
+}
+
+@Test func openAIImageOutputCapabilities() {
+    for model in ["gpt-image-2.6-flare", "gpt-image-2.6-sunburst"] {
+        let capabilities = openaiModelCapabilities(model)?.endpoints["image"]?.capabilities
+        #expect(capabilities?["outputFormats"] == ["png", "jpeg", "webp", "gif", "svg"])
+        #expect(capabilities?["complexity"] == true)
+    }
+    for model in ["gpt-image-2.5-flare", "gpt-image-2.5-flare-2026-09-08", "gpt-image-1.5"] {
+        let capabilities = openaiModelCapabilities(model)?.endpoints["image"]?.capabilities
+        #expect(capabilities?["outputFormats"] == ["png", "jpeg", "webp"])
+        #expect(capabilities?["complexity"] == false)
     }
 }

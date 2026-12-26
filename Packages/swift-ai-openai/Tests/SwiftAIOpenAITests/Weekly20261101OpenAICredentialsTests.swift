@@ -47,16 +47,23 @@ private actor WeeklyOpenAIKeys {
         let provider = try OpenAIProvider(configuration: .init(apiKey: "key", webSocketTransport: transport))
         let audio = AIStreamingAudioInput.makeStream()
         audio.writer.send(Data([1, 2])); audio.writer.finish()
-        let result = try await provider.streamingTranscriptionModel(modelID).stream(.init(audio: audio.input, inputAudioFormat: .init(mediaType: "audio/pcm", sampleRate: 24000), providerOptions: ["openai": ["language": "en", "streaming": ["delay": "low"]]]))
+        let result = try await provider.streamingTranscriptionModel(modelID).stream(.init(
+            audio: audio.input, inputAudioFormat: .init(mediaType: "audio/pcm", sampleRate: 24000),
+            providerOptions: ["openai": ["language": "en", "keywords": ["premium plan", "AC-42"],
+                                        "prompt": "A customer support call.", "streaming": ["delay": "low"]]]))
         let collector = Task { () throws -> [StreamingTranscriptionPart] in var parts: [StreamingTranscriptionPart] = []; for try await part in result.stream { parts.append(part) }; return parts }
         transport.connection.open()
         #expect(await realtimeWait { !transport.connection.sentMessages().isEmpty })
         let update = try #require(transport.connection.sentJSONMessages().first)
         #expect(update["session"]?["audio"]?["input"]?["transcription"]?["languages"] == ["en"])
+        #expect(update["session"]?["audio"]?["input"]?["transcription"]?["keywords"] == ["premium plan", "AC-42"])
+        #expect(update["session"]?["audio"]?["input"]?["transcription"]?["prompt"] == "A customer support call.")
         #expect(update["session"]?["audio"]?["input"]?["transcription"]?["delay"] == (supportsDelay ? .string("low") : nil))
         transport.connection.sendJSON(["type": "conversation.item.input_audio_transcription.completed", "item_id": "one", "transcript": "Hello"])
         let parts = try await collector.value
         #expect(parts.contains(.transcriptFinal(id: "one", text: "Hello")))
+        #expect(parts.first == .streamStart(warnings: supportsDelay ? [] : [.init(type: "unsupported",
+            feature: "providerOptions.openai.streaming.delay", message: "OpenAI streaming transcription with \(modelID) does not support delay.")]))
         #expect(parts.contains { if case let .streamStart(warnings) = $0 { return warnings.contains { $0.feature == "providerOptions.openai.streaming.delay" } == !supportsDelay }; return false })
     }
 }

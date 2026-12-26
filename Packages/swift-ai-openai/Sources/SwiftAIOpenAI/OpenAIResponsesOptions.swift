@@ -560,7 +560,7 @@ func openAIResponsesInputMessageJSON(
             role = "system"
         }
         let namespace = openAICompatibleProviderMetadataNamespace(providerID)
-        if let breakpoint = message.providerMetadata[namespace]?["promptCacheBreakpoint"], breakpoint != .null {
+        if let breakpoint = openAIResponsePartOption("promptCacheBreakpoint", in: message.providerMetadata, namespace: namespace) {
             content = .array([.object([
                 "type": .string("input_text"),
                 "text": .string(message.combinedText),
@@ -614,8 +614,15 @@ func openAIResponsesWebSearchReplayItem(_ result: AIToolResult, itemID: String) 
     } else {
         return nil
     }
+    var item: [String: JSONValue] = ["type": "web_search_call", "id": .string(itemID), "status": "completed"]
+    if let results = value["results"] {
+        guard let mapped = openAIWebSearchResults(results, toWire: true) else { return nil }
+        item["results"] = mapped
+    }
     guard let action = value["action"]?.objectValue,
-          let type = action["type"]?.stringValue else { return nil }
+          let type = action["type"]?.stringValue else {
+        return item["results"] == nil ? nil : .object(item)
+    }
     var mapped: [String: JSONValue] = [:]
     switch type {
     case "search":
@@ -651,10 +658,48 @@ func openAIResponsesWebSearchReplayItem(_ result: AIToolResult, itemID: String) 
         }
         if type == "search" { mapped["sources"] = .array(mappedSources) }
     }
-    return .object([
-        "type": .string("web_search_call"), "id": .string(itemID),
-        "status": .string("completed"), "action": .object(mapped)
-    ])
+    item["action"] = .object(mapped)
+    return .object(item)
+}
+
+/// Convert the same image and text result fields in both directions, including
+/// calls with results but no search action.
+func openAIWebSearchResults(_ value: JSONValue, toWire: Bool) -> JSONValue? {
+    guard let results = value.arrayValue else { return nil }
+    let image = toWire ? "imageResult" : "image_result"
+    let text = toWire ? "textResult" : "text_result"
+    let fields = [
+        ("image_url", "imageUrl"), ("source_website_url", "sourceWebsiteUrl"),
+        ("thumbnail_url", "thumbnailUrl"), ("caption", "caption"),
+        ("image_width", "imageWidth"), ("image_height", "imageHeight"),
+        ("thumbnail_width", "thumbnailWidth"), ("thumbnail_height", "thumbnailHeight")
+    ]
+    var mapped: [JSONValue] = []
+    for result in results {
+        switch result["type"]?.stringValue {
+        case image:
+            var item: [String: JSONValue] = ["type": .string(toWire ? "image_result" : "imageResult")]
+            for (wire, sdk) in fields {
+                guard let field = result[toWire ? sdk : wire], field != .null else { continue }
+                let dimension = wire.hasSuffix("_width") || wire.hasSuffix("_height")
+                guard dimension ? field.doubleValue != nil : field.stringValue != nil else { return nil }
+                item[toWire ? wire : sdk] = field
+            }
+            guard item[toWire ? "image_url" : "imageUrl"] != nil,
+                  item[toWire ? "source_website_url" : "sourceWebsiteUrl"] != nil else { return nil }
+            mapped.append(.object(item))
+        case text:
+            var item: [String: JSONValue] = ["type": .string(toWire ? "text_result" : "textResult")]
+            for key in ["url", "title", "snippet"] {
+                guard let field = result[key], field != .null else { continue }
+                guard field.stringValue != nil else { return nil }
+                item[key] = field
+            }
+            mapped.append(.object(item))
+        default: return nil
+        }
+    }
+    return .array(mapped)
 }
 
 func openAIResponsesSerializedToolCallArguments(_ arguments: String) -> String {
@@ -1176,15 +1221,13 @@ func openAIResponsesInputContentPart(
     passThroughUnsupportedFiles: Bool = false
 ) throws -> JSONValue? {
     let (index, part) = indexAndPart
-    // Upstream reads part options from the provider options name only (`openai` or `azure`).
     let partOptionsNamespace = openAICompatibleProviderMetadataNamespace(providerID)
     func withPartOptions(_ input: [String: JSONValue], _ providerMetadata: [String: JSONValue], imageDetail: Bool) -> JSONValue {
         var input = input
-        let options = providerMetadata[partOptionsNamespace]?.objectValue
-        if imageDetail, let detail = options?["imageDetail"], detail != .null {
+        if imageDetail, let detail = openAIResponsePartOption("imageDetail", in: providerMetadata, namespace: partOptionsNamespace) {
             input["detail"] = detail
         }
-        if let breakpoint = options?["promptCacheBreakpoint"], breakpoint != .null {
+        if let breakpoint = openAIResponsePartOption("promptCacheBreakpoint", in: providerMetadata, namespace: partOptionsNamespace) {
             input["prompt_cache_breakpoint"] = breakpoint
         }
         return .object(input)
@@ -1195,7 +1238,7 @@ func openAIResponsesInputContentPart(
         let namespace = openAICompatibleProviderMetadataNamespace(providerID)
         let options = providerMetadata[namespace]?.objectValue
             ?? providerMetadata["openai"]?.objectValue
-        if let breakpoint = options?["promptCacheBreakpoint"] ?? options?["prompt_cache_breakpoint"],
+        if let breakpoint = openAIResponsePartOption("promptCacheBreakpoint", in: providerMetadata, namespace: namespace) ?? options?["prompt_cache_breakpoint"],
            breakpoint != .null {
             input["prompt_cache_breakpoint"] = breakpoint
         }
@@ -1216,19 +1259,26 @@ func openAIResponsesInputContentPart(
         ) { withPartOptions($0, providerMetadata, imageDetail: $1) }
     case let .providerReference(mimeType, reference, _, providerMetadata):
         let fileID = try resolveProviderReference(reference, provider: openAICompatibleProviderRoot(providerID))
+        let isURL = fileID.hasPrefix("https://") || fileID.hasPrefix("http://")
         if mimeType.lowercased() == "image" || mimeType.lowercased().hasPrefix("image/") {
             return withPartOptions([
                 "type": .string("input_image"),
-                "file_id": .string(fileID)
+                isURL ? "image_url" : "file_id": .string(fileID)
             ], providerMetadata, imageDetail: true)
         }
         return withPartOptions([
             "type": .string("input_file"),
-            "file_id": .string(fileID)
+            isURL ? "file_url" : "file_id": .string(fileID)
         ], providerMetadata, imageDetail: false)
     case .reasoningFile, .custom, .toolCall, .toolResult, .toolApprovalRequest, .toolApprovalResponse:
         return nil
     }
+}
+
+private func openAIResponsePartOption(_ key: String, in metadata: [String: JSONValue], namespace: String) -> JSONValue? {
+    if let value = metadata[namespace]?[key], value != .null { return value }
+    guard namespace == "azure", let fallback = metadata["openai"]?[key], fallback != .null else { return nil }
+    return fallback
 }
 
 /// Inline file conversion from upstream `convertToOpenAIResponsesInput`: images become
@@ -1442,6 +1492,12 @@ func openAIResponsesApplyAutomaticOptions(
         return id == "openai.web_search" || id == "openai.web_search_preview"
     }) {
         openAIResponsesAppendInclude("web_search_call.action.sources", to: &options)
+    }
+    if tools.values.contains(where: { tool in
+        guard tool["id"] == "openai.web_search", let args = tool["args"] else { return false }
+        return (args["searchContentTypes"] ?? args["search_content_types"])?.arrayValue?.contains("image") == true
+    }) {
+        openAIResponsesAppendInclude("web_search_call.results", to: &options)
     }
 
     if tools.contains(where: { _, schema in schema["id"]?.stringValue == "openai.code_interpreter" }) {

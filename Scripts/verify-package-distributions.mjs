@@ -8,6 +8,7 @@ import {pathToFileURL} from 'node:url';
 import {spawnSync} from 'node:child_process';
 import catalog from './lib/catalog.cjs';
 import release from './lib/release.cjs';
+import { providerPair } from './lib/distribution.cjs';
 
 const {ensure, json, rootDefault: root} = catalog;
 const args = process.argv.slice(2);
@@ -28,7 +29,10 @@ function command(cmd, argv, cwd, label, expectedFailure = false) {
   fs.writeFileSync(logFile, log);
   checks.push({label, command: [cmd, ...argv], exitCode: result.status, log: logFile,
     logSHA256: release.hash(log), summaries: log.split('\n').filter(l => /Test run with|Build complete|IMPORTS_OK/.test(l))});
-  ensure(expectedFailure ? result.status !== 0 : result.status === 0, `${label} failed; see ${logFile}`);
+  if (expectedFailure) {
+    ensure(result.status === 1 && expectedFailure(log), `Unexpected resolution result for ${label}; see ${logFile}`);
+    checks.at(-1).expectedDependencyConflict = true;
+  } else ensure(result.status === 0, `${label} failed; see ${logFile}`);
   return result.stdout;
 }
 function copySnapshot() {
@@ -142,7 +146,7 @@ try {
     }
     throw new Error('Minimum dependency selection did not converge: ' + id);
   }
-  function publicClient(label, roots, pins, exactAll = true) {
+  function publicClient(label, roots, pins, exactAll = true, conflict = null) {
     const cwd = path.join(temp, 'consumers', label), source = path.join(cwd, 'Sources/Consumer');
     fs.mkdirSync(source, {recursive: true});
     const ids = exactAll ? new Set(roots.flatMap(id => [...closure(id, new Set(), pins)])) : new Set(roots);
@@ -165,12 +169,17 @@ try {
       }
     }
     fs.writeFileSync(path.join(source, 'main.swift'), code + 'print("IMPORTS_OK")\n'); installMirrors(cwd);
+    if (conflict) {
+      command('swift', ['package', 'resolve'], cwd, label, conflict);
+      return;
+    }
     // Keep different Core versions in separate scratch areas so resolving one
     // minimum cannot replace another client's checkout or invalidate its build.
     // Each fresh client still verifies its own resolved versions and revisions.
     const coreVersion = pins.get('swift-ai-core') ?? 'no-core';
     const scratch = path.join(temp, exactAll ? `minimum-client-build-${coreVersion}` : 'latest-client-build');
-    command('swift', ['run', '--scratch-path', scratch, '-c', 'release', 'Consumer'], cwd, label);
+    const output = command('swift', ['run', '--scratch-path', scratch, '-c', 'release', 'Consumer'], cwd, label);
+    ensure(output.includes('IMPORTS_OK'), 'Consumer failed to run: ' + label);
     const lock = JSON.parse(fs.readFileSync(path.join(cwd, 'Package.resolved')));
     const resolved = new Map();
     for (const pin of lock.pins) {
@@ -203,13 +212,18 @@ try {
     publicClient(entry.package + '-latest', [entry.package], new Map(journal.packages.map(p => [p.package, p.version])), false);
     console.log('DISTRIBUTION VERIFIED: ' + entry.package);
   }
-  const independent = units.filter(p => p.kind === 'provider' && published.has(p.id));
-  const older = independent.find(a => independent.some(b => a.id !== b.id && !closure(a.id).has(b.id) && !closure(b.id).has(a.id)));
-  const newer = independent.find(b => older && b.id !== older.id && !closure(older.id).has(b.id) && !closure(b.id).has(older.id));
-  ensure(older && newer, 'Need two independently released providers for mixed-version check');
-  const mixedPins = new Map(journal.packages.map(p => [p.package, p.version]));
-  mixedPins.set(older.id, published.get(older.id).sort((a,b) => release.compare(a.version,b.version)).at(-1).version);
-  publicClient('mixed-published-and-candidate', [older.id, newer.id], mixedPins);
+  const pins = new Map(journal.packages.map(p => [p.package, p.version]));
+  publicClient('all-candidates', units.map(p => p.id), pins);
+  const latest = new Map([...published].map(([id, rows]) =>
+    [id, rows.slice().sort((a,b) => release.compare(a.version,b.version)).at(-1)]));
+  const {older, newer, conflict} = providerPair(units, latest, pins, closure);
+  const mixedPins = new Map(pins).set(older, latest.get(older).version);
+  if (conflict) {
+    // No released provider can use this Core major yet. Exercise both valid
+    // generations, and require SwiftPM to reject the incompatible exact pins.
+    publicClient('prior-generation', [older, newer], new Map([...latest].map(([id,p]) => [id,p.version])));
+    publicClient('incompatible-core-major', [older, newer], mixedPins, true, conflict);
+  } else publicClient('mixed-published-and-candidate', [older, newer], mixedPins);
   // Exercise the actual remote-only umbrella manifest through an annotated Git
   // tag, with the same exported dependencies as ordinary consumers would get.
   const umbrella = path.join(temp, 'SwiftAISDK'); fs.mkdirSync(umbrella);

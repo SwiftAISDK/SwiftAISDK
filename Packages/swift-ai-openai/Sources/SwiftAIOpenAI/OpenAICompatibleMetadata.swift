@@ -110,7 +110,8 @@ func openAIResponsesFinishProviderMetadata(
 func openAIResponsesOutputLogprobs(from raw: JSONValue) -> [JSONValue] {
     raw["output"]?.arrayValue?.flatMap { item in
         item["content"]?.arrayValue?.compactMap { content in
-            content["logprobs"]
+            guard let logprobs = content["logprobs"], logprobs != .null, logprobs.arrayValue?.isEmpty != true else { return nil }
+            return logprobs
         } ?? []
     } ?? []
 }

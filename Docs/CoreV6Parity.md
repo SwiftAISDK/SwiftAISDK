@@ -9,7 +9,7 @@ and provider behavior belongs in focused tests.
 The current snapshot versions below are generated from `Porting/upstream-lock.json`;
 parity explanations remain hand-authored.
 Implementation-sensitive UI/chat items are also checked against npm source
-snapshots, currently `ai@7.1.5`, `@ai-sdk/provider@4.0.40`, `@ai-sdk/provider-utils@5.0.92`, and `@ai-sdk/react@4.0.201`.
+snapshots, currently `ai@7.1.20`, `@ai-sdk/provider@4.0.43`, `@ai-sdk/provider-utils@5.0.99`, and `@ai-sdk/react@4.0.216`.
 
 References:
 
@@ -61,6 +61,8 @@ Dated core deltas and package diff notes from earlier passes are archived in
 | `createMCPClient` | `covered` | `MCPClient.connect`, `MCPHTTPTransport`, `MCPStdioTransport`, `MCPApps` | Broad MCP client, transport, OAuth, resources, prompts, completions, elicitation, MCP Apps metadata/resource helpers, session resume callbacks, initial initialize result reuse, bounded automatic tool discovery, progress and cancellation notifications, acknowledged change subscriptions, tool-call retries, tool conversion, annotations, structured-only results, issuer normalization, and non-successful POST/SSE diagnostics through `@ai-sdk/mcp@2.0.60`. OAuth scope reaches dynamic registration, preserves pre-registered client credentials on client-auth failures, removes discovery protocol headers across origins, keeps caller-supplied stdio environment values, rejects private credential endpoints without redirects, reuses stored authorization-server metadata after discovery failure, and coalesces concurrent stale-token refreshes. |
 | `Experimental_StdioMCPTransport` | `covered` | `MCPStdioTransport` | Swift uses stable transport naming. |
 | `jsonSchema` | `swift-native` | `AIJSONSchema`, `JSONValue`, `parseJSON`, schema validator | Usable JSON Schema adapter exists; exact factory naming does not. |
+| `SerializableValue` | `swift-native` | `AISerializableValue`, `isSerializableValue`, `jsonEncodeSerializableValue`, `jsonDecodeSerializableValue`, `cloneSerializableValue` | Tagged JSON preserves undefined, special numbers, dates, binary views and ordered collections. Swift trees exclude cyclic references and property accessors. |
+| `validateTypes` | `swift-native` | `AIValidationSchema`, `validateTypes`, `safeValidateTypes` | Explicit JSON schemas, native validators and lazy factories. JS schema libraries and callable objects are platform-specific. |
 | `zodSchema` | `out of scope candidate` | none | Zod is TypeScript-specific. Could document `AIJSONSchema` as the Swift alternative. |
 | `valibotSchema` | `out of scope candidate` | none | Valibot is TypeScript-specific. |
 | `ModelMessage` | `covered` | `AIMessage`, `AIContentPart`, `MessageRole`, `convertToLanguageModelPrompt` | Swift naming differs but covers system/user/assistant/tool plus text, file, image URL, provider references, tool calls/results, approvals. Consecutive tool messages preserve message-level provider metadata at each combined-content boundary. |

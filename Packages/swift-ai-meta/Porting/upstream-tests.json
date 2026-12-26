@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "package": "swift-ai-meta",
+  "upstream": "@ai-sdk/meta",
+  "version": "3.0.10",
+  "testRef": "a57710c493348f2f5f67140938910ea2d23fbfee",
+  "archiveIntegrity": "sha512-rUGOQzn+yVWNzH9xK6GpnIPuE1lt1CpSzn+3UyZz7RkGGTEyeItAEFQvBeA5a6F4TiRxUfbYCjeJZ/FeydLrLQ==",
+  "archiveSHA256": "5d5c296459b73c7cc04fae5c31605ca3a76705c0f2f120131db38e78d00c6dd2",
+  "testDispositions": [
+    {
+      "path": "packages/meta/src/lazy-schemas.test.ts",
+      "sha256": "e39965c7d5ff6c71c7fa5fa4b4189df17d8720c62df22455ac388b07750d770d",
+      "disposition": "out-of-scope",
+      "swiftTests": [],
+      "exclusion": "JavaScript import caching and Zod spies have no native Swift equivalent."
+    },
+    {
+      "path": "packages/meta/src/meta-image-model.test.ts",
+      "sha256": "aae497867957d75179135843712706da9886d358037f92c28f66d332237a8add",
+      "disposition": "ported-with-platform-exclusion",
+      "swiftTests": [
+        "Packages/swift-ai-meta/Tests/SwiftAIMetaTests/MetaImageTests.swift"
+      ],
+      "exclusion": "JavaScript Workflow symbols serialize fetch and configuration. Native operations use JSON values and transport injection."
+    },
+    {
+      "path": "packages/meta/src/meta-provider.test.ts",
+      "sha256": "ca6d7e0acf01cc2e9be369a89a78384b55cdf55934f8f6843bf6b20d2c5e0c58",
+      "disposition": "ported",
+      "swiftTests": [
+        "Packages/swift-ai-meta/Tests/SwiftAIMetaTests/MetaProviderTests.swift"
+      ]
+    },
+    {
+      "path": "packages/meta/src/meta-responses-language-model.test.ts",
+      "sha256": "2d51d3db17f7d85c9419ac90fd4966d098383fbd333c90e5a2df659e3329fb10",
+      "disposition": "ported-with-platform-exclusion",
+      "swiftTests": [
+        "Packages/swift-ai-meta/Tests/SwiftAIMetaTests/MetaResponsesTests.swift",
+        "Packages/swift-ai-meta/Tests/SwiftAIMetaTests/MetaResponsesStreamTests.swift",
+        "Packages/swift-ai-meta/Tests/SwiftAIMetaTests/MetaSnapshotTests.swift"
+      ],
+      "detail": "Compare all five response and streaming snapshots. Dates use ISO 8601 strings and undefined properties are omitted. Native request metadata and legacy tool-call deltas are additional Swift events.",
+      "exclusion": "JavaScript Workflow symbols serialize fetch and configuration. Native operations use JSON values and transport injection.",
+      "snapshot": {
+        "upstream": "packages/meta/src/__snapshots__/meta-responses-language-model.test.ts.snap",
+        "sha256": "d925a9e2ebcd9b6b0f8d9e3478ed9301291461726c49db3201208ca32e8d2538",
+        "swift": "Packages/swift-ai-meta/Tests/SwiftAIMetaTests/Fixtures/meta-responses-snapshots.json",
+        "swiftSHA256": "7f806f3a35d27519d2349a19e2c224cddbce94fa5b86d82c368193eb7410b854"
+      }
+    },
+    {
+      "path": "packages/meta/src/meta-video-model.test.ts",
+      "sha256": "d83ebe75f01bb72d8e3089c5925d073cb9f008756df8772dddc45907ce18ebf5",
+      "disposition": "ported-with-platform-exclusion",
+      "swiftTests": [
+        "Packages/swift-ai-meta/Tests/SwiftAIMetaTests/MetaVideoTests.swift"
+      ],
+      "exclusion": "JavaScript Workflow symbols serialize fetch and configuration. Native operations use JSON values and transport injection."
+    },
+    {
+      "path": "packages/meta/src/prepare-meta-responses-call-options.test.ts",
+      "sha256": "5731a1f15f6ede54fe136d98e31e61c54f9857d3385710cda5c52a922272221f",
+      "disposition": "ported",
+      "swiftTests": [
+        "Packages/swift-ai-meta/Tests/SwiftAIMetaTests/MetaResponsesTests.swift"
+      ]
+    },
+    {
+      "path": "packages/meta/src/realtime/meta-realtime-model.test.ts",
+      "sha256": "1d936dfd6000585a58b34c78610981d25ae78c0b314a5acec5eb2d977a3e9e67",
+      "disposition": "ported-with-platform-exclusion",
+      "swiftTests": [
+        "Packages/swift-ai-meta/Tests/SwiftAIMetaTests/MetaRealtimeTests.swift"
+      ],
+      "exclusion": "Browser document detection and window aliases are specific to JS. The Swift model exposes a server-owned WebSocket."
+    }
+  ],
+  "fixtures": [
+    {
+      "upstream": "packages/meta/src/__fixtures__/meta-image-edit.1.json",
+      "swift": "Packages/swift-ai-meta/Tests/SwiftAIMetaTests/Fixtures/meta-image-edit.1.json",
+      "sha256": "0bcc5f0fb056bbb638438eb789f2a5379bed803e60899aae2cb2a994ff7c4022"
+    },
+    {
+      "upstream": "packages/meta/src/__fixtures__/meta-image.1.json",
+      "swift": "Packages/swift-ai-meta/Tests/SwiftAIMetaTests/Fixtures/meta-image.1.json",
+      "sha256": "fe29aa4fc0d728573e64146894776d26016bf024f8615c53f87fb677e558f33e"
+    },
+    {
+      "upstream": "packages/meta/src/__fixtures__/meta-reasoning-summary-parts.1.chunks.txt",
+      "swift": "Packages/swift-ai-meta/Tests/SwiftAIMetaTests/Fixtures/meta-reasoning-summary-parts.1.chunks.txt",
+      "sha256": "ad6218c5e1fe9f9bc7438bc8efff95dfee657e26e614d07f8e29f990d33a7e4f"
+    },
+    {
+      "upstream": "packages/meta/src/__fixtures__/meta-text.1.chunks.txt",
+      "swift": "Packages/swift-ai-meta/Tests/SwiftAIMetaTests/Fixtures/meta-text.1.chunks.txt",
+      "sha256": "9d170315693f70b54927c7e994b4b7053720bbf2a0adab2d131dc36e8234334e"
+    },
+    {
+      "upstream": "packages/meta/src/__fixtures__/meta-text.1.json",
+      "swift": "Packages/swift-ai-meta/Tests/SwiftAIMetaTests/Fixtures/meta-text.1.json",
+      "sha256": "5df2e8e21a5d077b2249057521461938ed7f7603eb2d4b4c4f4ae6c7f60db3c1"
+    },
+    {
+      "upstream": "packages/meta/src/__fixtures__/meta-tool-call.1.chunks.txt",
+      "swift": "Packages/swift-ai-meta/Tests/SwiftAIMetaTests/Fixtures/meta-tool-call.1.chunks.txt",
+      "sha256": "6d7c57973c23973c9d1fe6af1be71970d32a626fff269ada043a152e8861a735"
+    },
+    {
+      "upstream": "packages/meta/src/__fixtures__/meta-tool-call.1.json",
+      "swift": "Packages/swift-ai-meta/Tests/SwiftAIMetaTests/Fixtures/meta-tool-call.1.json",
+      "sha256": "8dc2ff6fbc5c1bbcf3a155f24afdaa4318eec0da517d4537b8dacf588176014b"
+    },
+    {
+      "upstream": "packages/meta/src/__fixtures__/meta-web-search-tool.1.json",
+      "swift": "Packages/swift-ai-meta/Tests/SwiftAIMetaTests/Fixtures/meta-web-search-tool.1.json",
+      "sha256": "ce83d4f1f48f2d2be6d21dcae2c09491a667cba791c7be8d699b1152071bbfef"
+    }
+  ],
+  "previousPackage": {
+    "version": "0.0.0",
+    "disposition": "empty-seed",
+    "archiveIntegrity": "sha512-w/lPsyCbfq2/xEKLVUa9BR2S9XJDE1eGUZEJQX9EcapaKNZbwIm36FLz1gbIdN0gUcuMuHdf+PX0AZtsJNMG5w==",
+    "archiveSHA256": "cc391adf8b59b8c212275db437ae0e31701c4a7f536552d6f37a46d71a55f46f",
+    "files": {
+      "index.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+      "package.json": "e88734937d12260db620b014b5b2e01a50a93e9284adfec2b01cc3d052c0d0e7",
+      "README.md": "86e05f9d7bffb6bf54ad8af9c9bfe913d9f2dc04b5019df6b19a8af530dc6b27"
+    },
+    "reason": "The provisioning archive contains only package.json, README.md and index.js with an empty export. There is no provider API, behavior or test suite to migrate. The implementation baseline is 3.0.10."
+  }
+}

@@ -2,81 +2,78 @@
   "schemaVersion": 1,
   "package": "swift-ai-core",
   "upstream": "@ai-sdk/provider-utils",
-  "version": "5.0.92",
-  "testRef": "2c6308e770ace7cbce9d83e953e123571b5119ba",
-  "archiveIntegrity": "sha512-Eg94P7wF2/iaVn5hYcpbfCbvy+6PO9e7srTQS9+6sx/rXyzcP00iOrTz4inRjfsV5m+csThYt5jg6WR04GLY/g==",
-  "archiveSHA256": "eb4a6b9ac6cd29219b67163bd5ebefc90ecf47d6728de8aab9c38babb42d9135",
-  "scope": "Matching-release deltas. The dated audit lists unchanged file hashes, historical evidence boundaries and downstream Swift owners.",
+  "version": "5.0.99",
+  "testRef": "a57710c493348f2f5f67140938910ea2d23fbfee",
+  "archiveIntegrity": "sha512-ipq+05Rc8X9CrtCHGBi/t9HUs6BQpW7rlAKp9ddCuJufNufdcbO7adsywg/FUswF0mzap+sGDrdls1K0PoYMlg==",
+  "archiveSHA256": "ad16e52f4ee73f56c35e2df17dd9f67a3b3e2d6c784fa134d38240901c49b058",
+  "scope": "Matching-release changes and previously unmapped tests reviewed in this pass. The dated audit retains unchanged file hashes, historical evidence boundaries and downstream owners.",
   "testDispositions": [
     {
-      "path": "packages/provider-utils/src/download-blob.test.ts",
-      "sha256": "8e06746e2f0336d7f8c6ea9bca8ca2335bfd5ebbe286d075e9d36eec18409ac9",
-      "disposition": "typescript-only-delta",
-      "swiftTests": [
-        "Tests/SwiftAISDKTests/AiDownloadUpstreamTests.swift",
-        "Packages/swift-ai-core/Tests/SwiftAITransportTests/GetFromAPIUpstreamTests.swift"
-      ],
-      "exclusion": "The test emits identical executable JavaScript at both release refs. Assertions and inputs are unchanged."
-    },
-    {
-      "path": "packages/provider-utils/src/fetch-with-validated-redirects.test.ts",
-      "sha256": "c68cec977a5f970af905abb19b9c7b46d178cab5d57991aed9752e8ad88964b3",
-      "disposition": "typescript-only-delta",
-      "swiftTests": [
-        "Packages/swift-ai-core/Tests/SwiftAITransportTests/HTTPRedirectSecurityTests.swift",
-        "Packages/swift-ai-core/Tests/SwiftAITransportTests/DownloadURLValidationTests.swift"
-      ],
-      "exclusion": "The test emits identical executable JavaScript at both release refs. Assertions and inputs are unchanged."
-    },
-    {
-      "path": "packages/provider-utils/src/get-runtime-environment-user-agent.test.ts",
-      "sha256": "0480e1ef9908275a4376c909d1cd176386bd8ec8741ac7ac8d84411b41e799f0",
-      "disposition": "typescript-only-delta",
+      "path": "packages/provider-utils/src/is-url-supported.test.ts",
+      "sha256": "debfb86138d076b6658e77197a57d74af452605b7e1c81e7b048d43c001132c9",
+      "disposition": "translated-delta",
       "swiftTests": [
         "Packages/swift-ai-core/Tests/SwiftAIProviderTests/ProviderUtilsParityTests.swift"
       ],
-      "exclusion": "The test emits identical executable JavaScript at both release refs. Assertions and inputs are unchanged."
+      "detail": "Add the tagged JSON codec, native value validation and linear trailing-dot normalization. Handle bounded background work through the Anthropic wait tool. JavaScript schema libraries, browser prototypes, Symbol keys and durable Harness replay are outside the native runtime."
     },
     {
-      "path": "packages/provider-utils/src/is-provider-reference.test.ts",
-      "sha256": "c97bc4d0cec3c9d3dca4e537fd80eb6bafcf682ac15c04d96c6c65c4fff53b77",
-      "disposition": "typescript-only-delta",
+      "path": "packages/provider-utils/src/json-binary-field-scanner.test.ts",
+      "sha256": "1b0798bae1c8451c75a257109b4e4cc084f250e7f2c9380c2c0df81c48dd34ae",
+      "disposition": "translated",
       "swiftTests": [
-        "Tests/SwiftAISDKTests/ProviderReferenceTests.swift"
+        "Packages/swift-ai-core/Tests/SwiftAIProviderUtilitiesTests/JSONBinaryFieldScannerTests.swift"
       ],
-      "exclusion": "The test emits identical executable JavaScript at both release refs. Assertions and inputs are unchanged."
+      "detail": "Compare 600 generated cases with decoding, 200 split points, deep nesting, canonical selection and rollback across boundaries."
     },
     {
-      "path": "packages/provider-utils/src/schema.test.ts",
-      "sha256": "18f53175d6659bc22dc4d08c20e769b6f4b42461d709d81ae8b15463488fae6d",
-      "disposition": "typescript-only-delta",
-      "swiftTests": [
-        "Packages/swift-ai-core/Tests/SwiftAIProviderUtilitiesTests/JSONSchemaTransformationTests.swift"
-      ],
-      "exclusion": "The test emits identical executable JavaScript at both release refs. Assertions and inputs are unchanged."
-    },
-    {
-      "path": "packages/provider-utils/src/to-json-schema/zod3-to-json-schema/parsers/date.test.ts",
-      "sha256": "439a0010fb6fe4307b0315d4c5a53ec66e501ec3e2b33a8e0696d9384328e33f",
-      "disposition": "out-of-scope",
+      "path": "packages/provider-utils/src/response-handler.node.test.ts",
+      "sha256": "e709d34388be79a4565033e849a8a2ee6fe10e48c7a9a267adb804a8fe538837",
+      "disposition": "platform-only",
       "swiftTests": [],
-      "exclusion": "The test reads the date parser from Zod 3 internals. Swift validates native JSON Schema and has no Zod Date definitions."
+      "exclusion": "The Node test spawns a child process and checks emitted JavaScript and source maps. Swift tests binary field decoding separately."
     },
     {
-      "path": "packages/provider-utils/src/types/execute-tool.test-d.ts",
-      "sha256": "850e14256a9da0f3092a94f0bdb61b1580f00a5ef873496e7aefc1277d709bd7",
-      "disposition": "typescript-only-delta",
+      "path": "packages/provider-utils/src/schema.test-d.ts",
+      "sha256": "98dade16331eaeb4411ba5b07120a7d92ace7dc4e87b754909f1ad7107c259fc",
+      "disposition": "type-only",
       "swiftTests": [],
-      "exclusion": "The changed declaration assertion concerns upstream TypeScript inference. Swift validates its distinct typed API at compile time."
+      "exclusion": "The delta checks TypeScript inference at compile time. It has no Swift runtime equivalent."
     },
     {
-      "path": "packages/provider-utils/src/types/execute-tool.test.ts",
-      "sha256": "10debbff50281a0277780caa1de4db628a08d2f552df97f234fee7b717783753",
-      "disposition": "typescript-only-delta",
+      "path": "packages/provider-utils/src/serializable-value.test.ts",
+      "sha256": "7d0eada4d5ddff6b2c4a5af29d31731e7fa5d5b3f3303c6990629d5e2288c7c9",
+      "disposition": "translated-with-js-exclusions",
       "swiftTests": [
-        "Tests/SwiftAISDKTests/AiGenerateTextToolExecutionUpstreamTests.swift"
+        "Packages/swift-ai-core/Tests/SwiftAIProviderUtilitiesTests/SerializableValueCodecTests.swift"
       ],
-      "exclusion": "The test emits identical executable JavaScript at both release refs. Assertions and inputs are unchanged."
+      "exclusion": "Test encoding, round trips and independent copies. The Swift value tree cannot express cycles or JavaScript indexed getters."
+    },
+    {
+      "path": "packages/provider-utils/src/types/tool.test-d.ts",
+      "sha256": "58559e93568285292e5cc896c2bb509e14e3563791aefc2aff9520683c1f3399",
+      "disposition": "type-only",
+      "swiftTests": [],
+      "exclusion": "The delta checks TypeScript inference at compile time. It has no Swift runtime equivalent."
+    },
+    {
+      "path": "packages/provider-utils/src/validate-download-url.test.ts",
+      "sha256": "296d262f936d77e8b6d93700d79e888e5aa4211a69a8d5cabca72799f877c8bf",
+      "disposition": "translated-delta",
+      "swiftTests": [
+        "Packages/swift-ai-core/Tests/SwiftAITransportTests/DownloadURLValidationTests.swift",
+        "Packages/swift-ai-core/Tests/SwiftAITransportTests/ProviderUtilsTransportParityTests.swift"
+      ],
+      "detail": "Add the tagged JSON codec, native value validation and linear trailing-dot normalization. Handle bounded background work through the Anthropic wait tool. JavaScript schema libraries, browser prototypes, Symbol keys and durable Harness replay are outside the native runtime."
+    },
+    {
+      "path": "packages/provider-utils/src/validate-types.test.ts",
+      "sha256": "04018b3694e990312f4f1e03dbcc1729fde2c888c33e1c6aa198d7a90a2bfd4d",
+      "disposition": "translated-with-js-exclusions",
+      "swiftTests": [
+        "Packages/swift-ai-core/Tests/SwiftAIProviderUtilitiesTests/JSONParsingTests.swift"
+      ],
+      "exclusion": "Test explicit validation, malformed schemas and validator input. Standard Schema, ArkType and functions with dynamic properties are represented by typed Swift wrappers."
     }
   ],
   "fixtures": []

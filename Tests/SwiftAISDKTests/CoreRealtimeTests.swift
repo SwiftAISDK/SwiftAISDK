@@ -363,6 +363,7 @@ final class RealtimeFoundationTestModel:
                 "type": "input_audio_buffer.append",
                 "audio": .string(audio)
             ])
+        case .inputVideoAppend: return nil
         case .inputAudioCommit:
             return .json(["type": "input_audio_buffer.commit"])
         case .inputAudioClear:
@@ -532,9 +533,11 @@ final class RealtimeTestWebSocketConnection:
 func realtimeWait(
     _ condition: @escaping @Sendable () -> Bool
 ) async -> Bool {
-    for _ in 0..<10_000 {
+    let deadline = ContinuousClock.now + .seconds(2)
+    while ContinuousClock.now < deadline {
         if condition() { return true }
-        await Task.yield()
+        do { try await Task.sleep(for: .milliseconds(1)) }
+        catch { return false }
     }
     return condition()
 }

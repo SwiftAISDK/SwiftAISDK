@@ -734,13 +734,17 @@ public final class GoogleVertexImageModel: ImageModel, @unchecked Sendable {
             if request.size != nil {
                 warnings.append(AIWarning(type: "unsupported", feature: "size", message: "This model does not support the `size` option. Use `aspectRatio` instead."))
             }
-            let imageMetadata: JSONValue = ["images": .array(images.map { _ in .object([:]) })]
+            let usage = googleGenerateContentUsage(from: raw)
+            let imageMetadata: JSONValue = .object([
+                "images": .array(images.map { _ in .object([:]) }),
+                "usageMetadata": usage?.rawValue
+            ])
             return ImageGenerationResult(
                 urls: [],
                 base64Images: images,
                 rawValue: raw,
                 warnings: warnings,
-                usage: googleGenerateContentUsage(from: raw),
+                usage: usage,
                 providerMetadata: ["googleVertex": imageMetadata, "vertex": imageMetadata],
                 requestMetadata: imageGenerationRequestMetadata(request, body: .object(body)),
                 responseMetadata: googleGenerateContentResponseMetadata(from: raw, response: response.response, modelID: modelID),

@@ -1107,6 +1107,8 @@ func anthropicJSONString(_ value: JSONValue) -> String? {
 
 public func anthropicFinishReason(_ reason: String?) -> String? {
     switch reason {
+    case "schema_enforcement_failed":
+        return "error"
     case nil:
         return nil
     case "pause_turn", "end_turn", "stop_sequence":

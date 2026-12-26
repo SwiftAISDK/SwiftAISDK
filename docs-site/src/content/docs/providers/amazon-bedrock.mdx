@@ -170,6 +170,14 @@ produce warnings. `temperature` is clamped to the 0–1 range.
 
 ### Reasoning
 
+Claude Opus and Sonnet 5.6 use adaptive thinking with `drop_block` prefix
+recovery. Converse adds the thinking binding beta to the supplied beta list.
+For strict tools, streaming waits for the final stop reason before delivering
+calls. A `schema_enforcement_failed` stop produces an error finish reason.
+
+Cited `text/plain` documents use a UTF-8 text source, including tool results.
+Without citations, Converse sends the document as bytes.
+
 Portable `reasoning` is translated per model family:
 
 - Claude models with adaptive thinking get `adaptive` thinking with a

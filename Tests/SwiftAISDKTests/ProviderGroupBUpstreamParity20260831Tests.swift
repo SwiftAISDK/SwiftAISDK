@@ -167,7 +167,7 @@ private func providerGroupBParallelMetadata(index: Int, cacheBreakpoint: Bool = 
     let transport = RecordingTransport(response: jsonResponse(#"{"id":"resp-1","status":"completed","output_text":"ok"}"#))
     let provider = try AIProviders.openAI(settings: ProviderSettings(apiKey: "test-key", transport: transport))
 
-    _ = try await provider.languageModel("gpt-4o").generate(LanguageModelRequest(messages: [
+    _ = try await provider.languageModel("gpt-5.6").generate(LanguageModelRequest(messages: [
         .toolResponses(toolResults: [
             AIToolResult(
                 toolCallID: "call_1",
@@ -191,7 +191,7 @@ private func providerGroupBParallelMetadata(index: Int, cacheBreakpoint: Bool = 
     let transport = RecordingTransport(response: jsonResponse(#"{"id":"resp-next","status":"completed","output_text":"done"}"#))
     let provider = try AIProviders.openAI(settings: ProviderSettings(apiKey: "test-key", transport: transport))
 
-    _ = try await provider.languageModel("gpt-5.4").generate(LanguageModelRequest(
+    _ = try await provider.languageModel("gpt-5.6").generate(LanguageModelRequest(
         messages: [
             .user("Plan both cities"),
             AIMessage(role: .assistant, content: [

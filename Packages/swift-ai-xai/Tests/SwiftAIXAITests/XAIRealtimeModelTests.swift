@@ -50,7 +50,7 @@ import Testing
         "application/json")
     #expect(xaiRealtimeHeader(request, "x-custom") == "custom-value")
     #expect(xaiRealtimeHeader(request, "user-agent")?.contains(
-        "ai-sdk-xai/5.0.62"
+        "ai-sdk-xai/5.0.70"
     ) == true)
     #expect(try xaiRealtimeRequestJSON(request) == [
         "expires_after": .object(["seconds": 90])
@@ -97,8 +97,8 @@ import Testing
         #expect(error.provider == "xai.realtime")
         #expect(error.statusCode == 401)
         #expect(error.responseHeaders["x-request-id"] == "request-1")
-        #expect(error.responseBody ==
-            #"xAI realtime client secret request failed: 401 {"error":"unauthorized"}"#)
+        #expect(error.responseBody == #"{"error":"unauthorized"}"#)
+        #expect(error.message == "unauthorized")
         #expect(error.requestBody == .object([:]))
     }
 
@@ -116,6 +116,31 @@ import Testing
     } catch let AIError.invalidResponse(provider, message) {
         #expect(provider == "xai.realtime")
         #expect(message == "Client secret response is missing value.")
+    }
+}
+
+@Test func xaiRealtimeClientSecretValidatesExpiryAndPreservesErrorDetails() async throws {
+    let transport = RecordingTransport(responses: [
+        jsonResponse(#"{"value":"secret","expires_at":null}"#),
+        jsonResponse(#"{"value":"secret","expires_at":"123"}"#),
+        AIHTTPResponse(statusCode: 400, body: Data(#"{"code":"bad_request","error":"bad secret"}"#.utf8)),
+        AIHTTPResponse(statusCode: 400, body: Data(#"{"error":{"message":"invalid request"}}"#.utf8))
+    ])
+    let provider = try AIProviders.xAI(configuration: .init(apiKey: "key", transport: transport))
+    let model = try provider.realtime("grok-voice-latest")
+    #expect(try await model.createClientSecret().expiresAt == nil)
+    await #expect(throws: AIError.invalidResponse(provider: "xai.realtime", message: "Client secret expires_at must be a number or null.")) {
+        _ = try await model.createClientSecret()
+    }
+    for message in ["bad_request: bad secret", "invalid request"] {
+        do {
+            _ = try await model.createClientSecret()
+            Issue.record("Expected an xAI client-secret API error")
+        } catch let AIError.apiCall(error) {
+            #expect(error.message == message)
+            #expect(error.statusCode == 400)
+            #expect(error.requestBody == [:])
+        }
     }
 }
 
@@ -211,6 +236,7 @@ import Testing
 @Test func xaiRealtimeSerializesEveryClientEventAndDropsTruncate() async throws {
     let model = try xaiRealtimeTestModel()
 
+    #expect(try await model.serializeClientEvent(.inputVideoAppend(frame: "AA==", mediaType: "image/jpeg")) == nil)
     #expect(try await model.serializeClientEvent(.inputAudioAppend(
         audio: "AQID"
     )) == .json([

@@ -104,7 +104,7 @@ public final class QuiverAIImageModel: ImageModel, @unchecked Sendable {
         )
         let raw = response.json
         let documents = try quiverAISVGDocuments(from: raw, providerID: providerID)
-        return ImageGenerationResult(
+        var result = ImageGenerationResult(
             urls: [],
             base64Images: documents.map { Data(($0["svg"]?.stringValue ?? "").utf8).base64EncodedString() },
             rawValue: raw,
@@ -114,6 +114,8 @@ public final class QuiverAIImageModel: ImageModel, @unchecked Sendable {
             requestMetadata: imageGenerationRequestMetadata(request, body: .object(body)),
             responseMetadata: aiResponseMetadata(from: raw, response: response.response, modelID: modelID)
         )
+        result.mediaTypes = documents.map { $0["mime_type"]?.stringValue }
+        return result
     }
 }
 
@@ -292,10 +294,15 @@ private func quiverAIRequestBody(
     options: QuiverAIImageOptions,
     operation: String
 ) throws -> [String: JSONValue] {
-    if ["arrow-2", "arrow-2-telos"].contains(modelID),
+    if modelID == "arrow-2.5-telos" {
+        for (key, value) in [("temperature", options.temperature), ("topP", options.topP), ("presencePenalty", options.presencePenalty)] where value != nil {
+            throw AIError.invalidArgument(argument: "providerOptions.quiverai.\(key)", message: "QuiverAI model \"\(modelID)\" does not support \(key).")
+        }
+    }
+    if ["arrow-2", "arrow-2-telos", "arrow-2.5", "arrow-2.5-telos"].contains(modelID),
        let maxOutputTokens = options.maxOutputTokens?.intValue,
        maxOutputTokens > 65_536 {
-        throw AIError.invalidArgument(argument: "maxOutputTokens", message: "QuiverAI model \"\(modelID)\" supports at most 65536 output tokens.")
+        throw AIError.invalidArgument(argument: "providerOptions.quiverai.maxOutputTokens", message: "QuiverAI model \"\(modelID)\" supports at most 65536 output tokens.")
     }
     if operation != "edit" {
         try quiverAIRejectEditOnlyOptions(operation: operation, options: options)
@@ -360,8 +367,8 @@ private func quiverAIVectorizeBody(modelID: String, request: ImageGenerationRequ
 }
 
 private func quiverAIAnimationBody(modelID: String, request: ImageGenerationRequest, options: QuiverAIImageOptions) throws -> [String: JSONValue] {
-    guard ["arrow-2", "arrow-2-telos"].contains(modelID) else {
-        throw AIError.invalidArgument(argument: "modelId", message: "QuiverAI animate is supported by the \"arrow-2\" and \"arrow-2-telos\" models.")
+    guard ["arrow-2", "arrow-2-telos", "arrow-2.5", "arrow-2.5-telos"].contains(modelID) else {
+        throw AIError.invalidArgument(argument: "modelId", message: "QuiverAI animate requires an Arrow 2 or 2.5 model, including Telos variants.")
     }
     guard request.files.count == 1, let source = request.files.first else {
         let message = request.files.isEmpty
@@ -402,8 +409,8 @@ private func quiverAIAnimationBody(modelID: String, request: ImageGenerationRequ
 }
 
 private func quiverAIEditBody(modelID: String, request: ImageGenerationRequest, options: QuiverAIImageOptions) throws -> [String: JSONValue] {
-    guard ["arrow-2", "arrow-2-telos"].contains(modelID) else {
-        throw AIError.invalidArgument(argument: "modelId", message: "QuiverAI SVG editing is supported by the \"arrow-2\" and \"arrow-2-telos\" models.")
+    guard ["arrow-2", "arrow-2-telos", "arrow-2.5", "arrow-2.5-telos"].contains(modelID) else {
+        throw AIError.invalidArgument(argument: "modelId", message: "QuiverAI SVG editing requires an Arrow 2 or 2.5 model, including Telos variants.")
     }
     guard !request.prompt.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
         throw AIError.invalidArgument(argument: "prompt", message: "QuiverAI SVG editing requires a non-empty instruction in generateImage prompt.text.")

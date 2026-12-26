@@ -100,9 +100,10 @@ import Testing
     #expect(model.requests.map(\.values) == [["a", "b"], ["c", "d"], ["e"]])
 }
 
-@Test func aiEmbedManyWithLimitsReturnsEmptyWithoutCallingProviderLikeUpstream() async throws {
+@Test(arguments: [2, Int.max, nil] as [Int?])
+func aiEmbedManyWithLimitsReturnsEmptyWithoutCallingProviderLikeUpstream(_ limit: Int?) async throws {
     let recorder = TelemetryRecorder()
-    let model = MockEmbeddingModel(results: [], maxEmbeddingsPerCall: 2)
+    let model = MockEmbeddingModel(results: [], maxEmbeddingsPerCall: limit)
 
     let result = try await AI.embedMany(
         model: model,

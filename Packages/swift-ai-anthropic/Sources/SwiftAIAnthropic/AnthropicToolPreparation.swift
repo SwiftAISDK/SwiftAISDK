@@ -19,6 +19,7 @@ func anthropicPrepareTools(
     disableParallelToolUse: Bool? = nil,
     supportsStructuredOutput: Bool = true,
     supportsStrictTools: Bool = true,
+    strictSchemaEnforcement: Bool = false,
     defaultEagerInputStreaming: Bool = false,
     rejectsForcedToolUse: Bool = false,
     cacheNamespace: String = "anthropic",
@@ -35,7 +36,14 @@ func anthropicPrepareTools(
     }
 
     var cacheBreakpointCount = initialCacheBreakpointCount
-    for (name, schema) in tools {
+    // The wait declaration follows the executable tools it coordinates.
+    let names = tools.keys.sorted { lhs, rhs in
+        let leftIsWait = tools[lhs]?["id"] == "anthropic.wait_20261101"
+        let rightIsWait = tools[rhs]?["id"] == "anthropic.wait_20261101"
+        return !leftIsWait && rightIsWait
+    }
+    for name in names {
+        guard let schema = tools[name] else { continue }
         let object = schema.objectValue
         let isProviderTool = object?["type"]?.stringValue == "provider" || object?["id"]?.stringValue?.hasPrefix("anthropic.") == true
         guard isProviderTool else {
@@ -66,7 +74,9 @@ func anthropicPrepareTools(
             if let description = inputSchema?.removeValue(forKey: "description")?.stringValue {
                 tool["description"] = .string(description)
             }
-            tool["input_schema"] = inputSchema.map(JSONValue.object) ?? schema
+            let parameters = inputSchema.map(JSONValue.object) ?? schema
+            tool["input_schema"] = strictSchemaEnforcement && tool["strict"] == true
+                ? anthropicSanitizeJSONSchema(parameters) : parameters
             if let eagerInputStreaming = providerOptions["eagerInputStreaming"]?.boolValue {
                 tool["eager_input_streaming"] = .bool(eagerInputStreaming)
             } else if defaultEagerInputStreaming {
@@ -182,6 +192,13 @@ func anthropicPrepareTools(
             prepared.tools.append(.object(["type": "tool_search_tool_regex_20251119", "name": "tool_search_tool_regex"]))
         case "anthropic.tool_search_bm25_20251119":
             prepared.tools.append(.object(["type": "tool_search_tool_bm25_20251119", "name": "tool_search_tool_bm25"]))
+        case "anthropic.wait_20261101":
+            if let limit = args["maxWaitSeconds"] {
+                guard let seconds = limit.doubleValue, seconds.rounded() == seconds, (1...86400).contains(seconds) else {
+                    throw AIError.invalidArgument(argument: "tools.\(name).args.maxWaitSeconds", message: "maxWaitSeconds must be an integer from 1 to 86400.")
+                }
+            }
+            prepared.tools.append(.object(["type": "wait_20261101", "name": "wait", "max_wait_seconds": args["maxWaitSeconds"]]))
         case "anthropic.advisor_20260301":
             addBeta("advisor-tool-2026-03-01")
             var tool: [String: JSONValue] = ["type": "advisor_20260301", "name": "advisor"]
@@ -220,7 +237,8 @@ func anthropicPrepareTools(
             feature: "toolChoice",
             message: "toolChoice 'tool' is not supported with this model or thinking configuration. Only the '\(selectedName)' tool is sent with 'auto' tool choice. Instruct the model to use the tool in the prompt and verify that a tool call was made."
         ))
-        prepared.tools = prepared.tools.filter { $0["name"]?.stringValue == selectedName }
+        let keepWait = tools[selectedName]?["providerOptions"]?["anthropic"]?["async"] == true
+        prepared.tools = prepared.tools.filter { $0["name"]?.stringValue == selectedName || (keepWait && $0["type"] == "wait_20261101") }
         prepared.toolChoice = anthropicToolChoice(from: .object(["type": .string("auto")]), disableParallelToolUse: disableParallelToolUse).value
     } else {
         let choice = anthropicToolChoice(from: toolChoice, disableParallelToolUse: disableParallelToolUse)

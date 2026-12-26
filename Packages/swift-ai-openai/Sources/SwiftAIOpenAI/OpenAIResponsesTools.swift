@@ -289,6 +289,21 @@ func openAIResponsesProviderTool(
         return .object(tool)
     case "openai.web_search":
         var tool: [String: JSONValue] = ["type": .string("web_search")]
+        if let contentTypes = args["searchContentTypes"] ?? args["search_content_types"] {
+            guard let types = contentTypes.arrayValue, !types.isEmpty,
+                  types.allSatisfy({ $0 == "image" || $0 == "text" }) else {
+                throw AIError.invalidArgument(argument: "tools.webSearch.searchContentTypes", message: "Expected a nonempty array of image or text.")
+            }
+            tool["search_content_types"] = contentTypes
+        }
+        if let settings = args["imageSettings"] ?? args["image_settings"] {
+            let limit = settings["maxResults"] ?? settings["max_results"]
+            guard settings.objectValue != nil, settings["caption"] == nil || settings["caption"]?.boolValue != nil,
+                  limit == nil || (limit?.intValue ?? 0) > 0 && limit?.doubleValue == limit?.intValue.map(Double.init) else {
+                throw AIError.invalidArgument(argument: "tools.webSearch.imageSettings", message: "Expected a Boolean caption and a positive integer maxResults when supplied.")
+            }
+            tool["image_settings"] = .object(["caption": settings["caption"], "max_results": limit])
+        }
         if let filters = args["filters"]?.objectValue {
             var mappedFilters = filters
             if let allowedDomains = mappedFilters.removeValue(forKey: "allowedDomains") {

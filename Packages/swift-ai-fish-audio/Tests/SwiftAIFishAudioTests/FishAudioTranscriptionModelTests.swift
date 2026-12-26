@@ -70,8 +70,8 @@ import Testing
     let request = try #require(await transport.requests().first)
     #expect(request.url.absoluteString == "https://api.fish.audio/v1/asr")
     #expect(request.headers["authorization"] == "Bearer fish-key")
-    #expect(request.headers["user-agent"] == "ai-sdk-fish-audio/3.0.70")
-    #expect(request.headers["model"] == nil)
+    #expect(request.headers["user-agent"] == "ai-sdk-fish-audio/3.0.78")
+    #expect(request.headers["model"] == "transcribe-1")
     #expect(request.headers["content-type"]?.hasPrefix(
         "multipart/form-data; boundary=SwiftAISDK-"
     ) == true)
@@ -115,7 +115,14 @@ import Testing
     let second = String(decoding: try #require(requests[1].body), as: UTF8.self)
     #expect(first.contains("\r\nfalse\r\n"))
     #expect(second.contains("\r\ntrue\r\n"))
-    #expect(requests.allSatisfy { $0.headers["model"] == nil })
+    #expect(requests.allSatisfy { $0.headers["model"] == "custom-route" })
+}
+
+@Test func fishAudioASRModelHeader() async throws {
+    let transport = RecordingTransport(responses: [jsonResponse(#"{"text":"Hello","segments":[]}"#)])
+    let provider = try createFishAudio(configuration: .init(apiKey: "fish-key", environment: [:], transport: transport))
+    _ = try await provider.transcription("transcribe-2-pro").transcribe(.init(audio: Data([0, 1, 2, 3, 4]), mimeType: "audio/mpeg"))
+    #expect(await transport.requests().first?.headers["model"] == "transcribe-2-pro")
 }
 
 @Test func fishAudioTranscriptionHandlesOptionalResponseFields() async throws {

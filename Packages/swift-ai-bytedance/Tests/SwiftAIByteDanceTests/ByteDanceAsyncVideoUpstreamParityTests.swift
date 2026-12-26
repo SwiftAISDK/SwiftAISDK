@@ -6,6 +6,46 @@
 import Foundation
 import Testing
 
+@Test func byteDanceSeedanceReferencesAndContainerSurviveOperationResume() async throws {
+    let transport = RecordingTransport(responses: [
+        jsonResponse(#"{"id":"task-1"}"#),
+        jsonResponse(#"{"status":"succeeded","output_format":"mov","resolution":"4k","ratio":"16:9","duration":6,"content":{"video_url":"https://example.com/video.mov"}}"#),
+        jsonResponse(#"{"status":"succeeded","content":{"video_url":"https://example.com/video.mp4"}}"#)
+    ])
+    let provider = try AIProviders.byteDance(configuration: .init(apiKey: "ark-key", transport: transport))
+    let model = try #require(try provider.videoModel("dreamina-seedance-2-6-261215") as? any AsyncVideoModel)
+    let request = VideoGenerationRequest(
+        prompt: "A futuristic city with flying cars",
+        inputReferences: [
+            .init(url: "https://example.com/a.mp3", mediaType: "audio/mpeg"),
+            .init(url: "https://example.com/reference.mp4", mediaType: "video")
+        ], resolution: "3840x2160", providerOptions: ["bytedance": ["omniReferenceTaskType": "edit", "outputFormat": "mov"]]
+    )
+    let started = try await model.startVideoGeneration(.init(request: request))
+    #expect(started.operation == ["taskId": "task-1", "resolvedInputs": ["videoCount": 1]])
+    let requests = await transport.requests()
+    let body = try decodeJSONBody(try #require(requests.first?.body))
+    #expect(body["content"] == [
+        ["type": "text", "text": "A futuristic city with flying cars"],
+        ["type": "audio_url", "audio_url": ["url": "https://example.com/a.mp3"], "role": "reference_audio"],
+        ["type": "video_url", "video_url": ["url": "https://example.com/reference.mp4"], "role": "reference_video"]
+    ])
+    #expect(body["omni_reference_task_type"] == "edit")
+    #expect(body["output_format"] == "mov")
+    #expect(body["resolution"] == "4k")
+    let resumed = try decodeJSONBody(encodeJSONBody(started.operation))
+    let status = try await model.videoGenerationStatus(.init(operation: resumed))
+    guard case let .completed(result) = status else { Issue.record("Expected completed video"); return }
+    #expect(result.mediaType == "video/quicktime")
+    #expect(result.providerMetadata["bytedance"] == [
+        "taskId": "task-1", "resolvedInputs": ["videoCount": 1], "resolution": "4k", "ratio": "16:9", "duration": 6
+    ])
+    let old = try await model.videoGenerationStatus(.init(operation: ["taskId": "old"]))
+    guard case let .completed(older) = old else { Issue.record("Expected completed legacy video"); return }
+    #expect(older.mediaType == "video/mp4")
+    #expect(older.providerMetadata["bytedance"]?["resolvedInputs"] == nil)
+}
+
 @Test func byteDanceAsyncVideoStartsAndReturnsPendingThenCompletedMetadata() async throws {
     let transport = RecordingTransport(responses: [
         jsonResponse(#"{"id":"task-async-1"}"#, headers: ["x-create": "accepted"]),
@@ -39,7 +79,7 @@ import Testing
         )
     ))
 
-    #expect(started.operation == ["taskId": "task-async-1"])
+    #expect(started.operation == ["taskId": "task-async-1", "resolvedInputs": ["videoCount": 0]])
     #expect(started.responseMetadata.modelID == "seedance-1-0-pro-250528")
     #expect(started.responseMetadata.headers["x-create"] == "accepted")
     #expect(started.warnings.contains { $0.type == "unsupported" && $0.feature == "fps" })

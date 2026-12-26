@@ -99,9 +99,9 @@ public struct GoogleVertexProviderSettings: Sendable {
     }
 }
 
-public final class GoogleVertexProvider: AIProvider, @unchecked Sendable {
+public final class GoogleVertexProvider: AIProvider, AIDecisionProvider, @unchecked Sendable {
     public let providerID = "google.vertex"
-    public let supportedCapabilities: Set<ModelCapability> = [.language, .embedding, .image, .speech, .transcription, .video]
+    public let supportedCapabilities: Set<ModelCapability> = [.language, .embedding, .image, .speech, .transcription, .video, .decision]
     private let config: GoogleVertexConfig
     /// Location-scoped base URL for `endpoints/...` models and Interactions.
     /// An explicit `baseURL` is used unchanged, like upstream `loadBaseURL`.
@@ -145,7 +145,7 @@ public final class GoogleVertexProvider: AIProvider, @unchecked Sendable {
         }
 
         endpointBaseURL = settings.baseURL == nil ? googleVertexEndpointBaseURL(from: baseURL) : baseURL
-        let headers = withUserAgentSuffix(settings.headers, "ai-sdk-google-vertex/5.0.161")
+        let headers = withUserAgentSuffix(settings.headers, "ai-sdk-google-vertex/5.0.172")
         config = GoogleVertexConfig(
             providerID: providerID,
             baseURL: baseURL,
@@ -170,6 +170,26 @@ public final class GoogleVertexProvider: AIProvider, @unchecked Sendable {
             )
         }
         return GoogleVertexLanguageModel(modelID: modelID, config: config.withProviderID("google.vertex.chat"))
+    }
+
+    public func decisionModel(_ modelID: String) throws -> any AIDecisionModelV4 {
+        guard !config.usesAPIKey else {
+            throw AIError.invalidArgument(argument: "modelID", message: "Google Vertex decision models do not support Express Mode API keys. Use standard Google Cloud credentials instead.")
+        }
+        let baseURL = endpointBaseURL
+        let config = self.config
+        let credential = AIAsyncCredential {
+            let headers = try await config.authenticatedHeaders()
+            guard let authorization = headers["Authorization"] else {
+                throw AIError.missingAPIKey(provider: "google.vertex", environmentVariables: ["GOOGLE_VERTEX_ACCESS_TOKEN"])
+            }
+            return authorization
+        }
+        var headers = config.headers
+        headers["Authorization"] = credential.placeholder
+        let http = AIProviderHTTPClient(providerID: providerID, headers: headers, transport: config.transport,
+            credentialResolver: credential, url: { _, path in try requireURL(baseURL + path) })
+        return GoogleDecisionModel(modelID: modelID, config: .init(http: http, baseURL: baseURL))
     }
 
     public func interactionsModel(_ modelID: String) throws -> any LanguageModel {

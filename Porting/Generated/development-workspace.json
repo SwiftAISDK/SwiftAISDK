@@ -178,6 +178,11 @@
       "remote": "https://github.com/SwiftAISDK/swift-ai-mcp.git"
     },
     {
+      "identity": "swift-ai-meta",
+      "path": "Packages/swift-ai-meta",
+      "remote": "https://github.com/SwiftAISDK/swift-ai-meta.git"
+    },
+    {
       "identity": "swift-ai-minimax",
       "path": "Packages/swift-ai-minimax",
       "remote": "https://github.com/SwiftAISDK/swift-ai-minimax.git"
@@ -331,6 +336,7 @@
     "swift-ai-lmnt",
     "swift-ai-luma",
     "swift-ai-mcp",
+    "swift-ai-meta",
     "swift-ai-minimax",
     "swift-ai-mistral",
     "swift-ai-moonshotai",

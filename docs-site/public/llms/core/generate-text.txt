@@ -76,7 +76,9 @@ let result = try await model.generateText(
 `content` preserves the ordered result parts, including text, reasoning, files, sources, tool calls, tool results, approval requests, approval responses, and custom provider parts. The convenience arrays are derived from the same content when possible.
 
 Generated file and reasoning-file parts that contain `data:` or HTTP(S) URLs
-are materialized into `AIStreamFile.data` before the result is returned. Remote
+are materialized into `AIStreamFile.data` before the result is returned. Read
+`file.text` for the UTF-8 text of those bytes, including generated SVG. A file
+that only holds a provider reference has no text. Remote
 downloads enforce the shared private-host, redirect, size, and abort checks;
 provider credentials are not forwarded to an unrelated origin. Provider file
 references remain references and are not downloaded.

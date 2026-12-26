@@ -2,7 +2,7 @@
 
 Source URL: https://swiftaisdk.github.io/SwiftAISDK/providers/klingai/
 
-Kling Image 4.0 with reference files and series output, Kling 4 video with keyframes and Omni inputs, and legacy suffix-based video and motion control. Version 4 requires an API key.
+Kling Image 4.0 with reference files and series output, Kling 4 video with keyframes and Omni inputs, Kling 4.5 Preview with draft rendering, and legacy suffix-based video and motion control. Version 4 requires an API key.
 
 Provider ID: `klingai` · Upstream package: `@ai-sdk/klingai`
 
@@ -146,6 +146,21 @@ keys are omitted. `callbackUrl` overrides the operation webhook URL.
 To resume a video task, keep the complete operation returned by
 `startVideoGeneration`, including `apiVersion`. Status includes billing and
 numeric input and output durations when available.
+
+### Kling 4.5 Preview
+
+Use `kling-4.5-preview` for text or first-frame video at 480p or 1080p.
+An optional last frame follows the first. Set `promptMode` to `director` or
+use `precision` with enterprise access. For a final render, pass the 480p
+draft's output ID as `draftId` and an empty prompt. The final request reuses
+the draft settings and accepts 1080p as its only explicit resolution.
+
+```swift
+let model = try provider.videoModel("kling-4.5-preview")
+let final = try await model.generateVideo(.init(
+    prompt: "", providerOptions: ["klingai": ["draftId": draftID, "resolution": "1080p"]]
+))
+```
 
 ## Legacy video models
 

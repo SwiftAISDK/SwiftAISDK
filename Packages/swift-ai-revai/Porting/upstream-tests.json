@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "package": "swift-ai-revai",
+  "upstream": "@ai-sdk/revai",
+  "version": "3.0.99",
+  "testRef": "a57710c493348f2f5f67140938910ea2d23fbfee",
+  "archiveIntegrity": "sha512-DV7I9/tywWwsdvMheXseK2e88p8lzAh8q2lIq633ShZ01e5HhJ8z/2dPJ24y5RVO9MpeHxXSicfWf1PvvT6Peg==",
+  "archiveSHA256": "62a0e5e247465dd21345421294325f161d043e73a6ccd193d851e1782d96a35e",
+  "scope": "Matching-release changes and previously unmapped tests reviewed in this pass. The dated audit retains unchanged file hashes, historical evidence boundaries and downstream owners.",
+  "testDispositions": [
+    {
+      "path": "packages/revai/src/revai-transcription-model.test.ts",
+      "sha256": "ac4dc560c52fdd6f0344f05d2dd3ac089acf8a5f571db68f06a16882560c7a3d",
+      "disposition": "translated-delta",
+      "swiftTests": [
+        "Packages/swift-ai-revai/Tests/SwiftAIRevAITests/RevAIProviderTests.swift"
+      ],
+      "detail": "Support pollTimeoutMs for transcription polling. Omit empty configuration for poll-only calls."
+    }
+  ],
+  "fixtures": []
+}

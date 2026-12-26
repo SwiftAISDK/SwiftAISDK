@@ -4,6 +4,8 @@ import SwiftAITransport
 import SwiftAIProviderUtilities
 import SwiftAIOpenAI
 
+public typealias OpenResponsesExtension = SwiftAIOpenAI.OpenResponsesExtension
+public typealias OpenResponsesExtensionRegistry = SwiftAIOpenAI.OpenResponsesExtensionRegistry
 public typealias OpenResponsesTools = SwiftAIOpenAI.OpenResponsesTools
 public typealias OpenResponsesErrorMetadata = SwiftAIOpenAI.OpenResponsesErrorMetadata
 public typealias OpenResponsesFailedResponse = SwiftAIOpenAI.OpenResponsesFailedResponse
@@ -16,6 +18,7 @@ public struct OpenResponsesProviderSettings: Sendable {
     /// Resolves provider headers before every generated or streamed response.
     public var headersProvider: (@Sendable () async throws -> [String: String])?
     public var transport: any AITransport
+    public var extensions: [OpenResponsesExtension] = []
     public var strictResponseInput: Bool
     public var transformRequestBody: (@Sendable ([String: JSONValue]) -> [String: JSONValue])?
 
@@ -55,12 +58,15 @@ public final class OpenResponsesProvider: AIProvider, Sendable {
         let base = "\(endpoint.scheme ?? "https")://\(endpoint.host ?? "")"
         var config = OpenAIModelConfiguration(http: .init(
             providerID: "\(name).responses", headers: headers, transport: configuration.transport,
-            dynamicHeaders: dynamicHeaders, userAgentSuffix: userAgentSuffix ?? "ai-sdk-open-responses/2.0.99",
+            dynamicHeaders: dynamicHeaders, userAgentSuffix: userAgentSuffix ?? "ai-sdk-open-responses/2.0.106",
             url: { _, _ in endpoint }), baseURL: base, openAIBackedProviderRoot: nil)
         config.strictResponseInput = configuration.strictResponseInput
         config.transformRequestBody = configuration.transformRequestBody
         config.responsesRequestMode = .openResponses(providerOptionsName: name)
         config.openResponsesCustomToolID = customToolID
+        if !configuration.extensions.isEmpty {
+            config.openResponsesExtensions = try OpenResponsesExtensionRegistry(configuration.extensions)
+        }
         config.supportsStructuredOutputs = structuredOutputs
         config.getResponseErrorMetadata = getResponseErrorMetadata
         if let failedResponseHandler {

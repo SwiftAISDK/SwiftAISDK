@@ -154,16 +154,16 @@ func klingOptions(_ input: [String: JSONValue], image: Bool) throws -> [String: 
         "resolution": ["2k", "4k", "8k"], "resultType": ["single", "series"],
         "aspectRatio": ["16:9", "9:16", "1:1", "4:3", "3:4", "3:2", "2:3", "21:9", "auto"]
     ] : [
-        "resolution": ["720p", "1080p", "4k"], "audio": ["native", "original"],
+        "resolution": ["480p", "720p", "1080p", "4k"], "promptMode": ["director", "precision"], "audio": ["native", "original"],
         "aspectRatio": ["21:9", "16:9", "9:16", "1:1", "4:3", "3:4", "adaptive"],
-        "endpoint": ["text-to-video", "image-to-video", "omni-video"], "referenceVideoType": ["feature", "base"]
+        "endpoint": ["text-to-video", "image-to-video", "omni-video", "draft-to-video"], "referenceVideoType": ["feature", "base"]
     ]
     for (key, value) in options {
         if let allowed = enums[key], !allowed.contains(value.stringValue ?? "") { throw invalid(key) }
         switch key {
         case "pollIntervalMs", "pollTimeoutMs":
             guard let ms = value.doubleValue, ms.isFinite, ms > 0, ms < Double(Int.max) else { throw invalid(key) }
-        case "callbackUrl", "externalTaskId":
+        case "callbackUrl", "externalTaskId", "draftId":
             guard value.stringValue != nil else { throw invalid(key) }
         case "watermarkEnabled":
             guard value.boolValue != nil else { throw invalid(key) }

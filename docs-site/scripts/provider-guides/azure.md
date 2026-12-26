@@ -76,6 +76,10 @@ Responses reads the `providerOptions["azure"]` object, falling back to
 and the delegated OpenAI media models merge both, with `azure` keys winning. See
 [OpenAI](../openai/) for the available option keys.
 
+For message and content-part options, Azure accepts `promptCacheBreakpoint`
+and `imageDetail` under either namespace. An `azure` value takes precedence
+for that field. Cache breakpoints require a model that supports them.
+
 `AzureOpenAITools` provides `webSearch`, `fileSearch`, `codeInterpreter`,
 `imageGeneration`, `toolSearch`, `customTool`, `applyPatch` and `shell`.
 `webSearchPreview` is deprecated; use `webSearch`. For tool search, a function
@@ -104,7 +108,7 @@ voice for the requested language is used (`en-US-Harper` otherwise).
 
 ## Transcription (MAI Transcribe)
 
-`mai-transcribe-2` and `mai-transcribe-1.5` use Azure Speech file transcription
+`mai-transcribe-2.5`, `mai-transcribe-2` and `mai-transcribe-1.5` use Azure Speech file transcription
 with options such as `timestamps` (`word`, `segment`, `none`), `transcribeStyle`,
 `locales`, `diarization` and `phraseList`. Results expose timed phrases as
 segments and flattened `words`; some options are unavailable on

@@ -234,6 +234,8 @@ snapshots.
 
 `steering.steer("Use Paris, Texas instead.", interrupt: true)` restarts the active model stream in the same step when it has yet to produce semantic output or start a tool input. The facade closes any already visible empty text and reasoning blocks before emitting the new steering message. The replacement attempt supplies the completed step's request metadata, warnings, usage and terminal part. The step deadline continues across attempts. Once semantic output or tool input has started, an interrupting message waits for the next step boundary.
 
+A tool context that fails its schema before approval throws `AITypeValidationError` before the approval callback runs. For execution without approval, an `onError` handler can receive that error while other valid calls continue. Without a handler, stream consumption throws.
+
 `onStepError` fires once when a started model step fails before producing a result: a thrown provider/stream error or a stream ending without output or its terminal finish. It reports the actual continuation-step index and completed previous steps. A provider error chunk completes an errored step and invokes `onError`, without a failed-step callback. An abort or timeout invokes `onAbort`, without `onStepError` or `onError`.
 
 `AIStreamTextAbortEvent` contains completed steps and the available abort reason. `AIToolLoopAgent` forwards its constructor callbacks. Ordinary completion preserves the receipt's completion reason; cancelling the consumer settles pending steering as aborted.
@@ -265,3 +267,27 @@ Response byte limits still apply.
 This bounds the SDK's byte-adapter queue only. Foundation can buffer network
 data, and higher-level parsers, tool loops, telemetry and application code can
 retain content. The SDK does not guarantee constant memory for a whole stream.
+
+## Readers, retries and completion
+
+`AI.streamTextResult(model:request:)` starts one generation. Read `result.parts`
+independently from several tasks or await `result.text`, `result.completion`
+and `result.stoppedBy`. Each reader receives the same history. A reader may
+stop early while others continue. A failed call rejects the shared getters.
+The optional async `onChunk` callback runs once per part in order.
+
+Pass `retention: .minimal` for a single pull-based reader. Consume `parts`
+or call `consumeStream()` once. You can start awaiting completion concurrently.
+Stopping early cancels the projection. A second reader and the replay-only
+`text` getter throw. This mode avoids storing a replay log. Model adapters,
+tool history, telemetry and structured parsing can still buffer data.
+
+When a stream retries after emitting content, `.resetStep` retracts the current
+attempt. Restore the last completed step in custom UIs. The built-in UI reducer
+does this automatically. `toTextStream` suppresses an exact replay of a text
+part and emits a changed retry, even when the provider reuses its ID.
+
+Read the final step's citations from the completion event. For a custom stream
+consumer, use AIStreamContentAccumulator to validate text and reasoning IDs.
+Set collectContent to false for validation only or includePreliminaryToolResults
+to true to retain in-progress tool outputs alongside final chunks.

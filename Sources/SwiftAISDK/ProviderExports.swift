@@ -37,6 +37,7 @@
 @_exported import SwiftAILMNT
 @_exported import SwiftAILuma
 @_exported import SwiftAIMCP
+@_exported import SwiftAIMeta
 @_exported import SwiftAIMiniMax
 @_exported import SwiftAIMistral
 @_exported import SwiftAIMoonshotAI

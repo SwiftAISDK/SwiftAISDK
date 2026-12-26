@@ -92,6 +92,12 @@ Chat Completions and media capabilities for a model ID.
 
 - `languageModel(_:)` and `responses(_:)` use the Responses API.
 - `chatModel(_:)` (alias `chat(_:)`) uses Chat Completions.
+
+To mark a cache breakpoint in Chat or Responses, set
+`providerMetadata["openai"]["promptCacheBreakpoint"]` to `["mode": "explicit"]`
+on the system message or a supported content part. GPT-5.6 supports these
+breakpoints. For models with an explicit unsupported flag, such as GPT-5.5,
+the SDK omits the breakpoints and returns a single warning.
 - `completionModel(_:)` uses the legacy Completions API, for example with
 `gpt-3.5-turbo-instruct`.
 
@@ -232,6 +238,13 @@ print(result.sources)
 the text content separately from `result.sources`. To limit which tools the model
 may call, set `allowedTools` in provider options.
 
+For image search, use `OpenAITools.webSearch(searchContentTypes: ["image", "text"],
+imageSettings: ["maxResults": 3, "caption": true])`. Responses requests include
+`web_search_call.results` automatically for image searches. Read the tool result's
+`results` array for `imageResult` and `textResult` entries. An image result
+includes `imageUrl` and `sourceWebsiteUrl`, with optional dimensions, thumbnail
+and caption. The SDK can replay these results with `store: false`.
+
 ## Embeddings, images, speech and transcription
 
 ```swift
@@ -256,6 +269,10 @@ lists the detected languages.
 `gpt-transcribe`, `gpt-live-transcribe`, `gpt-realtime-whisper`, `whisper-1`,
 `gpt-4o-transcribe` or `gpt-4o-mini-transcribe`. See
 [Transcribe](https://swiftaisdk.github.io/SwiftAISDK/core/transcribe/).
+Set `providerOptions["openai"]["prompt"]` for audio context on all of these
+models except `gpt-realtime-whisper`. Only `gpt-transcribe` and
+`gpt-live-transcribe` accept `keywords` in a stream. Unsupported hints
+produce warnings in the first stream event.
 
 ## Streaming speech translation
 
@@ -289,8 +306,16 @@ The umbrella factory accepts a custom transport through
 `reasoning`, with a warning.
 - `extractionModel(_:)` extracts typed fields through Responses; see
 [Extract](https://swiftaisdk.github.io/SwiftAISDK/core/extract/).
-- `experimentalRealtime("gpt-live-1")` opens an OpenAI Live server WebSocket
-session; see [Realtime](https://swiftaisdk.github.io/SwiftAISDK/core/realtime/). Other realtime model IDs throw.
+- `experimentalRealtime("gpt-realtime")` opens a turn-based WebSocket. Use
+`api: .realtime` or `api: .live` to override model-based selection. A
+transcription session sends its model in the session update. Video frames
+are ignored on the turn-based endpoint. To issue a short-lived token on
+your server, call `try await model.doCreateClientSecret(.init(expiresAfterSeconds: 60))`.
+Keep the API key on the server. Live requires a server connection.
+- `experimentalRealtime("gpt-live-1.2")` opens an OpenAI Live server WebSocket
+session. The factory also supports `gpt-live-1` and `gpt-live-1.1`. Set
+`providerOptions["openai"]["speechEagerness"]` to `low`, `medium` or `high`
+to control reply timing. See [Realtime](https://swiftaisdk.github.io/SwiftAISDK/core/realtime/).
 Browser WebRTC is not available.
 
 ## Files, skills and batch
@@ -389,6 +414,12 @@ Image provider options accept `complexity` (`low`, `medium`, `high`),
 ignore frame settings. `markup` can be a base64 data URL or a URL that is
 downloaded; it cannot be combined with `mask`. Invalid values throw before the
 request is sent. Image files, masks and markup are downloaded through your transport.
+
+GPT Image 2.6 also accepts `outputFormat: "svg"` for generation and editing.
+Use `maxImagesPerCall: 1` for several SVGs. Projects with SVG author selection
+can set `svg.model` and `svg.reasoning.effort`. Read the returned MIME type
+from `mediaTypes` and the author model's token counts from
+`providerMetadata["openai"]?["images"]?[0]?["svgUsage"]`.
 
 ### MCP tunnels
 

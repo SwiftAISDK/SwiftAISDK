@@ -83,7 +83,7 @@ import Testing
 
 @Test func weeklyOpenAIXAI20260920OpenAIProviderAutoRoutesKnownLiveModel() throws {
     let openAI = try AIProviders.openAI(
-        settings: ProviderSettings(apiKey: "openai-key", name: "custom-openai")
+        settings: ProviderSettings(apiKey: "openai-key", headers: ["X-Custom": "custom-header"], name: "custom-openai")
     )
     let live = try #require(
         try openAI.experimentalRealtime("gpt-live-1") as? OpenAILiveModel
@@ -95,12 +95,14 @@ import Testing
     #expect(webSocket.url == "wss://api.openai.com/v1/live/sessions")
     #expect(webSocket.headers["authorization"] == "Bearer openai-key")
 
-    #expect(throws: AIError.invalidArgument(
-        argument: "modelID",
-        message: "OpenAI realtime model IDs other than 'gpt-live-1' require the Realtime API, which is not yet available in SwiftAISDK."
-    )) {
-        _ = try openAI.experimentalRealtime("gpt-realtime")
-    }
+    let realtime = try openAI.experimentalRealtime("gpt-realtime")
+    #expect(realtime.providerID == "custom-openai.realtime")
+    let realtimeSocket = try realtime.getServerWebSocketConfig()
+    #expect(realtimeSocket.headers["authorization"] == "Bearer openai-key")
+    #expect(realtimeSocket.headers["x-custom"] == "custom-header")
+    #expect(try realtime.getServerWebSocketConfig(intent: .transcription).url == "wss://api.openai.com/v1/realtime?intent=transcription")
+    #expect(AIRealtimeSessionIntent(rawValue: "translation") == nil)
+    #expect(realtimeSocket.url == "wss://api.openai.com/v1/realtime?model=gpt-realtime")
 
     let xAI = try AIProviders.xAI(
         settings: ProviderSettings(apiKey: "xai-key")
@@ -109,4 +111,29 @@ import Testing
     #expect(xAIRealtime is XAIRealtimeModel)
     #expect(xAIRealtime.providerID == "xai.realtime")
     #expect(xAIRealtime.modelID == "grok-voice-agent")
+}
+
+private actor RotatingRealtimeKey {
+    private var counter = 0
+
+    func next() -> String {
+        counter += 1
+        return "key-\(counter)"
+    }
+}
+
+@Test func openAIRealtimeResolvesCredentialsForEachServerConnection() async throws {
+    let keys = RotatingRealtimeKey()
+    let provider = try OpenAIProvider(configuration: .init(
+        headers: ["X-Custom": "custom-header"],
+        apiKeyProvider: { await keys.next() }
+    ))
+    let model = try provider.experimentalRealtime("gpt-realtime")
+    #expect(throws: AIError.self) { _ = try model.getServerWebSocketConfig() }
+    let first = try await model.getResolvedServerWebSocketConfig()
+    let second = try await model.getResolvedServerWebSocketConfig(intent: .transcription)
+    #expect(first.headers["authorization"] == "Bearer key-1")
+    #expect(second.headers["authorization"] == "Bearer key-2")
+    #expect(second.headers["x-custom"] == "custom-header")
+    #expect(second.url == "wss://api.openai.com/v1/realtime?intent=transcription")
 }

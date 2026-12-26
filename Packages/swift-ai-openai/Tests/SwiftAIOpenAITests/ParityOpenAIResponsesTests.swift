@@ -152,7 +152,7 @@ func parityResponsesConvertsSystemMessagesWithSystemMessageMode(mode: String, ro
 
 @Test func parityResponsesAddsPromptCacheBreakpointsToSupportedContentBlocks() async throws {
     let breakpoint: JSONValue = ["mode": "explicit"]
-    let (body, _) = try await parityResponsesRequest("gpt-4o", LanguageModelRequest(messages: [AIMessage(role: .user, content: [
+    let (body, _) = try await parityResponsesRequest("gpt-5.6", LanguageModelRequest(messages: [AIMessage(role: .user, content: [
         .text("Hello", providerMetadata: ["openai": ["promptCacheBreakpoint": breakpoint]]),
         .imageURL("https://example.com/image.png", providerMetadata: ["openai": ["promptCacheBreakpoint": breakpoint]]),
         .providerReference(

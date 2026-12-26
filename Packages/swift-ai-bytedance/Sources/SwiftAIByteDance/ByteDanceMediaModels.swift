@@ -41,9 +41,7 @@ public final class ByteDanceVideoModel: AsyncVideoModel, @unchecked Sendable {
         guard let url = raw["content"]?["video_url"]?.stringValue else {
             throw AIError.invalidResponse(provider: providerID, message: "No video URL in response")
         }
-        var providerMetadata: [String: JSONValue] = [
-            "taskId": .string(taskID)
-        ]
+        var providerMetadata = byteDanceVideoMetadata(raw, taskID: taskID, resolved: byteDanceResolvedInputs(body))
         if let usage = raw["usage"], usage != .null {
             providerMetadata["usage"] = usage
         }
@@ -54,6 +52,7 @@ public final class ByteDanceVideoModel: AsyncVideoModel, @unchecked Sendable {
         return VideoGenerationResult(
             urls: [url],
             operationID: taskID,
+            mediaType: raw["output_format"] == "mov" ? "video/quicktime" : "video/mp4",
             rawValue: raw,
             warnings: warnings,
             providerMetadata: ["bytedance": .object(providerMetadata)],
@@ -90,7 +89,7 @@ public final class ByteDanceVideoModel: AsyncVideoModel, @unchecked Sendable {
             throw AIError.invalidResponse(provider: providerID, message: "No task ID returned from API")
         }
         return VideoGenerationOperationStartResult(
-            operation: ["taskId": .string(taskID)],
+            operation: ["taskId": .string(taskID), "resolvedInputs": byteDanceResolvedInputs(body)],
             warnings: warnings,
             responseMetadata: aiResponseMetadata(from: raw, response: response, modelID: modelID)
         )
@@ -128,7 +127,7 @@ public final class ByteDanceVideoModel: AsyncVideoModel, @unchecked Sendable {
                     message: "No video URL in response. Task ID: \(taskID)"
                 )
             }
-            var metadata: [String: JSONValue] = ["taskId": .string(taskID)]
+            var metadata = byteDanceVideoMetadata(raw, taskID: taskID, resolved: operationRequest.operation["resolvedInputs"])
             if let usage = raw["usage"], usage != .null { metadata["usage"] = usage }
             if let lastFrameURL = raw["content"]?["last_frame_url"]?.stringValue,
                !lastFrameURL.isEmpty {
@@ -137,7 +136,7 @@ public final class ByteDanceVideoModel: AsyncVideoModel, @unchecked Sendable {
             return .completed(VideoGenerationResult(
                 urls: [videoURL],
                 operationID: taskID,
-                mediaType: "video/mp4",
+                mediaType: raw["output_format"] == "mov" ? "video/quicktime" : "video/mp4",
                 rawValue: raw,
                 providerMetadata: ["bytedance": .object(metadata)],
                 responseMetadata: responseMetadata
@@ -232,6 +231,20 @@ private func byteDanceDeprecatedPollWarnings(_ options: ByteDanceResolvedOptions
             message: "`\(setting)` is ignored. Polling is orchestrated by the AI SDK: pass VideoGenerationPollOptions to generateVideo instead."
         )
     }
+}
+
+private func byteDanceResolvedInputs(_ body: [String: JSONValue]) -> JSONValue {
+    let videos = (body["content"]?.arrayValue ?? []).filter { $0["type"] == "video_url" }
+    return ["videoCount": .number(Double(videos.count))]
+}
+
+private func byteDanceVideoMetadata(_ raw: JSONValue, taskID: String, resolved: JSONValue?) -> [String: JSONValue] {
+    var metadata: [String: JSONValue] = ["taskId": .string(taskID)]
+    metadata["resolvedInputs"] = resolved
+    for key in ["resolution", "ratio", "duration"] {
+        if let value = raw[key], value != .null { metadata[key] = value }
+    }
+    return metadata
 }
 
 private struct ByteDanceResolvedOptions {
@@ -336,14 +349,14 @@ private func byteDanceReferenceContent(from request: VideoGenerationRequest, kno
                 warnings.append(AIWarning(
                     type: "unsupported",
                     feature: "inputReferences",
-                    message: "ByteDance requires an explicit mediaType to route URL references as video or image. Pass { data: url, mediaType: \"video/mp4\" } for video references. The reference was treated as an image."
+                    message: "ByteDance requires an explicit mediaType to route URL references as video, audio or image. Pass { data: url, mediaType: \"video/mp4\" } for video references. The reference was treated as an image."
                 ))
             }
             let url = try convertImageModelFileToDataURI(reference)
-            let isVideo = reference.mediaType?.split(separator: "/").first.map(String.init) == "video"
-            return isVideo
-                ? .object(["type": "video_url", "video_url": .object(["url": .string(url)]), "role": "reference_video"])
-                : .object(["type": "image_url", "image_url": .object(["url": .string(url)]), "role": "reference_image"])
+            let type = reference.mediaType?.split(separator: "/").first
+            let kind = type == "video" ? "video" : type == "audio" ? "audio" : "image"
+            return .object(["type": .string(kind + "_url"), kind + "_url": ["url": .string(url)],
+                            "role": .string("reference_" + kind)])
         }
     }
     var content: [JSONValue] = []
@@ -369,6 +382,8 @@ private func byteDanceOptions(from options: ByteDanceResolvedOptions) -> [String
     if let returnLastFrame = known["returnLastFrame"] { output["return_last_frame"] = returnLastFrame }
     if let serviceTier = known["serviceTier"] { output["service_tier"] = serviceTier }
     if let draft = known["draft"] { output["draft"] = draft }
+    output["omni_reference_task_type"] = known["omniReferenceTaskType"]
+    output["output_format"] = known["outputFormat"]
     output.merge(options.passthrough) { _, new in new }
     return output
 }
@@ -404,7 +419,9 @@ private let byteDanceProviderOptionKeys: Set<String> = [
     "referenceVideos",
     "referenceAudio",
     "pollIntervalMs",
-    "pollTimeoutMs"
+    "pollTimeoutMs",
+    "omniReferenceTaskType",
+    "outputFormat"
 ]
 
 private let byteDanceExtraBodyOptionAliases: [String: String] = [
@@ -419,6 +436,10 @@ private let byteDanceExtraBodyOptionAliases: [String: String] = [
     "reference_videos": "referenceVideos",
     "referenceAudio": "referenceAudio",
     "reference_audio": "referenceAudio",
+    "omniReferenceTaskType": "omniReferenceTaskType",
+    "omni_reference_task_type": "omniReferenceTaskType",
+    "outputFormat": "outputFormat",
+    "output_format": "outputFormat",
     "watermark": "watermark",
     "generateAudio": "generateAudio",
     "generate_audio": "generateAudio",
@@ -461,6 +482,12 @@ private func byteDanceValidateKnownOptions(_ options: [String: JSONValue]) throw
                 throw AIError.invalidArgument(argument: "providerOptions.bytedance.\(key)", message: "ByteDance \(key) must be a boolean.")
             }
             output[key] = value
+        case "omniReferenceTaskType", "outputFormat":
+            let values = key == "outputFormat" ? ["mp4", "mov"] : ["auto", "reference", "edit", "extend"]
+            guard let name = value.stringValue, values.contains(name) else {
+                throw AIError.invalidArgument(argument: "providerOptions.bytedance.\(key)", message: "ByteDance \(key) must be one of \(values.joined(separator: ", ")).")
+            }
+            output[key] = value
         case "serviceTier":
             guard let serviceTier = value.stringValue, ["default", "flex"].contains(serviceTier) else {
                 throw AIError.invalidArgument(argument: "providerOptions.bytedance.serviceTier", message: "ByteDance serviceTier must be one of default, flex.")
@@ -498,6 +525,7 @@ private func byteDanceStringArray(_ value: JSONValue, key: String) throws -> JSO
 }
 
 private let byteDanceResolutionMap: [String: String] = [
+    "854x480": "480p", "480x854": "480p",
     "864x496": "480p", "496x864": "480p", "752x560": "480p", "560x752": "480p",
     "640x640": "480p", "992x432": "480p", "432x992": "480p", "864x480": "480p",
     "480x864": "480p", "736x544": "480p", "544x736": "480p", "960x416": "480p",
@@ -508,7 +536,9 @@ private let byteDanceResolutionMap: [String: String] = [
     "640x1504": "720p", "1920x1080": "1080p", "1080x1920": "1080p",
     "1664x1248": "1080p", "1248x1664": "1080p", "1440x1440": "1080p",
     "2206x946": "1080p", "946x2206": "1080p", "1920x1088": "1080p",
-    "1088x1920": "1080p", "2176x928": "1080p", "928x2176": "1080p"
+    "1088x1920": "1080p", "2176x928": "1080p", "928x2176": "1080p",
+    "3840x2160": "4k", "2160x3840": "4k", "3326x2494": "4k",
+    "2494x3326": "4k", "2880x2880": "4k", "4398x1886": "4k"
 ]
 
 private func byteDanceMediaURL(_ value: JSONValue?) -> String? {

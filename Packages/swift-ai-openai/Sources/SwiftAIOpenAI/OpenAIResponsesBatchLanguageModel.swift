@@ -982,6 +982,9 @@ private func validateOpenAIBatchWebSearchOutput(
           item["status"]?.stringValue != nil else {
         throw AIError.invalidResponse(provider: providerID, message: "Invalid OpenAI Responses web_search_call output.")
     }
+    if let results = item["results"], results != .null, openAIWebSearchResults(results, toWire: false) == nil {
+        throw AIError.invalidResponse(provider: providerID, message: "Invalid OpenAI Responses web_search_call results.")
+    }
     guard let rawAction = item["action"], rawAction != .null else { return }
     guard let action = rawAction.objectValue,
           let type = action["type"]?.stringValue else {

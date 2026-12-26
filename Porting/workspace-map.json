@@ -232,6 +232,7 @@
     "Tests/SwiftAISDKTests/BedrockStreamErrorParityTests.swift",
     "Tests/SwiftAISDKTests/CohereMistralVoyageStreamingAndOptionsTests.swift",
     "Tests/SwiftAISDKTests/CohereMistralVoyageTests.swift",
+    "Tests/SwiftAISDKTests/Core2StreamIntegrationTests.swift",
     "Tests/SwiftAISDKTests/CoreContractTests.swift",
     "Tests/SwiftAISDKTests/CoreEvaluationTests.swift",
     "Tests/SwiftAISDKTests/CoreOpenAIUpstream202609Tests.swift",

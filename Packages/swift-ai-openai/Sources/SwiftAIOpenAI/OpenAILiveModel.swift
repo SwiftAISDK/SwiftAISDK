@@ -203,6 +203,8 @@ public final class OpenAILiveModel:
             ]
             addEventID(eventID, to: &raw)
 
+        case .inputVideoAppend:
+            throw unsupported("OpenAI Live command: input-video-append")
         case .inputAudioCommit,
              .inputAudioClear,
              .conversationItemCreate,
@@ -290,6 +292,12 @@ public final class OpenAILiveModel:
         if let input {
             session["input"] = input
         }
+        if let eagerness = options["speechEagerness"] {
+            guard let level = eagerness.stringValue, ["low", "medium", "high"].contains(level) else {
+                throw invalid("providerOptions.openai.speechEagerness", "speechEagerness must be \"low\", \"medium\", or \"high\".")
+            }
+            session["speech_eagerness"] = eagerness
+        }
         if let store {
             session["store"] = .bool(store)
         }
@@ -322,7 +330,7 @@ public final class OpenAILiveModel:
                 "OpenAI Live provider options must be an object."
             )
         }
-        let allowed = Set(["client", "delegation", "input", "store", "voice"])
+        let allowed = Set(["client", "delegation", "input", "speechEagerness", "store", "voice"])
         if let key = options.keys.first(where: { !allowed.contains($0) }) {
             throw invalid(
                 "providerOptions.openai." + key,

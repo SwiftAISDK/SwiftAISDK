@@ -187,6 +187,14 @@ struct FalUpstreamParityTests {
         #expect(message == "Internal server error")
     }
 
+    @Test func queueFailureRetainsNonJSONBody() throws {
+        let response = AIHTTPResponse(statusCode: 502, headers: [:], body: Data("<html>Bad Gateway</html>".utf8))
+        let error = try #require(falAPICallError(provider: "fal", response: response).apiCallError)
+        #expect(error.message?.lowercased() == "bad gateway")
+        #expect(error.statusCode == 502)
+        #expect(error.responseBody == "<html>Bad Gateway</html>")
+    }
+
     @Test("should parse Fal resource exhausted error")
     func parsesResourceExhaustedError() {
         let body = #"{"error":{"message":"{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"Resource has been exhausted (e.g. check quota).\",\n    \"status\": \"RESOURCE_EXHAUSTED\"\n  }\n}\n","code":429}}"#

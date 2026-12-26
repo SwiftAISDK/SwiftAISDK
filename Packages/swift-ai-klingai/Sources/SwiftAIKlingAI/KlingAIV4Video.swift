@@ -15,6 +15,7 @@ private struct KlingVideoBody {
     let model: String
     let options: [String: JSONValue]
     var warnings: [AIWarning] = []
+    var preview: Bool { model == "kling-4.5-preview" }
     var flash: Bool { model.hasSuffix("-flash") }
 
     mutating func warn(_ feature: String, _ message: String, type: String = "unsupported") {
@@ -36,7 +37,7 @@ private struct KlingVideoBody {
                 let type = item["type"]?.stringValue ?? ""
                 if type == "prompt" {
                     items.append(["type": "prompt", "text": item["text"] ?? .null])
-                } else if flash && ["last_frame", "middle_frame"].contains(type) {
+                } else if (flash && ["last_frame", "middle_frame"].contains(type)) || (preview && !["first_frame", "last_frame"].contains(type)) {
                     warn("providerOptions.klingai.contents.\(type)", "\(model) does not support \(type); it was ignored.")
                 } else if type == "element" {
                     items.append(element(item))
@@ -61,7 +62,10 @@ private struct KlingVideoBody {
         }
         var images = 0
         var videos = 0
-        for file in request.inputReferences {
+        if preview && !request.inputReferences.isEmpty {
+            warn("inputReferences", "\(model) does not support inputReferences; they were ignored.")
+        }
+        for file in preview ? [] : request.inputReferences {
             let mime = file.mediaType?.lowercased() ?? ""
             if mime.hasPrefix("audio/") {
                 warn("inputReferences", "KlingAI 4.0 does not accept audio files in inputReferences.")
@@ -82,7 +86,11 @@ private struct KlingVideoBody {
                 items.append(["type": "refer_image", "url": try klingAIImageInput(from: file) ?? .null, "id": .string("image_\(images)")])
             }
         }
-        items += elements.map(element)
+        if preview && !elements.isEmpty {
+            warn("providerOptions.klingai.elements", "\(model) does not support elements; they were ignored.")
+        } else {
+            items += elements.map(element)
+        }
         if let last = request.frameImages.first(where: { $0.frameType == .lastFrame })?.image {
             if flash {
                 warn("frameImages", "\(model) does not support last_frame; it was ignored.")
@@ -101,22 +109,75 @@ private struct KlingVideoBody {
         return items
     }
 
+    private mutating func draft(webhook: String?) throws -> (path: String, body: JSONValue) {
+        guard preview else {
+            throw AIError.invalidArgument(argument: "endpoint", message: "The draft-to-video endpoint is only supported by kling-4.5-preview.")
+        }
+        guard let id = options["draftId"]?.stringValue?.trimmingCharacters(in: .whitespacesAndNewlines), !id.isEmpty else {
+            throw AIError.invalidArgument(argument: "draftId", message: "Kling 4.5 Preview draft-to-video requires a non-empty draftId.")
+        }
+        let ignored = [
+            ("prompt", !request.prompt.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty),
+            ("image", request.image != nil), ("frameImages", !request.frameImages.isEmpty),
+            ("inputReferences", !request.inputReferences.isEmpty), ("contents", options["contents"] != nil),
+            ("elements", options["elements"]?.arrayValue?.isEmpty == false), ("imageTail", options["imageTail"] != nil),
+            ("duration", request.durationSeconds != nil), ("aspectRatio", request.aspectRatio != nil || options["aspectRatio"] != nil),
+            ("promptMode", options["promptMode"] != nil), ("audio", options["audio"] != nil),
+            ("referenceVideoType", options["referenceVideoType"] != nil)
+        ]
+        for (key, present) in ignored where present {
+            let feature = ["contents", "elements", "imageTail", "promptMode", "audio", "referenceVideoType"].contains(key)
+                ? "providerOptions.klingai." + key : key
+            let origin = key == "duration" ? "duration" : key == "aspectRatio" ? "aspect ratio" : "parameters"
+            let suffix = ["frameImages", "inputReferences", "elements"].contains(key) ? "they were" : "it was"
+            warn(feature, "KlingAI draft-to-video reuses the original draft \(origin) and does not accept \(key); \(suffix) ignored.")
+        }
+        var body: [String: JSONValue] = ["draft_id": .string(id)]
+        if let tier = options["resolution"]?.stringValue {
+            if tier == "1080p" { body["settings"] = ["resolution": "1080p"] }
+            else { warn("resolution", "KlingAI draft-to-video only supports \"1080p\" resolution; \"\(tier)\" was ignored.") }
+        } else if let size = request.resolution {
+            let dimensions = size.split(separator: "x").compactMap { Int($0) }
+            if dimensions.count == 2 && dimensions.min() == 1080 { body["settings"] = ["resolution": "1080p"] }
+            else { warn("resolution", "Resolution \(size) is not supported by KlingAI draft-to-video (only 1080p is supported); it was ignored.") }
+        }
+        body["options"] = klingRequestOptions(options, webhook: webhook)
+        return ("/draft-to-video/\(encodePathSegment(model))", .object(body))
+    }
+
     mutating func build(webhook: String?) throws -> (path: String, body: JSONValue) {
         if request.seed != nil { warn("seed", "KlingAI video models do not support seed for deterministic generation.") }
         if request.fps != nil { warn("fps", "KlingAI video models do not support custom FPS.") }
         if (request.count ?? 1) > 1 { warn("n", "KlingAI video models do not support generating multiple videos per call. Only 1 video will be generated.") }
-        if request.generateAudio == false { warn("generateAudio", "KlingAI 4.0 video models always generate audio and do not support disabling audio.") }
+        if request.generateAudio == false { warn("generateAudio", "KlingAI 4.0+ video models always generate audio and do not support disabling audio.") }
         let legacy = ["mode", "negativePrompt", "sound", "cfgScale", "cameraControl", "staticMask", "dynamicMasks",
                       "multiShot", "shotType", "multiPrompt", "elementList", "voiceList", "videoUrl", "characterOrientation", "keepOriginalSound"]
         for key in legacy where options[key] != nil {
             warn("providerOptions.klingai.\(key)", "providerOptions.klingai.\(key) is not supported by \(model).")
         }
+        if preview && options["endpoint"] == "omni-video" {
+            throw AIError.invalidArgument(argument: "endpoint", message: "Kling 4.5 Preview does not support the omni-video endpoint.")
+        }
+        if options["endpoint"] == "draft-to-video" || (preview && options["draftId"] != nil) {
+            return try draft(webhook: webhook)
+        }
+        if options["draftId"] != nil {
+            warn("providerOptions.klingai.draftId", "providerOptions.klingai.draftId is only supported by kling-4.5-preview; it was ignored.")
+        }
         var items = try contents()
         let types = Set(items.compactMap { $0["type"]?.stringValue }).subtracting(["prompt"])
         var settings: [String: JSONValue] = [:]
         settings["resolution"] = options["resolution"]
-        if settings["resolution"] == nil, let size = request.resolution {
-            let tiers = flash ? [720: "720p"] : [720: "720p", 1080: "1080p", 2160: "4k"]
+        if let resolution = options["resolution"] {
+            if preview && resolution != "480p" && resolution != "1080p" {
+                throw AIError.invalidArgument(argument: "resolution", message: "Kling 4.5 Preview supports only 480p and 1080p resolutions.")
+            }
+            if !preview && resolution == "480p" {
+                warn("providerOptions.klingai.resolution", "providerOptions.klingai.resolution \"480p\" is only supported by kling-4.5-preview; it was ignored.")
+                settings["resolution"] = nil
+            }
+        } else if let size = request.resolution {
+            let tiers = preview ? [480: "480p", 1080: "1080p"] : flash ? [720: "720p"] : [720: "720p", 1080: "1080p", 2160: "4k"]
             let dimensions = size.split(separator: "x").compactMap { Int($0) }
             if dimensions.count == 2, let shorter = dimensions.min(), let tier = tiers[shorter] {
                 settings["resolution"] = .string(tier)
@@ -138,11 +199,30 @@ private struct KlingVideoBody {
         let endpoint: String
         if let explicit = options["endpoint"]?.stringValue {
             endpoint = explicit
+        } else if preview {
+            endpoint = types.isEmpty ? "text-to-video" : "image-to-video"
         } else if !types.isDisjoint(with: ["refer_image", "feature_video", "base_video", "element"]) ||
                     options["audio"] != nil || ratio == "adaptive" || (!types.isEmpty && ratio != nil) {
             endpoint = "omni-video"
         } else {
             endpoint = types.isEmpty ? "text-to-video" : "image-to-video"
+        }
+        if preview && endpoint == "image-to-video" {
+            let frames = items.compactMap { $0["type"]?.stringValue }.filter { $0 != "prompt" }
+            guard frames.contains("first_frame") else {
+                let message = frames.contains("last_frame") ? "Kling 4.5 Preview image-to-video requires a first frame; a last frame alone is not supported." : "Kling 4.5 Preview image-to-video requires exactly one first frame."
+                throw AIError.invalidArgument(argument: "frameImages", message: message)
+            }
+            guard frames == ["first_frame"] || frames == ["first_frame", "last_frame"] else {
+                throw AIError.invalidArgument(argument: "frameImages", message: "Kling 4.5 Preview image-to-video accepts one first_frame followed by at most one last_frame.")
+            }
+        }
+        if preview && options["referenceVideoType"] != nil {
+            warn("providerOptions.klingai.referenceVideoType", "\(model) does not support providerOptions.klingai.referenceVideoType; it was ignored.")
+        }
+        if let mode = options["promptMode"] {
+            if preview { settings["prompt_mode"] = mode }
+            else { warn("providerOptions.klingai.promptMode", "providerOptions.klingai.promptMode is only supported by kling-4.5-preview; it was ignored.") }
         }
         if flash && endpoint == "image-to-video" {
             for index in items.indices where items[index]["type"] == "first_frame" {
@@ -154,12 +234,12 @@ private struct KlingVideoBody {
         if endpoint == "omni-video" {
             settings["audio"] = options["audio"]
         } else if options["audio"] != nil {
-            warn("providerOptions.klingai.audio", "providerOptions.klingai.audio is only supported on the omni-video endpoint.")
+            warn("providerOptions.klingai.audio", preview ? "\(model) does not support providerOptions.klingai.audio; it was ignored." : "providerOptions.klingai.audio is only supported on the omni-video endpoint.")
         }
         if let ratio {
             if endpoint == "image-to-video" {
                 warn("aspectRatio", "KlingAI image-to-video does not support aspectRatio. The output dimensions are determined by the input image.")
-            } else if endpoint == "text-to-video" && ratio == "adaptive" {
+            } else if endpoint == "text-to-video" && ratio == "adaptive" && !preview {
                 warn("aspectRatio", "aspectRatio \"adaptive\" is only supported on the omni-video endpoint.")
             } else {
                 settings["aspect_ratio"] = .string(ratio)

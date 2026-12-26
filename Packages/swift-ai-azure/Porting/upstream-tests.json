@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "package": "swift-ai-azure",
+  "upstream": "@ai-sdk/azure",
+  "version": "4.0.152",
+  "testRef": "a57710c493348f2f5f67140938910ea2d23fbfee",
+  "archiveIntegrity": "sha512-cMNqx+fPasivWax7vqcFF8NLWV6uaiPoiU0rOD7LKyI+NI51FPwS0PVUi/03yaChN6lcoCXsZWwUE97retk4Nw==",
+  "archiveSHA256": "3301b253a1bd3053963d112605e5821a18c5bc9cca703cdcc0700b958d95132a",
+  "scope": "Matching-release changes and previously unmapped tests reviewed in this pass. The dated audit retains unchanged file hashes, historical evidence boundaries and downstream owners.",
+  "testDispositions": [
+    {
+      "path": "packages/azure/src/azure-openai-provider.test.ts",
+      "sha256": "bb728181450dced11c0ba343f34a349435d82c2251ab6858bdcddf7b3b26afbb",
+      "disposition": "translated-delta",
+      "swiftTests": [
+        "Packages/swift-ai-azure/Tests/SwiftAIAzureTests/ParityAzureTests.swift",
+        "Packages/swift-ai-deepseek/Tests/SwiftAIDeepSeekTests/DeepSeekChatUpstreamParityTests.swift"
+      ],
+      "detail": "Route MAI-Transcribe-2.5 through Azure Speech with default segment timestamps. Honor cache breakpoints and image details under the Azure and OpenAI keys in Chat and Responses. The removed JavaScript integration test retains its native coverage."
+    },
+    {
+      "path": "packages/azure/src/azure-transcription-model.test.ts",
+      "sha256": "044f4626089e61443020b1e08b465e40110ce0ead893fc82fd57b8545f98baa7",
+      "disposition": "translated-delta",
+      "swiftTests": [
+        "Packages/swift-ai-azure/Tests/SwiftAIAzureTests/Weekly20261108AzureTests.swift"
+      ],
+      "detail": "Route MAI-Transcribe-2.5 through Azure Speech with default segment timestamps. Honor cache breakpoints and image details under the Azure and OpenAI keys in Chat and Responses. The removed JavaScript integration test retains its native coverage."
+    }
+  ],
+  "fixtures": [],
+  "removedTests": [
+    {
+      "path": "packages/azure/src/azure-mai-image-generate-image.test.ts",
+      "disposition": "removed-upstream",
+      "swiftTests": [
+        "Packages/swift-ai-azure/Tests/SwiftAIAzureTests/AzureMAIBackgroundUpstreamTests.swift"
+      ],
+      "detail": "Upstream removed this test. Retain the existing Swift coverage.",
+      "oldSHA256": "2f8b3f2f91052b4774a10a473b9e4f1de37f10772eff1c930a7f83a33fa480f7"
+    }
+  ]
+}

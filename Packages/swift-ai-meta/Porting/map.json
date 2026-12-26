@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "package": "swift-ai-meta",
+  "status": "reviewed",
+  "upstream": [
+    {
+      "name": "@ai-sdk/meta",
+      "implementation": [
+        "packages/meta/src"
+      ],
+      "tests": [
+        "packages/meta/src/lazy-schemas.test.ts",
+        "packages/meta/src/meta-image-model.test.ts",
+        "packages/meta/src/meta-provider.test.ts",
+        "packages/meta/src/meta-responses-language-model.test.ts",
+        "packages/meta/src/meta-video-model.test.ts",
+        "packages/meta/src/prepare-meta-responses-call-options.test.ts",
+        "packages/meta/src/realtime/meta-realtime-model.test.ts"
+      ]
+    }
+  ],
+  "swift": {
+    "sources": [
+      "Packages/swift-ai-meta/Sources/SwiftAIMeta/MetaImageModel.swift",
+      "Packages/swift-ai-meta/Sources/SwiftAIMeta/MetaProvider.swift",
+      "Packages/swift-ai-meta/Sources/SwiftAIMeta/MetaRealtimeModel.swift",
+      "Packages/swift-ai-meta/Sources/SwiftAIMeta/MetaResponsesLanguageModel.swift",
+      "Packages/swift-ai-meta/Sources/SwiftAIMeta/MetaVideoModel.swift",
+      "Packages/swift-ai-meta/Sources/SwiftAIMeta/MetaVideoOptions.swift",
+      "Packages/swift-ai-meta/Sources/SwiftAIMeta/PublishedModelCapabilities.swift"
+    ],
+    "tests": [
+      "Packages/swift-ai-meta/Tests/SwiftAIMetaTests/MetaImageTests.swift",
+      "Packages/swift-ai-meta/Tests/SwiftAIMetaTests/MetaProviderTests.swift",
+      "Packages/swift-ai-meta/Tests/SwiftAIMetaTests/MetaRealtimeTests.swift",
+      "Packages/swift-ai-meta/Tests/SwiftAIMetaTests/MetaResponsesStreamTests.swift",
+      "Packages/swift-ai-meta/Tests/SwiftAIMetaTests/MetaResponsesTests.swift",
+      "Packages/swift-ai-meta/Tests/SwiftAIMetaTests/MetaSnapshotTests.swift",
+      "Packages/swift-ai-meta/Tests/SwiftAIMetaTests/MetaVideoTests.swift"
+    ],
+    "resources": [
+      "Packages/swift-ai-meta/Tests/SwiftAIMetaTests/Fixtures/meta-image-edit.1.json",
+      "Packages/swift-ai-meta/Tests/SwiftAIMetaTests/Fixtures/meta-image.1.json",
+      "Packages/swift-ai-meta/Tests/SwiftAIMetaTests/Fixtures/meta-reasoning-summary-parts.1.chunks.txt",
+      "Packages/swift-ai-meta/Tests/SwiftAIMetaTests/Fixtures/meta-responses-snapshots.json",
+      "Packages/swift-ai-meta/Tests/SwiftAIMetaTests/Fixtures/meta-text.1.chunks.txt",
+      "Packages/swift-ai-meta/Tests/SwiftAIMetaTests/Fixtures/meta-text.1.json",
+      "Packages/swift-ai-meta/Tests/SwiftAIMetaTests/Fixtures/meta-tool-call.1.chunks.txt",
+      "Packages/swift-ai-meta/Tests/SwiftAIMetaTests/Fixtures/meta-tool-call.1.json",
+      "Packages/swift-ai-meta/Tests/SwiftAIMetaTests/Fixtures/meta-web-search-tool.1.json"
+    ]
+  },
+  "differences": [
+    {
+      "kind": "native-adaptation",
+      "reason": "Native Swift transport and async credential suppliers replace fetch and Resolvable. JavaScript Workflow and Zod initialization are outside the Swift API."
+    }
+  ],
+  "reviewNote": "See Porting/upstream-tests.json for release-matched fixtures, five translated response snapshots and native test coverage."
+}

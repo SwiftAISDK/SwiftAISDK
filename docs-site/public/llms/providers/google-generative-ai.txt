@@ -2,7 +2,7 @@
 
 Source URL: https://swiftaisdk.github.io/SwiftAISDK/providers/google-generative-ai/
 
-Gemini GenerateContent, signed Interactions history, embeddings, image editing with base and mask parts, speech, video, unary and Live transcription, streaming speech translation, files, decisions, extraction, realtime and batches.
+Gemini GenerateContent, signed Interactions history, embeddings, image editing with base and mask parts, speech, video, unary and Live transcription, streaming speech translation, files, decisions, extraction, Gemini Live and Interactions realtime, and batches.
 
 Provider ID: `google.generative-ai` · Upstream package: `@ai-sdk/google`
 
@@ -100,9 +100,12 @@ unsupported-model error.
 GenerateContent reads these keys from `providerOptions["google"]`; other keys are
 ignored:
 
-`responseModalities`, `thinkingConfig`, `cachedContent`, `structuredOutputs`,
+`responseModalities`, `thinkingConfig`, `cachedContent`, `cacheControl`, `structuredOutputs`,
 `safetySettings`, `threshold`, `audioTimestamp`, `labels`, `mediaResolution`,
 `imageConfig`, `retrievalConfig`, `serviceTier` and `continuationToken`.
+
+Set `cacheControl` to `["mode": "OFF"]` to opt out of implicit cache writes
+for one request. The mode is case-sensitive.
 
 ```swift
 let result = try await model.generateText(
@@ -220,6 +223,13 @@ URL. Gemini tool results can include the same options under each file's
 are one-based. GenerateContent audio and video offsets are duration strings
 such as `"3.5s"`. `GoogleVideoMetadata` also accepts frame rates in `(0, 24]`.
 
+For a remote video URL passed as `AIContentPart.imageURL`, include `mimeType: "video/mp4"` in the file options.
+For GenerateContent video inputs, set `GoogleFilePartOptions(mediaProcessing: .agentic)`
+to let Gemini navigate the timeline on demand. Use `.static` for fixed-rate
+sampling or `.auto` to let Gemini choose. The setting travels with each file,
+including video files returned by tools. Vertex requests accept the same
+setting under `googleVertex` or `vertex`.
+
 ## Embeddings, images, speech and video
 
 - Embeddings: up to 100 values per call. Set `taskType` and `outputDimensionality`
@@ -281,6 +291,9 @@ to select its rendering resolution, document pages, spreadsheet cells, or a
 media clip. Select a clip with numeric offsets in seconds. Per-file resolution
 takes precedence over the request's `mediaResolution` for images, documents,
 and video. Malformed inspection options fail before sending the request.
+Use `GoogleInteractionsFileOptions(processing: .auto)` to let Gemini choose
+how to process a video. `gemini-helium` supports thinking levels from
+`minimal` through `xhigh` and accepts system input in Interactions.
 For an image edit use `GoogleInteractionsFileOptions(referenceType: .baseImage)`
 and `.mask`. A reference on a non-image part produces a warning. An image
 entry in `responseFormat` accepts `imageSize: "8K"` and `background` set
@@ -311,6 +324,11 @@ headers to the connector, and SDK telemetry masks each connector header value.
 Raw request metadata and API error diagnostics retain the header values.
 
 ## Decisions and extraction
+
+Set `providerOptions["google"]["mediaResolution"]` to `low`, `medium`, `high`
+or `ultra_high` for visual evidence. An image, PDF or video can override the
+default with its own `providerOptions["google"]["resolution"]`. Audio ignores
+the default and rejects a per-file resolution.
 
 ```swift
 let decision = try await AI.experimentalDecide(
@@ -352,6 +370,24 @@ when needed. The model detects the source language.
 or an ephemeral client secret on devices. Conversation sessions are supported;
 transcription-only sessions are rejected before connecting. Usage is available
 from `event.usage`.
+
+### Live Interactions
+
+Select the Interactions endpoint on a trusted server. Start a fresh model for
+each connection so turn IDs and function names stay local to the session.
+
+```swift
+let model = try google.realtimeModel("gemini-3.8-live", api: .interactions)
+let session = try await AIRealtimeSession.connectServer(
+    model: model, sessionConfiguration: .init(voice: "Kore")
+)
+```
+
+The first session update creates an interaction with `store: false`. Turn-based
+sessions accept text and audio, and support push-to-talk with
+`turnDetection: .init(type: .disabled)`. Set `conversation: .continuous` for
+automatic turn-taking and continuous audio. Use `appendVideoFrame(_:mediaType:)`
+to send a frame. Closing the session completes the interaction.
 
 ## Batches
 

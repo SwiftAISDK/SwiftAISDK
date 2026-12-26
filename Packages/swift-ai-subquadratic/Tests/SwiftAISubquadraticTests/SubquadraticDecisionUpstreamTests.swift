@@ -68,6 +68,7 @@ private let testPNG = Data([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])
         #expect(result.usage == .init(inputTokens: 177, outputTokens: 0))
         #expect(result.warnings.isEmpty)
         let metadata: JSONValue = [
+            "usage": ["input_tokens": 177, "output_tokens": 0],
             "confidence": ["department": try #require(department["confidence"]), "frustration": try #require(frustration["confidence"])],
             "legend": ["frustration": try #require(frustration["legend"])],
         ]
@@ -87,6 +88,18 @@ private let testPNG = Data([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])
         #expect(body["state"] == "Classify the animal.\n{\"source\":\"upload\"}")
         #expect(body["images"] == [["mediaType": "image/png", "base64": "iVBORw0KGgo="], ["mediaType": "image/webp", "base64": "UklGRg=="]])
         #expect(result.usage == .init(inputTokens: 345, outputTokens: 0))
+        #expect(result.providerMetadata["subquadratic"]?["usage"] == [
+            "input_tokens": 345, "output_tokens": 0, "input_tokens_details": ["multimodal_tokens": ["image": 64]]
+        ])
+    }
+
+    @Test func omitsMissingDecisionUsage() async throws {
+        var fixture = try #require(decodeJSONBody(subqFixture("decisions")).objectValue)
+        fixture.removeValue(forKey: "usage")
+        let (model, _) = try prepare(.object(fixture))
+        let result = try await model.doDecide(decisionCall)
+        #expect(result.usage == nil)
+        #expect(result.providerMetadata["subquadratic"]?["usage"] == nil)
     }
 
     @Test(arguments: [true, false]) func sendsSingleObjectOrNullForImageOnly(useImage: Bool) async throws {

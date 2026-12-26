@@ -2,39 +2,50 @@
   "schemaVersion": 1,
   "package": "swift-ai-google-vertex",
   "upstream": "@ai-sdk/google-vertex",
-  "version": "5.0.161",
-  "testRef": "2c6308e770ace7cbce9d83e953e123571b5119ba",
-  "archiveIntegrity": "sha512-/F/jD1r1yiPdCvnQycUFkV4OVhR7MMTTDqTt7Yz39iRK3no+KjhiLKek6rztyG6K9T2n/vb7aN/HB211ys79PQ==",
-  "archiveSHA256": "928134ea55d18eba9c27be82a7f490be33b865f72e37a9ac16072ea36db9f15d",
-  "scope": "Changed release tests. See Docs/Archive/WeeklyUpstreamAudit20261213.json for unchanged files and previous coverage limits.",
+  "version": "5.0.172",
+  "testRef": "a57710c493348f2f5f67140938910ea2d23fbfee",
+  "archiveIntegrity": "sha512-m8TSnWAjlkaa9ecw+6c+h+IHqmHjdNuFfGPG64G1aEy5kzPMuqBm4B5rGDCW6GThM7gIzmCz72wMd3IrqDISJQ==",
+  "archiveSHA256": "f39b0b2c74d56dbccaba8d8d099e0e42e6b7b76403c6614418908b146e3968ed",
+  "scope": "Matching-release changes and previously unmapped tests reviewed in this pass. The dated audit retains unchanged file hashes, historical evidence boundaries and downstream owners.",
   "testDispositions": [
     {
-      "path": "packages/google-vertex/src/anthropic/google-vertex-anthropic-provider.test.ts",
-      "sha256": "4059204552cc6ef55c0703c48c4f1f0a0d6c3b21a129f8569485b807a961e25b",
-      "disposition": "typescript-only-delta",
-      "swiftTests": [],
-      "exclusion": "The release removes TypeScript casts, bindings, import or non-null assertions, or simplifies equivalent expressions. It introduces no changed Swift runtime expectation in this file."
-    },
-    {
       "path": "packages/google-vertex/src/edge/google-vertex-auth-edge.test.ts",
-      "sha256": "255aae97dcdd9ed3e8feff286acb7896d1b95cddeb9e10c25343687c8eec4cc6",
-      "disposition": "typescript-only-delta",
+      "sha256": "95869bc3779c3035a6b8a9565303843d8736c765ff5261ad6d70f5b51b7d4b1e",
+      "disposition": "platform-only",
       "swiftTests": [],
-      "exclusion": "The release removes TypeScript casts, bindings, import or non-null assertions, or simplifies equivalent expressions. It introduces no changed Swift runtime expectation in this file."
+      "exclusion": "The delta changes Edge Fetch Response mocks. Swift uses URLSession and native parsing of OAuth responses."
     },
     {
-      "path": "packages/google-vertex/src/gemini-transcription/google-vertex-gemini-transcription-model.test.ts",
-      "sha256": "77437218dfc5c5303ea3f1e43bb48bac7f99a44de3688f069c4f6e6b041dd6bc",
-      "disposition": "typescript-only-delta",
-      "swiftTests": [],
-      "exclusion": "The release removes TypeScript casts, bindings, import or non-null assertions, or simplifies equivalent expressions. It introduces no changed Swift runtime expectation in this file."
+      "path": "packages/google-vertex/src/google-vertex-image-model.test.ts",
+      "sha256": "90cf2409521aef515b4dbd9bb36c3f215a7c9a1c31120da25cbd1cf745d59025",
+      "disposition": "translated-delta",
+      "swiftTests": [
+        "Packages/swift-ai-google-vertex/Tests/SwiftAIGoogleVertexTests/GoogleVertexMediaAndMaaSTests.swift",
+        "Packages/swift-ai-google-vertex/Tests/SwiftAIGoogleVertexTests/Weekly20261108VertexTests.swift",
+        "Tests/SwiftAISDKTests/GoogleMediaResponseMetadataTests.swift"
+      ],
+      "detail": "Route Decisions to a location-scoped endpoint with OAuth or a service account. Reject Express Mode for Decisions, forward cache controls and retain raw Gemini image usage in both namespaces. Edge Fetch mocks and TypeScript option inference are platform-specific."
     },
     {
       "path": "packages/google-vertex/src/google-vertex-language-model.test.ts",
-      "sha256": "ecf5788f0807cfcd66f1c1af57ba0356c11498fe65656677bf49d5d612464d83",
-      "disposition": "typescript-only-delta",
-      "swiftTests": [],
-      "exclusion": "The release removes TypeScript casts, bindings, import or non-null assertions, or simplifies equivalent expressions. It introduces no changed Swift runtime expectation in this file."
+      "sha256": "adedd1b5f6d756616a52dc948cfbcad7a0fa42dc0415be77aa9a9cf368007a44",
+      "disposition": "translated-delta",
+      "swiftTests": [
+        "Packages/swift-ai-google-vertex/Tests/SwiftAIGoogleVertexTests/Weekly20261108VertexTests.swift"
+      ],
+      "detail": "Route Decisions to a location-scoped endpoint with OAuth or a service account. Reject Express Mode for Decisions, forward cache controls and retain raw Gemini image usage in both namespaces. Edge Fetch mocks and TypeScript option inference are platform-specific."
+    },
+    {
+      "path": "packages/google-vertex/src/google-vertex-provider-base.test.ts",
+      "sha256": "696e6116f755d56e2383e60dbcb4d9eadda9000e8b100bb4cf769c6a4cbb6518",
+      "disposition": "translated-delta",
+      "swiftTests": [
+        "Packages/swift-ai-google-vertex/Tests/SwiftAIGoogleVertexTests/GoogleVertexMediaAndMaaSTests.swift",
+        "Packages/swift-ai-google-vertex/Tests/SwiftAIGoogleVertexTests/UpstreamParityVertexTests.swift",
+        "Packages/swift-ai-google-vertex/Tests/SwiftAIGoogleVertexTests/Weekly20261101VertexTests.swift",
+        "Packages/swift-ai-google-vertex/Tests/SwiftAIGoogleVertexTests/Weekly20261108VertexTests.swift"
+      ],
+      "detail": "Route Decisions to a location-scoped endpoint with OAuth or a service account. Reject Express Mode for Decisions, forward cache controls and retain raw Gemini image usage in both namespaces. Edge Fetch mocks and TypeScript option inference are platform-specific."
     }
   ],
   "fixtures": []

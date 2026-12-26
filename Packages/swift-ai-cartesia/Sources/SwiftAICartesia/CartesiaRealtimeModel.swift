@@ -71,12 +71,7 @@ public final class CartesiaRealtimeModel: AIRealtimeModelV4, AIRealtimeModelV4Va
             abortSignal: options.abortSignal
         ))
         guard (200..<300).contains(response.statusCode) else {
-            throw apiCallError(
-                provider: providerID,
-                statusCode: response.statusCode,
-                body: "Cartesia realtime client secret request failed: \(response.statusCode) \(response.bodyText)",
-                headers: response.headers
-            )
+            throw cartesiaHTTPStatusError(provider: providerID, response: response)
         }
         let raw = try response.jsonValue()
         guard let token = raw["token"]?.stringValue, !token.isEmpty else {
@@ -274,6 +269,7 @@ private func cartesiaRealtimeClientEventType(_ event: AIRealtimeClientEvent) -> 
     case .inputAudioUnmute: "input-audio-unmute"
     case .contextAppend: "context-append"
     case .inputAudioAppend, .inputAudioAppendWithEventID: "input-audio-append"
+    case .inputVideoAppend: "input-video-append"
     case .inputAudioCommit: "input-audio-commit"
     case .inputAudioClear: "input-audio-clear"
     case .conversationItemCreate: "conversation-item-create"

@@ -6,6 +6,7 @@ import SwiftAIProviderUtilities
 
 /// Anthropic Messages implementation of the durable Batch V4 language-model capability.
 public final class AnthropicBatchLanguageModel: BatchLanguageModel, @unchecked Sendable {
+    public var telemetryRedactor: AITelemetryRedactor? { languageModel.telemetryRedactor }
     public let providerID: String
     public let modelID: String
     public let supportedURLs: [String: [AISupportedURLPattern]]
@@ -126,6 +127,7 @@ public final class AnthropicBatchLanguageModel: BatchLanguageModel, @unchecked S
         let response = try await config.transport.send(request)
         guard (200..<300).contains(response.statusCode) else {
             throw anthropicHTTPStatusError(provider: providerID, response: response)
+                .withAnthropicMCPRequestBody(["requests": .array(requests)])
         }
         let batch = try parseAnthropicBatchResponse(response.jsonValue())
         return AIBatchStartResult(
@@ -272,7 +274,8 @@ public final class AnthropicBatchLanguageModel: BatchLanguageModel, @unchecked S
 
 /// Provider-owned Anthropic Batch V4 service. Message batches accept text
 /// requests only, while every request retains its own model identifier.
-public final class AnthropicBatchProvider: AIBatchProvider, @unchecked Sendable {
+public final class AnthropicBatchProvider: AIBatchProvider, AITelemetryRedactingModel, @unchecked Sendable {
+    public var telemetryRedactor: AITelemetryRedactor? { anthropicRedactRequestTelemetry }
     public let providerID: String
     public let supportedURLs: [String: [AISupportedURLPattern]]
     private let config: AnthropicModelConfiguration

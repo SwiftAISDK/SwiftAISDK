@@ -225,11 +225,26 @@ public enum OpenAITools {
         searchContextSize: String? = nil,
         userLocation: JSONValue? = nil
     ) -> JSONValue {
+        webSearch(filters: filters, externalWebAccess: externalWebAccess, searchContextSize: searchContextSize,
+                  userLocation: userLocation, searchContentTypes: nil)
+    }
+
+    /// Request image results, optionally with text results, captions and a result limit.
+    public static func webSearch(
+        filters: JSONValue? = nil,
+        externalWebAccess: Bool? = nil,
+        searchContextSize: String? = nil,
+        userLocation: JSONValue? = nil,
+        searchContentTypes: [String]?,
+        imageSettings: JSONValue? = nil
+    ) -> JSONValue {
         providerTool(id: "openai.web_search", name: "web_search", args: JSONValue.object([
             "filters": filters,
             "externalWebAccess": externalWebAccess.map(JSONValue.bool),
             "searchContextSize": searchContextSize.map(JSONValue.string),
-            "userLocation": userLocation
+            "userLocation": userLocation,
+            "searchContentTypes": searchContentTypes.map { .array($0.map(JSONValue.string)) },
+            "imageSettings": imageSettings
         ]).objectValue ?? [:])
     }
 

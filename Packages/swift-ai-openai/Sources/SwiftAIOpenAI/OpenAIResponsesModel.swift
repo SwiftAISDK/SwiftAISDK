@@ -8,6 +8,10 @@ import SwiftAIOpenAICompatible
 public final class OpenAICompatibleResponsesModel: LanguageModel, @unchecked Sendable {
     public let providerID: String
     public let modelID: String
+    public var supportedURLs: [String: [AISupportedURLPattern]] {
+        let http = AISupportedURLPattern { $0.hasPrefix("https://") || $0.hasPrefix("http://") }
+        return ["image/*": [http], "application/pdf": [http]]
+    }
     public var telemetryRedactor: AITelemetryRedactor? { openAIRedactedTelemetry }
     private let config: OpenAIModelConfiguration
     private var metadataProvider: String { config.providerOptionsName ?? providerID }
@@ -31,7 +35,7 @@ public final class OpenAICompatibleResponsesModel: LanguageModel, @unchecked Sen
                 let responseBody = (try? encodeJSONBody(raw))
                     .flatMap { String(data: $0, encoding: .utf8) }
                     ?? errorMessage
-                throw AIError.apiCall(AIAPICallError(
+                var callError = AIAPICallError(
                     provider: providerID,
                     url: response.response.url?.absoluteString,
                     requestBody: .object(prepared.body),
@@ -39,7 +43,9 @@ public final class OpenAICompatibleResponsesModel: LanguageModel, @unchecked Sen
                     responseHeaders: response.response.headers,
                     responseBody: responseBody,
                     isRetryable: metadata?.isRetryable
-                ))
+                )
+                callError.message = errorMessage
+                throw AIError.apiCall(callError)
             }
             let hasOutput = raw["output"] != nil && raw["output"] != .null
             let hasOutputText = raw["output_text"]?.stringValue != nil
@@ -66,14 +72,14 @@ public final class OpenAICompatibleResponsesModel: LanguageModel, @unchecked Sen
         let toolNameAliases = openAIResponsesProviderToolNameAliases(from: request.tools)
         let functionToolNames = openAIResponsesFunctionToolNames(from: request.tools)
         let shellProviderExecuted = openAIResponsesShellIsProviderExecuted(from: request.tools)
-        let toolCalls = openAIResponsesToolCalls(
+        var toolCalls = openAIResponsesToolCalls(
             from: raw,
             providerID: metadataProvider,
             toolNameAliases: toolNameAliases,
             functionToolNames: functionToolNames,
             shellProviderExecuted: shellProviderExecuted
         )
-        let toolResults = openAIResponsesToolResults(from: raw, providerID: metadataProvider, toolNameAliases: toolNameAliases)
+        var toolResults = openAIResponsesToolResults(from: raw, providerID: metadataProvider, toolNameAliases: toolNameAliases)
         let toolApprovalRequests = openAIResponsesToolApprovalRequests(from: raw, providerID: metadataProvider)
         let sources = openAIResponsesSources(from: raw, providerID: metadataProvider)
         let content = openAIResponsesResultContent(
@@ -86,8 +92,12 @@ public final class OpenAICompatibleResponsesModel: LanguageModel, @unchecked Sen
             mode: config.responsesRequestMode,
             toolNameAliases: toolNameAliases,
             functionToolNames: functionToolNames,
-            shellProviderExecuted: shellProviderExecuted
+            shellProviderExecuted: shellProviderExecuted, extensions: config.openResponsesExtensions
         )
+        if config.openResponsesExtensions != nil {
+            toolCalls = content.compactMap { if case .toolCall(let call) = $0 { return call }; return nil }
+            toolResults = content.compactMap { if case .toolResult(let result) = $0 { return result }; return nil }
+        }
         let text = openAIResponsesOutputText(from: raw)
             ?? raw["choices"]?[0]?["message"]?["content"]?.stringValue
         let hasReasoning = content.contains { part in
@@ -96,7 +106,7 @@ public final class OpenAICompatibleResponsesModel: LanguageModel, @unchecked Sen
         let isPrewarmResponse = prepared.body["prompt_cache_options"]?["prewarm"]?.boolValue == true
             && raw["status"]?.stringValue == "completed"
             && raw["output"]?.arrayValue?.isEmpty == true
-        guard let text = text ?? ((!toolCalls.isEmpty || hasReasoning || isPrewarmResponse || raw["output"]?.arrayValue?.isEmpty == true) ? "" : nil) else {
+        guard let text = text ?? ((!toolCalls.isEmpty || (config.openResponsesExtensions != nil && !content.isEmpty) || hasReasoning || isPrewarmResponse || raw["output"]?.arrayValue?.isEmpty == true) ? "" : nil) else {
             throw AIError.invalidResponse(provider: providerID, message: "No output text found in responses API response.")
         }
         let hasClientToolCalls = toolCalls.contains { !$0.providerExecuted }
@@ -186,6 +196,7 @@ public final class OpenAICompatibleResponsesModel: LanguageModel, @unchecked Sen
                     }
                     var hasRefusal = false
                     var openResponsesHasToolCalls = false
+                    var extensionState: [String: [String: JSONValue]] = [:]
                     var hasOutputStarted = false
                     var latestAcceptedRead: UInt64?
                     var acceptedGraceElapsed = false
@@ -239,6 +250,18 @@ public final class OpenAICompatibleResponsesModel: LanguageModel, @unchecked Sen
                         }
                         if request.includeRawChunks {
                             continuation.yield(.raw(raw))
+                        }
+                        if let registry = config.openResponsesExtensions, let type = raw["type"]?.stringValue {
+                            if let codec = registry.byEventType[type],
+                               let decoded = codec.decodeEvent?(raw, &extensionState[codec.id, default: [:]]) {
+                                for part in decoded { continuation.yield(part) }
+                                continue
+                            }
+                            if type == "response.output_item.done", let item = raw["item"],
+                               let parts = registry.decode(item, mode: .stream) {
+                                for part in parts { continuation.yield(part.stream) }
+                                continue
+                            }
                         }
                         if openAIResponsesIsChatCompletionsStreamChunk(raw) {
                             fallbackFinishReason = "error"
@@ -453,11 +476,11 @@ public final class OpenAICompatibleResponsesModel: LanguageModel, @unchecked Sen
                             continuation.yield(.textDeltaPart(
                                 id: itemID,
                                 delta: delta,
-                                providerMetadata: openAIResponsesTextProviderMetadata(itemID: itemID, phase: textItemPhases[itemID], providerID: metadataProvider)
+                                providerMetadata: metadataProvider == "meta" ? [:] : openAIResponsesTextProviderMetadata(itemID: itemID, phase: textItemPhases[itemID], providerID: metadataProvider)
                             ))
                         }
                         if raw["type"]?.stringValue == "response.output_text.done",
-                           let logprobs = raw["logprobs"] {
+                           let logprobs = raw["logprobs"], logprobs != .null, logprobs.arrayValue?.isEmpty != true {
                             streamOutputLogprobs.append(logprobs)
                         }
                         if let delta = raw["delta"]?.stringValue,
@@ -964,6 +987,9 @@ public final class OpenAICompatibleResponsesModel: LanguageModel, @unchecked Sen
                 warnings: &warnings
             )
         }
+        if isOpenAIBacked, openaiModelCapabilities(openAIUnprefixedModelID(modelID))?.endpoints["responses"]?.capabilities["promptCache"]?["breakpoints"] == false {
+            input = openAIWithoutPromptCacheBreakpoints(input, chat: false, warnings: &warnings)
+        }
         additionalToolReplay.appendDroppedWarning(to: &warnings)
         if let reasoningEffortUpdate {
             let unsupportedReason = configurationUpdateUnsupportedReason ?? {
@@ -1114,7 +1140,8 @@ public final class OpenAICompatibleResponsesModel: LanguageModel, @unchecked Sen
             providerOptionsName: providerOptionsName,
             strictResponseInput: config.strictResponseInput,
             customToolNames: customToolNames,
-            omitReasoningText: providerOptionsName == "quiverai"
+            omitReasoningText: providerOptionsName == "quiverai",
+            extensions: config.openResponsesExtensions, tools: request.tools
         )
         let providerOptions = try openResponsesProviderOptions(providerOptions: request.providerOptions, providerOptionsName: providerOptionsName)
         var warnings = openResponsesWarnings(for: request, includePenaltyWarnings: false) + preparedInput.warnings
@@ -1125,9 +1152,15 @@ public final class OpenAICompatibleResponsesModel: LanguageModel, @unchecked Sen
         if stream { body["stream"] = .bool(true) }
         if let instructions = preparedInput.instructions { body["instructions"] = .string(instructions) }
         if let maxOutputTokens = request.maxOutputTokens { body["max_output_tokens"] = .number(Double(maxOutputTokens)) }
-        if let temperature = request.temperature { body["temperature"] = .number(temperature) }
-        if let topP = request.topP { body["top_p"] = .number(topP) }
-        if let presencePenalty = request.presencePenalty { body["presence_penalty"] = .number(presencePenalty) }
+        if providerOptionsName == "quiverai" && modelID == "arrow-2.5-telos" {
+            for (feature, value) in [("temperature", request.temperature), ("topP", request.topP), ("presencePenalty", request.presencePenalty)] where value != nil {
+                warnings.append(.init(type: "unsupported", feature: feature))
+            }
+        } else {
+            if let temperature = request.temperature { body["temperature"] = .number(temperature) }
+            if let topP = request.topP { body["top_p"] = .number(topP) }
+            if let presencePenalty = request.presencePenalty { body["presence_penalty"] = .number(presencePenalty) }
+        }
         if let frequencyPenalty = request.frequencyPenalty { body["frequency_penalty"] = .number(frequencyPenalty) }
         var reasoning: [String: JSONValue] = [:]
         if let providerReasoningEffort = providerOptions["reasoningEffort"] {
@@ -1151,16 +1184,33 @@ public final class OpenAICompatibleResponsesModel: LanguageModel, @unchecked Sen
         }
         if let summary = providerOptions["reasoningSummary"] { reasoning["summary"] = summary }
         if !reasoning.isEmpty { body["reasoning"] = .object(reasoning) }
-        for (_, schema) in request.tools where schema["type"]?.stringValue == "provider" {
+        var tools = openResponsesFunctionTools(from: request.tools, customToolID: customToolID)
+        let choice = request.toolChoice ?? request.extraBody["toolChoice"]
+        var selected = openResponsesToolChoice(from: choice, customToolNames: customToolNames)
+        for (name, schema) in request.tools.sorted(by: { $0.key < $1.key }) where schema["type"] == "provider" {
             let toolID = schema["id"]?.stringValue ?? "unknown"
             if toolID == customToolID { continue }
+            if let codec = config.openResponsesExtensions?.byProviderToolID[toolID], let wire = codec.wireTool {
+                let args = schema["args"]?.objectValue ?? [:]
+                let chosen = choice?["type"] == "tool" && choice?["toolName"]?.stringValue == name
+                if chosen { selected = nil }
+                guard var encoded = codec.encodeTool?(name, args) else {
+                    warnings.append(AIWarning(type: "unsupported", feature: "provider-defined tool " + toolID))
+                    continue
+                }
+                encoded["type"] = .string(wire)
+                tools.append(.object(encoded))
+                if chosen {
+                    var value = codec.encodeToolChoice?(name, args) ?? [:]
+                    value["type"] = .string(wire)
+                    selected = .object(value)
+                }
+                continue
+            }
             warnings.append(AIWarning(type: "unsupported", feature: "provider-defined tool \(toolID)"))
         }
-        let tools = openResponsesFunctionTools(from: request.tools, customToolID: customToolID)
         if !tools.isEmpty { body["tools"] = .array(tools) }
-        if let toolChoice = openResponsesToolChoice(from: request.toolChoice ?? request.extraBody["toolChoice"], customToolNames: customToolNames) {
-            body["tool_choice"] = toolChoice
-        }
+        body["tool_choice"] = selected
         if !config.supportsStructuredOutputs, request.responseFormat != nil {
             warnings.append(AIWarning(type: "unsupported", feature: "responseFormat", message: "This Open Responses endpoint does not support structured outputs."))
         } else if let textFormat = openResponsesTextFormat(from: request.responseFormat) {

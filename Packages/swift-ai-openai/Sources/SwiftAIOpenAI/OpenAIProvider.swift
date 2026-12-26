@@ -21,7 +21,7 @@ public final class OpenAIProvider: AIProvider, AIEvaluationProvider, AIDecisionP
         headers["authorization"] = headers["authorization"] ?? "Bearer \(key)"
         if let organization = settings.organization { headers["openai-organization"] = headers["openai-organization"] ?? organization }
         if let project = settings.project { headers["openai-project"] = headers["openai-project"] ?? project }
-        headers = withUserAgentSuffix(headers, "ai-sdk-openai/4.0.134")
+        headers = withUserAgentSuffix(headers, "ai-sdk-openai/4.0.144")
         let baseURL = withoutTrailingSlash(settings.baseURL ?? settings.environmentValue(["OPENAI_BASE_URL"]) ?? "https://api.openai.com/v1")
         var config = OpenAIModelConfiguration(http: AIProviderHTTPClient(providerID: providerID, headers: headers, transport: settings.transport, credentialResolver: credential,
             url: { _, path in try providerURL("\(baseURL)\(path)", queryParams: settings.queryParams) }), baseURL: baseURL, openAIBackedProviderRoot: providerID)
@@ -65,8 +65,14 @@ public final class OpenAIProvider: AIProvider, AIEvaluationProvider, AIDecisionP
     public func files() -> any AIFileClient { MultipartFileClient(providerID: "\(providerID).files", providerReferenceKey: providerID, config: config, includePurpose: true, providerOptionsName: "openai") }
     public func skills() -> any AISkillsClient { OpenAISkillsClient(providerID: "\(providerID).skills", providerReferenceKey: providerID, config: config) }
     public func experimentalRealtime(_ modelID: String) throws -> any AIRealtimeModelV4 {
-        guard modelID == "gpt-live-1" else { throw AIError.invalidArgument(argument: "modelID", message: "OpenAI realtime model IDs other than 'gpt-live-1' require the Realtime API, which is not yet available in SwiftAISDK.") }
-        return OpenAILiveModel(modelID: modelID, config: config)
+        try experimentalRealtime(modelID, api: nil)
+    }
+
+    public func experimentalRealtime(_ modelID: String, api: OpenAIRealtimeAPI?) throws -> any AIRealtimeModelV4 {
+        if api == .live || (api == nil && openaiModelCapabilities(modelID)?.endpoints["live"] != nil) {
+            return OpenAILiveModel(modelID: modelID, config: config)
+        }
+        return OpenAIRealtimeModel(modelID: modelID, config: config)
     }
     public func videoModel(_ modelID: String) throws -> any VideoModel { throw AIError.unsupportedModel(provider: providerID, capability: .video, modelID: modelID) }
     public func rerankingModel(_ modelID: String) throws -> any RerankingModel { throw AIError.unsupportedModel(provider: providerID, capability: .reranking, modelID: modelID) }

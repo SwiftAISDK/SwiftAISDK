@@ -2,83 +2,152 @@
   "schemaVersion": 1,
   "package": "swift-ai-gateway",
   "upstream": "@ai-sdk/gateway",
-  "version": "4.0.167",
-  "testRef": "2c6308e770ace7cbce9d83e953e123571b5119ba",
-  "archiveIntegrity": "sha512-VonYPckLc/AtydRUcgEj0NbazkY65uHBcpp/V1KyIPpofIqL+HaP2hjf86qRq7GLPuhDQtoxQi0JUW3rtqipSg==",
-  "archiveSHA256": "cdb3b85da5563aeb7a14844de44b589a25ca5965611615081608cb1d631fa4f9",
-  "scope": "Changed release tests. See Docs/Archive/WeeklyUpstreamAudit20261213.json for unchanged files and previous coverage limits.",
+  "version": "4.0.180",
+  "testRef": "a57710c493348f2f5f67140938910ea2d23fbfee",
+  "archiveIntegrity": "sha512-JPgnzUlyiu9Olu2Fie4eHbJ+8V2azMpWZ++jA5HQzRelQVno3qBfkymlj59DkpF20ObgX3uZ/bW5l7cNOTAsCg==",
+  "archiveSHA256": "fd4a5c81c96bfc56d96f69e5d45c4f941d3334b979362efab4e8dc52380993e2",
+  "scope": "Matching-release changes and previously unmapped tests reviewed in this pass. The dated audit retains unchanged file hashes, historical evidence boundaries and downstream owners.",
   "testDispositions": [
     {
-      "path": "packages/gateway/src/errors/as-gateway-error.test.ts",
-      "sha256": "70ef38bc779fe0ac37144feca954ef97a0b684207d2ae28e707b94d9f5b1fb14",
-      "disposition": "typescript-only-delta",
+      "path": "packages/gateway/scripts/generate-model-settings.test.ts",
+      "sha256": "34fe61d88c9528cf80c3ebe0df0e7c232e768c9c4a74d7aea60ad48cbf577d43",
+      "disposition": "js-only",
       "swiftTests": [],
-      "exclusion": "The release removes TypeScript casts, bindings, import or non-null assertions, or simplifies equivalent expressions. It introduces no changed Swift runtime expectation in this file."
+      "exclusion": "The Zod to TypeScript generator is a JavaScript build tool. GatewayModelCatalogTests verifies the resulting catalog for all 544 model IDs."
     },
     {
-      "path": "packages/gateway/src/errors/extract-api-call-response.test.ts",
-      "sha256": "85d033684d6c7d85f771dcccbb33221e5fc7c0886e83974627a0de03f34bd085",
-      "disposition": "typescript-only-delta",
-      "swiftTests": [],
-      "exclusion": "The release removes TypeScript casts, bindings, import or non-null assertions, or simplifies equivalent expressions. It introduces no changed Swift runtime expectation in this file."
+      "path": "packages/gateway/src/errors/gateway-error-types.test.ts",
+      "sha256": "6777748ccfaea1639302fdc402cc8c48d6259e273f0feb759f2c6b919ea6eed1",
+      "disposition": "translated-with-js-exclusions",
+      "swiftTests": [
+        "Packages/swift-ai-gateway/Tests/SwiftAIGatewayTests/GatewayAccessPolicyAndCatalogUpstreamTests.swift",
+        "Packages/swift-ai-gateway/Tests/SwiftAIGatewayTests/GatewayTests.swift",
+        "Packages/swift-ai-gateway/Tests/SwiftAIGatewayTests/GatewayWebhookTests.swift"
+      ],
+      "exclusion": "Test name, type, status, cause and retryability. Swift checks the native error type in place of JavaScript instanceof."
     },
     {
-      "path": "packages/gateway/src/gateway-batch.test.ts",
-      "sha256": "c291cd77abc589ecf39afdc0dbae9043e05416652dedc69c78e1dc9b2c925e8b",
-      "disposition": "typescript-only-delta",
-      "swiftTests": [],
-      "exclusion": "The release removes TypeScript casts, bindings, import or non-null assertions, or simplifies equivalent expressions. It introduces no changed Swift runtime expectation in this file."
+      "path": "packages/gateway/src/gateway-byok-telemetry.test.ts",
+      "sha256": "1f9831f4cc7336bdd0cbd0ee654e5764449199814c79ca07ff3002f82225f2ad",
+      "disposition": "translated-delta",
+      "swiftTests": [
+        "Packages/swift-ai-gateway/Tests/SwiftAIGatewayTests/GatewayByokTelemetryUpstreamTests.swift"
+      ],
+      "detail": "Preserve the request body and redact a copy for telemetry, including batch requests."
     },
     {
-      "path": "packages/gateway/src/gateway-fetch-metadata.test.ts",
-      "sha256": "60ca50b1ddcf9676ada1b7dcc187c996e89711cfe8f44d55561a73930f03ccc5",
-      "disposition": "typescript-only-delta",
+      "path": "packages/gateway/src/gateway-image-model.test.ts",
+      "sha256": "fe209999a6649a9abe3626d0bcf2724a64b7f092d495d63c583b799a10565ff7",
+      "disposition": "translated-delta",
+      "swiftTests": [
+        "Packages/swift-ai-gateway/Tests/SwiftAIGatewayTests/GatewayTests.swift",
+        "Packages/swift-ai-gateway/Tests/SwiftAIGatewayTests/ParityAuditMediaTests.swift",
+        "Packages/swift-ai-gateway/Tests/SwiftAIGatewayTests/Weekly20261108GatewayTests.swift"
+      ],
+      "detail": "Expose the 544-model static catalog and namespace support, verify signed webhooks, add GPT Live 1.2 and speech eagerness, forward video input and image media types and preserve credentials in application data while redacting telemetry. Limit automatic Vercel OIDC headers to the default origin. Node request context, TypeScript generation and Fetch body cloning are platform-specific."
+    },
+    {
+      "path": "packages/gateway/src/gateway-model-catalog.test.ts",
+      "sha256": "e04ac376f672a029445a4579dae0c89988ec2bfd4bb1ec29a5a0f0be527f9290",
+      "disposition": "translated-delta",
+      "swiftTests": [
+        "Packages/swift-ai-gateway/Tests/SwiftAIGatewayTests/GatewayModelCatalogTests.swift"
+      ],
+      "detail": "Expose the 544-model static catalog and namespace support, verify signed webhooks, add GPT Live 1.2 and speech eagerness, forward video input and image media types and preserve credentials in application data while redacting telemetry. Limit automatic Vercel OIDC headers to the default origin. Node request context, TypeScript generation and Fetch body cloning are platform-specific."
+    },
+    {
+      "path": "packages/gateway/src/gateway-model-options.test-d.ts",
+      "sha256": "29fda7e81a89181fede18af3151e960f8d8a71e46dd54c96a82d047302685509",
+      "disposition": "type-only",
       "swiftTests": [],
-      "exclusion": "The release removes TypeScript casts, bindings, import or non-null assertions, or simplifies equivalent expressions. It introduces no changed Swift runtime expectation in this file."
+      "exclusion": "The delta checks TypeScript inference at compile time. It has no Swift runtime equivalent."
+    },
+    {
+      "path": "packages/gateway/src/gateway-model-options.test.ts",
+      "sha256": "06a34068b623838c92cf46b201b34ed3a5df40ab7801a9ec9c2fb32af77be297",
+      "disposition": "translated-with-js-exclusions",
+      "swiftTests": [
+        "Packages/swift-ai-gateway/Tests/SwiftAIGatewayTests/GatewayModelCatalogTests.swift"
+      ],
+      "exclusion": "Compare allowed options for all 544 models. TypeScript Compiler API calls and generic inference are platform-specific."
+    },
+    {
+      "path": "packages/gateway/src/gateway-provider-options.test-d.ts",
+      "sha256": "665d771cc1877eb35069249294bf0f1a718d365333625396d40ce16fe567e14c",
+      "disposition": "type-only",
+      "swiftTests": [],
+      "exclusion": "The delta checks TypeScript inference at compile time. It has no Swift runtime equivalent."
+    },
+    {
+      "path": "packages/gateway/src/gateway-provider.test-d.ts",
+      "sha256": "4f81f068392e830ee8c754631bb29e4f11ad4c8da6503ae31e330233d15097c3",
+      "disposition": "type-only",
+      "swiftTests": [],
+      "exclusion": "The delta checks TypeScript inference at compile time. It has no Swift runtime equivalent."
     },
     {
       "path": "packages/gateway/src/gateway-provider.test.ts",
-      "sha256": "c8e0c0afa365bbd053def134ca43f4d8914e1e20d6a1aa55b89c3520a49c2be0",
-      "disposition": "typescript-only-delta",
-      "swiftTests": [],
-      "exclusion": "The release removes TypeScript casts, bindings, import or non-null assertions, or simplifies equivalent expressions. It introduces no changed Swift runtime expectation in this file."
+      "sha256": "7f40a37ed7aa354f824e17563da74cb9f7cccd4e87fa8ed1881162a7f2c9c98c",
+      "disposition": "translated-delta",
+      "swiftTests": [
+        "Packages/swift-ai-gateway/Tests/SwiftAIGatewayTests/Weekly20261108GatewayTests.swift"
+      ],
+      "detail": "Expose the 544-model static catalog and namespace support, verify signed webhooks, add GPT Live 1.2 and speech eagerness, forward video input and image media types and preserve credentials in application data while redacting telemetry. Limit automatic Vercel OIDC headers to the default origin. Node request context, TypeScript generation and Fetch body cloning are platform-specific."
     },
     {
       "path": "packages/gateway/src/gateway-realtime-model-live.test.ts",
-      "sha256": "7b0f22a4445aaf2359666cfa9ba3b19be8d5e24b430f63d5b388a5a166dcc173",
-      "disposition": "ported-delta",
+      "sha256": "c47924f8139cf93fe78fece1e4df48793636a91a96edd8fcce7ee31eb8e0ddd4",
+      "disposition": "translated-delta",
       "swiftTests": [
         "Packages/swift-ai-gateway/Tests/SwiftAIGatewayTests/GatewayLiveUpstreamTests.swift"
       ],
-      "exclusion": "Swift optional properties are omitted at JSON object construction. Explicit null remains a JSON value."
+      "detail": "Expose the 544-model static catalog and namespace support, verify signed webhooks, add GPT Live 1.2 and speech eagerness, forward video input and image media types and preserve credentials in application data while redacting telemetry. Limit automatic Vercel OIDC headers to the default origin. Node request context, TypeScript generation and Fetch body cloning are platform-specific."
     },
     {
-      "path": "packages/gateway/src/gateway-transcription-model.test.ts",
-      "sha256": "b632f4946114311853cc9e7a7947c8e28da4538736e52d62c8546c16345b0fe1",
-      "disposition": "typescript-only-delta",
-      "swiftTests": [],
-      "exclusion": "The release removes TypeScript casts, bindings, import or non-null assertions, or simplifies equivalent expressions. It introduces no changed Swift runtime expectation in this file."
+      "path": "packages/gateway/src/gateway-realtime-model.test.ts",
+      "sha256": "244cdb0a9794d6e17f9dfc0270fe1b6206d978a7b72f4249990fad71c95913d7",
+      "disposition": "translated-delta",
+      "swiftTests": [
+        "Packages/swift-ai-gateway/Tests/SwiftAIGatewayTests/GatewayLiveUpstreamTests.swift",
+        "Packages/swift-ai-gateway/Tests/SwiftAIGatewayTests/ParityAuditMediaTests.swift",
+        "Packages/swift-ai-gateway/Tests/SwiftAIGatewayTests/Weekly20261108GatewayTests.swift",
+        "Packages/swift-ai-gateway/Tests/SwiftAIGatewayTests/Weekly20261108RealtimeIntegrationTests.swift"
+      ],
+      "detail": "Expose the 544-model static catalog and namespace support, verify signed webhooks, add GPT Live 1.2 and speech eagerness, forward video input and image media types and preserve credentials in application data while redacting telemetry. Limit automatic Vercel OIDC headers to the default origin. Node request context, TypeScript generation and Fetch body cloning are platform-specific."
     },
     {
-      "path": "packages/gateway/src/gateway-video-model.test.ts",
-      "sha256": "a279c7527cc66fbc437b173fb3fd1d904597ba6f5cf5c41e8f8ac5fd7ffec98a",
-      "disposition": "typescript-only-delta",
+      "path": "packages/gateway/src/gateway-webhook.test-d.ts",
+      "sha256": "861b254c903c5a78a6160481f594f5c021dc896a8840b800501e2a8391cf3136",
+      "disposition": "type-only",
       "swiftTests": [],
-      "exclusion": "The release removes TypeScript casts, bindings, import or non-null assertions, or simplifies equivalent expressions. It introduces no changed Swift runtime expectation in this file."
+      "exclusion": "The delta checks TypeScript inference at compile time. It has no Swift runtime equivalent."
     },
     {
-      "path": "packages/gateway/src/lazy-schemas.test.ts",
-      "sha256": "f60fe5dd88141f2debef1b119e67573090f94b0d679ed2a3955cb681629c4f42",
-      "disposition": "out-of-scope",
-      "swiftTests": [],
-      "exclusion": "The release adds a JavaScript module import to the Zod initialization spy. Native option validation has no Zod module cache."
+      "path": "packages/gateway/src/gateway-webhook.test.ts",
+      "sha256": "19009ad6f2002528fd711dc4ec3edf0a4900a7dcce68e66be61f935a6331e4b7",
+      "disposition": "translated-with-js-exclusions",
+      "swiftTests": [
+        "Packages/swift-ai-gateway/Tests/SwiftAIGatewayTests/GatewayWebhookTests.swift"
+      ],
+      "exclusion": "Test original bytes, signatures, headers, time bounds, sizes, event types and malformed payloads. Fetch Request cloning and one-shot bodyUsed semantics are JavaScript-specific."
+    },
+    {
+      "path": "packages/gateway/src/redact-gateway-request-credentials.test.ts",
+      "sha256": "1ff2e3b0faece1d2e18b179717c05d965423f4c32133eed04681fc9e6dd06c07",
+      "disposition": "translated-delta",
+      "swiftTests": [
+        "Packages/swift-ai-gateway/Tests/SwiftAIGatewayTests/GatewayByokTelemetryUpstreamTests.swift"
+      ],
+      "detail": "Preserve the request body and redact a copy for telemetry, including batch requests."
     },
     {
       "path": "packages/gateway/src/vercel-environment.test.ts",
-      "sha256": "e180e1c55423c0c2d13692729ad6d6b47befb012fdb7fe49bf88fcad7cb8b7b4",
-      "disposition": "typescript-only-delta",
-      "swiftTests": [],
-      "exclusion": "The release removes TypeScript casts, bindings, import or non-null assertions, or simplifies equivalent expressions. It introduces no changed Swift runtime expectation in this file."
+      "sha256": "49f84a56e6916d0643ed129254741656428b286cb257d3e8d27d052f18a319ff",
+      "disposition": "translated-with-js-exclusions",
+      "swiftTests": [
+        "Packages/swift-ai-gateway/Tests/SwiftAIGatewayTests/Weekly20261108GatewayTests.swift"
+      ],
+      "exclusion": "Check VERCEL and VERCEL_OIDC_TOKEN, explicit header precedence and origin restrictions. Node contexts, Symbol.for and dynamic @vercel/oidc imports are platform-specific."
     }
   ],
   "fixtures": []

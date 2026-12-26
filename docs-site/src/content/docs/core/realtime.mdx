@@ -16,6 +16,7 @@ options, normalized server events, and client events.
 | Provider | Factory | Session style |
 | --- | --- | --- |
 | [xAI](../../providers/xai/) | `AIProviders.xAI().realtime(_:)` | Turn-based |
+| [OpenAI](../../providers/openai/) | `AIProviders.openAI().experimentalRealtime("gpt-realtime")` | Turn-based (Realtime) |
 | [OpenAI](../../providers/openai/) | `AIProviders.openAI().experimentalRealtime("gpt-live-1")` | Continuous (OpenAI Live) |
 | [Google Generative AI](../../providers/google-generative-ai/) | `AIProviders.google().realtimeModel(_:)` | Gemini Live |
 | [Gateway](../../providers/gateway/) | `AIProviders.gateway().realtimeModel(_:)` | Normalized realtime route |
@@ -74,7 +75,7 @@ publishing the terminal event and completing `close()`.
 
 ```swift
 let openAI = try AIProviders.openAI()
-let model = try openAI.experimentalRealtime("gpt-live-1")
+let model = try openAI.experimentalRealtime("gpt-live-1.2")
 
 let session = try await AIRealtimeSession.connect(
     model: model,
@@ -87,7 +88,8 @@ let session = try await AIRealtimeSession.connect(
         outputAudioFormat: AIRealtimeAudioFormat(
             type: "audio/pcm",
             rate: 24_000
-        )
+        ),
+        providerOptions: ["openai": ["speechEagerness": "high"]]
     )
 )
 
@@ -142,9 +144,7 @@ Realtime sessions are separate from `StreamingTranscriptionModel`, which only
 streams audio in and transcript events out; see
 [streaming transcription](../transcribe/#streaming-transcription). The
 following are not available as realtime sessions: browser WebRTC and
-client-permission flows, provider-backed Responses delegation, OpenAI Realtime
-API models other than `gpt-live-1` (`experimentalRealtime` throws for other
-IDs), and ElevenLabs realtime transcription.
+client-permission flows, provider-backed Responses delegation and ElevenLabs realtime transcription.
 
 Async credential providers resolve at each server connection:
 `AIRealtimeSession.connectServer` awaits `getResolvedServerWebSocketConfig()`.
@@ -163,3 +163,39 @@ server credentials and belongs on the server.
 gross input/output tokens, cached input counts, modality details and duration
 where available. Cached counts are included in gross input tokens. Raw provider
 events are retained, and snapshots are not summed automatically.
+
+## Server connections and provider-owned media
+
+Use `AI.connectRealtime(model:)` on a server that holds the provider
+credentials. It resolves the server URL, waits for the socket to open and
+sends the model's startup command. Pass `sessionConfiguration: nil` to start
+manually. Use `intent: .transcription` for a transcription session.
+
+```swift
+let connection = try await AI.connectRealtime(model: model)
+try await connection.send(.inputAudioAppend(audio: pcmChunk.base64EncodedString()))
+try await connection.send(.inputAudioCommit)
+for try await event in connection.events {
+    if case let .inputTranscriptionCompleted(_, transcript, _) = event {
+        print(transcript)
+        break
+    }
+}
+await connection.close()
+```
+
+The event sequence accepts one reader. Leaving the loop releases the socket.
+By default a slow reader can queue 512 events and 8 MiB of frames. Overflow
+ends the session after delivering accepted events. Use a fresh event ID for
+each command. Up to 512 identified commands can await confirmation. The most
+recent 4,096 completed IDs remain reserved. The first close request sets the
+deadline for queued writes and model finalization. Protocol and close errors
+reach the event reader.
+
+In SwiftAIUI, feed normalized events to `AIRealtimeEventReducer.receive(_:)`.
+The reducer keeps delayed user transcripts in conversational order. Send the
+command returned by `addToolOutput(callID:output:)` to answer a function call.
+A model that advertises `.provider` can use `AIRealtimeProviderSession` with
+your own `AIRealtimeProviderTransport`. The adapter owns native capture,
+playback and cleanup. The session supplies the abort signal and bounds setup
+and shutdown separately. It does not create a browser WebRTC connection.

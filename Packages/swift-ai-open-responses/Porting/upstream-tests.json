@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "package": "swift-ai-open-responses",
+  "upstream": "@ai-sdk/open-responses",
+  "version": "2.0.106",
+  "testRef": "a57710c493348f2f5f67140938910ea2d23fbfee",
+  "archiveIntegrity": "sha512-7GFwVMqdF42Bt9dRfIoiZwwAQ0KaejG/SLSBkD/swt93G7kzF9kAZtWH35DrjAgVB3lRO2baLvH3fpJnzuVXdw==",
+  "archiveSHA256": "593d496742e722343c04a344feb3ee4faf3a97f16c7f3141b1a62bc68a84a5e7",
+  "scope": "Matching-release changes and previously unmapped tests reviewed in this pass. The dated audit retains unchanged file hashes, historical evidence boundaries and downstream owners.",
+  "testDispositions": [
+    {
+      "path": "packages/open-responses/src/open-responses-extension.test.ts",
+      "sha256": "f2bfd4a042b124a4320d9ba3f50383e590c59bdbfa2ebc9c0f67e07f21696999",
+      "disposition": "translated",
+      "swiftTests": [
+        "Packages/swift-ai-open-responses/Tests/SwiftAIOpenResponsesTests/OpenResponsesExtensionTests.swift"
+      ],
+      "detail": "Registry key and codec validation, input conversion, generation, streaming and independent per-stream state."
+    }
+  ],
+  "fixtures": []
+}

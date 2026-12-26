@@ -61,11 +61,28 @@ Set `GoogleVertexProviderSettings.apiKeyProvider` to an async throwing closure. 
 runs before every request, enables Express Mode, and must return a nonempty key.
 The key is sent as `x-goog-api-key` after your custom headers.
 
+## Gemini Decisions
+
+Use an OAuth access token or service account with a project and location.
+Decisions uses the location's `/decisions` endpoint. Express Mode keys are
+rejected when creating the model.
+
+```swift
+let model = try provider.decisionModel("gemini-decision-2")
+let result = try await model.doDecide(.init(
+    state: [.text("The order shipped on Tuesday.")],
+    questions: ["shipped": .boolean(instructions: "Has the order shipped?", criteria: nil)]
+))
+print(result.answers["shipped"] as Any)
+```
+
 ## Gemini language models
 
 `languageModel(_:)` uses Gemini `generateContent`. Model IDs that start with
 `endpoints/` target tuned endpoints (OAuth only). Provider options are read from
-the first present namespace: `googleVertex`, `vertex`, then `google`. Gemini
+the first present namespace: `googleVertex`, `vertex`, then `google`. Set
+`cacheControl` to `["mode": "OFF"]` to opt out of implicit cache writes for
+one request. Gemini
 provider metadata (grounding, safety ratings, usage, thought signatures) is
 returned under both `googleVertex` and `vertex`. HTTP(S) and `gs://` file URLs are
 passed to Vertex without downloading them; file parts with provider references

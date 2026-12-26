@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "package": "swift-ai-mistral",
+  "upstream": "@ai-sdk/mistral",
+  "version": "4.0.107",
+  "testRef": "a57710c493348f2f5f67140938910ea2d23fbfee",
+  "archiveIntegrity": "sha512-PhC7E2H+mKiJw3ETIPpmFDahsSUK0QTTgeQIspaEJQb+pRTIrTVr1/i+JivBJwQctmmtWBnTA72PS2iP74HT1A==",
+  "archiveSHA256": "cde5df7f5da80ede0406c144360ffa900b5f8e921f6cf2bee042806e7da937a4",
+  "scope": "Matching-release changes and previously unmapped tests reviewed in this pass. The dated audit retains unchanged file hashes, historical evidence boundaries and downstream owners.",
+  "testDispositions": [
+    {
+      "path": "packages/mistral/src/mistral-chat-language-model.test.ts",
+      "sha256": "a30c97bda05f34c08140b2767fa2a0ac417922638ff9f6467470861505ee0ab2",
+      "disposition": "translated-delta",
+      "swiftTests": [
+        "Packages/swift-ai-mistral/Tests/SwiftAIMistralTests/MistralReasoningUsageTests.swift",
+        "Packages/swift-ai-mistral/Tests/SwiftAIMistralTests/Weekly20261101MistralTests.swift"
+      ],
+      "detail": "Add Mistral 5 Flash and Nano capability rows and map their supported reasoning efforts."
+    },
+    {
+      "path": "packages/mistral/src/mistral-transcription-model.test-d.ts",
+      "sha256": "3352d6abe2db3caeeb927ec809ff92a1ef4a60eb44cb1879c5799bbc2c1ec235",
+      "disposition": "type-only",
+      "swiftTests": [],
+      "exclusion": "The delta checks TypeScript inference at compile time. It has no Swift runtime equivalent."
+    }
+  ],
+  "fixtures": []
+}

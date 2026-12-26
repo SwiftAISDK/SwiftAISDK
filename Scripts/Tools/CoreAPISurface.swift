@@ -21,7 +21,14 @@ for file in CommandLine.arguments.dropFirst().sorted() {
             guard !access.contains("private"), !access.contains("internal"), !access.contains("package"),
                   defaultPublic || access.contains("public"), let body = function.body else { return }
             var signature = String(decoding: bytes[function.position.utf8Offset..<body.position.utf8Offset], as: UTF8.self)
-            if !access.contains("public") { signature = "public " + signature.trimmingCharacters(in: .whitespacesAndNewlines) }
+            if !access.contains("public") {
+                // Keep documentation and attributes before the access modifier.
+                let start = function.position.utf8Offset
+                let insertion = function.modifiers.first?.positionAfterSkippingLeadingTrivia.utf8Offset
+                    ?? function.funcKeyword.positionAfterSkippingLeadingTrivia.utf8Offset
+                signature = String(decoding: bytes[start..<insertion], as: UTF8.self)
+                    + "public " + String(decoding: bytes[insertion..<body.position.utf8Offset], as: UTF8.self)
+            }
             methods.append(["scope":scope, "kind":"function", "name":function.name.text, "signature":signature,
                 "async":function.signature.effectSpecifiers?.asyncSpecifier != nil,
                 "throws":function.signature.effectSpecifiers?.throwsClause != nil,

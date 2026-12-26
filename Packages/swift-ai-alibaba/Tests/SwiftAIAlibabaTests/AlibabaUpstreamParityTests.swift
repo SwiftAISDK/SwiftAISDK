@@ -34,6 +34,24 @@ private func weatherToolResult(id: String = "call-1", providerMetadata: [String:
 
 // MARK: - convert-to-alibaba-chat-messages.test.ts
 
+@Test func alibabaAudioFilesAndURLs() throws {
+    let parts: [AIContentPart] = [
+        .providerReference(mimeType: "audio/wav", reference: ["alibaba": "https://example.com/speech.wav"]),
+        .data(mimeType: "audio/wav", data: try #require(Data(base64Encoded: "UklGRg=="))),
+        .providerReference(mimeType: "audio/mpeg", reference: ["alibaba": "https://example.com/speech.mp3"]),
+        .data(mimeType: "audio/*", data: try #require(Data(base64Encoded: "//uQAA==")))
+    ]
+    let message = try convert([.init(role: .user, content: parts)])
+    #expect(message[0]["content"] == [
+        ["type": "input_audio", "input_audio": ["data": "https://example.com/speech.wav", "format": "wav"]],
+        ["type": "input_audio", "input_audio": ["data": "data:;base64,UklGRg==", "format": "wav"]],
+        ["type": "input_audio", "input_audio": ["data": "https://example.com/speech.mp3", "format": "mp3"]],
+        ["type": "input_audio", "input_audio": ["data": "data:;base64,//uQAA==", "format": "mp3"]]
+    ])
+    let model = try AIProviders.alibaba(configuration: .init(apiKey: "test-key")).languageModel("qwen-plus")
+    #expect(model.supportedURLs["audio/*"]?.first?.test("https://example.com/speech.wav") == true)
+}
+
 @Test func alibabaConvertUsesArrayFormatForSingleTextUserMessage() throws {
     #expect(try convert([.user("Hello")]) == [["role": "user", "content": [textPart("Hello")]]])
 }

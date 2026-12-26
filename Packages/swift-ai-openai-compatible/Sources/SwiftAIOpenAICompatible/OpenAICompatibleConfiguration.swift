@@ -15,6 +15,7 @@ public struct OpenAICompatibleLanguageCapabilities: Sendable {
     public var supportedReasoningEfforts: [String]?
     public var supportsChatFunctionToolsWithReasoning = true
     public var supportsPromptCacheRetention = true
+    public var supportsPromptCacheBreakpoints = true
     public init() {}
 }
 

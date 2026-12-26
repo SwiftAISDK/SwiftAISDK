@@ -10,21 +10,29 @@ public final class RevAITranscriptionModel: TranscriptionModel, @unchecked Senda
     private let config: RevAIModelConfiguration
     /// Mirrors upstream `_internal.currentDate`; the response timestamp is taken when the call starts.
     private let currentDate: @Sendable () -> Date
+    private let uptime: @Sendable () -> UInt64
 
     public convenience init(modelID: String, config: RevAIModelConfiguration) {
         self.init(modelID: modelID, config: config, currentDate: { Date() })
     }
 
-    init(modelID: String, config: RevAIModelConfiguration, currentDate: @escaping @Sendable () -> Date) {
+    init(modelID: String, config: RevAIModelConfiguration, currentDate: @escaping @Sendable () -> Date,
+         uptime: @escaping @Sendable () -> UInt64 = { DispatchTime.now().uptimeNanoseconds }) {
         self.providerID = "revai.transcription"
         self.modelID = modelID
         self.config = config
         self.currentDate = currentDate
+        self.uptime = uptime
     }
 
     public func transcribe(_ request: AudioTranscriptionRequest) async throws -> TranscriptionResult {
         let timestamp = currentDate()
-        let options = try revAIProviderOptions(from: request)
+        var options = try revAIProviderOptions(from: request)
+        let timeout = options.removeValue(forKey: "pollTimeoutMs")
+        let milliseconds = timeout?.intValue ?? 60_000
+        guard milliseconds > 0, timeout == nil || timeout?.doubleValue == Double(milliseconds) else {
+            throw AIError.invalidArgument(argument: "providerOptions.revai.pollTimeoutMs", message: "Expected a positive integer in milliseconds.")
+        }
         var form = MultipartFormData()
         form.appendFile(name: "media", fileName: "audio.\(mediaTypeToExtension(request.mimeType))", mimeType: request.mimeType, data: request.audio)
         var configBody: [String: JSONValue] = ["transcriber": .string(modelID)]
@@ -52,7 +60,7 @@ public final class RevAITranscriptionModel: TranscriptionModel, @unchecked Senda
             throw AIError.invalidResponse(provider: providerID, message: "Rev.ai job response did not contain id.")
         }
         let submissionLanguage = job["language"]?.stringValue
-        job = try await pollRevAIJob(id: jobID, initial: job, request: request)
+        job = try await pollRevAIJob(id: jobID, initial: job, request: request, timeoutMilliseconds: milliseconds)
         let transcriptResponse = try await config.transport.send(try getRequest(
             path: "/speechtotext/v1/jobs/\(encodePathSegment(jobID))/transcript",
             headers: request.headers,
@@ -79,11 +87,11 @@ public final class RevAITranscriptionModel: TranscriptionModel, @unchecked Senda
         )
     }
 
-    private func pollRevAIJob(id: String, initial: JSONValue, request: AudioTranscriptionRequest) async throws -> JSONValue {
+    private func pollRevAIJob(id: String, initial: JSONValue, request: AudioTranscriptionRequest, timeoutMilliseconds: Int) async throws -> JSONValue {
         var job = initial
-        let started = DispatchTime.now().uptimeNanoseconds
+        let started = uptime()
         while job["status"]?.stringValue != "transcribed" {
-            if DispatchTime.now().uptimeNanoseconds - started > 60_000_000_000 {
+            if Double(uptime() - started) / 1_000_000 > Double(timeoutMilliseconds) {
                 throw AIError.invalidResponse(provider: providerID, message: "Transcription job polling timed out")
             }
             let response = try await config.transport.send(try getRequest(
@@ -198,8 +206,12 @@ private func revAIProviderOptions(from request: AudioTranscriptionRequest) throw
     var output = revAIProviderOptions(from: request.extraBody)
     if let value = request.providerOptions["revai"] {
         guard value != .null else { return output }
-        guard let nested = value.objectValue else {
+        guard var nested = value.objectValue else {
             throw AIError.invalidArgument(argument: "providerOptions.revai", message: "Rev.ai provider options must be an object.")
+        }
+        if let timeout = nested.removeValue(forKey: "pollTimeoutMs") {
+            output["pollTimeoutMs"] = timeout
+            if nested.isEmpty { return output }
         }
         for key in revAITranscriptionProviderOptionKeys {
             output.removeValue(forKey: key)

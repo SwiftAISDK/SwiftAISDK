@@ -28,7 +28,9 @@ timings, the job language and a duration equal to the latest word end timestamp
 
 ## Provider options
 
-Options under `providerOptions["revai"]` are validated and sent in the job `config`:
+Use `providerOptions["revai"]["pollTimeoutMs"]` to set a positive polling timeout in milliseconds after submission. The default is 60,000 ms. A timeout-only override leaves the submitted job configuration as it was.
+
+Other options under `providerOptions["revai"]` are validated and sent in the job `config`:
 
 | Option | Behavior |
 | --- | --- |

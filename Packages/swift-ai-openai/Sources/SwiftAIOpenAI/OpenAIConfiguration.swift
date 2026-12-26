@@ -62,6 +62,7 @@ public struct OpenAIModelConfiguration: Sendable {
     public var responsesRequestMode: ResponsesRequestMode = .openAICompatible
     public var webSocketTransport: any AIDuplexWebSocketTransport = URLSessionDuplexWebSocketTransport.shared
     public var getResponseErrorMetadata: (@Sendable (JSONValue) -> OpenResponsesErrorMetadata)?
+    public var openResponsesExtensions: OpenResponsesExtensionRegistry?
     public var openResponsesCustomToolID: String?
     public var supportsWebSearchSourcesInclude = true
     /// Key for Responses options and returned metadata. Falls back to the provider default.
@@ -126,6 +127,7 @@ public struct OpenAIModelConfiguration: Sendable {
             value.supportedReasoningEfforts = source.supportedReasoningEfforts
             value.supportsChatFunctionToolsWithReasoning = source.supportsChatFunctionToolsWithReasoning
             value.supportsPromptCacheRetention = source.supportsPromptCacheRetention
+            value.supportsPromptCacheBreakpoints = openaiModelCapabilities(openAIUnprefixedModelID(modelID))?.endpoints["chat"]?.capabilities["promptCache"]?["breakpoints"] != false
             return value
         }
         result.mapsReasoningEffort = openAICompatibleProviderRoot(providerID) == "openai"

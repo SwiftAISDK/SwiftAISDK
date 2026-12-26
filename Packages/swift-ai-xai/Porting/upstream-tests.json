@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "package": "swift-ai-xai",
+  "upstream": "@ai-sdk/xai",
+  "version": "5.0.70",
+  "testRef": "a57710c493348f2f5f67140938910ea2d23fbfee",
+  "archiveIntegrity": "sha512-d1dIpkwehWCsEoE9iPeJpMKuo6VHFkBoSUAYDqSOSh7q0kGYs4hBle3YtZZSsZcJ6Y2BSiwhJrB7crE5TnL5GA==",
+  "archiveSHA256": "67849782f5a467612169e0b8c302c8003974b95c747b43399cc2a28ec7dcd985",
+  "scope": "Matching-release changes and previously unmapped tests reviewed in this pass. The dated audit retains unchanged file hashes, historical evidence boundaries and downstream owners.",
+  "testDispositions": [
+    {
+      "path": "packages/xai/src/realtime/xai-realtime-event-mapper.test.ts",
+      "sha256": "4a7214671464378492de36b0a136d446574bef9b8a3c4c2004ee9d1802ccaf6a",
+      "disposition": "translated-delta",
+      "swiftTests": [
+        "Packages/swift-ai-xai/Tests/SwiftAIXAITests/Weekly20261108XAITests.swift",
+        "Packages/swift-ai-xai/Tests/SwiftAIXAITests/XAIRealtimeModelTests.swift"
+      ],
+      "detail": "Route Grok Imagine Video 1.5 Lite with 1080p support and warnings for keyframes and last_frame. Drop realtime video input, validate client secret responses and preserve typed HTTP errors and raw Grok 4.7 usage."
+    },
+    {
+      "path": "packages/xai/src/realtime/xai-realtime-model.test.ts",
+      "sha256": "dd05a6bc6b71a9e48a6664467557aeab8defc508bfa521e9ccd2e3735bbd8699",
+      "disposition": "translated-delta",
+      "swiftTests": [
+        "Packages/swift-ai-xai/Tests/SwiftAIXAITests/XAIRealtimeModelTests.swift"
+      ],
+      "detail": "Route Grok Imagine Video 1.5 Lite with 1080p support and warnings for keyframes and last_frame. Drop realtime video input, validate client secret responses and preserve typed HTTP errors and raw Grok 4.7 usage."
+    },
+    {
+      "path": "packages/xai/src/responses/xai-responses-raw-usage.test.ts",
+      "sha256": "9ccbee862c09b845b7a091a6d9d4e356adae2e5ed44e2a38625bb1da5d4f394d",
+      "disposition": "translated-delta",
+      "swiftTests": [
+        "Packages/swift-ai-xai/Tests/SwiftAIXAITests/XAIResponsesUsageReleaseTests.swift"
+      ],
+      "detail": "Route Grok Imagine Video 1.5 Lite with 1080p support and warnings for keyframes and last_frame. Drop realtime video input, validate client secret responses and preserve typed HTTP errors and raw Grok 4.7 usage."
+    },
+    {
+      "path": "packages/xai/src/xai-provider.test-d.ts",
+      "sha256": "474da6a45ac2fdcc63f414b005c8c08f39937d6eca5d734edfc777aafdf93b71",
+      "disposition": "type-only",
+      "swiftTests": [],
+      "exclusion": "The delta checks TypeScript inference at compile time. It has no Swift runtime equivalent."
+    },
+    {
+      "path": "packages/xai/src/xai-video-model.test.ts",
+      "sha256": "56c1016afc2b0512c5b569fb8d9809ff2ae32827f3a6c116629d083022d5206f",
+      "disposition": "translated-delta",
+      "swiftTests": [
+        "Packages/swift-ai-xai/Tests/SwiftAIXAITests/XAIProviderTests.swift"
+      ],
+      "detail": "Route Grok Imagine Video 1.5 Lite with 1080p support and warnings for keyframes and last_frame. Drop realtime video input, validate client secret responses and preserve typed HTTP errors and raw Grok 4.7 usage."
+    }
+  ],
+  "fixtures": []
+}

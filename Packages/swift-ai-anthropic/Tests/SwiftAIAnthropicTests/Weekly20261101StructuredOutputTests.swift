@@ -9,7 +9,7 @@ private let weeklyRecursiveSchema: JSONValue = ["type": "object", "properties": 
 
 @Suite struct Weekly20261101AnthropicStructuredOutput {
     @Test func nativeFallbackOverridesHostingDefaultOnlyForLosslessSchema() throws {
-        for model in ["claude-sonnet-5-5", "claude-opus-5-5", "claude-fable-5-1"] {
+        for model in ["claude-sonnet-5-6", "claude-opus-5-6", "claude-sonnet-5-5", "claude-opus-5-5", "claude-fable-5-1"] {
             let call = try AnthropicLanguageModel.body(for: .init(messages: [.user("Hi")], responseFormat: .json(schema: weeklyClosedSchema)), modelID: model, providerID: "test.messages", supportsNativeStructuredOutput: false, supportsStrictTools: false)
             #expect(call.body["output_config"]?["format"]?["schema"] == weeklyClosedSchema)
             #expect(call.body["tools"] == nil)

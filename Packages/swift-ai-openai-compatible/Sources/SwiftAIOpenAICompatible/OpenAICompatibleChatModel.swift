@@ -747,7 +747,9 @@ public final class OpenAICompatibleChatModel: LanguageModel, @unchecked Sendable
                 }
                 converted.append(convertedMessage)
             }
-            messages = converted
+            messages = capabilities.supportsPromptCacheBreakpoints
+                ? converted
+                : openAIWithoutPromptCacheBreakpoints(converted, chat: true, warnings: &warnings)
         }
         var body: [String: JSONValue] = [
             "model": .string(requestModelID ?? modelID),
@@ -871,13 +873,25 @@ public final class OpenAICompatibleChatModel: LanguageModel, @unchecked Sendable
         supportsMultiPartToolContent: Bool = false,
         wrapToolErrors: Bool = false
     ) throws -> JSONValue {
+        func breakpoint(_ options: [String: JSONValue]) -> JSONValue? {
+            guard isOpenAIBackedProvider(providerID) else { return nil }
+            let root = openAICompatibleProviderRoot(providerID)
+            return options[root]?["promptCacheBreakpoint"].flatMap { $0 == .null ? nil : $0 }
+                ?? options["openai"]?["promptCacheBreakpoint"].flatMap { $0 == .null ? nil : $0 }
+        }
+        func textContent(_ text: String, breakpoint: JSONValue?) -> JSONValue {
+            guard let breakpoint else { return .string(text) }
+            return [["type": "text", "text": .string(text), "prompt_cache_breakpoint": breakpoint]]
+        }
         if message.role == .tool,
            let result = message.content.compactMap({ part -> AIToolResult? in
                if case let .toolResult(result) = part { result } else { nil }
            }).first {
             let output = result.modelOutput ?? result.result
             let toolContent: String
-            if wrapToolErrors || isOpenAIBackedProvider(providerID),
+            if isOpenAIBackedProvider(providerID), output["type"] == "text", let value = output["value"]?.stringValue {
+                toolContent = value
+            } else if wrapToolErrors || isOpenAIBackedProvider(providerID),
                output["type"]?.stringValue == "error-text" || output["type"]?.stringValue == "error-json" {
                 toolContent = openAICompatibleJSONString(.object(["error": output["value"] ?? .null])) ?? ""
             } else {
@@ -891,20 +905,28 @@ public final class OpenAICompatibleChatModel: LanguageModel, @unchecked Sendable
                     })
                 ])
             }
+            let outputBreakpoint = output["type"] == "content"
+                ? output["value"]?.arrayValue?.compactMap { breakpoint($0["providerOptions"]?.objectValue ?? [:]) }.first
+                : breakpoint(output["providerOptions"]?.objectValue ?? [:])
             return .object([
                 "role": .string("tool"),
                 "tool_call_id": .string(result.toolCallID),
-                "content": .string(toolContent)
+                "content": textContent(toolContent, breakpoint: outputBreakpoint ?? breakpoint(result.providerMetadata))
             ])
         }
 
         let toolCalls = message.content.compactMap { part -> AIToolCall? in
             if case let .toolCall(call) = part { call } else { nil }
         }
+        let textParts: [JSONValue] = message.content.compactMap { part in
+            guard case let .text(text, metadata) = part else { return nil }
+            return .object(["type": "text", "text": .string(text), "prompt_cache_breakpoint": breakpoint(metadata)])
+        }
+        let cachedText = textParts.contains { $0["prompt_cache_breakpoint"] != nil }
         if message.role == .assistant, !toolCalls.isEmpty {
             var output: [String: JSONValue] = [
                 "role": .string("assistant"),
-                "content": .string(message.combinedText)
+                "content": cachedText ? .array(textParts) : .string(message.combinedText)
             ]
             output["tool_calls"] = .array(toolCalls.map { call in
                 let arguments = wrapToolErrors || isOpenAIBackedProvider(providerID)
@@ -934,14 +956,21 @@ public final class OpenAICompatibleChatModel: LanguageModel, @unchecked Sendable
             if case .text = $0 { true } else { false }
         }
 
-        if textOnly {
+        if textOnly && message.role == .system {
+            return .object([
+                "role": .string(systemRole ?? message.role.rawValue),
+                "content": textContent(message.combinedText, breakpoint: breakpoint(message.providerMetadata))
+            ])
+        }
+        let multipleUserParts = message.role == .user && message.content.count > 1 && isOpenAIBackedProvider(providerID)
+        if textOnly && !cachedText && !multipleUserParts {
             return .object([
                 "role": .string(systemRole ?? message.role.rawValue),
                 "content": .string(message.combinedText)
             ])
         }
 
-        let parts: [JSONValue] = try message.content.enumerated().map { index, part in
+        var parts: [JSONValue] = try message.content.enumerated().map { index, part in
             switch part {
             case let .text(text, _):
                 return .object(["type": .string("text"), "text": .string(text)])
@@ -1009,6 +1038,12 @@ public final class OpenAICompatibleChatModel: LanguageModel, @unchecked Sendable
             }
         }
 
+        for (index, part) in message.content.enumerated() {
+            guard let value = breakpoint(part.providerMetadata), var object = parts[index].objectValue else { continue }
+            object["prompt_cache_breakpoint"] = value
+            object["promptCacheBreakpoint"] = nil
+            parts[index] = .object(object)
+        }
         return .object([
             "role": .string(systemRole ?? message.role.rawValue),
             "content": .array(parts)

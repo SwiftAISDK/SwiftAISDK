@@ -156,6 +156,47 @@ func klingV4VideoStart(_ index: Int) async throws {
     #expect(result.warnings.allSatisfy { $0.type == "unsupported" })
 }
 
+@Test func klingV45PreviewDraftAndFinalVideo() async throws {
+    let created = try response(fixture("klingai-v4-video")["createV4TaskResponse"])
+    let transport = RecordingTransport(responses: [created, created, created])
+    let model = try video(transport, id: "kling-4.5-preview")
+    let draft = try await model.startVideoGeneration(.init(request: .init(
+        prompt: "A city", aspectRatio: "adaptive", durationSeconds: 45, resolution: "848x480",
+        providerOptions: ["klingai": ["promptMode": "precision"]]
+    )))
+    #expect(draft.warnings.isEmpty)
+    let final = try await model.startVideoGeneration(.init(request: .init(
+        prompt: "", resolution: "1920x1080", providerOptions: ["klingai": ["draftId": " draft-1 "]]
+    )))
+    #expect(final.warnings.isEmpty)
+    let ignored = try await model.startVideoGeneration(.init(request: .init(
+        prompt: "", providerOptions: ["klingai": ["draftId": "draft-1", "resolution": "480p"]]
+    )))
+    #expect(ignored.warnings.map(\.feature) == ["resolution"])
+    let requests = await transport.requests()
+    #expect(requests.map(\.url.path) == ["/text-to-video/kling-4.5-preview", "/draft-to-video/kling-4.5-preview", "/draft-to-video/kling-4.5-preview"])
+    let bodies = try requests.map { try decodeJSONBody(#require($0.body)) }
+    #expect(bodies[0] == ["prompt": "A city", "settings": ["resolution": "480p", "aspect_ratio": "adaptive", "duration": 45, "prompt_mode": "precision"]])
+    #expect(bodies[1] == ["draft_id": "draft-1", "settings": ["resolution": "1080p"]])
+    #expect(bodies[2] == ["draft_id": "draft-1"])
+}
+
+@Test func klingV45PreviewRejectsUnsupportedEndpointsAndFrames() async throws {
+    let transport = RecordingTransport(response: jsonResponse("{}"))
+    let model = try video(transport, id: "kling-4.5-preview")
+    for options: JSONValue in [["endpoint": "omni-video"], ["draftId": "  "], ["endpoint": "draft-to-video"], ["resolution": "4k"]] {
+        await #expect(throws: AIError.self) {
+            try await model.startVideoGeneration(.init(request: .init(prompt: "", providerOptions: ["klingai": options])))
+        }
+    }
+    await #expect(throws: AIError.self) {
+        try await model.startVideoGeneration(.init(request: .init(prompt: "test", frameImages: [
+            .init(image: .init(url: "https://example.com/end.png"), frameType: .lastFrame)
+        ])))
+    }
+    #expect(await transport.requests().isEmpty)
+}
+
 @Test func klingV4VideoStatus() async throws {
     let fixture = try fixture("klingai-v4-video")
     let transport = RecordingTransport(response: try response(fixture["succeededV4TaskResponse"]))

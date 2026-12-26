@@ -175,7 +175,14 @@ struct TypeSafeAIUpstreamDecisionTests {
         #expect(try await jsonBody(transport) == expectedRequest)
     }
 
-    @Test(arguments: ["jev-1.13.0", "jev-1.14.0", "jev-latest", "jev-preview"])
+    @Test func jev116Capabilities() throws {
+        let decision = try #require(typeSafeAiModelCapabilities("jev-1.16.0")?.endpoints["decision"])
+        #expect(decision.capabilities["questionTypes"] == ["boolean": true, "choice": true, "score": true, "box": true])
+        #expect(decision.capabilities["inputs"]?["image"] == true)
+        #expect(decision.providerOptions?["longContext"]?.support == .supported)
+    }
+
+    @Test(arguments: ["jev-1.13.0", "jev-1.14.0", "jev-1.16.0", "jev-latest", "jev-preview"])
     func sendsTheModelIDOrAliasUnchanged(modelID: String) async throws {
         let transport = nativeTransport()
         _ = try await model(transport, modelID: modelID).doDecide(options())

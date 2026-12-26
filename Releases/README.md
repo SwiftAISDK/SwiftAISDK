@@ -170,3 +170,13 @@ provider/shared-parser repairs, downstream selection and changed-unit-only local
 releases. It also registers an unimplemented fixture provider and verifies that
 changing its state alone cannot bypass release review. No production baselines,
 capabilities, remote releases or provider calls change during this rehearsal.
+
+### Coordinated Core major transitions
+
+Pin every candidate provider and its dependencies in one SwiftPM consumer,
+build all imports, then run the umbrella consumer from the same release inputs.
+Verify a compatible old/new provider pair where their Core ranges overlap.
+When the entire previous generation requires a different Core major, build a
+pair from that generation separately and require the incompatible mixed graph
+to fail with the expected Core range conflict. A fetch or build error cannot
+satisfy that check. Preserve each package's minimum and latest consumer runs.

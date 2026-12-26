@@ -5,53 +5,13 @@ public func openaiModelCapabilities(_ modelID: String) -> AIModelCapabilityDescr
     publishedModelCatalog.description(for: modelID)
 }
 
-// Source: @ai-sdk/openai@4.0.134 published model capability lookup.
+// Source: @ai-sdk/openai@4.0.144 published model capability lookup.
 private let publishedModelCatalog = try! AIModelCapabilityCatalog(
     provider: "openai",
     groupsJSON: #"""
     [
       {
         "endpoints": {
-          "image": {
-            "capabilities": {
-              "fileInput": true,
-              "maskInput": true,
-              "maxImagesPerCall": 10,
-              "sizes": [
-                "256x256",
-                "512x512",
-                "1024x1024"
-              ]
-            },
-            "operation": "image"
-          }
-        },
-        "modelIDs": [
-          "dall-e-2"
-        ]
-      },
-      {
-        "endpoints": {
-          "image": {
-            "capabilities": {
-              "fileInput": false,
-              "maskInput": false,
-              "maxImagesPerCall": 1,
-              "sizes": [
-                "1024x1024",
-                "1792x1024",
-                "1024x1792"
-              ]
-            },
-            "operation": "image"
-          }
-        },
-        "modelIDs": [
-          "dall-e-3"
-        ]
-      },
-      {
-        "endpoints": {
           "chat": {
             "capabilities": {
               "inputs": {
@@ -61,2527 +21,13 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
               },
               "objectGeneration": true,
               "promptCache": {
-                "options": false,
-                "retention": true
-              },
-              "reasoning": {
-                "support": false
-              },
-              "sampling": {
-                "logprobs": true,
-                "temperature": true,
-                "topP": true
-              },
-              "serviceTiers": {
-                "flex": false,
-                "priority": true
-              },
-              "tools": {
-                "streaming": true,
-                "usage": true,
-                "withReasoning": false
-              }
-            },
-            "operation": "language"
-          },
-          "responses": {
-            "capabilities": {
-              "configurationUpdates": false,
-              "inputs": {
-                "audio": false,
-                "image": true,
-                "video": false
-              },
-              "objectGeneration": true,
-              "promptCache": {
-                "options": false,
-                "retention": true
-              },
-              "reasoning": {
-                "support": false
-              },
-              "sampling": {
-                "logprobs": true,
-                "temperature": true,
-                "topP": true
-              },
-              "serviceTiers": {
-                "flex": false,
-                "priority": true
-              },
-              "tools": {
-                "async": false,
-                "streaming": true,
-                "usage": true,
-                "videoRead": false,
-                "withReasoning": false
-              }
-            },
-            "operation": "language",
-            "providerOptions": {
-              "allowedTools": {
-                "description": "Restrict callable tools to a subset.",
-                "support": true
-              },
-              "compactionTrigger": {
-                "description": "Request explicit compaction.",
-                "support": true
-              },
-              "contextManagement": {
-                "description": "Server-side context compaction.",
-                "support": true
-              },
-              "conversation": {
-                "description": "OpenAI Conversation ID to continue.",
-                "support": true
-              },
-              "forceReasoning": {
-                "description": "Treat the model as a reasoning model.",
-                "support": true
-              },
-              "include": {
-                "description": "Extra fields to include in the response.",
-                "support": true
-              },
-              "includeWebSearchSources": {
-                "description": "Include web search action sources.",
-                "support": true
-              },
-              "instructions": {
-                "description": "Instructions for the model.",
-                "support": true
-              },
-              "logprobs": {
-                "description": "Return token log probabilities.",
-                "support": true
-              },
-              "maxToolCalls": {
-                "description": "Maximum number of built-in tool calls.",
-                "support": true
-              },
-              "metadata": {
-                "description": "Metadata to store with the generation.",
-                "support": true
-              },
-              "parallelToolCalls": {
-                "description": "Whether to use parallel tool calls.",
-                "support": true
-              },
-              "passThroughUnsupportedFiles": {
-                "description": "Send non-image file types as generic input files.",
-                "support": true
-              },
-              "previousResponseId": {
-                "description": "Previous response ID to continue.",
-                "support": true
-              },
-              "promptCacheKey": {
-                "description": "Cache key for prompt caching.",
-                "support": true
-              },
-              "promptCacheOptions": {
-                "description": "Prompt cache mode, TTL, prewarm, and diagnostics.",
-                "support": false
-              },
-              "promptCacheRetention": {
-                "description": "Prompt cache retention policy.",
-                "support": true
-              },
-              "reasoningContext": {
-                "description": "Which reasoning items can be used.",
-                "support": false
-              },
-              "reasoningEffort": {
-                "description": "Reasoning effort.",
-                "support": false
-              },
-              "reasoningEffortUpdate": {
-                "description": "Reasoning effort update from this response onward.",
-                "support": false
-              },
-              "reasoningMode": {
-                "description": "Standard or pro reasoning mode.",
-                "support": false
-              },
-              "reasoningSummary": {
-                "description": "Reasoning summary output.",
-                "support": false
-              },
-              "safetyIdentifier": {
-                "description": "Identifier for safety monitoring.",
-                "support": true
-              },
-              "serviceTier": {
-                "description": "Service tier for the request.",
-                "support": {
-                  "condition": "ultrafast is not supported."
-                }
-              },
-              "store": {
-                "description": "Whether to store the generation.",
-                "support": true
-              },
-              "strictJsonSchema": {
-                "description": "Use strict JSON schema validation.",
-                "support": true
-              },
-              "systemMessageMode": {
-                "description": "System message role override.",
-                "support": true
-              },
-              "textFormat": {
-                "description": "Stable request-level text format.",
-                "support": true
-              },
-              "textVerbosity": {
-                "description": "Verbosity of text responses.",
-                "support": {
-                  "condition": "Only medium verbosity."
-                }
-              },
-              "truncation": {
-                "description": "Output truncation behavior.",
-                "support": true
-              },
-              "user": {
-                "description": "End-user identifier for abuse monitoring.",
-                "support": true
-              }
-            }
-          }
-        },
-        "modelIDs": [
-          "gpt-4.1",
-          "gpt-4.1-mini",
-          "gpt-4o",
-          "gpt-4o-mini"
-        ]
-      },
-      {
-        "endpoints": {
-          "chat": {
-            "capabilities": {
-              "inputs": {
-                "audio": false,
-                "image": true,
-                "video": false
-              },
-              "objectGeneration": true,
-              "promptCache": {
-                "options": false,
-                "retention": true
-              },
-              "reasoning": {
-                "support": false
-              },
-              "sampling": {
-                "logprobs": true,
-                "temperature": true,
-                "topP": true
-              },
-              "serviceTiers": {
-                "flex": false,
-                "priority": true
-              },
-              "tools": {
-                "streaming": true,
-                "usage": true,
-                "withReasoning": false
-              }
-            },
-            "operation": "language"
-          },
-          "responses": {
-            "capabilities": {
-              "configurationUpdates": false,
-              "inputs": {
-                "audio": false,
-                "image": true,
-                "video": false
-              },
-              "objectGeneration": true,
-              "promptCache": {
-                "options": false,
-                "retention": true
-              },
-              "reasoning": {
-                "support": false
-              },
-              "sampling": {
-                "logprobs": true,
-                "temperature": true,
-                "topP": true
-              },
-              "serviceTiers": {
-                "flex": false,
-                "priority": true
-              },
-              "tools": {
-                "async": false,
-                "streaming": true,
-                "usage": true,
-                "videoRead": false,
-                "withReasoning": false
-              }
-            },
-            "operation": "language",
-            "providerOptions": {
-              "allowedTools": {
-                "description": "Restrict callable tools to a subset.",
-                "support": true
-              },
-              "compactionTrigger": {
-                "description": "Request explicit compaction.",
-                "support": true
-              },
-              "contextManagement": {
-                "description": "Server-side context compaction.",
-                "support": true
-              },
-              "conversation": {
-                "description": "OpenAI Conversation ID to continue.",
-                "support": true
-              },
-              "forceReasoning": {
-                "description": "Treat the model as a reasoning model.",
-                "support": true
-              },
-              "include": {
-                "description": "Extra fields to include in the response.",
-                "support": true
-              },
-              "includeWebSearchSources": {
-                "description": "Include web search action sources.",
-                "support": true
-              },
-              "instructions": {
-                "description": "Instructions for the model.",
-                "support": true
-              },
-              "logprobs": {
-                "description": "Return token log probabilities.",
-                "support": true
-              },
-              "maxToolCalls": {
-                "description": "Maximum number of built-in tool calls.",
-                "support": true
-              },
-              "metadata": {
-                "description": "Metadata to store with the generation.",
-                "support": true
-              },
-              "parallelToolCalls": {
-                "description": "Whether to use parallel tool calls.",
-                "support": true
-              },
-              "passThroughUnsupportedFiles": {
-                "description": "Send non-image file types as generic input files.",
-                "support": true
-              },
-              "previousResponseId": {
-                "description": "Previous response ID to continue.",
-                "support": true
-              },
-              "promptCacheKey": {
-                "description": "Cache key for prompt caching.",
-                "support": true
-              },
-              "promptCacheOptions": {
-                "description": "Prompt cache mode, TTL, prewarm, and diagnostics.",
-                "support": false
-              },
-              "promptCacheRetention": {
-                "description": "Prompt cache retention policy.",
-                "support": true
-              },
-              "reasoningContext": {
-                "description": "Which reasoning items can be used.",
-                "support": false
-              },
-              "reasoningEffort": {
-                "description": "Reasoning effort.",
-                "support": false
-              },
-              "reasoningEffortUpdate": {
-                "description": "Reasoning effort update from this response onward.",
-                "support": false
-              },
-              "reasoningMode": {
-                "description": "Standard or pro reasoning mode.",
-                "support": false
-              },
-              "reasoningSummary": {
-                "description": "Reasoning summary output.",
-                "support": false
-              },
-              "safetyIdentifier": {
-                "description": "Identifier for safety monitoring.",
-                "support": true
-              },
-              "serviceTier": {
-                "description": "Service tier for the request.",
-                "support": true
-              },
-              "store": {
-                "description": "Whether to store the generation.",
-                "support": true
-              },
-              "strictJsonSchema": {
-                "description": "Use strict JSON schema validation.",
-                "support": true
-              },
-              "systemMessageMode": {
-                "description": "System message role override.",
-                "support": true
-              },
-              "textFormat": {
-                "description": "Stable request-level text format.",
-                "support": true
-              },
-              "textVerbosity": {
-                "description": "Verbosity of text responses.",
-                "support": {
-                  "condition": "Only medium verbosity."
-                }
-              },
-              "truncation": {
-                "description": "Output truncation behavior.",
-                "support": true
-              },
-              "user": {
-                "description": "End-user identifier for abuse monitoring.",
-                "support": true
-              }
-            }
-          }
-        },
-        "modelIDs": [
-          "gpt-4.1-nano"
-        ]
-      },
-      {
-        "endpoints": {
-          "transcription": {
-            "capabilities": {
-              "duration": false,
-              "language": false,
-              "segments": false,
-              "streaming": true,
-              "streamingDelay": false,
-              "transcription": true
-            },
-            "operation": "transcription"
-          }
-        },
-        "modelIDs": [
-          "gpt-4o-mini-transcribe",
-          "gpt-4o-transcribe"
-        ]
-      },
-      {
-        "endpoints": {
-          "speech": {
-            "capabilities": {
-              "instructions": true
-            },
-            "operation": "speech"
-          }
-        },
-        "modelIDs": [
-          "gpt-4o-mini-tts"
-        ]
-      },
-      {
-        "endpoints": {
-          "transcription": {
-            "capabilities": {
-              "duration": true,
-              "language": false,
-              "segments": true,
-              "streaming": false,
-              "streamingDelay": false,
-              "transcription": true
-            },
-            "operation": "transcription"
-          }
-        },
-        "modelIDs": [
-          "gpt-4o-transcribe-diarize"
-        ]
-      },
-      {
-        "endpoints": {
-          "chat": {
-            "capabilities": {
-              "inputs": {
-                "audio": false,
-                "image": true,
-                "video": false
-              },
-              "objectGeneration": true,
-              "promptCache": {
-                "options": false,
-                "retention": true
-              },
-              "reasoning": {
-                "efforts": [
-                  "minimal",
-                  "low",
-                  "medium",
-                  "high"
-                ],
-                "support": true
-              },
-              "sampling": {
-                "logprobs": false,
-                "temperature": false,
-                "topP": false
-              },
-              "serviceTiers": {
-                "flex": true,
-                "priority": true
-              },
-              "tools": {
-                "streaming": true,
-                "usage": true,
-                "withReasoning": true
-              }
-            },
-            "operation": "language"
-          },
-          "responses": {
-            "capabilities": {
-              "configurationUpdates": false,
-              "inputs": {
-                "audio": false,
-                "image": true,
-                "video": false
-              },
-              "objectGeneration": true,
-              "promptCache": {
-                "options": false,
-                "retention": true
-              },
-              "reasoning": {
-                "efforts": [
-                  "minimal",
-                  "low",
-                  "medium",
-                  "high"
-                ],
-                "support": true
-              },
-              "sampling": {
-                "logprobs": false,
-                "temperature": false,
-                "topP": false
-              },
-              "serviceTiers": {
-                "flex": true,
-                "priority": true
-              },
-              "tools": {
-                "async": false,
-                "streaming": true,
-                "usage": true,
-                "videoRead": false,
-                "withReasoning": true
-              }
-            },
-            "operation": "language",
-            "providerOptions": {
-              "allowedTools": {
-                "description": "Restrict callable tools to a subset.",
-                "support": true
-              },
-              "compactionTrigger": {
-                "description": "Request explicit compaction.",
-                "support": true
-              },
-              "contextManagement": {
-                "description": "Server-side context compaction.",
-                "support": true
-              },
-              "conversation": {
-                "description": "OpenAI Conversation ID to continue.",
-                "support": true
-              },
-              "forceReasoning": {
-                "description": "Treat the model as a reasoning model.",
-                "support": true
-              },
-              "include": {
-                "description": "Extra fields to include in the response.",
-                "support": {
-                  "condition": "message.output_text.logprobs is not supported."
-                }
-              },
-              "includeWebSearchSources": {
-                "description": "Include web search action sources.",
-                "support": true
-              },
-              "instructions": {
-                "description": "Instructions for the model.",
-                "support": true
-              },
-              "logprobs": {
-                "description": "Return token log probabilities.",
-                "support": false
-              },
-              "maxToolCalls": {
-                "description": "Maximum number of built-in tool calls.",
-                "support": true
-              },
-              "metadata": {
-                "description": "Metadata to store with the generation.",
-                "support": true
-              },
-              "parallelToolCalls": {
-                "description": "Whether to use parallel tool calls.",
-                "support": true
-              },
-              "passThroughUnsupportedFiles": {
-                "description": "Send non-image file types as generic input files.",
-                "support": true
-              },
-              "previousResponseId": {
-                "description": "Previous response ID to continue.",
-                "support": true
-              },
-              "promptCacheKey": {
-                "description": "Cache key for prompt caching.",
-                "support": true
-              },
-              "promptCacheOptions": {
-                "description": "Prompt cache mode, TTL, prewarm, and diagnostics.",
-                "support": false
-              },
-              "promptCacheRetention": {
-                "description": "Prompt cache retention policy.",
-                "support": true
-              },
-              "reasoningContext": {
-                "description": "Which reasoning items can be used.",
-                "support": {
-                  "condition": "Only auto and current_turn."
-                }
-              },
-              "reasoningEffort": {
-                "description": "Reasoning effort.",
-                "support": true
-              },
-              "reasoningEffortUpdate": {
-                "description": "Reasoning effort update from this response onward.",
-                "support": false
-              },
-              "reasoningMode": {
-                "description": "Standard or pro reasoning mode.",
-                "support": {
-                  "condition": "Only standard mode."
-                }
-              },
-              "reasoningSummary": {
-                "description": "Reasoning summary output.",
-                "support": true
-              },
-              "safetyIdentifier": {
-                "description": "Identifier for safety monitoring.",
-                "support": true
-              },
-              "serviceTier": {
-                "description": "Service tier for the request.",
-                "support": {
-                  "condition": "ultrafast is not supported."
-                }
-              },
-              "store": {
-                "description": "Whether to store the generation.",
-                "support": true
-              },
-              "strictJsonSchema": {
-                "description": "Use strict JSON schema validation.",
-                "support": true
-              },
-              "systemMessageMode": {
-                "description": "System message role override.",
-                "support": true
-              },
-              "textFormat": {
-                "description": "Stable request-level text format.",
-                "support": true
-              },
-              "textVerbosity": {
-                "description": "Verbosity of text responses.",
-                "support": true
-              },
-              "truncation": {
-                "description": "Output truncation behavior.",
-                "support": true
-              },
-              "user": {
-                "description": "End-user identifier for abuse monitoring.",
-                "support": true
-              }
-            }
-          }
-        },
-        "modelIDs": [
-          "gpt-5",
-          "gpt-5-mini",
-          "gpt-5-nano"
-        ]
-      },
-      {
-        "endpoints": {
-          "chat": {
-            "capabilities": {
-              "inputs": {
-                "audio": false,
-                "image": true,
-                "video": false
-              },
-              "objectGeneration": false,
-              "promptCache": {
-                "options": false,
-                "retention": true
-              },
-              "reasoning": {
-                "support": false
-              },
-              "sampling": {
-                "logprobs": true,
-                "temperature": true,
-                "topP": true
-              },
-              "serviceTiers": {
-                "flex": false,
-                "priority": false
-              },
-              "tools": {
-                "streaming": false,
-                "usage": false,
-                "withReasoning": false
-              }
-            },
-            "operation": "language"
-          },
-          "responses": {
-            "capabilities": {
-              "configurationUpdates": false,
-              "inputs": {
-                "audio": false,
-                "image": true,
-                "video": false
-              },
-              "objectGeneration": false,
-              "promptCache": {
-                "options": false,
-                "retention": true
-              },
-              "reasoning": {
-                "support": false
-              },
-              "sampling": {
-                "logprobs": true,
-                "temperature": true,
-                "topP": true
-              },
-              "serviceTiers": {
-                "flex": false,
-                "priority": false
-              },
-              "tools": {
-                "async": false,
-                "streaming": false,
-                "usage": false,
-                "videoRead": false,
-                "withReasoning": false
-              }
-            },
-            "operation": "language",
-            "providerOptions": {
-              "allowedTools": {
-                "description": "Restrict callable tools to a subset.",
-                "support": false
-              },
-              "compactionTrigger": {
-                "description": "Request explicit compaction.",
-                "support": true
-              },
-              "contextManagement": {
-                "description": "Server-side context compaction.",
-                "support": true
-              },
-              "conversation": {
-                "description": "OpenAI Conversation ID to continue.",
-                "support": true
-              },
-              "forceReasoning": {
-                "description": "Treat the model as a reasoning model.",
-                "support": true
-              },
-              "include": {
-                "description": "Extra fields to include in the response.",
-                "support": true
-              },
-              "includeWebSearchSources": {
-                "description": "Include web search action sources.",
-                "support": true
-              },
-              "instructions": {
-                "description": "Instructions for the model.",
-                "support": true
-              },
-              "logprobs": {
-                "description": "Return token log probabilities.",
-                "support": true
-              },
-              "maxToolCalls": {
-                "description": "Maximum number of built-in tool calls.",
-                "support": false
-              },
-              "metadata": {
-                "description": "Metadata to store with the generation.",
-                "support": true
-              },
-              "parallelToolCalls": {
-                "description": "Whether to use parallel tool calls.",
-                "support": false
-              },
-              "passThroughUnsupportedFiles": {
-                "description": "Send non-image file types as generic input files.",
-                "support": true
-              },
-              "previousResponseId": {
-                "description": "Previous response ID to continue.",
-                "support": true
-              },
-              "promptCacheKey": {
-                "description": "Cache key for prompt caching.",
-                "support": true
-              },
-              "promptCacheOptions": {
-                "description": "Prompt cache mode, TTL, prewarm, and diagnostics.",
-                "support": false
-              },
-              "promptCacheRetention": {
-                "description": "Prompt cache retention policy.",
-                "support": true
-              },
-              "reasoningContext": {
-                "description": "Which reasoning items can be used.",
-                "support": false
-              },
-              "reasoningEffort": {
-                "description": "Reasoning effort.",
-                "support": false
-              },
-              "reasoningEffortUpdate": {
-                "description": "Reasoning effort update from this response onward.",
-                "support": false
-              },
-              "reasoningMode": {
-                "description": "Standard or pro reasoning mode.",
-                "support": false
-              },
-              "reasoningSummary": {
-                "description": "Reasoning summary output.",
-                "support": false
-              },
-              "safetyIdentifier": {
-                "description": "Identifier for safety monitoring.",
-                "support": true
-              },
-              "serviceTier": {
-                "description": "Service tier for the request.",
-                "support": true
-              },
-              "store": {
-                "description": "Whether to store the generation.",
-                "support": true
-              },
-              "strictJsonSchema": {
-                "description": "Use strict JSON schema validation.",
-                "support": true
-              },
-              "systemMessageMode": {
-                "description": "System message role override.",
-                "support": true
-              },
-              "textFormat": {
-                "description": "Stable request-level text format.",
-                "support": true
-              },
-              "textVerbosity": {
-                "description": "Verbosity of text responses.",
-                "support": true
-              },
-              "truncation": {
-                "description": "Output truncation behavior.",
-                "support": true
-              },
-              "user": {
-                "description": "End-user identifier for abuse monitoring.",
-                "support": true
-              }
-            }
-          }
-        },
-        "modelIDs": [
-          "gpt-5-chat-latest"
-        ]
-      },
-      {
-        "endpoints": {
-          "responses": {
-            "capabilities": {
-              "configurationUpdates": false,
-              "inputs": {
-                "audio": false,
-                "image": true,
-                "video": false
-              },
-              "objectGeneration": true,
-              "promptCache": {
-                "options": false,
-                "retention": true
+                "breakpoints": true,
+                "options": true,
+                "retention": false
               },
               "reasoning": {
                 "efforts": [
                   "low",
-                  "medium",
-                  "high"
-                ],
-                "support": true
-              },
-              "sampling": {
-                "logprobs": {
-                  "condition": "Not supported by Chat Completions while reasoning; Responses support is model-dependent."
-                },
-                "temperature": false,
-                "topP": false
-              },
-              "serviceTiers": {
-                "flex": true,
-                "priority": true
-              },
-              "tools": {
-                "async": false,
-                "streaming": true,
-                "usage": true,
-                "videoRead": false,
-                "withReasoning": true
-              }
-            },
-            "operation": "language",
-            "providerOptions": {
-              "allowedTools": {
-                "description": "Restrict callable tools to a subset.",
-                "support": true
-              },
-              "compactionTrigger": {
-                "description": "Request explicit compaction.",
-                "support": true
-              },
-              "contextManagement": {
-                "description": "Server-side context compaction.",
-                "support": true
-              },
-              "conversation": {
-                "description": "OpenAI Conversation ID to continue.",
-                "support": true
-              },
-              "forceReasoning": {
-                "description": "Treat the model as a reasoning model.",
-                "support": true
-              },
-              "include": {
-                "description": "Extra fields to include in the response.",
-                "support": true
-              },
-              "includeWebSearchSources": {
-                "description": "Include web search action sources.",
-                "support": true
-              },
-              "instructions": {
-                "description": "Instructions for the model.",
-                "support": true
-              },
-              "logprobs": {
-                "description": "Return token log probabilities.",
-                "support": {
-                  "condition": "Not supported by Chat Completions while reasoning; Responses support is model-dependent."
-                }
-              },
-              "maxToolCalls": {
-                "description": "Maximum number of built-in tool calls.",
-                "support": true
-              },
-              "metadata": {
-                "description": "Metadata to store with the generation.",
-                "support": true
-              },
-              "parallelToolCalls": {
-                "description": "Whether to use parallel tool calls.",
-                "support": true
-              },
-              "passThroughUnsupportedFiles": {
-                "description": "Send non-image file types as generic input files.",
-                "support": true
-              },
-              "previousResponseId": {
-                "description": "Previous response ID to continue.",
-                "support": true
-              },
-              "promptCacheKey": {
-                "description": "Cache key for prompt caching.",
-                "support": true
-              },
-              "promptCacheOptions": {
-                "description": "Prompt cache mode, TTL, prewarm, and diagnostics.",
-                "support": false
-              },
-              "promptCacheRetention": {
-                "description": "Prompt cache retention policy.",
-                "support": true
-              },
-              "reasoningContext": {
-                "description": "Which reasoning items can be used.",
-                "support": true
-              },
-              "reasoningEffort": {
-                "description": "Reasoning effort.",
-                "support": true
-              },
-              "reasoningEffortUpdate": {
-                "description": "Reasoning effort update from this response onward.",
-                "support": false
-              },
-              "reasoningMode": {
-                "description": "Standard or pro reasoning mode.",
-                "support": true
-              },
-              "reasoningSummary": {
-                "description": "Reasoning summary output.",
-                "support": true
-              },
-              "safetyIdentifier": {
-                "description": "Identifier for safety monitoring.",
-                "support": true
-              },
-              "serviceTier": {
-                "description": "Service tier for the request.",
-                "support": true
-              },
-              "store": {
-                "description": "Whether to store the generation.",
-                "support": true
-              },
-              "strictJsonSchema": {
-                "description": "Use strict JSON schema validation.",
-                "support": true
-              },
-              "systemMessageMode": {
-                "description": "System message role override.",
-                "support": true
-              },
-              "textFormat": {
-                "description": "Stable request-level text format.",
-                "support": true
-              },
-              "textVerbosity": {
-                "description": "Verbosity of text responses.",
-                "support": true
-              },
-              "truncation": {
-                "description": "Output truncation behavior.",
-                "support": true
-              },
-              "user": {
-                "description": "End-user identifier for abuse monitoring.",
-                "support": true
-              }
-            }
-          }
-        },
-        "modelIDs": [
-          "gpt-5-codex"
-        ]
-      },
-      {
-        "endpoints": {
-          "responses": {
-            "capabilities": {
-              "configurationUpdates": false,
-              "inputs": {
-                "audio": false,
-                "image": true,
-                "video": false
-              },
-              "objectGeneration": true,
-              "promptCache": {
-                "options": false,
-                "retention": true
-              },
-              "reasoning": {
-                "efforts": [
-                  "high"
-                ],
-                "support": true
-              },
-              "sampling": {
-                "logprobs": false,
-                "temperature": false,
-                "topP": false
-              },
-              "serviceTiers": {
-                "flex": false,
-                "priority": true
-              },
-              "tools": {
-                "async": false,
-                "streaming": true,
-                "usage": true,
-                "videoRead": false,
-                "withReasoning": true
-              }
-            },
-            "operation": "language",
-            "providerOptions": {
-              "allowedTools": {
-                "description": "Restrict callable tools to a subset.",
-                "support": true
-              },
-              "compactionTrigger": {
-                "description": "Request explicit compaction.",
-                "support": true
-              },
-              "contextManagement": {
-                "description": "Server-side context compaction.",
-                "support": true
-              },
-              "conversation": {
-                "description": "OpenAI Conversation ID to continue.",
-                "support": true
-              },
-              "forceReasoning": {
-                "description": "Treat the model as a reasoning model.",
-                "support": true
-              },
-              "include": {
-                "description": "Extra fields to include in the response.",
-                "support": {
-                  "condition": "message.output_text.logprobs is not supported."
-                }
-              },
-              "includeWebSearchSources": {
-                "description": "Include web search action sources.",
-                "support": true
-              },
-              "instructions": {
-                "description": "Instructions for the model.",
-                "support": true
-              },
-              "logprobs": {
-                "description": "Return token log probabilities.",
-                "support": false
-              },
-              "maxToolCalls": {
-                "description": "Maximum number of built-in tool calls.",
-                "support": true
-              },
-              "metadata": {
-                "description": "Metadata to store with the generation.",
-                "support": true
-              },
-              "parallelToolCalls": {
-                "description": "Whether to use parallel tool calls.",
-                "support": true
-              },
-              "passThroughUnsupportedFiles": {
-                "description": "Send non-image file types as generic input files.",
-                "support": true
-              },
-              "previousResponseId": {
-                "description": "Previous response ID to continue.",
-                "support": true
-              },
-              "promptCacheKey": {
-                "description": "Cache key for prompt caching.",
-                "support": true
-              },
-              "promptCacheOptions": {
-                "description": "Prompt cache mode, TTL, prewarm, and diagnostics.",
-                "support": false
-              },
-              "promptCacheRetention": {
-                "description": "Prompt cache retention policy.",
-                "support": true
-              },
-              "reasoningContext": {
-                "description": "Which reasoning items can be used.",
-                "support": true
-              },
-              "reasoningEffort": {
-                "description": "Reasoning effort.",
-                "support": true
-              },
-              "reasoningEffortUpdate": {
-                "description": "Reasoning effort update from this response onward.",
-                "support": false
-              },
-              "reasoningMode": {
-                "description": "Standard or pro reasoning mode.",
-                "support": true
-              },
-              "reasoningSummary": {
-                "description": "Reasoning summary output.",
-                "support": true
-              },
-              "safetyIdentifier": {
-                "description": "Identifier for safety monitoring.",
-                "support": true
-              },
-              "serviceTier": {
-                "description": "Service tier for the request.",
-                "support": {
-                  "condition": "flex is not supported."
-                }
-              },
-              "store": {
-                "description": "Whether to store the generation.",
-                "support": true
-              },
-              "strictJsonSchema": {
-                "description": "Use strict JSON schema validation.",
-                "support": true
-              },
-              "systemMessageMode": {
-                "description": "System message role override.",
-                "support": true
-              },
-              "textFormat": {
-                "description": "Stable request-level text format.",
-                "support": true
-              },
-              "textVerbosity": {
-                "description": "Verbosity of text responses.",
-                "support": true
-              },
-              "truncation": {
-                "description": "Output truncation behavior.",
-                "support": true
-              },
-              "user": {
-                "description": "End-user identifier for abuse monitoring.",
-                "support": true
-              }
-            }
-          }
-        },
-        "modelIDs": [
-          "gpt-5-pro"
-        ]
-      },
-      {
-        "endpoints": {
-          "chat": {
-            "capabilities": {
-              "inputs": {
-                "audio": false,
-                "image": true,
-                "video": false
-              },
-              "objectGeneration": true,
-              "promptCache": {
-                "options": false,
-                "retention": true
-              },
-              "reasoning": {
-                "efforts": [
-                  "none",
-                  "low",
-                  "medium",
-                  "high"
-                ],
-                "support": true
-              },
-              "sampling": {
-                "logprobs": {
-                  "condition": "Only when reasoning effort is none."
-                },
-                "temperature": {
-                  "condition": "Only when reasoning effort is none."
-                },
-                "topP": {
-                  "condition": "Only when reasoning effort is none."
-                }
-              },
-              "serviceTiers": {
-                "flex": true,
-                "priority": true
-              },
-              "tools": {
-                "streaming": true,
-                "usage": true,
-                "withReasoning": true
-              }
-            },
-            "operation": "language"
-          },
-          "responses": {
-            "capabilities": {
-              "configurationUpdates": false,
-              "inputs": {
-                "audio": false,
-                "image": true,
-                "video": false
-              },
-              "objectGeneration": true,
-              "promptCache": {
-                "options": false,
-                "retention": true
-              },
-              "reasoning": {
-                "efforts": [
-                  "none",
-                  "low",
-                  "medium",
-                  "high"
-                ],
-                "support": true
-              },
-              "sampling": {
-                "logprobs": {
-                  "condition": "Only when reasoning effort is none."
-                },
-                "temperature": {
-                  "condition": "Only when reasoning effort is none."
-                },
-                "topP": {
-                  "condition": "Only when reasoning effort is none."
-                }
-              },
-              "serviceTiers": {
-                "flex": true,
-                "priority": true
-              },
-              "tools": {
-                "async": false,
-                "streaming": true,
-                "usage": true,
-                "videoRead": false,
-                "withReasoning": true
-              }
-            },
-            "operation": "language",
-            "providerOptions": {
-              "allowedTools": {
-                "description": "Restrict callable tools to a subset.",
-                "support": true
-              },
-              "compactionTrigger": {
-                "description": "Request explicit compaction.",
-                "support": true
-              },
-              "contextManagement": {
-                "description": "Server-side context compaction.",
-                "support": true
-              },
-              "conversation": {
-                "description": "OpenAI Conversation ID to continue.",
-                "support": true
-              },
-              "forceReasoning": {
-                "description": "Treat the model as a reasoning model.",
-                "support": true
-              },
-              "include": {
-                "description": "Extra fields to include in the response.",
-                "support": {
-                  "condition": "message.output_text.logprobs requires reasoning effort none."
-                }
-              },
-              "includeWebSearchSources": {
-                "description": "Include web search action sources.",
-                "support": true
-              },
-              "instructions": {
-                "description": "Instructions for the model.",
-                "support": true
-              },
-              "logprobs": {
-                "description": "Return token log probabilities.",
-                "support": {
-                  "condition": "Only when reasoning effort is none."
-                }
-              },
-              "maxToolCalls": {
-                "description": "Maximum number of built-in tool calls.",
-                "support": true
-              },
-              "metadata": {
-                "description": "Metadata to store with the generation.",
-                "support": true
-              },
-              "parallelToolCalls": {
-                "description": "Whether to use parallel tool calls.",
-                "support": true
-              },
-              "passThroughUnsupportedFiles": {
-                "description": "Send non-image file types as generic input files.",
-                "support": true
-              },
-              "previousResponseId": {
-                "description": "Previous response ID to continue.",
-                "support": true
-              },
-              "promptCacheKey": {
-                "description": "Cache key for prompt caching.",
-                "support": true
-              },
-              "promptCacheOptions": {
-                "description": "Prompt cache mode, TTL, prewarm, and diagnostics.",
-                "support": false
-              },
-              "promptCacheRetention": {
-                "description": "Prompt cache retention policy.",
-                "support": true
-              },
-              "reasoningContext": {
-                "description": "Which reasoning items can be used.",
-                "support": {
-                  "condition": "Only auto and current_turn."
-                }
-              },
-              "reasoningEffort": {
-                "description": "Reasoning effort.",
-                "support": true
-              },
-              "reasoningEffortUpdate": {
-                "description": "Reasoning effort update from this response onward.",
-                "support": false
-              },
-              "reasoningMode": {
-                "description": "Standard or pro reasoning mode.",
-                "support": {
-                  "condition": "Only standard mode."
-                }
-              },
-              "reasoningSummary": {
-                "description": "Reasoning summary output.",
-                "support": true
-              },
-              "safetyIdentifier": {
-                "description": "Identifier for safety monitoring.",
-                "support": true
-              },
-              "serviceTier": {
-                "description": "Service tier for the request.",
-                "support": {
-                  "condition": "ultrafast is not supported."
-                }
-              },
-              "store": {
-                "description": "Whether to store the generation.",
-                "support": true
-              },
-              "strictJsonSchema": {
-                "description": "Use strict JSON schema validation.",
-                "support": true
-              },
-              "systemMessageMode": {
-                "description": "System message role override.",
-                "support": true
-              },
-              "textFormat": {
-                "description": "Stable request-level text format.",
-                "support": true
-              },
-              "textVerbosity": {
-                "description": "Verbosity of text responses.",
-                "support": true
-              },
-              "truncation": {
-                "description": "Output truncation behavior.",
-                "support": true
-              },
-              "user": {
-                "description": "End-user identifier for abuse monitoring.",
-                "support": true
-              }
-            }
-          }
-        },
-        "modelIDs": [
-          "gpt-5.1"
-        ]
-      },
-      {
-        "endpoints": {
-          "chat": {
-            "capabilities": {
-              "inputs": {
-                "audio": false,
-                "image": true,
-                "video": false
-              },
-              "objectGeneration": true,
-              "promptCache": {
-                "options": false,
-                "retention": true
-              },
-              "reasoning": {
-                "efforts": [
-                  "medium"
-                ],
-                "support": true
-              },
-              "sampling": {
-                "logprobs": false,
-                "temperature": false,
-                "topP": false
-              },
-              "serviceTiers": {
-                "flex": true,
-                "priority": true
-              },
-              "tools": {
-                "streaming": true,
-                "usage": true,
-                "withReasoning": true
-              }
-            },
-            "operation": "language"
-          },
-          "responses": {
-            "capabilities": {
-              "configurationUpdates": false,
-              "inputs": {
-                "audio": false,
-                "image": true,
-                "video": false
-              },
-              "objectGeneration": true,
-              "promptCache": {
-                "options": false,
-                "retention": true
-              },
-              "reasoning": {
-                "efforts": [
-                  "medium"
-                ],
-                "support": true
-              },
-              "sampling": {
-                "logprobs": {
-                  "condition": "Not supported by Chat Completions while reasoning; Responses support is model-dependent."
-                },
-                "temperature": false,
-                "topP": false
-              },
-              "serviceTiers": {
-                "flex": true,
-                "priority": true
-              },
-              "tools": {
-                "async": false,
-                "streaming": true,
-                "usage": true,
-                "videoRead": false,
-                "withReasoning": true
-              }
-            },
-            "operation": "language",
-            "providerOptions": {
-              "allowedTools": {
-                "description": "Restrict callable tools to a subset.",
-                "support": true
-              },
-              "compactionTrigger": {
-                "description": "Request explicit compaction.",
-                "support": true
-              },
-              "contextManagement": {
-                "description": "Server-side context compaction.",
-                "support": true
-              },
-              "conversation": {
-                "description": "OpenAI Conversation ID to continue.",
-                "support": true
-              },
-              "forceReasoning": {
-                "description": "Treat the model as a reasoning model.",
-                "support": true
-              },
-              "include": {
-                "description": "Extra fields to include in the response.",
-                "support": true
-              },
-              "includeWebSearchSources": {
-                "description": "Include web search action sources.",
-                "support": true
-              },
-              "instructions": {
-                "description": "Instructions for the model.",
-                "support": true
-              },
-              "logprobs": {
-                "description": "Return token log probabilities.",
-                "support": {
-                  "condition": "Not supported by Chat Completions while reasoning; Responses support is model-dependent."
-                }
-              },
-              "maxToolCalls": {
-                "description": "Maximum number of built-in tool calls.",
-                "support": true
-              },
-              "metadata": {
-                "description": "Metadata to store with the generation.",
-                "support": true
-              },
-              "parallelToolCalls": {
-                "description": "Whether to use parallel tool calls.",
-                "support": true
-              },
-              "passThroughUnsupportedFiles": {
-                "description": "Send non-image file types as generic input files.",
-                "support": true
-              },
-              "previousResponseId": {
-                "description": "Previous response ID to continue.",
-                "support": true
-              },
-              "promptCacheKey": {
-                "description": "Cache key for prompt caching.",
-                "support": true
-              },
-              "promptCacheOptions": {
-                "description": "Prompt cache mode, TTL, prewarm, and diagnostics.",
-                "support": false
-              },
-              "promptCacheRetention": {
-                "description": "Prompt cache retention policy.",
-                "support": true
-              },
-              "reasoningContext": {
-                "description": "Which reasoning items can be used.",
-                "support": true
-              },
-              "reasoningEffort": {
-                "description": "Reasoning effort.",
-                "support": true
-              },
-              "reasoningEffortUpdate": {
-                "description": "Reasoning effort update from this response onward.",
-                "support": false
-              },
-              "reasoningMode": {
-                "description": "Standard or pro reasoning mode.",
-                "support": true
-              },
-              "reasoningSummary": {
-                "description": "Reasoning summary output.",
-                "support": true
-              },
-              "safetyIdentifier": {
-                "description": "Identifier for safety monitoring.",
-                "support": true
-              },
-              "serviceTier": {
-                "description": "Service tier for the request.",
-                "support": true
-              },
-              "store": {
-                "description": "Whether to store the generation.",
-                "support": true
-              },
-              "strictJsonSchema": {
-                "description": "Use strict JSON schema validation.",
-                "support": true
-              },
-              "systemMessageMode": {
-                "description": "System message role override.",
-                "support": true
-              },
-              "textFormat": {
-                "description": "Stable request-level text format.",
-                "support": true
-              },
-              "textVerbosity": {
-                "description": "Verbosity of text responses.",
-                "support": true
-              },
-              "truncation": {
-                "description": "Output truncation behavior.",
-                "support": true
-              },
-              "user": {
-                "description": "End-user identifier for abuse monitoring.",
-                "support": true
-              }
-            }
-          }
-        },
-        "modelIDs": [
-          "gpt-5.1-chat-latest",
-          "gpt-5.2-chat-latest",
-          "gpt-5.3-chat-latest"
-        ]
-      },
-      {
-        "endpoints": {
-          "responses": {
-            "capabilities": {
-              "configurationUpdates": false,
-              "inputs": {
-                "audio": false,
-                "image": true,
-                "video": false
-              },
-              "objectGeneration": true,
-              "promptCache": {
-                "options": false,
-                "retention": true
-              },
-              "reasoning": {
-                "efforts": [
-                  "none",
-                  "low",
-                  "medium",
-                  "high"
-                ],
-                "support": true
-              },
-              "sampling": {
-                "logprobs": {
-                  "condition": "Chat Completions requires reasoning effort none; Responses support is model-dependent."
-                },
-                "temperature": {
-                  "condition": "Only when reasoning effort is none."
-                },
-                "topP": {
-                  "condition": "Only when reasoning effort is none."
-                }
-              },
-              "serviceTiers": {
-                "flex": true,
-                "priority": true
-              },
-              "tools": {
-                "async": false,
-                "streaming": true,
-                "usage": true,
-                "videoRead": false,
-                "withReasoning": true
-              }
-            },
-            "operation": "language",
-            "providerOptions": {
-              "allowedTools": {
-                "description": "Restrict callable tools to a subset.",
-                "support": true
-              },
-              "compactionTrigger": {
-                "description": "Request explicit compaction.",
-                "support": true
-              },
-              "contextManagement": {
-                "description": "Server-side context compaction.",
-                "support": true
-              },
-              "conversation": {
-                "description": "OpenAI Conversation ID to continue.",
-                "support": true
-              },
-              "forceReasoning": {
-                "description": "Treat the model as a reasoning model.",
-                "support": true
-              },
-              "include": {
-                "description": "Extra fields to include in the response.",
-                "support": true
-              },
-              "includeWebSearchSources": {
-                "description": "Include web search action sources.",
-                "support": true
-              },
-              "instructions": {
-                "description": "Instructions for the model.",
-                "support": true
-              },
-              "logprobs": {
-                "description": "Return token log probabilities.",
-                "support": {
-                  "condition": "Chat Completions requires reasoning effort none; Responses support is model-dependent."
-                }
-              },
-              "maxToolCalls": {
-                "description": "Maximum number of built-in tool calls.",
-                "support": true
-              },
-              "metadata": {
-                "description": "Metadata to store with the generation.",
-                "support": true
-              },
-              "parallelToolCalls": {
-                "description": "Whether to use parallel tool calls.",
-                "support": true
-              },
-              "passThroughUnsupportedFiles": {
-                "description": "Send non-image file types as generic input files.",
-                "support": true
-              },
-              "previousResponseId": {
-                "description": "Previous response ID to continue.",
-                "support": true
-              },
-              "promptCacheKey": {
-                "description": "Cache key for prompt caching.",
-                "support": true
-              },
-              "promptCacheOptions": {
-                "description": "Prompt cache mode, TTL, prewarm, and diagnostics.",
-                "support": false
-              },
-              "promptCacheRetention": {
-                "description": "Prompt cache retention policy.",
-                "support": true
-              },
-              "reasoningContext": {
-                "description": "Which reasoning items can be used.",
-                "support": true
-              },
-              "reasoningEffort": {
-                "description": "Reasoning effort.",
-                "support": true
-              },
-              "reasoningEffortUpdate": {
-                "description": "Reasoning effort update from this response onward.",
-                "support": false
-              },
-              "reasoningMode": {
-                "description": "Standard or pro reasoning mode.",
-                "support": true
-              },
-              "reasoningSummary": {
-                "description": "Reasoning summary output.",
-                "support": true
-              },
-              "safetyIdentifier": {
-                "description": "Identifier for safety monitoring.",
-                "support": true
-              },
-              "serviceTier": {
-                "description": "Service tier for the request.",
-                "support": true
-              },
-              "store": {
-                "description": "Whether to store the generation.",
-                "support": true
-              },
-              "strictJsonSchema": {
-                "description": "Use strict JSON schema validation.",
-                "support": true
-              },
-              "systemMessageMode": {
-                "description": "System message role override.",
-                "support": true
-              },
-              "textFormat": {
-                "description": "Stable request-level text format.",
-                "support": true
-              },
-              "textVerbosity": {
-                "description": "Verbosity of text responses.",
-                "support": true
-              },
-              "truncation": {
-                "description": "Output truncation behavior.",
-                "support": true
-              },
-              "user": {
-                "description": "End-user identifier for abuse monitoring.",
-                "support": true
-              }
-            }
-          }
-        },
-        "modelIDs": [
-          "gpt-5.1-codex",
-          "gpt-5.1-codex-mini"
-        ]
-      },
-      {
-        "endpoints": {
-          "chat": {
-            "capabilities": {
-              "inputs": {
-                "audio": false,
-                "image": true,
-                "video": false
-              },
-              "objectGeneration": true,
-              "promptCache": {
-                "options": false,
-                "retention": true
-              },
-              "reasoning": {
-                "efforts": [
-                  "none",
-                  "low",
-                  "medium",
-                  "high",
-                  "xhigh"
-                ],
-                "support": true
-              },
-              "sampling": {
-                "logprobs": {
-                  "condition": "Only when reasoning effort is none."
-                },
-                "temperature": {
-                  "condition": "Only when reasoning effort is none."
-                },
-                "topP": {
-                  "condition": "Only when reasoning effort is none."
-                }
-              },
-              "serviceTiers": {
-                "flex": true,
-                "priority": true
-              },
-              "tools": {
-                "streaming": true,
-                "usage": true,
-                "withReasoning": true
-              }
-            },
-            "operation": "language"
-          },
-          "responses": {
-            "capabilities": {
-              "configurationUpdates": false,
-              "inputs": {
-                "audio": false,
-                "image": true,
-                "video": false
-              },
-              "objectGeneration": true,
-              "promptCache": {
-                "options": false,
-                "retention": true
-              },
-              "reasoning": {
-                "efforts": [
-                  "none",
-                  "low",
-                  "medium",
-                  "high",
-                  "xhigh"
-                ],
-                "support": true
-              },
-              "sampling": {
-                "logprobs": {
-                  "condition": "Only when reasoning effort is none."
-                },
-                "temperature": {
-                  "condition": "Only when reasoning effort is none."
-                },
-                "topP": {
-                  "condition": "Only when reasoning effort is none."
-                }
-              },
-              "serviceTiers": {
-                "flex": true,
-                "priority": true
-              },
-              "tools": {
-                "async": false,
-                "streaming": true,
-                "usage": true,
-                "videoRead": false,
-                "withReasoning": true
-              }
-            },
-            "operation": "language",
-            "providerOptions": {
-              "allowedTools": {
-                "description": "Restrict callable tools to a subset.",
-                "support": true
-              },
-              "compactionTrigger": {
-                "description": "Request explicit compaction.",
-                "support": true
-              },
-              "contextManagement": {
-                "description": "Server-side context compaction.",
-                "support": true
-              },
-              "conversation": {
-                "description": "OpenAI Conversation ID to continue.",
-                "support": true
-              },
-              "forceReasoning": {
-                "description": "Treat the model as a reasoning model.",
-                "support": true
-              },
-              "include": {
-                "description": "Extra fields to include in the response.",
-                "support": {
-                  "condition": "message.output_text.logprobs requires reasoning effort none."
-                }
-              },
-              "includeWebSearchSources": {
-                "description": "Include web search action sources.",
-                "support": true
-              },
-              "instructions": {
-                "description": "Instructions for the model.",
-                "support": true
-              },
-              "logprobs": {
-                "description": "Return token log probabilities.",
-                "support": {
-                  "condition": "Only when reasoning effort is none."
-                }
-              },
-              "maxToolCalls": {
-                "description": "Maximum number of built-in tool calls.",
-                "support": true
-              },
-              "metadata": {
-                "description": "Metadata to store with the generation.",
-                "support": true
-              },
-              "parallelToolCalls": {
-                "description": "Whether to use parallel tool calls.",
-                "support": true
-              },
-              "passThroughUnsupportedFiles": {
-                "description": "Send non-image file types as generic input files.",
-                "support": true
-              },
-              "previousResponseId": {
-                "description": "Previous response ID to continue.",
-                "support": true
-              },
-              "promptCacheKey": {
-                "description": "Cache key for prompt caching.",
-                "support": true
-              },
-              "promptCacheOptions": {
-                "description": "Prompt cache mode, TTL, prewarm, and diagnostics.",
-                "support": false
-              },
-              "promptCacheRetention": {
-                "description": "Prompt cache retention policy.",
-                "support": true
-              },
-              "reasoningContext": {
-                "description": "Which reasoning items can be used.",
-                "support": {
-                  "condition": "Only auto and current_turn."
-                }
-              },
-              "reasoningEffort": {
-                "description": "Reasoning effort.",
-                "support": true
-              },
-              "reasoningEffortUpdate": {
-                "description": "Reasoning effort update from this response onward.",
-                "support": false
-              },
-              "reasoningMode": {
-                "description": "Standard or pro reasoning mode.",
-                "support": {
-                  "condition": "Only standard mode."
-                }
-              },
-              "reasoningSummary": {
-                "description": "Reasoning summary output.",
-                "support": true
-              },
-              "safetyIdentifier": {
-                "description": "Identifier for safety monitoring.",
-                "support": true
-              },
-              "serviceTier": {
-                "description": "Service tier for the request.",
-                "support": {
-                  "condition": "ultrafast is not supported."
-                }
-              },
-              "store": {
-                "description": "Whether to store the generation.",
-                "support": true
-              },
-              "strictJsonSchema": {
-                "description": "Use strict JSON schema validation.",
-                "support": true
-              },
-              "systemMessageMode": {
-                "description": "System message role override.",
-                "support": true
-              },
-              "textFormat": {
-                "description": "Stable request-level text format.",
-                "support": true
-              },
-              "textVerbosity": {
-                "description": "Verbosity of text responses.",
-                "support": true
-              },
-              "truncation": {
-                "description": "Output truncation behavior.",
-                "support": true
-              },
-              "user": {
-                "description": "End-user identifier for abuse monitoring.",
-                "support": true
-              }
-            }
-          }
-        },
-        "modelIDs": [
-          "gpt-5.2"
-        ]
-      },
-      {
-        "endpoints": {
-          "responses": {
-            "capabilities": {
-              "configurationUpdates": false,
-              "inputs": {
-                "audio": false,
-                "image": true,
-                "video": false
-              },
-              "objectGeneration": true,
-              "promptCache": {
-                "options": false,
-                "retention": true
-              },
-              "reasoning": {
-                "efforts": [
-                  "medium",
-                  "high",
-                  "xhigh"
-                ],
-                "support": true
-              },
-              "sampling": {
-                "logprobs": false,
-                "temperature": false,
-                "topP": false
-              },
-              "serviceTiers": {
-                "flex": true,
-                "priority": true
-              },
-              "tools": {
-                "async": false,
-                "streaming": true,
-                "usage": true,
-                "videoRead": false,
-                "withReasoning": true
-              }
-            },
-            "operation": "language",
-            "providerOptions": {
-              "allowedTools": {
-                "description": "Restrict callable tools to a subset.",
-                "support": true
-              },
-              "compactionTrigger": {
-                "description": "Request explicit compaction.",
-                "support": true
-              },
-              "contextManagement": {
-                "description": "Server-side context compaction.",
-                "support": true
-              },
-              "conversation": {
-                "description": "OpenAI Conversation ID to continue.",
-                "support": true
-              },
-              "forceReasoning": {
-                "description": "Treat the model as a reasoning model.",
-                "support": true
-              },
-              "include": {
-                "description": "Extra fields to include in the response.",
-                "support": {
-                  "condition": "message.output_text.logprobs is not supported."
-                }
-              },
-              "includeWebSearchSources": {
-                "description": "Include web search action sources.",
-                "support": true
-              },
-              "instructions": {
-                "description": "Instructions for the model.",
-                "support": true
-              },
-              "logprobs": {
-                "description": "Return token log probabilities.",
-                "support": false
-              },
-              "maxToolCalls": {
-                "description": "Maximum number of built-in tool calls.",
-                "support": true
-              },
-              "metadata": {
-                "description": "Metadata to store with the generation.",
-                "support": true
-              },
-              "parallelToolCalls": {
-                "description": "Whether to use parallel tool calls.",
-                "support": true
-              },
-              "passThroughUnsupportedFiles": {
-                "description": "Send non-image file types as generic input files.",
-                "support": true
-              },
-              "previousResponseId": {
-                "description": "Previous response ID to continue.",
-                "support": true
-              },
-              "promptCacheKey": {
-                "description": "Cache key for prompt caching.",
-                "support": true
-              },
-              "promptCacheOptions": {
-                "description": "Prompt cache mode, TTL, prewarm, and diagnostics.",
-                "support": false
-              },
-              "promptCacheRetention": {
-                "description": "Prompt cache retention policy.",
-                "support": true
-              },
-              "reasoningContext": {
-                "description": "Which reasoning items can be used.",
-                "support": {
-                  "condition": "Only auto and current_turn."
-                }
-              },
-              "reasoningEffort": {
-                "description": "Reasoning effort.",
-                "support": true
-              },
-              "reasoningEffortUpdate": {
-                "description": "Reasoning effort update from this response onward.",
-                "support": false
-              },
-              "reasoningMode": {
-                "description": "Standard or pro reasoning mode.",
-                "support": {
-                  "condition": "Only pro mode."
-                }
-              },
-              "reasoningSummary": {
-                "description": "Reasoning summary output.",
-                "support": true
-              },
-              "safetyIdentifier": {
-                "description": "Identifier for safety monitoring.",
-                "support": true
-              },
-              "serviceTier": {
-                "description": "Service tier for the request.",
-                "support": {
-                  "condition": "ultrafast is not supported."
-                }
-              },
-              "store": {
-                "description": "Whether to store the generation.",
-                "support": true
-              },
-              "strictJsonSchema": {
-                "description": "Use strict JSON schema validation.",
-                "support": true
-              },
-              "systemMessageMode": {
-                "description": "System message role override.",
-                "support": true
-              },
-              "textFormat": {
-                "description": "Stable request-level text format.",
-                "support": true
-              },
-              "textVerbosity": {
-                "description": "Verbosity of text responses.",
-                "support": true
-              },
-              "truncation": {
-                "description": "Output truncation behavior.",
-                "support": true
-              },
-              "user": {
-                "description": "End-user identifier for abuse monitoring.",
-                "support": true
-              }
-            }
-          }
-        },
-        "modelIDs": [
-          "gpt-5.2-pro"
-        ]
-      },
-      {
-        "endpoints": {
-          "chat": {
-            "capabilities": {
-              "inputs": {
-                "audio": false,
-                "image": true,
-                "video": false
-              },
-              "objectGeneration": true,
-              "promptCache": {
-                "options": false,
-                "retention": true
-              },
-              "reasoning": {
-                "efforts": [
-                  "none",
-                  "low",
-                  "medium",
-                  "high",
-                  "xhigh"
-                ],
-                "support": true
-              },
-              "sampling": {
-                "logprobs": {
-                  "condition": "Only when reasoning effort is none."
-                },
-                "temperature": {
-                  "condition": "Only when reasoning effort is none."
-                },
-                "topP": {
-                  "condition": "Only when reasoning effort is none."
-                }
-              },
-              "serviceTiers": {
-                "flex": true,
-                "priority": true
-              },
-              "tools": {
-                "streaming": true,
-                "usage": true,
-                "withReasoning": false
-              }
-            },
-            "operation": "language"
-          },
-          "responses": {
-            "capabilities": {
-              "configurationUpdates": false,
-              "inputs": {
-                "audio": false,
-                "image": true,
-                "video": false
-              },
-              "objectGeneration": true,
-              "promptCache": {
-                "options": false,
-                "retention": true
-              },
-              "reasoning": {
-                "efforts": [
-                  "none",
-                  "low",
-                  "medium",
-                  "high",
-                  "xhigh"
-                ],
-                "support": true
-              },
-              "sampling": {
-                "logprobs": {
-                  "condition": "Only when reasoning effort is none."
-                },
-                "temperature": {
-                  "condition": "Only when reasoning effort is none."
-                },
-                "topP": {
-                  "condition": "Only when reasoning effort is none."
-                }
-              },
-              "serviceTiers": {
-                "flex": true,
-                "priority": true
-              },
-              "tools": {
-                "async": false,
-                "streaming": true,
-                "usage": true,
-                "videoRead": false,
-                "withReasoning": true
-              }
-            },
-            "operation": "language",
-            "providerOptions": {
-              "allowedTools": {
-                "description": "Restrict callable tools to a subset.",
-                "support": true
-              },
-              "compactionTrigger": {
-                "description": "Request explicit compaction.",
-                "support": true
-              },
-              "contextManagement": {
-                "description": "Server-side context compaction.",
-                "support": true
-              },
-              "conversation": {
-                "description": "OpenAI Conversation ID to continue.",
-                "support": true
-              },
-              "forceReasoning": {
-                "description": "Treat the model as a reasoning model.",
-                "support": true
-              },
-              "include": {
-                "description": "Extra fields to include in the response.",
-                "support": {
-                  "condition": "message.output_text.logprobs requires reasoning effort none."
-                }
-              },
-              "includeWebSearchSources": {
-                "description": "Include web search action sources.",
-                "support": true
-              },
-              "instructions": {
-                "description": "Instructions for the model.",
-                "support": true
-              },
-              "logprobs": {
-                "description": "Return token log probabilities.",
-                "support": {
-                  "condition": "Only when reasoning effort is none."
-                }
-              },
-              "maxToolCalls": {
-                "description": "Maximum number of built-in tool calls.",
-                "support": true
-              },
-              "metadata": {
-                "description": "Metadata to store with the generation.",
-                "support": true
-              },
-              "parallelToolCalls": {
-                "description": "Whether to use parallel tool calls.",
-                "support": true
-              },
-              "passThroughUnsupportedFiles": {
-                "description": "Send non-image file types as generic input files.",
-                "support": true
-              },
-              "previousResponseId": {
-                "description": "Previous response ID to continue.",
-                "support": true
-              },
-              "promptCacheKey": {
-                "description": "Cache key for prompt caching.",
-                "support": true
-              },
-              "promptCacheOptions": {
-                "description": "Prompt cache mode, TTL, prewarm, and diagnostics.",
-                "support": false
-              },
-              "promptCacheRetention": {
-                "description": "Prompt cache retention policy.",
-                "support": true
-              },
-              "reasoningContext": {
-                "description": "Which reasoning items can be used.",
-                "support": true
-              },
-              "reasoningEffort": {
-                "description": "Reasoning effort.",
-                "support": true
-              },
-              "reasoningEffortUpdate": {
-                "description": "Reasoning effort update from this response onward.",
-                "support": false
-              },
-              "reasoningMode": {
-                "description": "Standard or pro reasoning mode.",
-                "support": {
-                  "condition": "Only standard mode."
-                }
-              },
-              "reasoningSummary": {
-                "description": "Reasoning summary output.",
-                "support": true
-              },
-              "safetyIdentifier": {
-                "description": "Identifier for safety monitoring.",
-                "support": true
-              },
-              "serviceTier": {
-                "description": "Service tier for the request.",
-                "support": {
-                  "condition": "ultrafast is not supported."
-                }
-              },
-              "store": {
-                "description": "Whether to store the generation.",
-                "support": true
-              },
-              "strictJsonSchema": {
-                "description": "Use strict JSON schema validation.",
-                "support": true
-              },
-              "systemMessageMode": {
-                "description": "System message role override.",
-                "support": true
-              },
-              "textFormat": {
-                "description": "Stable request-level text format.",
-                "support": true
-              },
-              "textVerbosity": {
-                "description": "Verbosity of text responses.",
-                "support": true
-              },
-              "truncation": {
-                "description": "Output truncation behavior.",
-                "support": true
-              },
-              "user": {
-                "description": "End-user identifier for abuse monitoring.",
-                "support": true
-              }
-            }
-          }
-        },
-        "modelIDs": [
-          "gpt-5.4",
-          "gpt-5.4-mini",
-          "gpt-5.4-nano"
-        ]
-      },
-      {
-        "endpoints": {
-          "responses": {
-            "capabilities": {
-              "configurationUpdates": false,
-              "inputs": {
-                "audio": false,
-                "image": true,
-                "video": false
-              },
-              "objectGeneration": true,
-              "promptCache": {
-                "options": false,
-                "retention": true
-              },
-              "reasoning": {
-                "efforts": [
                   "medium",
                   "high",
                   "xhigh"
@@ -2598,192 +44,6 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                 "priority": true
               },
               "tools": {
-                "async": false,
-                "streaming": true,
-                "usage": true,
-                "videoRead": false,
-                "withReasoning": true
-              }
-            },
-            "operation": "language",
-            "providerOptions": {
-              "allowedTools": {
-                "description": "Restrict callable tools to a subset.",
-                "support": true
-              },
-              "compactionTrigger": {
-                "description": "Request explicit compaction.",
-                "support": true
-              },
-              "contextManagement": {
-                "description": "Server-side context compaction.",
-                "support": true
-              },
-              "conversation": {
-                "description": "OpenAI Conversation ID to continue.",
-                "support": true
-              },
-              "forceReasoning": {
-                "description": "Treat the model as a reasoning model.",
-                "support": true
-              },
-              "include": {
-                "description": "Extra fields to include in the response.",
-                "support": {
-                  "condition": "message.output_text.logprobs is not supported."
-                }
-              },
-              "includeWebSearchSources": {
-                "description": "Include web search action sources.",
-                "support": true
-              },
-              "instructions": {
-                "description": "Instructions for the model.",
-                "support": true
-              },
-              "logprobs": {
-                "description": "Return token log probabilities.",
-                "support": false
-              },
-              "maxToolCalls": {
-                "description": "Maximum number of built-in tool calls.",
-                "support": true
-              },
-              "metadata": {
-                "description": "Metadata to store with the generation.",
-                "support": true
-              },
-              "parallelToolCalls": {
-                "description": "Whether to use parallel tool calls.",
-                "support": true
-              },
-              "passThroughUnsupportedFiles": {
-                "description": "Send non-image file types as generic input files.",
-                "support": true
-              },
-              "previousResponseId": {
-                "description": "Previous response ID to continue.",
-                "support": true
-              },
-              "promptCacheKey": {
-                "description": "Cache key for prompt caching.",
-                "support": true
-              },
-              "promptCacheOptions": {
-                "description": "Prompt cache mode, TTL, prewarm, and diagnostics.",
-                "support": false
-              },
-              "promptCacheRetention": {
-                "description": "Prompt cache retention policy.",
-                "support": true
-              },
-              "reasoningContext": {
-                "description": "Which reasoning items can be used.",
-                "support": true
-              },
-              "reasoningEffort": {
-                "description": "Reasoning effort.",
-                "support": true
-              },
-              "reasoningEffortUpdate": {
-                "description": "Reasoning effort update from this response onward.",
-                "support": false
-              },
-              "reasoningMode": {
-                "description": "Standard or pro reasoning mode.",
-                "support": {
-                  "condition": "Only pro mode."
-                }
-              },
-              "reasoningSummary": {
-                "description": "Reasoning summary output.",
-                "support": true
-              },
-              "safetyIdentifier": {
-                "description": "Identifier for safety monitoring.",
-                "support": true
-              },
-              "serviceTier": {
-                "description": "Service tier for the request.",
-                "support": {
-                  "condition": "flex and ultrafast are not supported."
-                }
-              },
-              "store": {
-                "description": "Whether to store the generation.",
-                "support": true
-              },
-              "strictJsonSchema": {
-                "description": "Use strict JSON schema validation.",
-                "support": true
-              },
-              "systemMessageMode": {
-                "description": "System message role override.",
-                "support": true
-              },
-              "textFormat": {
-                "description": "Stable request-level text format.",
-                "support": true
-              },
-              "textVerbosity": {
-                "description": "Verbosity of text responses.",
-                "support": true
-              },
-              "truncation": {
-                "description": "Output truncation behavior.",
-                "support": true
-              },
-              "user": {
-                "description": "End-user identifier for abuse monitoring.",
-                "support": true
-              }
-            }
-          }
-        },
-        "modelIDs": [
-          "gpt-5.4-pro"
-        ]
-      },
-      {
-        "endpoints": {
-          "chat": {
-            "capabilities": {
-              "inputs": {
-                "audio": false,
-                "image": true,
-                "video": false
-              },
-              "objectGeneration": true,
-              "promptCache": {
-                "options": false,
-                "retention": true
-              },
-              "reasoning": {
-                "efforts": [
-                  "none",
-                  "low",
-                  "medium",
-                  "high",
-                  "xhigh"
-                ],
-                "support": true
-              },
-              "sampling": {
-                "logprobs": {
-                  "condition": "Only when reasoning effort is none."
-                },
-                "temperature": {
-                  "condition": "Only when reasoning effort is none."
-                },
-                "topP": {
-                  "condition": "Only when reasoning effort is none."
-                }
-              },
-              "serviceTiers": {
-                "flex": true,
-                "priority": true
-              },
-              "tools": {
                 "streaming": true,
                 "usage": true,
                 "withReasoning": false
@@ -2793,47 +53,42 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
           },
           "responses": {
             "capabilities": {
-              "configurationUpdates": false,
+              "configurationUpdates": true,
               "inputs": {
-                "audio": false,
+                "audio": true,
                 "image": true,
-                "video": false
+                "video": true
               },
               "objectGeneration": true,
               "promptCache": {
-                "options": false,
-                "retention": true
+                "breakpoints": true,
+                "options": true,
+                "retention": false
               },
               "reasoning": {
                 "efforts": [
-                  "none",
                   "low",
                   "medium",
                   "high",
-                  "xhigh"
+                  "xhigh",
+                  "max"
                 ],
                 "support": true
               },
               "sampling": {
-                "logprobs": {
-                  "condition": "Only when reasoning effort is none."
-                },
-                "temperature": {
-                  "condition": "Only when reasoning effort is none."
-                },
-                "topP": {
-                  "condition": "Only when reasoning effort is none."
-                }
+                "logprobs": false,
+                "temperature": false,
+                "topP": false
               },
               "serviceTiers": {
-                "flex": true,
+                "flex": false,
                 "priority": true
               },
               "tools": {
-                "async": false,
+                "async": true,
                 "streaming": true,
                 "usage": true,
-                "videoRead": false,
+                "videoRead": true,
                 "withReasoning": true
               }
             },
@@ -2861,9 +116,7 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
               },
               "include": {
                 "description": "Extra fields to include in the response.",
-                "support": {
-                  "condition": "message.output_text.logprobs requires reasoning effort none."
-                }
+                "support": true
               },
               "includeWebSearchSources": {
                 "description": "Include web search action sources.",
@@ -2875,9 +128,7 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
               },
               "logprobs": {
                 "description": "Return token log probabilities.",
-                "support": {
-                  "condition": "Only when reasoning effort is none."
-                }
+                "support": false
               },
               "maxToolCalls": {
                 "description": "Maximum number of built-in tool calls.",
@@ -2905,13 +156,11 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
               },
               "promptCacheOptions": {
                 "description": "Prompt cache mode, TTL, prewarm, and diagnostics.",
-                "support": false
+                "support": true
               },
               "promptCacheRetention": {
                 "description": "Prompt cache retention policy.",
-                "support": {
-                  "condition": "Only 24h retention."
-                }
+                "support": false
               },
               "reasoningContext": {
                 "description": "Which reasoning items can be used.",
@@ -2923,13 +172,11 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
               },
               "reasoningEffortUpdate": {
                 "description": "Reasoning effort update from this response onward.",
-                "support": false
+                "support": true
               },
               "reasoningMode": {
                 "description": "Standard or pro reasoning mode.",
-                "support": {
-                  "condition": "Only standard mode."
-                }
+                "support": true
               },
               "reasoningSummary": {
                 "description": "Reasoning summary output.",
@@ -2977,7 +224,7 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
           }
         },
         "modelIDs": [
-          "gpt-5.5"
+          "gpt-6.3-astra"
         ]
       },
       {
@@ -2991,6 +238,922 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
               },
               "objectGeneration": true,
               "promptCache": {
+                "breakpoints": true,
+                "options": true,
+                "retention": false
+              },
+              "reasoning": {
+                "efforts": [
+                  "low",
+                  "medium",
+                  "high",
+                  "xhigh"
+                ],
+                "support": true
+              },
+              "sampling": {
+                "logprobs": false,
+                "temperature": false,
+                "topP": false
+              },
+              "serviceTiers": {
+                "flex": false,
+                "priority": true
+              },
+              "tools": {
+                "streaming": true,
+                "usage": true,
+                "withReasoning": false
+              }
+            },
+            "operation": "language"
+          },
+          "responses": {
+            "capabilities": {
+              "configurationUpdates": true,
+              "inputs": {
+                "audio": false,
+                "image": true,
+                "video": false
+              },
+              "objectGeneration": true,
+              "promptCache": {
+                "breakpoints": true,
+                "options": true,
+                "retention": false
+              },
+              "reasoning": {
+                "efforts": [
+                  "low",
+                  "medium",
+                  "high",
+                  "xhigh",
+                  "max"
+                ],
+                "support": true
+              },
+              "sampling": {
+                "logprobs": false,
+                "temperature": false,
+                "topP": false
+              },
+              "serviceTiers": {
+                "flex": false,
+                "priority": true
+              },
+              "tools": {
+                "async": true,
+                "streaming": true,
+                "usage": true,
+                "videoRead": false,
+                "withReasoning": true
+              }
+            },
+            "operation": "language",
+            "providerOptions": {
+              "allowedTools": {
+                "description": "Restrict callable tools to a subset.",
+                "support": true
+              },
+              "compactionTrigger": {
+                "description": "Request explicit compaction.",
+                "support": true
+              },
+              "contextManagement": {
+                "description": "Server-side context compaction.",
+                "support": true
+              },
+              "conversation": {
+                "description": "OpenAI Conversation ID to continue.",
+                "support": true
+              },
+              "forceReasoning": {
+                "description": "Treat the model as a reasoning model.",
+                "support": true
+              },
+              "include": {
+                "description": "Extra fields to include in the response.",
+                "support": true
+              },
+              "includeWebSearchSources": {
+                "description": "Include web search action sources.",
+                "support": true
+              },
+              "instructions": {
+                "description": "Instructions for the model.",
+                "support": true
+              },
+              "logprobs": {
+                "description": "Return token log probabilities.",
+                "support": false
+              },
+              "maxToolCalls": {
+                "description": "Maximum number of built-in tool calls.",
+                "support": true
+              },
+              "metadata": {
+                "description": "Metadata to store with the generation.",
+                "support": true
+              },
+              "parallelToolCalls": {
+                "description": "Whether to use parallel tool calls.",
+                "support": true
+              },
+              "passThroughUnsupportedFiles": {
+                "description": "Send non-image file types as generic input files.",
+                "support": true
+              },
+              "previousResponseId": {
+                "description": "Previous response ID to continue.",
+                "support": true
+              },
+              "promptCacheKey": {
+                "description": "Cache key for prompt caching.",
+                "support": true
+              },
+              "promptCacheOptions": {
+                "description": "Prompt cache mode, TTL, prewarm, and diagnostics.",
+                "support": true
+              },
+              "promptCacheRetention": {
+                "description": "Prompt cache retention policy.",
+                "support": false
+              },
+              "reasoningContext": {
+                "description": "Which reasoning items can be used.",
+                "support": true
+              },
+              "reasoningEffort": {
+                "description": "Reasoning effort.",
+                "support": true
+              },
+              "reasoningEffortUpdate": {
+                "description": "Reasoning effort update from this response onward.",
+                "support": true
+              },
+              "reasoningMode": {
+                "description": "Standard or pro reasoning mode.",
+                "support": true
+              },
+              "reasoningSummary": {
+                "description": "Reasoning summary output.",
+                "support": true
+              },
+              "safetyIdentifier": {
+                "description": "Identifier for safety monitoring.",
+                "support": true
+              },
+              "serviceTier": {
+                "description": "Service tier for the request.",
+                "support": true
+              },
+              "store": {
+                "description": "Whether to store the generation.",
+                "support": true
+              },
+              "strictJsonSchema": {
+                "description": "Use strict JSON schema validation.",
+                "support": true
+              },
+              "systemMessageMode": {
+                "description": "System message role override.",
+                "support": true
+              },
+              "textFormat": {
+                "description": "Stable request-level text format.",
+                "support": true
+              },
+              "textVerbosity": {
+                "description": "Verbosity of text responses.",
+                "support": true
+              },
+              "truncation": {
+                "description": "Output truncation behavior.",
+                "support": true
+              },
+              "user": {
+                "description": "End-user identifier for abuse monitoring.",
+                "support": true
+              }
+            }
+          }
+        },
+        "modelIDs": [
+          "gpt-6.2-astra",
+          "gpt-6.2-sol"
+        ]
+      },
+      {
+        "endpoints": {
+          "chat": {
+            "capabilities": {
+              "inputs": {
+                "audio": false,
+                "image": true,
+                "video": false
+              },
+              "objectGeneration": true,
+              "promptCache": {
+                "breakpoints": true,
+                "options": true,
+                "retention": false
+              },
+              "reasoning": {
+                "efforts": [
+                  "low",
+                  "medium",
+                  "high",
+                  "xhigh"
+                ],
+                "support": true
+              },
+              "sampling": {
+                "logprobs": false,
+                "temperature": false,
+                "topP": false
+              },
+              "serviceTiers": {
+                "flex": true,
+                "priority": true
+              },
+              "tools": {
+                "streaming": true,
+                "usage": true,
+                "withReasoning": false
+              }
+            },
+            "operation": "language"
+          },
+          "responses": {
+            "capabilities": {
+              "configurationUpdates": true,
+              "inputs": {
+                "audio": false,
+                "image": true,
+                "video": false
+              },
+              "objectGeneration": true,
+              "promptCache": {
+                "breakpoints": true,
+                "options": true,
+                "retention": false
+              },
+              "reasoning": {
+                "efforts": [
+                  "low",
+                  "medium",
+                  "high",
+                  "xhigh",
+                  "max"
+                ],
+                "support": true
+              },
+              "sampling": {
+                "logprobs": false,
+                "temperature": false,
+                "topP": false
+              },
+              "serviceTiers": {
+                "flex": true,
+                "priority": true
+              },
+              "tools": {
+                "async": true,
+                "streaming": true,
+                "usage": true,
+                "videoRead": false,
+                "withReasoning": true
+              }
+            },
+            "operation": "language",
+            "providerOptions": {
+              "allowedTools": {
+                "description": "Restrict callable tools to a subset.",
+                "support": true
+              },
+              "compactionTrigger": {
+                "description": "Request explicit compaction.",
+                "support": true
+              },
+              "contextManagement": {
+                "description": "Server-side context compaction.",
+                "support": true
+              },
+              "conversation": {
+                "description": "OpenAI Conversation ID to continue.",
+                "support": true
+              },
+              "forceReasoning": {
+                "description": "Treat the model as a reasoning model.",
+                "support": true
+              },
+              "include": {
+                "description": "Extra fields to include in the response.",
+                "support": true
+              },
+              "includeWebSearchSources": {
+                "description": "Include web search action sources.",
+                "support": true
+              },
+              "instructions": {
+                "description": "Instructions for the model.",
+                "support": true
+              },
+              "logprobs": {
+                "description": "Return token log probabilities.",
+                "support": false
+              },
+              "maxToolCalls": {
+                "description": "Maximum number of built-in tool calls.",
+                "support": true
+              },
+              "metadata": {
+                "description": "Metadata to store with the generation.",
+                "support": true
+              },
+              "parallelToolCalls": {
+                "description": "Whether to use parallel tool calls.",
+                "support": true
+              },
+              "passThroughUnsupportedFiles": {
+                "description": "Send non-image file types as generic input files.",
+                "support": true
+              },
+              "previousResponseId": {
+                "description": "Previous response ID to continue.",
+                "support": true
+              },
+              "promptCacheKey": {
+                "description": "Cache key for prompt caching.",
+                "support": true
+              },
+              "promptCacheOptions": {
+                "description": "Prompt cache mode, TTL, prewarm, and diagnostics.",
+                "support": true
+              },
+              "promptCacheRetention": {
+                "description": "Prompt cache retention policy.",
+                "support": false
+              },
+              "reasoningContext": {
+                "description": "Which reasoning items can be used.",
+                "support": true
+              },
+              "reasoningEffort": {
+                "description": "Reasoning effort.",
+                "support": true
+              },
+              "reasoningEffortUpdate": {
+                "description": "Reasoning effort update from this response onward.",
+                "support": true
+              },
+              "reasoningMode": {
+                "description": "Standard or pro reasoning mode.",
+                "support": true
+              },
+              "reasoningSummary": {
+                "description": "Reasoning summary output.",
+                "support": true
+              },
+              "safetyIdentifier": {
+                "description": "Identifier for safety monitoring.",
+                "support": true
+              },
+              "serviceTier": {
+                "description": "Service tier for the request.",
+                "support": true
+              },
+              "store": {
+                "description": "Whether to store the generation.",
+                "support": true
+              },
+              "strictJsonSchema": {
+                "description": "Use strict JSON schema validation.",
+                "support": true
+              },
+              "systemMessageMode": {
+                "description": "System message role override.",
+                "support": true
+              },
+              "textFormat": {
+                "description": "Stable request-level text format.",
+                "support": true
+              },
+              "textVerbosity": {
+                "description": "Verbosity of text responses.",
+                "support": true
+              },
+              "truncation": {
+                "description": "Output truncation behavior.",
+                "support": true
+              },
+              "user": {
+                "description": "End-user identifier for abuse monitoring.",
+                "support": true
+              }
+            }
+          }
+        },
+        "modelIDs": [
+          "gpt-6-astra",
+          "gpt-6.1-sol"
+        ]
+      },
+      {
+        "endpoints": {
+          "chat": {
+            "capabilities": {
+              "inputs": {
+                "audio": false,
+                "image": true,
+                "video": false
+              },
+              "objectGeneration": true,
+              "promptCache": {
+                "breakpoints": true,
+                "options": true,
+                "retention": false
+              },
+              "reasoning": {
+                "efforts": [
+                  "none",
+                  "low",
+                  "medium",
+                  "high",
+                  "xhigh"
+                ],
+                "support": true
+              },
+              "sampling": {
+                "logprobs": {
+                  "condition": "Only when reasoning effort is none."
+                },
+                "temperature": {
+                  "condition": "Only when reasoning effort is none."
+                },
+                "topP": {
+                  "condition": "Only when reasoning effort is none."
+                }
+              },
+              "serviceTiers": {
+                "flex": true,
+                "priority": true
+              },
+              "tools": {
+                "streaming": true,
+                "usage": true,
+                "withReasoning": false
+              }
+            },
+            "operation": "language"
+          },
+          "responses": {
+            "capabilities": {
+              "configurationUpdates": true,
+              "inputs": {
+                "audio": false,
+                "image": true,
+                "video": false
+              },
+              "objectGeneration": true,
+              "promptCache": {
+                "breakpoints": true,
+                "options": true,
+                "retention": false
+              },
+              "reasoning": {
+                "efforts": [
+                  "none",
+                  "low",
+                  "medium",
+                  "high",
+                  "xhigh",
+                  "max"
+                ],
+                "support": true
+              },
+              "sampling": {
+                "logprobs": {
+                  "condition": "Only when reasoning effort is none."
+                },
+                "temperature": {
+                  "condition": "Only when reasoning effort is none."
+                },
+                "topP": {
+                  "condition": "Only when reasoning effort is none."
+                }
+              },
+              "serviceTiers": {
+                "flex": true,
+                "priority": true
+              },
+              "tools": {
+                "async": true,
+                "streaming": true,
+                "usage": true,
+                "videoRead": false,
+                "withReasoning": true
+              }
+            },
+            "operation": "language",
+            "providerOptions": {
+              "allowedTools": {
+                "description": "Restrict callable tools to a subset.",
+                "support": true
+              },
+              "compactionTrigger": {
+                "description": "Request explicit compaction.",
+                "support": true
+              },
+              "contextManagement": {
+                "description": "Server-side context compaction.",
+                "support": true
+              },
+              "conversation": {
+                "description": "OpenAI Conversation ID to continue.",
+                "support": true
+              },
+              "forceReasoning": {
+                "description": "Treat the model as a reasoning model.",
+                "support": true
+              },
+              "include": {
+                "description": "Extra fields to include in the response.",
+                "support": true
+              },
+              "includeWebSearchSources": {
+                "description": "Include web search action sources.",
+                "support": true
+              },
+              "instructions": {
+                "description": "Instructions for the model.",
+                "support": true
+              },
+              "logprobs": {
+                "description": "Return token log probabilities.",
+                "support": {
+                  "condition": "Only when reasoning effort is none."
+                }
+              },
+              "maxToolCalls": {
+                "description": "Maximum number of built-in tool calls.",
+                "support": true
+              },
+              "metadata": {
+                "description": "Metadata to store with the generation.",
+                "support": true
+              },
+              "parallelToolCalls": {
+                "description": "Whether to use parallel tool calls.",
+                "support": true
+              },
+              "passThroughUnsupportedFiles": {
+                "description": "Send non-image file types as generic input files.",
+                "support": true
+              },
+              "previousResponseId": {
+                "description": "Previous response ID to continue.",
+                "support": true
+              },
+              "promptCacheKey": {
+                "description": "Cache key for prompt caching.",
+                "support": true
+              },
+              "promptCacheOptions": {
+                "description": "Prompt cache mode, TTL, prewarm, and diagnostics.",
+                "support": true
+              },
+              "promptCacheRetention": {
+                "description": "Prompt cache retention policy.",
+                "support": false
+              },
+              "reasoningContext": {
+                "description": "Which reasoning items can be used.",
+                "support": true
+              },
+              "reasoningEffort": {
+                "description": "Reasoning effort.",
+                "support": true
+              },
+              "reasoningEffortUpdate": {
+                "description": "Reasoning effort update from this response onward.",
+                "support": true
+              },
+              "reasoningMode": {
+                "description": "Standard or pro reasoning mode.",
+                "support": true
+              },
+              "reasoningSummary": {
+                "description": "Reasoning summary output.",
+                "support": true
+              },
+              "safetyIdentifier": {
+                "description": "Identifier for safety monitoring.",
+                "support": true
+              },
+              "serviceTier": {
+                "description": "Service tier for the request.",
+                "support": {
+                  "condition": "ultrafast is not supported."
+                }
+              },
+              "store": {
+                "description": "Whether to store the generation.",
+                "support": true
+              },
+              "strictJsonSchema": {
+                "description": "Use strict JSON schema validation.",
+                "support": true
+              },
+              "systemMessageMode": {
+                "description": "System message role override.",
+                "support": true
+              },
+              "textFormat": {
+                "description": "Stable request-level text format.",
+                "support": true
+              },
+              "textVerbosity": {
+                "description": "Verbosity of text responses.",
+                "support": true
+              },
+              "truncation": {
+                "description": "Output truncation behavior.",
+                "support": true
+              },
+              "user": {
+                "description": "End-user identifier for abuse monitoring.",
+                "support": true
+              }
+            }
+          }
+        },
+        "modelIDs": [
+          "gpt-6.1-terra",
+          "gpt-6-sol"
+        ]
+      },
+      {
+        "endpoints": {
+          "chat": {
+            "capabilities": {
+              "inputs": {
+                "audio": false,
+                "image": true,
+                "video": false
+              },
+              "objectGeneration": true,
+              "promptCache": {
+                "breakpoints": true,
+                "options": true,
+                "retention": false
+              },
+              "reasoning": {
+                "efforts": [
+                  "none",
+                  "low",
+                  "medium",
+                  "high",
+                  "xhigh"
+                ],
+                "support": true
+              },
+              "sampling": {
+                "logprobs": {
+                  "condition": "Only when reasoning effort is none."
+                },
+                "temperature": {
+                  "condition": "Only when reasoning effort is none."
+                },
+                "topP": {
+                  "condition": "Only when reasoning effort is none."
+                }
+              },
+              "serviceTiers": {
+                "flex": true,
+                "priority": true
+              },
+              "tools": {
+                "streaming": true,
+                "usage": true,
+                "withReasoning": false
+              }
+            },
+            "operation": "language"
+          },
+          "decision": {
+            "capabilities": {
+              "inputs": {
+                "image": true
+              },
+              "maxOutputTokens": false,
+              "questionTypes": {
+                "boolean": true,
+                "box": false,
+                "choice": true,
+                "score": true
+              },
+              "reasoning": false
+            },
+            "operation": "decision"
+          },
+          "responses": {
+            "capabilities": {
+              "configurationUpdates": true,
+              "inputs": {
+                "audio": false,
+                "image": true,
+                "video": false
+              },
+              "objectGeneration": true,
+              "promptCache": {
+                "breakpoints": true,
+                "options": true,
+                "retention": false
+              },
+              "reasoning": {
+                "efforts": [
+                  "none",
+                  "low",
+                  "medium",
+                  "high",
+                  "xhigh",
+                  "max"
+                ],
+                "support": true
+              },
+              "sampling": {
+                "logprobs": {
+                  "condition": "Only when reasoning effort is none."
+                },
+                "temperature": {
+                  "condition": "Only when reasoning effort is none."
+                },
+                "topP": {
+                  "condition": "Only when reasoning effort is none."
+                }
+              },
+              "serviceTiers": {
+                "flex": true,
+                "priority": true
+              },
+              "tools": {
+                "async": true,
+                "streaming": true,
+                "usage": true,
+                "videoRead": false,
+                "withReasoning": true
+              }
+            },
+            "operation": "language",
+            "providerOptions": {
+              "allowedTools": {
+                "description": "Restrict callable tools to a subset.",
+                "support": true
+              },
+              "compactionTrigger": {
+                "description": "Request explicit compaction.",
+                "support": true
+              },
+              "contextManagement": {
+                "description": "Server-side context compaction.",
+                "support": true
+              },
+              "conversation": {
+                "description": "OpenAI Conversation ID to continue.",
+                "support": true
+              },
+              "forceReasoning": {
+                "description": "Treat the model as a reasoning model.",
+                "support": true
+              },
+              "include": {
+                "description": "Extra fields to include in the response.",
+                "support": true
+              },
+              "includeWebSearchSources": {
+                "description": "Include web search action sources.",
+                "support": true
+              },
+              "instructions": {
+                "description": "Instructions for the model.",
+                "support": true
+              },
+              "logprobs": {
+                "description": "Return token log probabilities.",
+                "support": {
+                  "condition": "Only when reasoning effort is none."
+                }
+              },
+              "maxToolCalls": {
+                "description": "Maximum number of built-in tool calls.",
+                "support": true
+              },
+              "metadata": {
+                "description": "Metadata to store with the generation.",
+                "support": true
+              },
+              "parallelToolCalls": {
+                "description": "Whether to use parallel tool calls.",
+                "support": true
+              },
+              "passThroughUnsupportedFiles": {
+                "description": "Send non-image file types as generic input files.",
+                "support": true
+              },
+              "previousResponseId": {
+                "description": "Previous response ID to continue.",
+                "support": true
+              },
+              "promptCacheKey": {
+                "description": "Cache key for prompt caching.",
+                "support": true
+              },
+              "promptCacheOptions": {
+                "description": "Prompt cache mode, TTL, prewarm, and diagnostics.",
+                "support": true
+              },
+              "promptCacheRetention": {
+                "description": "Prompt cache retention policy.",
+                "support": false
+              },
+              "reasoningContext": {
+                "description": "Which reasoning items can be used.",
+                "support": true
+              },
+              "reasoningEffort": {
+                "description": "Reasoning effort.",
+                "support": true
+              },
+              "reasoningEffortUpdate": {
+                "description": "Reasoning effort update from this response onward.",
+                "support": true
+              },
+              "reasoningMode": {
+                "description": "Standard or pro reasoning mode.",
+                "support": true
+              },
+              "reasoningSummary": {
+                "description": "Reasoning summary output.",
+                "support": true
+              },
+              "safetyIdentifier": {
+                "description": "Identifier for safety monitoring.",
+                "support": true
+              },
+              "serviceTier": {
+                "description": "Service tier for the request.",
+                "support": {
+                  "condition": "ultrafast is not supported."
+                }
+              },
+              "store": {
+                "description": "Whether to store the generation.",
+                "support": true
+              },
+              "strictJsonSchema": {
+                "description": "Use strict JSON schema validation.",
+                "support": true
+              },
+              "systemMessageMode": {
+                "description": "System message role override.",
+                "support": true
+              },
+              "textFormat": {
+                "description": "Stable request-level text format.",
+                "support": true
+              },
+              "textVerbosity": {
+                "description": "Verbosity of text responses.",
+                "support": true
+              },
+              "truncation": {
+                "description": "Output truncation behavior.",
+                "support": true
+              },
+              "user": {
+                "description": "End-user identifier for abuse monitoring.",
+                "support": true
+              }
+            }
+          }
+        },
+        "modelIDs": [
+          "gpt-6-luna"
+        ]
+      },
+      {
+        "endpoints": {
+          "chat": {
+            "capabilities": {
+              "inputs": {
+                "audio": false,
+                "image": true,
+                "video": false
+              },
+              "objectGeneration": true,
+              "promptCache": {
+                "breakpoints": true,
                 "options": true,
                 "retention": true
               },
@@ -3037,6 +1200,7 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
               },
               "objectGeneration": true,
               "promptCache": {
+                "breakpoints": true,
                 "options": true,
                 "retention": true
               },
@@ -3229,222 +1393,9 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
               },
               "objectGeneration": true,
               "promptCache": {
-                "options": true,
-                "retention": false
-              },
-              "reasoning": {
-                "efforts": [
-                  "low",
-                  "medium",
-                  "high",
-                  "xhigh"
-                ],
-                "support": true
-              },
-              "sampling": {
-                "logprobs": false,
-                "temperature": false,
-                "topP": false
-              },
-              "serviceTiers": {
-                "flex": true,
-                "priority": true
-              },
-              "tools": {
-                "streaming": true,
-                "usage": true,
-                "withReasoning": false
-              }
-            },
-            "operation": "language"
-          },
-          "responses": {
-            "capabilities": {
-              "configurationUpdates": true,
-              "inputs": {
-                "audio": false,
-                "image": true,
-                "video": false
-              },
-              "objectGeneration": true,
-              "promptCache": {
-                "options": true,
-                "retention": false
-              },
-              "reasoning": {
-                "efforts": [
-                  "low",
-                  "medium",
-                  "high",
-                  "xhigh",
-                  "max"
-                ],
-                "support": true
-              },
-              "sampling": {
-                "logprobs": false,
-                "temperature": false,
-                "topP": false
-              },
-              "serviceTiers": {
-                "flex": true,
-                "priority": true
-              },
-              "tools": {
-                "async": true,
-                "streaming": true,
-                "usage": true,
-                "videoRead": false,
-                "withReasoning": true
-              }
-            },
-            "operation": "language",
-            "providerOptions": {
-              "allowedTools": {
-                "description": "Restrict callable tools to a subset.",
-                "support": true
-              },
-              "compactionTrigger": {
-                "description": "Request explicit compaction.",
-                "support": true
-              },
-              "contextManagement": {
-                "description": "Server-side context compaction.",
-                "support": true
-              },
-              "conversation": {
-                "description": "OpenAI Conversation ID to continue.",
-                "support": true
-              },
-              "forceReasoning": {
-                "description": "Treat the model as a reasoning model.",
-                "support": true
-              },
-              "include": {
-                "description": "Extra fields to include in the response.",
-                "support": true
-              },
-              "includeWebSearchSources": {
-                "description": "Include web search action sources.",
-                "support": true
-              },
-              "instructions": {
-                "description": "Instructions for the model.",
-                "support": true
-              },
-              "logprobs": {
-                "description": "Return token log probabilities.",
-                "support": false
-              },
-              "maxToolCalls": {
-                "description": "Maximum number of built-in tool calls.",
-                "support": true
-              },
-              "metadata": {
-                "description": "Metadata to store with the generation.",
-                "support": true
-              },
-              "parallelToolCalls": {
-                "description": "Whether to use parallel tool calls.",
-                "support": true
-              },
-              "passThroughUnsupportedFiles": {
-                "description": "Send non-image file types as generic input files.",
-                "support": true
-              },
-              "previousResponseId": {
-                "description": "Previous response ID to continue.",
-                "support": true
-              },
-              "promptCacheKey": {
-                "description": "Cache key for prompt caching.",
-                "support": true
-              },
-              "promptCacheOptions": {
-                "description": "Prompt cache mode, TTL, prewarm, and diagnostics.",
-                "support": true
-              },
-              "promptCacheRetention": {
-                "description": "Prompt cache retention policy.",
-                "support": false
-              },
-              "reasoningContext": {
-                "description": "Which reasoning items can be used.",
-                "support": true
-              },
-              "reasoningEffort": {
-                "description": "Reasoning effort.",
-                "support": true
-              },
-              "reasoningEffortUpdate": {
-                "description": "Reasoning effort update from this response onward.",
-                "support": true
-              },
-              "reasoningMode": {
-                "description": "Standard or pro reasoning mode.",
-                "support": true
-              },
-              "reasoningSummary": {
-                "description": "Reasoning summary output.",
-                "support": true
-              },
-              "safetyIdentifier": {
-                "description": "Identifier for safety monitoring.",
-                "support": true
-              },
-              "serviceTier": {
-                "description": "Service tier for the request.",
-                "support": true
-              },
-              "store": {
-                "description": "Whether to store the generation.",
-                "support": true
-              },
-              "strictJsonSchema": {
-                "description": "Use strict JSON schema validation.",
-                "support": true
-              },
-              "systemMessageMode": {
-                "description": "System message role override.",
-                "support": true
-              },
-              "textFormat": {
-                "description": "Stable request-level text format.",
-                "support": true
-              },
-              "textVerbosity": {
-                "description": "Verbosity of text responses.",
-                "support": true
-              },
-              "truncation": {
-                "description": "Output truncation behavior.",
-                "support": true
-              },
-              "user": {
-                "description": "End-user identifier for abuse monitoring.",
-                "support": true
-              }
-            }
-          }
-        },
-        "modelIDs": [
-          "gpt-6-astra",
-          "gpt-6.1-sol"
-        ]
-      },
-      {
-        "endpoints": {
-          "chat": {
-            "capabilities": {
-              "inputs": {
-                "audio": false,
-                "image": true,
-                "video": false
-              },
-              "objectGeneration": true,
-              "promptCache": {
-                "options": true,
-                "retention": false
+                "breakpoints": false,
+                "options": false,
+                "retention": true
               },
               "reasoning": {
                 "efforts": [
@@ -3479,25 +1430,9 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
             },
             "operation": "language"
           },
-          "decision": {
-            "capabilities": {
-              "inputs": {
-                "image": true
-              },
-              "maxOutputTokens": false,
-              "questionTypes": {
-                "boolean": true,
-                "box": false,
-                "choice": true,
-                "score": true
-              },
-              "reasoning": false
-            },
-            "operation": "decision"
-          },
           "responses": {
             "capabilities": {
-              "configurationUpdates": true,
+              "configurationUpdates": false,
               "inputs": {
                 "audio": false,
                 "image": true,
@@ -3505,8 +1440,9 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
               },
               "objectGeneration": true,
               "promptCache": {
-                "options": true,
-                "retention": false
+                "breakpoints": false,
+                "options": false,
+                "retention": true
               },
               "reasoning": {
                 "efforts": [
@@ -3514,8 +1450,7 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                   "low",
                   "medium",
                   "high",
-                  "xhigh",
-                  "max"
+                  "xhigh"
                 ],
                 "support": true
               },
@@ -3535,7 +1470,7 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                 "priority": true
               },
               "tools": {
-                "async": true,
+                "async": false,
                 "streaming": true,
                 "usage": true,
                 "videoRead": false,
@@ -3566,7 +1501,9 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
               },
               "include": {
                 "description": "Extra fields to include in the response.",
-                "support": true
+                "support": {
+                  "condition": "message.output_text.logprobs requires reasoning effort none."
+                }
               },
               "includeWebSearchSources": {
                 "description": "Include web search action sources.",
@@ -3608,11 +1545,13 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
               },
               "promptCacheOptions": {
                 "description": "Prompt cache mode, TTL, prewarm, and diagnostics.",
-                "support": true
+                "support": false
               },
               "promptCacheRetention": {
                 "description": "Prompt cache retention policy.",
-                "support": false
+                "support": {
+                  "condition": "Only 24h retention."
+                }
               },
               "reasoningContext": {
                 "description": "Which reasoning items can be used.",
@@ -3624,11 +1563,13 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
               },
               "reasoningEffortUpdate": {
                 "description": "Reasoning effort update from this response onward.",
-                "support": true
+                "support": false
               },
               "reasoningMode": {
                 "description": "Standard or pro reasoning mode.",
-                "support": true
+                "support": {
+                  "condition": "Only standard mode."
+                }
               },
               "reasoningSummary": {
                 "description": "Reasoning summary output.",
@@ -3676,7 +1617,187 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
           }
         },
         "modelIDs": [
-          "gpt-6-luna"
+          "gpt-5.5"
+        ]
+      },
+      {
+        "endpoints": {
+          "responses": {
+            "capabilities": {
+              "configurationUpdates": false,
+              "inputs": {
+                "audio": false,
+                "image": true,
+                "video": false
+              },
+              "objectGeneration": true,
+              "promptCache": {
+                "breakpoints": false,
+                "options": false,
+                "retention": true
+              },
+              "reasoning": {
+                "efforts": [
+                  "medium",
+                  "high",
+                  "xhigh"
+                ],
+                "support": true
+              },
+              "sampling": {
+                "logprobs": false,
+                "temperature": false,
+                "topP": false
+              },
+              "serviceTiers": {
+                "flex": false,
+                "priority": true
+              },
+              "tools": {
+                "async": false,
+                "streaming": true,
+                "usage": true,
+                "videoRead": false,
+                "withReasoning": true
+              }
+            },
+            "operation": "language",
+            "providerOptions": {
+              "allowedTools": {
+                "description": "Restrict callable tools to a subset.",
+                "support": true
+              },
+              "compactionTrigger": {
+                "description": "Request explicit compaction.",
+                "support": true
+              },
+              "contextManagement": {
+                "description": "Server-side context compaction.",
+                "support": true
+              },
+              "conversation": {
+                "description": "OpenAI Conversation ID to continue.",
+                "support": true
+              },
+              "forceReasoning": {
+                "description": "Treat the model as a reasoning model.",
+                "support": true
+              },
+              "include": {
+                "description": "Extra fields to include in the response.",
+                "support": {
+                  "condition": "message.output_text.logprobs is not supported."
+                }
+              },
+              "includeWebSearchSources": {
+                "description": "Include web search action sources.",
+                "support": true
+              },
+              "instructions": {
+                "description": "Instructions for the model.",
+                "support": true
+              },
+              "logprobs": {
+                "description": "Return token log probabilities.",
+                "support": false
+              },
+              "maxToolCalls": {
+                "description": "Maximum number of built-in tool calls.",
+                "support": true
+              },
+              "metadata": {
+                "description": "Metadata to store with the generation.",
+                "support": true
+              },
+              "parallelToolCalls": {
+                "description": "Whether to use parallel tool calls.",
+                "support": true
+              },
+              "passThroughUnsupportedFiles": {
+                "description": "Send non-image file types as generic input files.",
+                "support": true
+              },
+              "previousResponseId": {
+                "description": "Previous response ID to continue.",
+                "support": true
+              },
+              "promptCacheKey": {
+                "description": "Cache key for prompt caching.",
+                "support": true
+              },
+              "promptCacheOptions": {
+                "description": "Prompt cache mode, TTL, prewarm, and diagnostics.",
+                "support": false
+              },
+              "promptCacheRetention": {
+                "description": "Prompt cache retention policy.",
+                "support": true
+              },
+              "reasoningContext": {
+                "description": "Which reasoning items can be used.",
+                "support": true
+              },
+              "reasoningEffort": {
+                "description": "Reasoning effort.",
+                "support": true
+              },
+              "reasoningEffortUpdate": {
+                "description": "Reasoning effort update from this response onward.",
+                "support": false
+              },
+              "reasoningMode": {
+                "description": "Standard or pro reasoning mode.",
+                "support": {
+                  "condition": "Only pro mode."
+                }
+              },
+              "reasoningSummary": {
+                "description": "Reasoning summary output.",
+                "support": true
+              },
+              "safetyIdentifier": {
+                "description": "Identifier for safety monitoring.",
+                "support": true
+              },
+              "serviceTier": {
+                "description": "Service tier for the request.",
+                "support": {
+                  "condition": "flex and ultrafast are not supported."
+                }
+              },
+              "store": {
+                "description": "Whether to store the generation.",
+                "support": true
+              },
+              "strictJsonSchema": {
+                "description": "Use strict JSON schema validation.",
+                "support": true
+              },
+              "systemMessageMode": {
+                "description": "System message role override.",
+                "support": true
+              },
+              "textFormat": {
+                "description": "Stable request-level text format.",
+                "support": true
+              },
+              "textVerbosity": {
+                "description": "Verbosity of text responses.",
+                "support": true
+              },
+              "truncation": {
+                "description": "Output truncation behavior.",
+                "support": true
+              },
+              "user": {
+                "description": "End-user identifier for abuse monitoring.",
+                "support": true
+              }
+            }
+          }
+        },
+        "modelIDs": [
+          "gpt-5.4-pro"
         ]
       },
       {
@@ -3690,8 +1811,9 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
               },
               "objectGeneration": true,
               "promptCache": {
-                "options": true,
-                "retention": false
+                "breakpoints": false,
+                "options": false,
+                "retention": true
               },
               "reasoning": {
                 "efforts": [
@@ -3728,7 +1850,7 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
           },
           "responses": {
             "capabilities": {
-              "configurationUpdates": true,
+              "configurationUpdates": false,
               "inputs": {
                 "audio": false,
                 "image": true,
@@ -3736,8 +1858,9 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
               },
               "objectGeneration": true,
               "promptCache": {
-                "options": true,
-                "retention": false
+                "breakpoints": false,
+                "options": false,
+                "retention": true
               },
               "reasoning": {
                 "efforts": [
@@ -3745,8 +1868,7 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                   "low",
                   "medium",
                   "high",
-                  "xhigh",
-                  "max"
+                  "xhigh"
                 ],
                 "support": true
               },
@@ -3766,7 +1888,7 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                 "priority": true
               },
               "tools": {
-                "async": true,
+                "async": false,
                 "streaming": true,
                 "usage": true,
                 "videoRead": false,
@@ -3797,7 +1919,9 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
               },
               "include": {
                 "description": "Extra fields to include in the response.",
-                "support": true
+                "support": {
+                  "condition": "message.output_text.logprobs requires reasoning effort none."
+                }
               },
               "includeWebSearchSources": {
                 "description": "Include web search action sources.",
@@ -3839,11 +1963,11 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
               },
               "promptCacheOptions": {
                 "description": "Prompt cache mode, TTL, prewarm, and diagnostics.",
-                "support": true
+                "support": false
               },
               "promptCacheRetention": {
                 "description": "Prompt cache retention policy.",
-                "support": false
+                "support": true
               },
               "reasoningContext": {
                 "description": "Which reasoning items can be used.",
@@ -3855,11 +1979,13 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
               },
               "reasoningEffortUpdate": {
                 "description": "Reasoning effort update from this response onward.",
-                "support": true
+                "support": false
               },
               "reasoningMode": {
                 "description": "Standard or pro reasoning mode.",
-                "support": true
+                "support": {
+                  "condition": "Only standard mode."
+                }
               },
               "reasoningSummary": {
                 "description": "Reasoning summary output.",
@@ -3907,8 +2033,9 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
           }
         },
         "modelIDs": [
-          "gpt-6-sol",
-          "gpt-6.1-terra"
+          "gpt-5.4",
+          "gpt-5.4-mini",
+          "gpt-5.4-nano"
         ]
       },
       {
@@ -3922,15 +2049,13 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
               },
               "objectGeneration": true,
               "promptCache": {
-                "options": true,
-                "retention": false
+                "breakpoints": false,
+                "options": false,
+                "retention": true
               },
               "reasoning": {
                 "efforts": [
-                  "low",
-                  "medium",
-                  "high",
-                  "xhigh"
+                  "medium"
                 ],
                 "support": true
               },
@@ -3940,20 +2065,20 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                 "topP": false
               },
               "serviceTiers": {
-                "flex": false,
+                "flex": true,
                 "priority": true
               },
               "tools": {
                 "streaming": true,
                 "usage": true,
-                "withReasoning": false
+                "withReasoning": true
               }
             },
             "operation": "language"
           },
           "responses": {
             "capabilities": {
-              "configurationUpdates": true,
+              "configurationUpdates": false,
               "inputs": {
                 "audio": false,
                 "image": true,
@@ -3961,30 +2086,29 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
               },
               "objectGeneration": true,
               "promptCache": {
-                "options": true,
-                "retention": false
+                "breakpoints": false,
+                "options": false,
+                "retention": true
               },
               "reasoning": {
                 "efforts": [
-                  "low",
-                  "medium",
-                  "high",
-                  "xhigh",
-                  "max"
+                  "medium"
                 ],
                 "support": true
               },
               "sampling": {
-                "logprobs": false,
+                "logprobs": {
+                  "condition": "Not supported by Chat Completions while reasoning; Responses support is model-dependent."
+                },
                 "temperature": false,
                 "topP": false
               },
               "serviceTiers": {
-                "flex": false,
+                "flex": true,
                 "priority": true
               },
               "tools": {
-                "async": true,
+                "async": false,
                 "streaming": true,
                 "usage": true,
                 "videoRead": false,
@@ -4027,7 +2151,9 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
               },
               "logprobs": {
                 "description": "Return token log probabilities.",
-                "support": false
+                "support": {
+                  "condition": "Not supported by Chat Completions while reasoning; Responses support is model-dependent."
+                }
               },
               "maxToolCalls": {
                 "description": "Maximum number of built-in tool calls.",
@@ -4055,11 +2181,11 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
               },
               "promptCacheOptions": {
                 "description": "Prompt cache mode, TTL, prewarm, and diagnostics.",
-                "support": true
+                "support": false
               },
               "promptCacheRetention": {
                 "description": "Prompt cache retention policy.",
-                "support": false
+                "support": true
               },
               "reasoningContext": {
                 "description": "Which reasoning items can be used.",
@@ -4071,7 +2197,7 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
               },
               "reasoningEffortUpdate": {
                 "description": "Reasoning effort update from this response onward.",
-                "support": true
+                "support": false
               },
               "reasoningMode": {
                 "description": "Standard or pro reasoning mode.",
@@ -4121,14 +2247,16 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
           }
         },
         "modelIDs": [
-          "gpt-6.2-astra",
-          "gpt-6.2-sol"
+          "gpt-5.3-chat-latest",
+          "gpt-5.2-chat-latest",
+          "gpt-5.1-chat-latest"
         ]
       },
       {
         "endpoints": {
-          "chat": {
+          "responses": {
             "capabilities": {
+              "configurationUpdates": false,
               "inputs": {
                 "audio": false,
                 "image": true,
@@ -4136,12 +2264,12 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
               },
               "objectGeneration": true,
               "promptCache": {
-                "options": true,
-                "retention": false
+                "breakpoints": false,
+                "options": false,
+                "retention": true
               },
               "reasoning": {
                 "efforts": [
-                  "low",
                   "medium",
                   "high",
                   "xhigh"
@@ -4154,54 +2282,14 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                 "topP": false
               },
               "serviceTiers": {
-                "flex": false,
+                "flex": true,
                 "priority": true
               },
               "tools": {
+                "async": false,
                 "streaming": true,
                 "usage": true,
-                "withReasoning": false
-              }
-            },
-            "operation": "language"
-          },
-          "responses": {
-            "capabilities": {
-              "configurationUpdates": true,
-              "inputs": {
-                "audio": true,
-                "image": true,
-                "video": true
-              },
-              "objectGeneration": true,
-              "promptCache": {
-                "options": true,
-                "retention": false
-              },
-              "reasoning": {
-                "efforts": [
-                  "low",
-                  "medium",
-                  "high",
-                  "xhigh",
-                  "max"
-                ],
-                "support": true
-              },
-              "sampling": {
-                "logprobs": false,
-                "temperature": false,
-                "topP": false
-              },
-              "serviceTiers": {
-                "flex": false,
-                "priority": true
-              },
-              "tools": {
-                "async": true,
-                "streaming": true,
-                "usage": true,
-                "videoRead": true,
+                "videoRead": false,
                 "withReasoning": true
               }
             },
@@ -4229,7 +2317,9 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
               },
               "include": {
                 "description": "Extra fields to include in the response.",
-                "support": true
+                "support": {
+                  "condition": "message.output_text.logprobs is not supported."
+                }
               },
               "includeWebSearchSources": {
                 "description": "Include web search action sources.",
@@ -4269,15 +2359,17 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
               },
               "promptCacheOptions": {
                 "description": "Prompt cache mode, TTL, prewarm, and diagnostics.",
-                "support": true
+                "support": false
               },
               "promptCacheRetention": {
                 "description": "Prompt cache retention policy.",
-                "support": false
+                "support": true
               },
               "reasoningContext": {
                 "description": "Which reasoning items can be used.",
-                "support": true
+                "support": {
+                  "condition": "Only auto and current_turn."
+                }
               },
               "reasoningEffort": {
                 "description": "Reasoning effort.",
@@ -4285,11 +2377,13 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
               },
               "reasoningEffortUpdate": {
                 "description": "Reasoning effort update from this response onward.",
-                "support": true
+                "support": false
               },
               "reasoningMode": {
                 "description": "Standard or pro reasoning mode.",
-                "support": true
+                "support": {
+                  "condition": "Only pro mode."
+                }
               },
               "reasoningSummary": {
                 "description": "Reasoning summary output.",
@@ -4337,144 +2431,1858 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
           }
         },
         "modelIDs": [
-          "gpt-6.3-astra"
+          "gpt-5.2-pro"
         ]
       },
       {
         "endpoints": {
-          "image": {
+          "chat": {
             "capabilities": {
-              "fileInput": true,
-              "maskInput": true,
-              "maxImagesPerCall": 10,
-              "sizes": [
-                "1024x1024",
-                "1536x1024",
-                "1024x1536"
-              ]
-            },
-            "operation": "image"
-          }
-        },
-        "modelIDs": [
-          "gpt-image-1",
-          "gpt-image-1-mini",
-          "gpt-image-1.5"
-        ]
-      },
-      {
-        "endpoints": {
-          "image": {
-            "capabilities": {
-              "fileInput": true,
-              "maskInput": true,
-              "maxImagesPerCall": 10,
-              "sizes": {
-                "description": "Standard presets and custom dimensions"
+              "inputs": {
+                "audio": false,
+                "image": true,
+                "video": false
+              },
+              "objectGeneration": true,
+              "promptCache": {
+                "breakpoints": false,
+                "options": false,
+                "retention": true
+              },
+              "reasoning": {
+                "efforts": [
+                  "none",
+                  "low",
+                  "medium",
+                  "high",
+                  "xhigh"
+                ],
+                "support": true
+              },
+              "sampling": {
+                "logprobs": {
+                  "condition": "Only when reasoning effort is none."
+                },
+                "temperature": {
+                  "condition": "Only when reasoning effort is none."
+                },
+                "topP": {
+                  "condition": "Only when reasoning effort is none."
+                }
+              },
+              "serviceTiers": {
+                "flex": true,
+                "priority": true
+              },
+              "tools": {
+                "streaming": true,
+                "usage": true,
+                "withReasoning": true
               }
             },
-            "operation": "image"
+            "operation": "language"
+          },
+          "responses": {
+            "capabilities": {
+              "configurationUpdates": false,
+              "inputs": {
+                "audio": false,
+                "image": true,
+                "video": false
+              },
+              "objectGeneration": true,
+              "promptCache": {
+                "breakpoints": false,
+                "options": false,
+                "retention": true
+              },
+              "reasoning": {
+                "efforts": [
+                  "none",
+                  "low",
+                  "medium",
+                  "high",
+                  "xhigh"
+                ],
+                "support": true
+              },
+              "sampling": {
+                "logprobs": {
+                  "condition": "Only when reasoning effort is none."
+                },
+                "temperature": {
+                  "condition": "Only when reasoning effort is none."
+                },
+                "topP": {
+                  "condition": "Only when reasoning effort is none."
+                }
+              },
+              "serviceTiers": {
+                "flex": true,
+                "priority": true
+              },
+              "tools": {
+                "async": false,
+                "streaming": true,
+                "usage": true,
+                "videoRead": false,
+                "withReasoning": true
+              }
+            },
+            "operation": "language",
+            "providerOptions": {
+              "allowedTools": {
+                "description": "Restrict callable tools to a subset.",
+                "support": true
+              },
+              "compactionTrigger": {
+                "description": "Request explicit compaction.",
+                "support": true
+              },
+              "contextManagement": {
+                "description": "Server-side context compaction.",
+                "support": true
+              },
+              "conversation": {
+                "description": "OpenAI Conversation ID to continue.",
+                "support": true
+              },
+              "forceReasoning": {
+                "description": "Treat the model as a reasoning model.",
+                "support": true
+              },
+              "include": {
+                "description": "Extra fields to include in the response.",
+                "support": {
+                  "condition": "message.output_text.logprobs requires reasoning effort none."
+                }
+              },
+              "includeWebSearchSources": {
+                "description": "Include web search action sources.",
+                "support": true
+              },
+              "instructions": {
+                "description": "Instructions for the model.",
+                "support": true
+              },
+              "logprobs": {
+                "description": "Return token log probabilities.",
+                "support": {
+                  "condition": "Only when reasoning effort is none."
+                }
+              },
+              "maxToolCalls": {
+                "description": "Maximum number of built-in tool calls.",
+                "support": true
+              },
+              "metadata": {
+                "description": "Metadata to store with the generation.",
+                "support": true
+              },
+              "parallelToolCalls": {
+                "description": "Whether to use parallel tool calls.",
+                "support": true
+              },
+              "passThroughUnsupportedFiles": {
+                "description": "Send non-image file types as generic input files.",
+                "support": true
+              },
+              "previousResponseId": {
+                "description": "Previous response ID to continue.",
+                "support": true
+              },
+              "promptCacheKey": {
+                "description": "Cache key for prompt caching.",
+                "support": true
+              },
+              "promptCacheOptions": {
+                "description": "Prompt cache mode, TTL, prewarm, and diagnostics.",
+                "support": false
+              },
+              "promptCacheRetention": {
+                "description": "Prompt cache retention policy.",
+                "support": true
+              },
+              "reasoningContext": {
+                "description": "Which reasoning items can be used.",
+                "support": {
+                  "condition": "Only auto and current_turn."
+                }
+              },
+              "reasoningEffort": {
+                "description": "Reasoning effort.",
+                "support": true
+              },
+              "reasoningEffortUpdate": {
+                "description": "Reasoning effort update from this response onward.",
+                "support": false
+              },
+              "reasoningMode": {
+                "description": "Standard or pro reasoning mode.",
+                "support": {
+                  "condition": "Only standard mode."
+                }
+              },
+              "reasoningSummary": {
+                "description": "Reasoning summary output.",
+                "support": true
+              },
+              "safetyIdentifier": {
+                "description": "Identifier for safety monitoring.",
+                "support": true
+              },
+              "serviceTier": {
+                "description": "Service tier for the request.",
+                "support": {
+                  "condition": "ultrafast is not supported."
+                }
+              },
+              "store": {
+                "description": "Whether to store the generation.",
+                "support": true
+              },
+              "strictJsonSchema": {
+                "description": "Use strict JSON schema validation.",
+                "support": true
+              },
+              "systemMessageMode": {
+                "description": "System message role override.",
+                "support": true
+              },
+              "textFormat": {
+                "description": "Stable request-level text format.",
+                "support": true
+              },
+              "textVerbosity": {
+                "description": "Verbosity of text responses.",
+                "support": true
+              },
+              "truncation": {
+                "description": "Output truncation behavior.",
+                "support": true
+              },
+              "user": {
+                "description": "End-user identifier for abuse monitoring.",
+                "support": true
+              }
+            }
           }
         },
         "modelIDs": [
-          "gpt-image-2",
-          "gpt-image-2.5-flare",
-          "gpt-image-2.5-sunburst",
-          "gpt-image-2.6-flare",
-          "gpt-image-2.6-sunburst"
+          "gpt-5.2"
         ]
       },
       {
         "endpoints": {
-          "live": {
+          "responses": {
             "capabilities": {
-              "connections": [
-                "server-websocket",
-                "webrtc"
-              ],
-              "conversation": "continuous",
-              "transports": [
-                "websocket",
-                "webrtc"
-              ]
+              "configurationUpdates": false,
+              "inputs": {
+                "audio": false,
+                "image": true,
+                "video": false
+              },
+              "objectGeneration": true,
+              "promptCache": {
+                "breakpoints": false,
+                "options": false,
+                "retention": true
+              },
+              "reasoning": {
+                "efforts": [
+                  "none",
+                  "low",
+                  "medium",
+                  "high"
+                ],
+                "support": true
+              },
+              "sampling": {
+                "logprobs": {
+                  "condition": "Chat Completions requires reasoning effort none; Responses support is model-dependent."
+                },
+                "temperature": {
+                  "condition": "Only when reasoning effort is none."
+                },
+                "topP": {
+                  "condition": "Only when reasoning effort is none."
+                }
+              },
+              "serviceTiers": {
+                "flex": true,
+                "priority": true
+              },
+              "tools": {
+                "async": false,
+                "streaming": true,
+                "usage": true,
+                "videoRead": false,
+                "withReasoning": true
+              }
             },
-            "operation": "realtime"
+            "operation": "language",
+            "providerOptions": {
+              "allowedTools": {
+                "description": "Restrict callable tools to a subset.",
+                "support": true
+              },
+              "compactionTrigger": {
+                "description": "Request explicit compaction.",
+                "support": true
+              },
+              "contextManagement": {
+                "description": "Server-side context compaction.",
+                "support": true
+              },
+              "conversation": {
+                "description": "OpenAI Conversation ID to continue.",
+                "support": true
+              },
+              "forceReasoning": {
+                "description": "Treat the model as a reasoning model.",
+                "support": true
+              },
+              "include": {
+                "description": "Extra fields to include in the response.",
+                "support": true
+              },
+              "includeWebSearchSources": {
+                "description": "Include web search action sources.",
+                "support": true
+              },
+              "instructions": {
+                "description": "Instructions for the model.",
+                "support": true
+              },
+              "logprobs": {
+                "description": "Return token log probabilities.",
+                "support": {
+                  "condition": "Chat Completions requires reasoning effort none; Responses support is model-dependent."
+                }
+              },
+              "maxToolCalls": {
+                "description": "Maximum number of built-in tool calls.",
+                "support": true
+              },
+              "metadata": {
+                "description": "Metadata to store with the generation.",
+                "support": true
+              },
+              "parallelToolCalls": {
+                "description": "Whether to use parallel tool calls.",
+                "support": true
+              },
+              "passThroughUnsupportedFiles": {
+                "description": "Send non-image file types as generic input files.",
+                "support": true
+              },
+              "previousResponseId": {
+                "description": "Previous response ID to continue.",
+                "support": true
+              },
+              "promptCacheKey": {
+                "description": "Cache key for prompt caching.",
+                "support": true
+              },
+              "promptCacheOptions": {
+                "description": "Prompt cache mode, TTL, prewarm, and diagnostics.",
+                "support": false
+              },
+              "promptCacheRetention": {
+                "description": "Prompt cache retention policy.",
+                "support": true
+              },
+              "reasoningContext": {
+                "description": "Which reasoning items can be used.",
+                "support": true
+              },
+              "reasoningEffort": {
+                "description": "Reasoning effort.",
+                "support": true
+              },
+              "reasoningEffortUpdate": {
+                "description": "Reasoning effort update from this response onward.",
+                "support": false
+              },
+              "reasoningMode": {
+                "description": "Standard or pro reasoning mode.",
+                "support": true
+              },
+              "reasoningSummary": {
+                "description": "Reasoning summary output.",
+                "support": true
+              },
+              "safetyIdentifier": {
+                "description": "Identifier for safety monitoring.",
+                "support": true
+              },
+              "serviceTier": {
+                "description": "Service tier for the request.",
+                "support": true
+              },
+              "store": {
+                "description": "Whether to store the generation.",
+                "support": true
+              },
+              "strictJsonSchema": {
+                "description": "Use strict JSON schema validation.",
+                "support": true
+              },
+              "systemMessageMode": {
+                "description": "System message role override.",
+                "support": true
+              },
+              "textFormat": {
+                "description": "Stable request-level text format.",
+                "support": true
+              },
+              "textVerbosity": {
+                "description": "Verbosity of text responses.",
+                "support": true
+              },
+              "truncation": {
+                "description": "Output truncation behavior.",
+                "support": true
+              },
+              "user": {
+                "description": "End-user identifier for abuse monitoring.",
+                "support": true
+              }
+            }
           }
         },
         "modelIDs": [
-          "gpt-live-1"
+          "gpt-5.1-codex-mini",
+          "gpt-5.1-codex"
         ]
       },
       {
         "endpoints": {
-          "transcription": {
+          "chat": {
             "capabilities": {
-              "duration": false,
-              "language": false,
-              "segments": false,
-              "streaming": true,
-              "streamingDelay": true,
-              "transcription": false
+              "inputs": {
+                "audio": false,
+                "image": true,
+                "video": false
+              },
+              "objectGeneration": true,
+              "promptCache": {
+                "breakpoints": false,
+                "options": false,
+                "retention": true
+              },
+              "reasoning": {
+                "efforts": [
+                  "none",
+                  "low",
+                  "medium",
+                  "high"
+                ],
+                "support": true
+              },
+              "sampling": {
+                "logprobs": {
+                  "condition": "Only when reasoning effort is none."
+                },
+                "temperature": {
+                  "condition": "Only when reasoning effort is none."
+                },
+                "topP": {
+                  "condition": "Only when reasoning effort is none."
+                }
+              },
+              "serviceTiers": {
+                "flex": true,
+                "priority": true
+              },
+              "tools": {
+                "streaming": true,
+                "usage": true,
+                "withReasoning": true
+              }
             },
-            "operation": "transcription"
+            "operation": "language"
+          },
+          "responses": {
+            "capabilities": {
+              "configurationUpdates": false,
+              "inputs": {
+                "audio": false,
+                "image": true,
+                "video": false
+              },
+              "objectGeneration": true,
+              "promptCache": {
+                "breakpoints": false,
+                "options": false,
+                "retention": true
+              },
+              "reasoning": {
+                "efforts": [
+                  "none",
+                  "low",
+                  "medium",
+                  "high"
+                ],
+                "support": true
+              },
+              "sampling": {
+                "logprobs": {
+                  "condition": "Only when reasoning effort is none."
+                },
+                "temperature": {
+                  "condition": "Only when reasoning effort is none."
+                },
+                "topP": {
+                  "condition": "Only when reasoning effort is none."
+                }
+              },
+              "serviceTiers": {
+                "flex": true,
+                "priority": true
+              },
+              "tools": {
+                "async": false,
+                "streaming": true,
+                "usage": true,
+                "videoRead": false,
+                "withReasoning": true
+              }
+            },
+            "operation": "language",
+            "providerOptions": {
+              "allowedTools": {
+                "description": "Restrict callable tools to a subset.",
+                "support": true
+              },
+              "compactionTrigger": {
+                "description": "Request explicit compaction.",
+                "support": true
+              },
+              "contextManagement": {
+                "description": "Server-side context compaction.",
+                "support": true
+              },
+              "conversation": {
+                "description": "OpenAI Conversation ID to continue.",
+                "support": true
+              },
+              "forceReasoning": {
+                "description": "Treat the model as a reasoning model.",
+                "support": true
+              },
+              "include": {
+                "description": "Extra fields to include in the response.",
+                "support": {
+                  "condition": "message.output_text.logprobs requires reasoning effort none."
+                }
+              },
+              "includeWebSearchSources": {
+                "description": "Include web search action sources.",
+                "support": true
+              },
+              "instructions": {
+                "description": "Instructions for the model.",
+                "support": true
+              },
+              "logprobs": {
+                "description": "Return token log probabilities.",
+                "support": {
+                  "condition": "Only when reasoning effort is none."
+                }
+              },
+              "maxToolCalls": {
+                "description": "Maximum number of built-in tool calls.",
+                "support": true
+              },
+              "metadata": {
+                "description": "Metadata to store with the generation.",
+                "support": true
+              },
+              "parallelToolCalls": {
+                "description": "Whether to use parallel tool calls.",
+                "support": true
+              },
+              "passThroughUnsupportedFiles": {
+                "description": "Send non-image file types as generic input files.",
+                "support": true
+              },
+              "previousResponseId": {
+                "description": "Previous response ID to continue.",
+                "support": true
+              },
+              "promptCacheKey": {
+                "description": "Cache key for prompt caching.",
+                "support": true
+              },
+              "promptCacheOptions": {
+                "description": "Prompt cache mode, TTL, prewarm, and diagnostics.",
+                "support": false
+              },
+              "promptCacheRetention": {
+                "description": "Prompt cache retention policy.",
+                "support": true
+              },
+              "reasoningContext": {
+                "description": "Which reasoning items can be used.",
+                "support": {
+                  "condition": "Only auto and current_turn."
+                }
+              },
+              "reasoningEffort": {
+                "description": "Reasoning effort.",
+                "support": true
+              },
+              "reasoningEffortUpdate": {
+                "description": "Reasoning effort update from this response onward.",
+                "support": false
+              },
+              "reasoningMode": {
+                "description": "Standard or pro reasoning mode.",
+                "support": {
+                  "condition": "Only standard mode."
+                }
+              },
+              "reasoningSummary": {
+                "description": "Reasoning summary output.",
+                "support": true
+              },
+              "safetyIdentifier": {
+                "description": "Identifier for safety monitoring.",
+                "support": true
+              },
+              "serviceTier": {
+                "description": "Service tier for the request.",
+                "support": {
+                  "condition": "ultrafast is not supported."
+                }
+              },
+              "store": {
+                "description": "Whether to store the generation.",
+                "support": true
+              },
+              "strictJsonSchema": {
+                "description": "Use strict JSON schema validation.",
+                "support": true
+              },
+              "systemMessageMode": {
+                "description": "System message role override.",
+                "support": true
+              },
+              "textFormat": {
+                "description": "Stable request-level text format.",
+                "support": true
+              },
+              "textVerbosity": {
+                "description": "Verbosity of text responses.",
+                "support": true
+              },
+              "truncation": {
+                "description": "Output truncation behavior.",
+                "support": true
+              },
+              "user": {
+                "description": "End-user identifier for abuse monitoring.",
+                "support": true
+              }
+            }
           }
         },
         "modelIDs": [
-          "gpt-live-transcribe",
-          "gpt-realtime-whisper"
+          "gpt-5.1"
         ]
       },
       {
         "endpoints": {
-          "realtime": {
+          "responses": {
             "capabilities": {
-              "connections": [
-                "client-secret-websocket",
-                "server-websocket"
-              ],
-              "conversation": "turn-based",
-              "transports": [
-                "websocket"
-              ]
+              "configurationUpdates": false,
+              "inputs": {
+                "audio": false,
+                "image": true,
+                "video": false
+              },
+              "objectGeneration": true,
+              "promptCache": {
+                "breakpoints": false,
+                "options": false,
+                "retention": true
+              },
+              "reasoning": {
+                "efforts": [
+                  "high"
+                ],
+                "support": true
+              },
+              "sampling": {
+                "logprobs": false,
+                "temperature": false,
+                "topP": false
+              },
+              "serviceTiers": {
+                "flex": false,
+                "priority": true
+              },
+              "tools": {
+                "async": false,
+                "streaming": true,
+                "usage": true,
+                "videoRead": false,
+                "withReasoning": true
+              }
             },
-            "operation": "realtime"
+            "operation": "language",
+            "providerOptions": {
+              "allowedTools": {
+                "description": "Restrict callable tools to a subset.",
+                "support": true
+              },
+              "compactionTrigger": {
+                "description": "Request explicit compaction.",
+                "support": true
+              },
+              "contextManagement": {
+                "description": "Server-side context compaction.",
+                "support": true
+              },
+              "conversation": {
+                "description": "OpenAI Conversation ID to continue.",
+                "support": true
+              },
+              "forceReasoning": {
+                "description": "Treat the model as a reasoning model.",
+                "support": true
+              },
+              "include": {
+                "description": "Extra fields to include in the response.",
+                "support": {
+                  "condition": "message.output_text.logprobs is not supported."
+                }
+              },
+              "includeWebSearchSources": {
+                "description": "Include web search action sources.",
+                "support": true
+              },
+              "instructions": {
+                "description": "Instructions for the model.",
+                "support": true
+              },
+              "logprobs": {
+                "description": "Return token log probabilities.",
+                "support": false
+              },
+              "maxToolCalls": {
+                "description": "Maximum number of built-in tool calls.",
+                "support": true
+              },
+              "metadata": {
+                "description": "Metadata to store with the generation.",
+                "support": true
+              },
+              "parallelToolCalls": {
+                "description": "Whether to use parallel tool calls.",
+                "support": true
+              },
+              "passThroughUnsupportedFiles": {
+                "description": "Send non-image file types as generic input files.",
+                "support": true
+              },
+              "previousResponseId": {
+                "description": "Previous response ID to continue.",
+                "support": true
+              },
+              "promptCacheKey": {
+                "description": "Cache key for prompt caching.",
+                "support": true
+              },
+              "promptCacheOptions": {
+                "description": "Prompt cache mode, TTL, prewarm, and diagnostics.",
+                "support": false
+              },
+              "promptCacheRetention": {
+                "description": "Prompt cache retention policy.",
+                "support": true
+              },
+              "reasoningContext": {
+                "description": "Which reasoning items can be used.",
+                "support": true
+              },
+              "reasoningEffort": {
+                "description": "Reasoning effort.",
+                "support": true
+              },
+              "reasoningEffortUpdate": {
+                "description": "Reasoning effort update from this response onward.",
+                "support": false
+              },
+              "reasoningMode": {
+                "description": "Standard or pro reasoning mode.",
+                "support": true
+              },
+              "reasoningSummary": {
+                "description": "Reasoning summary output.",
+                "support": true
+              },
+              "safetyIdentifier": {
+                "description": "Identifier for safety monitoring.",
+                "support": true
+              },
+              "serviceTier": {
+                "description": "Service tier for the request.",
+                "support": {
+                  "condition": "flex is not supported."
+                }
+              },
+              "store": {
+                "description": "Whether to store the generation.",
+                "support": true
+              },
+              "strictJsonSchema": {
+                "description": "Use strict JSON schema validation.",
+                "support": true
+              },
+              "systemMessageMode": {
+                "description": "System message role override.",
+                "support": true
+              },
+              "textFormat": {
+                "description": "Stable request-level text format.",
+                "support": true
+              },
+              "textVerbosity": {
+                "description": "Verbosity of text responses.",
+                "support": true
+              },
+              "truncation": {
+                "description": "Output truncation behavior.",
+                "support": true
+              },
+              "user": {
+                "description": "End-user identifier for abuse monitoring.",
+                "support": true
+              }
+            }
           }
         },
         "modelIDs": [
-          "gpt-realtime"
+          "gpt-5-pro"
         ]
       },
       {
         "endpoints": {
-          "speechTranslation": {
+          "chat": {
             "capabilities": {
-              "sourceTranscript": true,
-              "translatedAudio": true,
-              "translatedText": true
+              "inputs": {
+                "audio": false,
+                "image": true,
+                "video": false
+              },
+              "objectGeneration": true,
+              "promptCache": {
+                "breakpoints": false,
+                "options": false,
+                "retention": true
+              },
+              "reasoning": {
+                "efforts": [
+                  "minimal",
+                  "low",
+                  "medium",
+                  "high"
+                ],
+                "support": true
+              },
+              "sampling": {
+                "logprobs": false,
+                "temperature": false,
+                "topP": false
+              },
+              "serviceTiers": {
+                "flex": true,
+                "priority": true
+              },
+              "tools": {
+                "streaming": true,
+                "usage": true,
+                "withReasoning": true
+              }
             },
-            "operation": "speechTranslation"
+            "operation": "language"
+          },
+          "responses": {
+            "capabilities": {
+              "configurationUpdates": false,
+              "inputs": {
+                "audio": false,
+                "image": true,
+                "video": false
+              },
+              "objectGeneration": true,
+              "promptCache": {
+                "breakpoints": false,
+                "options": false,
+                "retention": true
+              },
+              "reasoning": {
+                "efforts": [
+                  "minimal",
+                  "low",
+                  "medium",
+                  "high"
+                ],
+                "support": true
+              },
+              "sampling": {
+                "logprobs": false,
+                "temperature": false,
+                "topP": false
+              },
+              "serviceTiers": {
+                "flex": true,
+                "priority": true
+              },
+              "tools": {
+                "async": false,
+                "streaming": true,
+                "usage": true,
+                "videoRead": false,
+                "withReasoning": true
+              }
+            },
+            "operation": "language",
+            "providerOptions": {
+              "allowedTools": {
+                "description": "Restrict callable tools to a subset.",
+                "support": true
+              },
+              "compactionTrigger": {
+                "description": "Request explicit compaction.",
+                "support": true
+              },
+              "contextManagement": {
+                "description": "Server-side context compaction.",
+                "support": true
+              },
+              "conversation": {
+                "description": "OpenAI Conversation ID to continue.",
+                "support": true
+              },
+              "forceReasoning": {
+                "description": "Treat the model as a reasoning model.",
+                "support": true
+              },
+              "include": {
+                "description": "Extra fields to include in the response.",
+                "support": {
+                  "condition": "message.output_text.logprobs is not supported."
+                }
+              },
+              "includeWebSearchSources": {
+                "description": "Include web search action sources.",
+                "support": true
+              },
+              "instructions": {
+                "description": "Instructions for the model.",
+                "support": true
+              },
+              "logprobs": {
+                "description": "Return token log probabilities.",
+                "support": false
+              },
+              "maxToolCalls": {
+                "description": "Maximum number of built-in tool calls.",
+                "support": true
+              },
+              "metadata": {
+                "description": "Metadata to store with the generation.",
+                "support": true
+              },
+              "parallelToolCalls": {
+                "description": "Whether to use parallel tool calls.",
+                "support": true
+              },
+              "passThroughUnsupportedFiles": {
+                "description": "Send non-image file types as generic input files.",
+                "support": true
+              },
+              "previousResponseId": {
+                "description": "Previous response ID to continue.",
+                "support": true
+              },
+              "promptCacheKey": {
+                "description": "Cache key for prompt caching.",
+                "support": true
+              },
+              "promptCacheOptions": {
+                "description": "Prompt cache mode, TTL, prewarm, and diagnostics.",
+                "support": false
+              },
+              "promptCacheRetention": {
+                "description": "Prompt cache retention policy.",
+                "support": true
+              },
+              "reasoningContext": {
+                "description": "Which reasoning items can be used.",
+                "support": {
+                  "condition": "Only auto and current_turn."
+                }
+              },
+              "reasoningEffort": {
+                "description": "Reasoning effort.",
+                "support": true
+              },
+              "reasoningEffortUpdate": {
+                "description": "Reasoning effort update from this response onward.",
+                "support": false
+              },
+              "reasoningMode": {
+                "description": "Standard or pro reasoning mode.",
+                "support": {
+                  "condition": "Only standard mode."
+                }
+              },
+              "reasoningSummary": {
+                "description": "Reasoning summary output.",
+                "support": true
+              },
+              "safetyIdentifier": {
+                "description": "Identifier for safety monitoring.",
+                "support": true
+              },
+              "serviceTier": {
+                "description": "Service tier for the request.",
+                "support": {
+                  "condition": "ultrafast is not supported."
+                }
+              },
+              "store": {
+                "description": "Whether to store the generation.",
+                "support": true
+              },
+              "strictJsonSchema": {
+                "description": "Use strict JSON schema validation.",
+                "support": true
+              },
+              "systemMessageMode": {
+                "description": "System message role override.",
+                "support": true
+              },
+              "textFormat": {
+                "description": "Stable request-level text format.",
+                "support": true
+              },
+              "textVerbosity": {
+                "description": "Verbosity of text responses.",
+                "support": true
+              },
+              "truncation": {
+                "description": "Output truncation behavior.",
+                "support": true
+              },
+              "user": {
+                "description": "End-user identifier for abuse monitoring.",
+                "support": true
+              }
+            }
           }
         },
         "modelIDs": [
-          "gpt-realtime-translate"
+          "gpt-5",
+          "gpt-5-mini",
+          "gpt-5-nano"
         ]
       },
       {
         "endpoints": {
-          "transcription": {
+          "responses": {
             "capabilities": {
-              "duration": true,
-              "language": true,
-              "segments": false,
-              "streaming": true,
-              "streamingDelay": false,
-              "transcription": true
+              "configurationUpdates": false,
+              "inputs": {
+                "audio": false,
+                "image": true,
+                "video": false
+              },
+              "objectGeneration": true,
+              "promptCache": {
+                "breakpoints": false,
+                "options": false,
+                "retention": true
+              },
+              "reasoning": {
+                "efforts": [
+                  "low",
+                  "medium",
+                  "high"
+                ],
+                "support": true
+              },
+              "sampling": {
+                "logprobs": {
+                  "condition": "Not supported by Chat Completions while reasoning; Responses support is model-dependent."
+                },
+                "temperature": false,
+                "topP": false
+              },
+              "serviceTiers": {
+                "flex": true,
+                "priority": true
+              },
+              "tools": {
+                "async": false,
+                "streaming": true,
+                "usage": true,
+                "videoRead": false,
+                "withReasoning": true
+              }
             },
-            "operation": "transcription"
+            "operation": "language",
+            "providerOptions": {
+              "allowedTools": {
+                "description": "Restrict callable tools to a subset.",
+                "support": true
+              },
+              "compactionTrigger": {
+                "description": "Request explicit compaction.",
+                "support": true
+              },
+              "contextManagement": {
+                "description": "Server-side context compaction.",
+                "support": true
+              },
+              "conversation": {
+                "description": "OpenAI Conversation ID to continue.",
+                "support": true
+              },
+              "forceReasoning": {
+                "description": "Treat the model as a reasoning model.",
+                "support": true
+              },
+              "include": {
+                "description": "Extra fields to include in the response.",
+                "support": true
+              },
+              "includeWebSearchSources": {
+                "description": "Include web search action sources.",
+                "support": true
+              },
+              "instructions": {
+                "description": "Instructions for the model.",
+                "support": true
+              },
+              "logprobs": {
+                "description": "Return token log probabilities.",
+                "support": {
+                  "condition": "Not supported by Chat Completions while reasoning; Responses support is model-dependent."
+                }
+              },
+              "maxToolCalls": {
+                "description": "Maximum number of built-in tool calls.",
+                "support": true
+              },
+              "metadata": {
+                "description": "Metadata to store with the generation.",
+                "support": true
+              },
+              "parallelToolCalls": {
+                "description": "Whether to use parallel tool calls.",
+                "support": true
+              },
+              "passThroughUnsupportedFiles": {
+                "description": "Send non-image file types as generic input files.",
+                "support": true
+              },
+              "previousResponseId": {
+                "description": "Previous response ID to continue.",
+                "support": true
+              },
+              "promptCacheKey": {
+                "description": "Cache key for prompt caching.",
+                "support": true
+              },
+              "promptCacheOptions": {
+                "description": "Prompt cache mode, TTL, prewarm, and diagnostics.",
+                "support": false
+              },
+              "promptCacheRetention": {
+                "description": "Prompt cache retention policy.",
+                "support": true
+              },
+              "reasoningContext": {
+                "description": "Which reasoning items can be used.",
+                "support": true
+              },
+              "reasoningEffort": {
+                "description": "Reasoning effort.",
+                "support": true
+              },
+              "reasoningEffortUpdate": {
+                "description": "Reasoning effort update from this response onward.",
+                "support": false
+              },
+              "reasoningMode": {
+                "description": "Standard or pro reasoning mode.",
+                "support": true
+              },
+              "reasoningSummary": {
+                "description": "Reasoning summary output.",
+                "support": true
+              },
+              "safetyIdentifier": {
+                "description": "Identifier for safety monitoring.",
+                "support": true
+              },
+              "serviceTier": {
+                "description": "Service tier for the request.",
+                "support": true
+              },
+              "store": {
+                "description": "Whether to store the generation.",
+                "support": true
+              },
+              "strictJsonSchema": {
+                "description": "Use strict JSON schema validation.",
+                "support": true
+              },
+              "systemMessageMode": {
+                "description": "System message role override.",
+                "support": true
+              },
+              "textFormat": {
+                "description": "Stable request-level text format.",
+                "support": true
+              },
+              "textVerbosity": {
+                "description": "Verbosity of text responses.",
+                "support": true
+              },
+              "truncation": {
+                "description": "Output truncation behavior.",
+                "support": true
+              },
+              "user": {
+                "description": "End-user identifier for abuse monitoring.",
+                "support": true
+              }
+            }
           }
         },
         "modelIDs": [
-          "gpt-transcribe"
+          "gpt-5-codex"
+        ]
+      },
+      {
+        "endpoints": {
+          "chat": {
+            "capabilities": {
+              "inputs": {
+                "audio": false,
+                "image": true,
+                "video": false
+              },
+              "objectGeneration": false,
+              "promptCache": {
+                "breakpoints": false,
+                "options": false,
+                "retention": true
+              },
+              "reasoning": {
+                "support": false
+              },
+              "sampling": {
+                "logprobs": true,
+                "temperature": true,
+                "topP": true
+              },
+              "serviceTiers": {
+                "flex": false,
+                "priority": false
+              },
+              "tools": {
+                "streaming": false,
+                "usage": false,
+                "withReasoning": false
+              }
+            },
+            "operation": "language"
+          },
+          "responses": {
+            "capabilities": {
+              "configurationUpdates": false,
+              "inputs": {
+                "audio": false,
+                "image": true,
+                "video": false
+              },
+              "objectGeneration": false,
+              "promptCache": {
+                "breakpoints": false,
+                "options": false,
+                "retention": true
+              },
+              "reasoning": {
+                "support": false
+              },
+              "sampling": {
+                "logprobs": true,
+                "temperature": true,
+                "topP": true
+              },
+              "serviceTiers": {
+                "flex": false,
+                "priority": false
+              },
+              "tools": {
+                "async": false,
+                "streaming": false,
+                "usage": false,
+                "videoRead": false,
+                "withReasoning": false
+              }
+            },
+            "operation": "language",
+            "providerOptions": {
+              "allowedTools": {
+                "description": "Restrict callable tools to a subset.",
+                "support": false
+              },
+              "compactionTrigger": {
+                "description": "Request explicit compaction.",
+                "support": true
+              },
+              "contextManagement": {
+                "description": "Server-side context compaction.",
+                "support": true
+              },
+              "conversation": {
+                "description": "OpenAI Conversation ID to continue.",
+                "support": true
+              },
+              "forceReasoning": {
+                "description": "Treat the model as a reasoning model.",
+                "support": true
+              },
+              "include": {
+                "description": "Extra fields to include in the response.",
+                "support": true
+              },
+              "includeWebSearchSources": {
+                "description": "Include web search action sources.",
+                "support": true
+              },
+              "instructions": {
+                "description": "Instructions for the model.",
+                "support": true
+              },
+              "logprobs": {
+                "description": "Return token log probabilities.",
+                "support": true
+              },
+              "maxToolCalls": {
+                "description": "Maximum number of built-in tool calls.",
+                "support": false
+              },
+              "metadata": {
+                "description": "Metadata to store with the generation.",
+                "support": true
+              },
+              "parallelToolCalls": {
+                "description": "Whether to use parallel tool calls.",
+                "support": false
+              },
+              "passThroughUnsupportedFiles": {
+                "description": "Send non-image file types as generic input files.",
+                "support": true
+              },
+              "previousResponseId": {
+                "description": "Previous response ID to continue.",
+                "support": true
+              },
+              "promptCacheKey": {
+                "description": "Cache key for prompt caching.",
+                "support": true
+              },
+              "promptCacheOptions": {
+                "description": "Prompt cache mode, TTL, prewarm, and diagnostics.",
+                "support": false
+              },
+              "promptCacheRetention": {
+                "description": "Prompt cache retention policy.",
+                "support": true
+              },
+              "reasoningContext": {
+                "description": "Which reasoning items can be used.",
+                "support": false
+              },
+              "reasoningEffort": {
+                "description": "Reasoning effort.",
+                "support": false
+              },
+              "reasoningEffortUpdate": {
+                "description": "Reasoning effort update from this response onward.",
+                "support": false
+              },
+              "reasoningMode": {
+                "description": "Standard or pro reasoning mode.",
+                "support": false
+              },
+              "reasoningSummary": {
+                "description": "Reasoning summary output.",
+                "support": false
+              },
+              "safetyIdentifier": {
+                "description": "Identifier for safety monitoring.",
+                "support": true
+              },
+              "serviceTier": {
+                "description": "Service tier for the request.",
+                "support": true
+              },
+              "store": {
+                "description": "Whether to store the generation.",
+                "support": true
+              },
+              "strictJsonSchema": {
+                "description": "Use strict JSON schema validation.",
+                "support": true
+              },
+              "systemMessageMode": {
+                "description": "System message role override.",
+                "support": true
+              },
+              "textFormat": {
+                "description": "Stable request-level text format.",
+                "support": true
+              },
+              "textVerbosity": {
+                "description": "Verbosity of text responses.",
+                "support": true
+              },
+              "truncation": {
+                "description": "Output truncation behavior.",
+                "support": true
+              },
+              "user": {
+                "description": "End-user identifier for abuse monitoring.",
+                "support": true
+              }
+            }
+          }
+        },
+        "modelIDs": [
+          "gpt-5-chat-latest"
+        ]
+      },
+      {
+        "endpoints": {
+          "chat": {
+            "capabilities": {
+              "inputs": {
+                "audio": false,
+                "image": true,
+                "video": false
+              },
+              "objectGeneration": true,
+              "promptCache": {
+                "breakpoints": false,
+                "options": false,
+                "retention": true
+              },
+              "reasoning": {
+                "support": false
+              },
+              "sampling": {
+                "logprobs": true,
+                "temperature": true,
+                "topP": true
+              },
+              "serviceTiers": {
+                "flex": false,
+                "priority": true
+              },
+              "tools": {
+                "streaming": true,
+                "usage": true,
+                "withReasoning": false
+              }
+            },
+            "operation": "language"
+          },
+          "responses": {
+            "capabilities": {
+              "configurationUpdates": false,
+              "inputs": {
+                "audio": false,
+                "image": true,
+                "video": false
+              },
+              "objectGeneration": true,
+              "promptCache": {
+                "breakpoints": false,
+                "options": false,
+                "retention": true
+              },
+              "reasoning": {
+                "support": false
+              },
+              "sampling": {
+                "logprobs": true,
+                "temperature": true,
+                "topP": true
+              },
+              "serviceTiers": {
+                "flex": false,
+                "priority": true
+              },
+              "tools": {
+                "async": false,
+                "streaming": true,
+                "usage": true,
+                "videoRead": false,
+                "withReasoning": false
+              }
+            },
+            "operation": "language",
+            "providerOptions": {
+              "allowedTools": {
+                "description": "Restrict callable tools to a subset.",
+                "support": true
+              },
+              "compactionTrigger": {
+                "description": "Request explicit compaction.",
+                "support": true
+              },
+              "contextManagement": {
+                "description": "Server-side context compaction.",
+                "support": true
+              },
+              "conversation": {
+                "description": "OpenAI Conversation ID to continue.",
+                "support": true
+              },
+              "forceReasoning": {
+                "description": "Treat the model as a reasoning model.",
+                "support": true
+              },
+              "include": {
+                "description": "Extra fields to include in the response.",
+                "support": true
+              },
+              "includeWebSearchSources": {
+                "description": "Include web search action sources.",
+                "support": true
+              },
+              "instructions": {
+                "description": "Instructions for the model.",
+                "support": true
+              },
+              "logprobs": {
+                "description": "Return token log probabilities.",
+                "support": true
+              },
+              "maxToolCalls": {
+                "description": "Maximum number of built-in tool calls.",
+                "support": true
+              },
+              "metadata": {
+                "description": "Metadata to store with the generation.",
+                "support": true
+              },
+              "parallelToolCalls": {
+                "description": "Whether to use parallel tool calls.",
+                "support": true
+              },
+              "passThroughUnsupportedFiles": {
+                "description": "Send non-image file types as generic input files.",
+                "support": true
+              },
+              "previousResponseId": {
+                "description": "Previous response ID to continue.",
+                "support": true
+              },
+              "promptCacheKey": {
+                "description": "Cache key for prompt caching.",
+                "support": true
+              },
+              "promptCacheOptions": {
+                "description": "Prompt cache mode, TTL, prewarm, and diagnostics.",
+                "support": false
+              },
+              "promptCacheRetention": {
+                "description": "Prompt cache retention policy.",
+                "support": true
+              },
+              "reasoningContext": {
+                "description": "Which reasoning items can be used.",
+                "support": false
+              },
+              "reasoningEffort": {
+                "description": "Reasoning effort.",
+                "support": false
+              },
+              "reasoningEffortUpdate": {
+                "description": "Reasoning effort update from this response onward.",
+                "support": false
+              },
+              "reasoningMode": {
+                "description": "Standard or pro reasoning mode.",
+                "support": false
+              },
+              "reasoningSummary": {
+                "description": "Reasoning summary output.",
+                "support": false
+              },
+              "safetyIdentifier": {
+                "description": "Identifier for safety monitoring.",
+                "support": true
+              },
+              "serviceTier": {
+                "description": "Service tier for the request.",
+                "support": {
+                  "condition": "ultrafast is not supported."
+                }
+              },
+              "store": {
+                "description": "Whether to store the generation.",
+                "support": true
+              },
+              "strictJsonSchema": {
+                "description": "Use strict JSON schema validation.",
+                "support": true
+              },
+              "systemMessageMode": {
+                "description": "System message role override.",
+                "support": true
+              },
+              "textFormat": {
+                "description": "Stable request-level text format.",
+                "support": true
+              },
+              "textVerbosity": {
+                "description": "Verbosity of text responses.",
+                "support": {
+                  "condition": "Only medium verbosity."
+                }
+              },
+              "truncation": {
+                "description": "Output truncation behavior.",
+                "support": true
+              },
+              "user": {
+                "description": "End-user identifier for abuse monitoring.",
+                "support": true
+              }
+            }
+          }
+        },
+        "modelIDs": [
+          "gpt-4.1",
+          "gpt-4.1-mini",
+          "gpt-4o",
+          "gpt-4o-mini"
+        ]
+      },
+      {
+        "endpoints": {
+          "chat": {
+            "capabilities": {
+              "inputs": {
+                "audio": false,
+                "image": true,
+                "video": false
+              },
+              "objectGeneration": true,
+              "promptCache": {
+                "breakpoints": false,
+                "options": false,
+                "retention": true
+              },
+              "reasoning": {
+                "support": false
+              },
+              "sampling": {
+                "logprobs": true,
+                "temperature": true,
+                "topP": true
+              },
+              "serviceTiers": {
+                "flex": false,
+                "priority": true
+              },
+              "tools": {
+                "streaming": true,
+                "usage": true,
+                "withReasoning": false
+              }
+            },
+            "operation": "language"
+          },
+          "responses": {
+            "capabilities": {
+              "configurationUpdates": false,
+              "inputs": {
+                "audio": false,
+                "image": true,
+                "video": false
+              },
+              "objectGeneration": true,
+              "promptCache": {
+                "breakpoints": false,
+                "options": false,
+                "retention": true
+              },
+              "reasoning": {
+                "support": false
+              },
+              "sampling": {
+                "logprobs": true,
+                "temperature": true,
+                "topP": true
+              },
+              "serviceTiers": {
+                "flex": false,
+                "priority": true
+              },
+              "tools": {
+                "async": false,
+                "streaming": true,
+                "usage": true,
+                "videoRead": false,
+                "withReasoning": false
+              }
+            },
+            "operation": "language",
+            "providerOptions": {
+              "allowedTools": {
+                "description": "Restrict callable tools to a subset.",
+                "support": true
+              },
+              "compactionTrigger": {
+                "description": "Request explicit compaction.",
+                "support": true
+              },
+              "contextManagement": {
+                "description": "Server-side context compaction.",
+                "support": true
+              },
+              "conversation": {
+                "description": "OpenAI Conversation ID to continue.",
+                "support": true
+              },
+              "forceReasoning": {
+                "description": "Treat the model as a reasoning model.",
+                "support": true
+              },
+              "include": {
+                "description": "Extra fields to include in the response.",
+                "support": true
+              },
+              "includeWebSearchSources": {
+                "description": "Include web search action sources.",
+                "support": true
+              },
+              "instructions": {
+                "description": "Instructions for the model.",
+                "support": true
+              },
+              "logprobs": {
+                "description": "Return token log probabilities.",
+                "support": true
+              },
+              "maxToolCalls": {
+                "description": "Maximum number of built-in tool calls.",
+                "support": true
+              },
+              "metadata": {
+                "description": "Metadata to store with the generation.",
+                "support": true
+              },
+              "parallelToolCalls": {
+                "description": "Whether to use parallel tool calls.",
+                "support": true
+              },
+              "passThroughUnsupportedFiles": {
+                "description": "Send non-image file types as generic input files.",
+                "support": true
+              },
+              "previousResponseId": {
+                "description": "Previous response ID to continue.",
+                "support": true
+              },
+              "promptCacheKey": {
+                "description": "Cache key for prompt caching.",
+                "support": true
+              },
+              "promptCacheOptions": {
+                "description": "Prompt cache mode, TTL, prewarm, and diagnostics.",
+                "support": false
+              },
+              "promptCacheRetention": {
+                "description": "Prompt cache retention policy.",
+                "support": true
+              },
+              "reasoningContext": {
+                "description": "Which reasoning items can be used.",
+                "support": false
+              },
+              "reasoningEffort": {
+                "description": "Reasoning effort.",
+                "support": false
+              },
+              "reasoningEffortUpdate": {
+                "description": "Reasoning effort update from this response onward.",
+                "support": false
+              },
+              "reasoningMode": {
+                "description": "Standard or pro reasoning mode.",
+                "support": false
+              },
+              "reasoningSummary": {
+                "description": "Reasoning summary output.",
+                "support": false
+              },
+              "safetyIdentifier": {
+                "description": "Identifier for safety monitoring.",
+                "support": true
+              },
+              "serviceTier": {
+                "description": "Service tier for the request.",
+                "support": true
+              },
+              "store": {
+                "description": "Whether to store the generation.",
+                "support": true
+              },
+              "strictJsonSchema": {
+                "description": "Use strict JSON schema validation.",
+                "support": true
+              },
+              "systemMessageMode": {
+                "description": "System message role override.",
+                "support": true
+              },
+              "textFormat": {
+                "description": "Stable request-level text format.",
+                "support": true
+              },
+              "textVerbosity": {
+                "description": "Verbosity of text responses.",
+                "support": {
+                  "condition": "Only medium verbosity."
+                }
+              },
+              "truncation": {
+                "description": "Output truncation behavior.",
+                "support": true
+              },
+              "user": {
+                "description": "End-user identifier for abuse monitoring.",
+                "support": true
+              }
+            }
+          }
+        },
+        "modelIDs": [
+          "gpt-4.1-nano"
         ]
       },
       {
@@ -4521,6 +4329,273 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
       },
       {
         "endpoints": {
+          "image": {
+            "capabilities": {
+              "complexity": true,
+              "fileInput": true,
+              "maskInput": true,
+              "maxImagesPerCall": 10,
+              "outputFormats": [
+                "png",
+                "jpeg",
+                "webp",
+                "gif",
+                "svg"
+              ],
+              "sizes": {
+                "description": "Standard presets and custom dimensions"
+              }
+            },
+            "operation": "image"
+          }
+        },
+        "modelIDs": [
+          "gpt-image-2.6-flare",
+          "gpt-image-2.6-sunburst"
+        ]
+      },
+      {
+        "endpoints": {
+          "image": {
+            "capabilities": {
+              "complexity": false,
+              "fileInput": true,
+              "maskInput": true,
+              "maxImagesPerCall": 10,
+              "outputFormats": [
+                "png",
+                "jpeg",
+                "webp"
+              ],
+              "sizes": {
+                "description": "Standard presets and custom dimensions"
+              }
+            },
+            "operation": "image"
+          }
+        },
+        "modelIDs": [
+          "gpt-image-2.5-flare",
+          "gpt-image-2.5-sunburst",
+          "gpt-image-2",
+          "gpt-image-2.5-flare-2026-09-08",
+          "gpt-image-2.5-sunburst-2026-09-08"
+        ]
+      },
+      {
+        "endpoints": {
+          "image": {
+            "capabilities": {
+              "complexity": false,
+              "fileInput": true,
+              "maskInput": true,
+              "maxImagesPerCall": 10,
+              "outputFormats": [
+                "png",
+                "jpeg",
+                "webp"
+              ],
+              "sizes": [
+                "1024x1024",
+                "1536x1024",
+                "1024x1536"
+              ]
+            },
+            "operation": "image"
+          }
+        },
+        "modelIDs": [
+          "gpt-image-1.5",
+          "gpt-image-1-mini",
+          "gpt-image-1"
+        ]
+      },
+      {
+        "endpoints": {
+          "image": {
+            "capabilities": {
+              "complexity": false,
+              "fileInput": false,
+              "maskInput": false,
+              "maxImagesPerCall": 1,
+              "outputFormats": [
+                "png"
+              ],
+              "sizes": [
+                "1024x1024",
+                "1792x1024",
+                "1024x1792"
+              ]
+            },
+            "operation": "image"
+          }
+        },
+        "modelIDs": [
+          "dall-e-3"
+        ]
+      },
+      {
+        "endpoints": {
+          "image": {
+            "capabilities": {
+              "complexity": false,
+              "fileInput": true,
+              "maskInput": true,
+              "maxImagesPerCall": 10,
+              "outputFormats": [
+                "png"
+              ],
+              "sizes": [
+                "256x256",
+                "512x512",
+                "1024x1024"
+              ]
+            },
+            "operation": "image"
+          }
+        },
+        "modelIDs": [
+          "dall-e-2"
+        ]
+      },
+      {
+        "endpoints": {
+          "transcription": {
+            "capabilities": {
+              "duration": true,
+              "language": true,
+              "segments": true,
+              "streaming": true,
+              "streamingDelay": false,
+              "streamingKeywords": false,
+              "streamingPrompt": true,
+              "transcription": true
+            },
+            "operation": "transcription"
+          }
+        },
+        "modelIDs": [
+          "whisper-1"
+        ]
+      },
+      {
+        "endpoints": {
+          "transcription": {
+            "capabilities": {
+              "duration": false,
+              "language": false,
+              "segments": false,
+              "streaming": true,
+              "streamingDelay": false,
+              "streamingKeywords": false,
+              "streamingPrompt": true,
+              "transcription": true
+            },
+            "operation": "transcription"
+          }
+        },
+        "modelIDs": [
+          "gpt-4o-mini-transcribe",
+          "gpt-4o-transcribe"
+        ]
+      },
+      {
+        "endpoints": {
+          "transcription": {
+            "capabilities": {
+              "duration": true,
+              "language": false,
+              "segments": true,
+              "streaming": false,
+              "streamingDelay": false,
+              "streamingKeywords": false,
+              "streamingPrompt": false,
+              "transcription": true
+            },
+            "operation": "transcription"
+          }
+        },
+        "modelIDs": [
+          "gpt-4o-transcribe-diarize"
+        ]
+      },
+      {
+        "endpoints": {
+          "transcription": {
+            "capabilities": {
+              "duration": true,
+              "language": true,
+              "segments": false,
+              "streaming": true,
+              "streamingDelay": false,
+              "streamingKeywords": true,
+              "streamingPrompt": true,
+              "transcription": true
+            },
+            "operation": "transcription"
+          }
+        },
+        "modelIDs": [
+          "gpt-transcribe"
+        ]
+      },
+      {
+        "endpoints": {
+          "transcription": {
+            "capabilities": {
+              "duration": false,
+              "language": false,
+              "segments": false,
+              "streaming": true,
+              "streamingDelay": true,
+              "streamingKeywords": true,
+              "streamingPrompt": true,
+              "transcription": false
+            },
+            "operation": "transcription"
+          }
+        },
+        "modelIDs": [
+          "gpt-live-transcribe"
+        ]
+      },
+      {
+        "endpoints": {
+          "transcription": {
+            "capabilities": {
+              "duration": false,
+              "language": false,
+              "segments": false,
+              "streaming": true,
+              "streamingDelay": true,
+              "streamingKeywords": false,
+              "streamingPrompt": false,
+              "transcription": false
+            },
+            "operation": "transcription"
+          }
+        },
+        "modelIDs": [
+          "gpt-realtime-whisper"
+        ]
+      },
+      {
+        "endpoints": {
+          "speechTranslation": {
+            "capabilities": {
+              "sourceTranscript": true,
+              "translatedAudio": true,
+              "translatedText": true
+            },
+            "operation": "speechTranslation"
+          }
+        },
+        "modelIDs": [
+          "gpt-realtime-translate"
+        ]
+      },
+      {
+        "endpoints": {
           "speech": {
             "capabilities": {
               "instructions": false
@@ -4535,20 +4610,82 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
       },
       {
         "endpoints": {
-          "transcription": {
+          "speech": {
             "capabilities": {
-              "duration": true,
-              "language": true,
-              "segments": true,
-              "streaming": true,
-              "streamingDelay": false,
-              "transcription": true
+              "instructions": true
             },
-            "operation": "transcription"
+            "operation": "speech"
           }
         },
         "modelIDs": [
-          "whisper-1"
+          "gpt-4o-mini-tts"
+        ]
+      },
+      {
+        "endpoints": {
+          "live": {
+            "capabilities": {
+              "connections": [
+                "server-websocket",
+                "webrtc"
+              ],
+              "conversation": "continuous",
+              "transports": [
+                "websocket",
+                "webrtc"
+              ]
+            },
+            "operation": "realtime"
+          }
+        },
+        "modelIDs": [
+          "gpt-live-1",
+          "gpt-live-1.1",
+          "gpt-live-1.2"
+        ]
+      },
+      {
+        "endpoints": {
+          "realtime": {
+            "capabilities": {
+              "connections": [
+                "client-secret-websocket",
+                "server-websocket"
+              ],
+              "conversation": "turn-based",
+              "transports": [
+                "websocket"
+              ]
+            },
+            "operation": "realtime"
+          }
+        },
+        "modelIDs": [
+          "gpt-realtime"
+        ]
+      },
+      {
+        "endpoints": {
+          "image": {
+            "capabilities": {
+              "complexity": false,
+              "fileInput": true,
+              "maskInput": true,
+              "maxImagesPerCall": 10,
+              "outputFormats": [
+                "png",
+                "jpeg",
+                "webp"
+              ],
+              "sizes": {
+                "description": "Unknown"
+              }
+            },
+            "operation": "image"
+          }
+        },
+        "modelIDs": [
+          "chatgpt-image-latest"
         ]
       }
     ]

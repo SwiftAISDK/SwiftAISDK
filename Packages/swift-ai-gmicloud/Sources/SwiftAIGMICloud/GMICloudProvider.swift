@@ -5,7 +5,7 @@ import SwiftAIProviderUtilities
 import SwiftAIOpenAICompatible
 
 
-public let gmiCloudProviderVersion = "3.0.78"
+public let gmiCloudProviderVersion = "3.0.85"
 
 public func createGMICloud(configuration settings: GMICloudProviderSettings) throws -> GMICloudProvider {
     try GMICloudProvider(configuration: settings)

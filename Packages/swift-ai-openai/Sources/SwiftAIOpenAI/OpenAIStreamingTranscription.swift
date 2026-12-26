@@ -18,9 +18,18 @@ extension OpenAICompatibleTranscriptionModel {
         try request.abortSignal?.throwIfAborted()
         if let value = request.providerOptions["openai"], value.objectValue == nil { throw invalidStreamingOption("openai") }
         let options = request.providerOptions["openai"]?.objectValue ?? [:]
+        let capabilities = openaiModelCapabilities(modelID)?.endpoints["transcription"]?.capabilities
+        let supportsKeywords = capabilities?["streamingKeywords"]?.boolValue ?? (turnBased || modelID.hasPrefix("gpt-live-transcribe-"))
+        let supportsPrompt = capabilities?["streamingPrompt"]?.boolValue ?? supportsKeywords
+        if let keywords = options["keywords"], keywords.arrayValue?.allSatisfy({ $0.stringValue != nil }) != true {
+            throw invalidStreamingOption("keywords")
+        }
+        if let prompt = options["prompt"], prompt.stringValue == nil { throw invalidStreamingOption("prompt") }
         var warnings: [AIWarning] = []
-        for option in ["include", "languages", "keywords", "prompt", "temperature", "timestampGranularities"] where options[option] != nil {
-            warnings.append(AIWarning(type: "unsupported", feature: "providerOptions.openai.\(option)", message: "OpenAI streaming transcription does not support \(option)."))
+        let support = [("include", false), ("languages", false), ("keywords", supportsKeywords),
+                       ("prompt", supportsPrompt), ("temperature", false), ("timestampGranularities", false)]
+        for (option, supported) in support where !supported && options[option] != nil {
+            warnings.append(AIWarning(type: "unsupported", feature: "providerOptions.openai.\(option)", message: "OpenAI streaming transcription with \(modelID) does not support \(option)."))
         }
         let language = options["language"]?.stringValue
         if let value = options["language"], value.stringValue == nil { throw invalidStreamingOption("language") }
@@ -32,6 +41,8 @@ extension OpenAICompatibleTranscriptionModel {
             warnings.append(AIWarning(type: "unsupported", feature: "providerOptions.openai.streaming.delay", message: "OpenAI streaming transcription with \(modelID) does not support delay."))
         }
         var transcription: [String: JSONValue] = ["model": .string(modelID)]
+        if supportsKeywords { transcription["keywords"] = options["keywords"] }
+        if supportsPrompt { transcription["prompt"] = options["prompt"] }
         if let language { transcription[turnBased || modelID.hasPrefix("gpt-live-transcribe") ? "languages" : "language"] = turnBased || modelID.hasPrefix("gpt-live-transcribe") ? .array([.string(language)]) : .string(language) }
         if supportsDelay { transcription["delay"] = streaming["delay"] }
         let format: JSONValue = .object(["type": .string(request.inputAudioFormat.mediaType), "rate": request.inputAudioFormat.sampleRate.map { .number(Double($0)) }])

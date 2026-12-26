@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "package": "swift-ai-perplexity",
+  "upstream": "@ai-sdk/perplexity",
+  "version": "5.0.55",
+  "testRef": "a57710c493348f2f5f67140938910ea2d23fbfee",
+  "archiveIntegrity": "sha512-kCSGl8CC3o8FW3UrSVYSHPwezA6rpnU1/f0BEdhd9dGf1OA3YqiuccQh0tcj9wa2Q/q5rzLl/Az3+SbFF9t6Fw==",
+  "archiveSHA256": "4dbd7ff7e79fb3e2c71f72ecb9d88f17589017a597f45629bd9316ea2cbf2986",
+  "scope": "Matching-release changes and previously unmapped tests reviewed in this pass. The dated audit retains unchanged file hashes, historical evidence boundaries and downstream owners.",
+  "testDispositions": [
+    {
+      "path": "packages/perplexity/src/perplexity-decision-model.test.ts",
+      "sha256": "049bc6f63ad17e0ddeb7ec3a9466e15c757b1473beed5ecc518469ad42b45ee6",
+      "disposition": "translated-delta",
+      "swiftTests": [
+        "Packages/swift-ai-perplexity/Tests/SwiftAIPerplexityTests/PerplexityAgentUpstreamTests.swift",
+        "Packages/swift-ai-perplexity/Tests/SwiftAIPerplexityTests/Weekly20261114GroundingTests.swift"
+      ],
+      "detail": "Expose the new decision models and aliases in capability lookup and preserve their identifiers in requests."
+    }
+  ],
+  "fixtures": []
+}

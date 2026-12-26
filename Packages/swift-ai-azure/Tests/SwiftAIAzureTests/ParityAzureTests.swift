@@ -17,6 +17,50 @@ private func parityAzureProvider(_ transport: RecordingTransport) throws -> Azur
     try AIProviders.azure(resourceName: "test-resource", configuration: AzureOpenAIProviderSettings(apiKey: "test-api-key", transport: transport))
 }
 
+@Test(arguments: ["azure", "openai"])
+func parityAzureChatAcceptsCacheBreakpointsAndImageDetail(_ namespace: String) async throws {
+    let transport = RecordingTransport(response: jsonResponse(parityAzureChatResponse))
+    let model = try parityAzureProvider(transport).chat("test-deployment")
+    let cache: JSONValue = ["mode": "explicit"]
+    _ = try await model.generate(.init(messages: [
+        .init(role: .system, content: [.text("Instructions")], providerMetadata: [namespace: ["promptCacheBreakpoint": cache]]),
+        .user("Hello")
+    ]))
+    _ = try await model.generate(.init(messages: [
+        .init(role: .user, content: [.imageURL("https://example.com/a.png", providerMetadata: [namespace: ["imageDetail": "low"]])])
+    ]))
+    let bodies = try await transport.requests().map { try decodeJSONBody(#require($0.body)) }
+    #expect(bodies[0]["messages"] == [
+        ["role": "system", "content": [["type": "text", "text": "Instructions", "prompt_cache_breakpoint": cache]]],
+        ["role": "user", "content": "Hello"]
+    ])
+    #expect(bodies[1]["messages"] == [
+        ["role": "user", "content": [["type": "image_url", "image_url": ["url": "https://example.com/a.png", "detail": "low"]]]]
+    ])
+}
+
+@Test func parityAzureResponsesAcceptsOpenAIOptionsOnIndividualParts() async throws {
+    let response = jsonResponse(#"{"id":"resp-1","status":"completed","output_text":"Hello"}"#)
+    let transport = RecordingTransport(responses: [response, response])
+    let model = try parityAzureProvider(transport).responses("test-deployment")
+    let cache: JSONValue = ["mode": "explicit"]
+    _ = try await model.generate(.init(messages: [
+        .init(role: .system, content: [.text("Instructions")], providerMetadata: ["openai": ["promptCacheBreakpoint": cache]]),
+        .user("Hello")
+    ]))
+    _ = try await model.generate(.init(messages: [
+        .init(role: .user, content: [.imageURL("https://example.com/a.png", providerMetadata: ["openai": ["imageDetail": "low"]])])
+    ]))
+    let bodies = try await transport.requests().map { try decodeJSONBody(#require($0.body)) }
+    #expect(bodies[0]["input"] == [
+        ["role": "system", "content": [["type": "input_text", "text": "Instructions", "prompt_cache_breakpoint": cache]]],
+        ["role": "user", "content": [["type": "input_text", "text": "Hello"]]]
+    ])
+    #expect(bodies[1]["input"] == [
+        ["role": "user", "content": [["type": "input_image", "image_url": "https://example.com/a.png", "detail": "low"]]]
+    ])
+}
+
 @Test func parityAzureChatAcceptsOptionsUnderTheAzureKey() async throws {
     let transport = RecordingTransport(response: jsonResponse(parityAzureChatResponse))
     _ = try await parityAzureProvider(transport).chat("test-deployment").generate(LanguageModelRequest(
@@ -107,4 +151,19 @@ private func parityAzureProvider(_ transport: RecordingTransport) throws -> Azur
         _ = try await provider.chat("test-deployment").generate(LanguageModelRequest(messages: [.user("Hello")]))
     }
     #expect(await transport.requests().isEmpty)
+}
+
+@Test func azureChatPrefersAzurePartOptionsOverOpenAI() async throws {
+    let transport = RecordingTransport(response: jsonResponse(parityAzureChatResponse))
+    let model = try parityAzureProvider(transport).chat("test-deployment")
+    let meta: [String: JSONValue] = [
+        "azure": ["imageDetail": "low", "promptCacheBreakpoint": ["mode": "explicit"]],
+        "openai": ["imageDetail": "high", "promptCacheBreakpoint": ["mode": "other"]]
+    ]
+    _ = try await model.generate(.init(messages: [.init(role: .user, content: [
+        .imageURL("https://example.com/a.png", providerMetadata: meta)
+    ])]))
+    let body = try decodeJSONBody(#require(await transport.requests().first?.body))
+    #expect(body["messages"]?[0]?["content"]?[0] == ["type": "image_url",
+        "image_url": ["url": "https://example.com/a.png", "detail": "low"], "prompt_cache_breakpoint": ["mode": "explicit"]])
 }

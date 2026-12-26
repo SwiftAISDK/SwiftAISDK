@@ -24,7 +24,8 @@ func openResponsesInput(
     strictResponseInput: Bool = false,
     customToolNames: Set<String> = [],
     omitReasoningText: Bool = false,
-    toolNamespaces: [String: JSONValue] = [:]
+    toolNamespaces: [String: JSONValue] = [:],
+    extensions: OpenResponsesExtensionRegistry? = nil, tools: [String: JSONValue] = [:]
 ) -> OpenResponsesPreparedInput {
     var input: [JSONValue] = []
     var systemMessages: [String] = []
@@ -96,6 +97,11 @@ func openResponsesInput(
             }
 
             for part in message.content {
+                if let replay = extensions?.replay(part, tools: tools) {
+                    flushAssistantContent()
+                    input += replay
+                    continue
+                }
                 switch part {
                 case let .reasoning(text, providerMetadata):
                     flushAssistantContent()
@@ -193,6 +199,10 @@ func openResponsesInput(
             flushAssistantContent()
         case .tool:
             for part in message.content {
+                if let replay = extensions?.replay(part, tools: tools) {
+                    input += replay
+                    continue
+                }
                 guard case let .toolResult(result) = part else { continue }
                 input.append(.object([
                     "type": .string(customToolNames.contains(result.toolName) ? "custom_tool_call_output" : "function_call_output"),

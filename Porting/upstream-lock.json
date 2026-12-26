@@ -3,13 +3,13 @@
   "packages": [
     {
       "name": "@ai-sdk/alibaba",
-      "reviewedVersion": "2.0.104",
+      "reviewedVersion": "2.0.111",
       "ledgerKind": "provider",
-      "evidence": "Packages/swift-ai-alibaba/Porting/upstream-tests.json and Tests/SwiftAISDKTests/MediaOperationCompatibilityTests.swift",
+      "evidence": "Packages/swift-ai-alibaba/Porting/map.json and the package test suite. Matching-release comparison for 2.0.104 to 2.0.111.",
       "reviewStatus": "imported-reviewed-with-gaps",
-      "archiveIntegrity": "sha512-655N391CqYOxauY/EKwiKQfOHhEweT3IhZmXL7dCh2Xf2edJUEE9NG6C/AQmKhbs1uQ/cCuxGzyP0F6E28uaKQ==",
-      "sourceRef": "npm:@ai-sdk/alibaba@2.0.104",
-      "testRef": "2c6308e770ace7cbce9d83e953e123571b5119ba",
+      "archiveIntegrity": "sha512-CSohu5XTfvYLX199KM9XCyegaVS2ZpNtVyM7qwOE2/wTTv4j8KzO+ixB+gZnskByJr66VcFIOcZ6ObneBTW3qA==",
+      "sourceRef": "npm:@ai-sdk/alibaba@2.0.111",
+      "testRef": "a57710c493348f2f5f67140938910ea2d23fbfee",
       "testRefRelationship": "matching-release",
       "contractFamilies": [
         "EmbeddingModelV4",
@@ -17,17 +17,17 @@
         "ProviderV4",
         "VideoModelV4"
       ],
-      "contractReview": "Start and resume DashScope video tasks. Add HappyWan audio references, task type, output format and last-frame metadata. Unary generation remains available. Older Wan models warn when given Wan 3 task options. MOV results report video/quicktime."
+      "contractReview": "Route chat audio URLs and inline audio using input_audio, with media type derived formats."
     },
     {
       "name": "@ai-sdk/amazon-bedrock",
-      "reviewedVersion": "5.0.161",
+      "reviewedVersion": "5.0.172",
       "ledgerKind": "provider",
-      "evidence": "`AIProviders.amazonBedrock`, `AIProviders.amazonBedrockAnthropic`, `AIProviders.bedrockMantle`, `AmazonBedrockModels.swift`, `AmazonBedrockTests.swift`, `AnthropicBedrockUpstream202609Tests.swift`; 2026-12-13 delta: Docs/Archive/WeeklyUpstreamAudit20261213.json",
+      "evidence": "Packages/swift-ai-amazon-bedrock/Porting/map.json and the package test suite. Matching-release comparison for 5.0.161 to 5.0.172.",
       "reviewStatus": "imported-reviewed-with-gaps",
-      "archiveIntegrity": "sha512-aRiZan4DxIxbUGYBFgD5T7/qJvgIeLHAMZTZTkUGct5+1mxC+cWSKYDLqiGLg4fIZWgOAL0EHzZeyU2b90jsDQ==",
-      "sourceRef": "npm:@ai-sdk/amazon-bedrock@5.0.161",
-      "testRef": "2c6308e770ace7cbce9d83e953e123571b5119ba",
+      "archiveIntegrity": "sha512-WkARY3m82J61pmM8X6tb1k9Cu74dnSzp0G9GWjMRi/4Zemz0jUV5RV6aCPxolp5StHw0rZLi6svvu5UdT2a96g==",
+      "sourceRef": "npm:@ai-sdk/amazon-bedrock@5.0.172",
+      "testRef": "a57710c493348f2f5f67140938910ea2d23fbfee",
       "testRefRelationship": "matching-release",
       "contractFamilies": [
         "EmbeddingModelV4",
@@ -36,17 +36,17 @@
         "ProviderV4",
         "RerankingModelV4"
       ],
-      "contractReview": "Converse tool and schema assertions were removed. The fallback error text and stream events are equivalent. Refresh the @ai-sdk/amazon-bedrock request identity to 5.0.161."
+      "contractReview": "Converse supports Claude Opus and Sonnet 5.6 adaptive thinking, prefix recovery, strict schemas and final stop gating. Preserve both tool results before attachments, warn for omitted custom parts and use UTF-8 text for cited plain documents."
     },
     {
       "name": "@ai-sdk/anthropic",
-      "reviewedVersion": "4.0.120",
+      "reviewedVersion": "4.0.128",
       "ledgerKind": "provider",
-      "evidence": "Packages/swift-ai-anthropic/Porting/upstream-tests.json and Docs/Archive/WeeklyUpstreamAudit20261213.json",
+      "evidence": "Packages/swift-ai-anthropic/Porting/map.json and the package test suite. Matching-release comparison for 4.0.120 to 4.0.128.",
       "reviewStatus": "imported-reviewed-with-gaps",
-      "archiveIntegrity": "sha512-ogDHazz1BaSEmwfi5F+TQSIIPhSIKTZlljmG9+7hjCXkNgl2Ojyy5cwIwA2s8ma02piG2j7i9ljA7mQo9jzWqQ==",
-      "sourceRef": "npm:@ai-sdk/anthropic@4.0.120",
-      "testRef": "2c6308e770ace7cbce9d83e953e123571b5119ba",
+      "archiveIntegrity": "sha512-S4KoeBH7uMrpY7pE+AxC2piIcCLPIhlnUQng2oWwNS7b8pvw3FZP9ZQLIDU9A4Z0C1se2H27kOiwXDpRMqfjTg==",
+      "sourceRef": "npm:@ai-sdk/anthropic@4.0.128",
+      "testRef": "a57710c493348f2f5f67140938910ea2d23fbfee",
       "testRefRelationship": "matching-release",
       "contractFamilies": [
         "DecisionModelV4",
@@ -54,50 +54,50 @@
         "LanguageModelV4",
         "ProviderV4"
       ],
-      "contractReview": "Set allowed callers on six web search and fetch tools. Preserve cache writes and per-TTL counts in Messages, batch and streaming iteration metadata. Existing tool signatures remain available. An omitted caller list preserves the service default. Missing, malformed or all-zero TTL splits are omitted from normalized metadata. Raw usage is preserved."
+      "contractReview": "Claude 5.6 capabilities and thinking defaults, strict schema enforcement, truncated calls, background wait tool and MCP telemetry credential handling."
     },
     {
       "name": "@ai-sdk/anthropic-aws",
-      "reviewedVersion": "2.0.113",
+      "reviewedVersion": "2.0.121",
       "ledgerKind": "provider",
-      "evidence": "Packages/swift-ai-anthropic-aws/Porting/upstream-tests.json and Docs/Archive/WeeklyUpstreamAudit20261213.json",
+      "evidence": "Packages/swift-ai-anthropic-aws/Porting/map.json and the package test suite. Matching-release comparison for 2.0.113 to 2.0.121.",
       "reviewStatus": "imported-reviewed-with-gaps",
-      "archiveIntegrity": "sha512-pP6HzPQRnN5MFw6PPX+r04AlL7Uyp11f/v+lQAM/kooDZFzAm2MEtAiJesbX4cci0mmb7DHeQViLH8rieCrwRQ==",
-      "sourceRef": "npm:@ai-sdk/anthropic-aws@2.0.113",
-      "testRef": "2c6308e770ace7cbce9d83e953e123571b5119ba",
+      "archiveIntegrity": "sha512-6oPRzo4pKNGlQ+bZ3YYxSkkCiapI6Wxp9UJpRJPRqx75aj3iYCUIolMfwmeaMRoqi/5iSibYj+ONowPqoNn1JA==",
+      "sourceRef": "npm:@ai-sdk/anthropic-aws@2.0.121",
+      "testRef": "a57710c493348f2f5f67140938910ea2d23fbfee",
       "testRefRelationship": "matching-release",
       "contractFamilies": [
         "LanguageModelV4",
         "ProviderV4"
       ],
-      "contractReview": "Expose Advisor cache writes and TTL splits under shared Anthropic metadata on Claude Platform on AWS. Requires swift-ai-anthropic 1.8.0. The existing anthropic-aws key remains available alongside anthropic."
+      "contractReview": "The published runtime matches after normalizing the version, whitespace and comments. Refresh the request identity. TypeScript model option inference is specific to the upstream API."
     },
     {
       "name": "@ai-sdk/assemblyai",
-      "reviewedVersion": "3.0.96",
+      "reviewedVersion": "3.0.103",
       "ledgerKind": "provider",
-      "evidence": "`AIProviders.assemblyAI`, `AssemblyAITranscriptionModel`, `AssemblyAIProviderTests.swift`; 2026-12-13 delta: Docs/Archive/WeeklyUpstreamAudit20261213.json",
+      "evidence": "Packages/swift-ai-assemblyai/Porting/map.json and the package test suite. Matching-release comparison for 3.0.96 to 3.0.103.",
       "reviewStatus": "imported-reviewed-with-gaps",
-      "archiveIntegrity": "sha512-q//Hm+fS/b4KgBQcTBxpTphCSzQox4awreINnXhtEGQIUPUC3YzIj+lOb/16VhYC4GJ72apoo0jT/SUb1vM74g==",
-      "sourceRef": "npm:@ai-sdk/assemblyai@3.0.96",
-      "testRef": "2c6308e770ace7cbce9d83e953e123571b5119ba",
+      "archiveIntegrity": "sha512-EbOLRBiw+/HYi7QACqMEQea7BskkvNbA0Xyoq9ZsgzqQu5Sh+Rifd5Dw1gfFXOr46VWdd25+ArrsZG/hJN/EoQ==",
+      "sourceRef": "npm:@ai-sdk/assemblyai@3.0.103",
+      "testRef": "a57710c493348f2f5f67140938910ea2d23fbfee",
       "testRefRelationship": "matching-release",
       "contractFamilies": [
         "ProviderV4",
         "SpeechModelV4",
         "TranscriptionModelV4"
       ],
-      "contractReview": "Published JavaScript is identical after normalizing the package version. Refresh the @ai-sdk/assemblyai request identity to 3.0.96."
+      "contractReview": "The status poll already uses the final GET response headers and raw JSON, including configured request headers. Update the request identity."
     },
     {
       "name": "@ai-sdk/azure",
-      "reviewedVersion": "4.0.142",
+      "reviewedVersion": "4.0.152",
       "ledgerKind": "provider",
-      "evidence": "`AIProviders.azure`, `AzureOpenAIProvider`, `AzureOpenAITools`, `AlibabaProdiaAzureQuiverTests.swift`; 2026-12-13 delta: Docs/Archive/WeeklyUpstreamAudit20261213.json",
+      "evidence": "Packages/swift-ai-azure/Porting/map.json and the package test suite. Matching-release comparison for 4.0.142 to 4.0.152.",
       "reviewStatus": "imported-reviewed-with-gaps",
-      "archiveIntegrity": "sha512-d7q+gSKjTPRNrGtzGOsAxtuu8KwY4it21TnD7ZlwykCe2rIBWCoF+BNKO6V9mdFtakQeKhW/MbQUnE4s7N8u5w==",
-      "sourceRef": "npm:@ai-sdk/azure@4.0.142",
-      "testRef": "2c6308e770ace7cbce9d83e953e123571b5119ba",
+      "archiveIntegrity": "sha512-cMNqx+fPasivWax7vqcFF8NLWV6uaiPoiU0rOD7LKyI+NI51FPwS0PVUi/03yaChN6lcoCXsZWwUE97retk4Nw==",
+      "sourceRef": "npm:@ai-sdk/azure@4.0.152",
+      "testRef": "a57710c493348f2f5f67140938910ea2d23fbfee",
       "testRefRelationship": "matching-release",
       "contractFamilies": [
         "EmbeddingModelV4",
@@ -107,17 +107,17 @@
         "SpeechModelV4",
         "TranscriptionModelV4"
       ],
-      "contractReview": "Published JavaScript is identical after normalizing the package version. Refresh the @ai-sdk/azure request identity to 4.0.142."
+      "contractReview": "Route MAI-Transcribe-2.5 through Azure Speech with default segment timestamps. Honor cache breakpoints and image details under the Azure and OpenAI keys in Chat and Responses. The removed JavaScript integration test retains its native coverage."
     },
     {
       "name": "@ai-sdk/baseten",
-      "reviewedVersion": "2.1.86",
+      "reviewedVersion": "2.1.93",
       "ledgerKind": "provider",
-      "evidence": "`AIProviders.baseten`, `OpenAICompatibleProvider`, `BasetenProviderTests.swift`; 2026-12-13 delta: Docs/Archive/WeeklyUpstreamAudit20261213.json",
+      "evidence": "Packages/swift-ai-baseten/Porting/map.json and the package test suite. Matching-release comparison for 2.1.86 to 2.1.93.",
       "reviewStatus": "imported-reviewed-with-gaps",
-      "archiveIntegrity": "sha512-G1HlWWUopOx4gN3Rjdat3VNUPK5gNZnxcP2XKfytsf30p3oNj6P476lzAo2cZf1nQp+m+ZdWfZJt9/29qdN/LA==",
-      "sourceRef": "npm:@ai-sdk/baseten@2.1.86",
-      "testRef": "2c6308e770ace7cbce9d83e953e123571b5119ba",
+      "archiveIntegrity": "sha512-PE5TEUUmL9xWzpCKJKECQfktjLxePXHnO4baNLiPvz7/smFJ5HoFRkrrDm241vmfuK3kZ1tQ4n0LmnQzAUODqg==",
+      "sourceRef": "npm:@ai-sdk/baseten@2.1.93",
+      "testRef": "a57710c493348f2f5f67140938910ea2d23fbfee",
       "testRefRelationship": "matching-release",
       "contractFamilies": [
         "DecisionModelV4",
@@ -125,51 +125,51 @@
         "LanguageModelV4",
         "ProviderV4"
       ],
-      "contractReview": "Tree-shakeable Zod imports and type inference preserve the provider schemas and wire behavior. Refresh the @ai-sdk/baseten request identity to 2.1.86."
+      "contractReview": "Update the request identity. The release changes provider option inference in TypeScript. The native options and the published model entries have the same runtime contract."
     },
     {
       "name": "@ai-sdk/black-forest-labs",
-      "reviewedVersion": "2.0.96",
+      "reviewedVersion": "2.0.103",
       "ledgerKind": "provider",
-      "evidence": "Packages/swift-ai-black-forest-labs/Porting/upstream-tests.json and Tests/SwiftAISDKTests/MediaOperationCompatibilityTests.swift",
+      "evidence": "Packages/swift-ai-black-forest-labs/Porting/map.json and the package test suite. Matching-release comparison for 2.0.96 to 2.0.103.",
       "reviewStatus": "imported-reviewed-with-gaps",
-      "archiveIntegrity": "sha512-yFv5HnASagB7NLhlljdQDsOTg6YJyloDuxvUWSVBjMX9IVA5OmMW9HVe8HQn+Fp7XwP8CqxFU0vYSS661E1mZg==",
-      "sourceRef": "npm:@ai-sdk/black-forest-labs@2.0.96",
-      "testRef": "2c6308e770ace7cbce9d83e953e123571b5119ba",
+      "archiveIntegrity": "sha512-NcEb6u+x3HtaUSM6REPXNsgPI5NkNi39iXmju9C6euFn0xUndQgNO2QOfcnn5auXDmsEWXgbk6Kki4rOH0h8WQ==",
+      "sourceRef": "npm:@ai-sdk/black-forest-labs@2.0.103",
+      "testRef": "a57710c493348f2f5f67140938910ea2d23fbfee",
       "testRefRelationship": "matching-release",
       "contractFamilies": [
         "ImageModelV4",
         "ProviderV4",
         "VideoModelV4"
       ],
-      "contractReview": "Generate FLUX 3.1 video with speed modes, typed references, a start frame and pixel-based resolution selection up to UHD. The flux-3-video ID retains draft, keyframe and legacy resolution behavior. Unlisted video IDs use the FLUX 3.1 request format."
+      "contractReview": "The published runtime matches after normalizing the version, whitespace and comments. Refresh the request identity. TypeScript model option inference is specific to the upstream API."
     },
     {
       "name": "@ai-sdk/bytedance",
-      "reviewedVersion": "2.0.97",
+      "reviewedVersion": "2.0.105",
       "ledgerKind": "provider",
-      "evidence": "`AIProviders.byteDance`, `ByteDanceVideoModel`, `AsyncVideoModel`, `ByteDanceProviderTests.swift`, `ByteDanceAsyncVideoUpstreamParityTests.swift`, `MediaStatusRedirectUpstreamTests.swift`; 2026-12-13 delta: Docs/Archive/WeeklyUpstreamAudit20261213.json",
+      "evidence": "Packages/swift-ai-bytedance/Porting/map.json and the package test suite. Matching-release comparison for 2.0.97 to 2.0.105.",
       "reviewStatus": "imported-reviewed-with-gaps",
-      "archiveIntegrity": "sha512-fBoCXiNUC7STkuv6VNpPlyD/0PETMu7JaboNymgkSbndKqOiqltNcKxQrR5rz3EJwGJSP3kf8uDD114PT51A4A==",
-      "sourceRef": "npm:@ai-sdk/bytedance@2.0.97",
-      "testRef": "2c6308e770ace7cbce9d83e953e123571b5119ba",
+      "archiveIntegrity": "sha512-LZm48bEMElYmlRmAIP/loXw/eQHKKCJ5ngXSNMJIxA2XfhV4Nie4gxzkbGGredN/P6L6+2GJcAlPe/vnX75EJw==",
+      "sourceRef": "npm:@ai-sdk/bytedance@2.0.105",
+      "testRef": "a57710c493348f2f5f67140938910ea2d23fbfee",
       "testRefRelationship": "matching-release",
       "contractFamilies": [
         "ImageModelV4",
         "ProviderV4",
         "VideoModelV4"
       ],
-      "contractReview": "Published JavaScript is identical after normalizing the package version. Neither provider adds a User-Agent suffix."
+      "contractReview": "Route audio references, add Seedance 2.5 and 2.6 media options and retain resolved reference counts across operation resume. Report MOV and output dimensions."
     },
     {
       "name": "@ai-sdk/cartesia",
-      "reviewedVersion": "3.0.87",
+      "reviewedVersion": "3.0.94",
       "ledgerKind": "provider",
-      "evidence": "`AIProviders.cartesia`, `CartesiaProvider`, `CartesiaSpeechModel`, `CartesiaTranscriptionModel`, `CartesiaStreamingTranscriptionModel`, `Cartesia*Tests.swift`; 2026-12-13 delta: Docs/Archive/WeeklyUpstreamAudit20261213.json",
+      "evidence": "Packages/swift-ai-cartesia/Porting/map.json and the package test suite. Matching-release comparison for 3.0.87 to 3.0.94.",
       "reviewStatus": "imported-reviewed-with-gaps",
-      "archiveIntegrity": "sha512-U1WAJNkqytbBC79aFk38WmVv7RBIxS1xbyscyXdyiF4uE+V0D5hco5Sgzw2yyDWonvaIDwunhOXo2SG4WgSrZw==",
-      "sourceRef": "npm:@ai-sdk/cartesia@3.0.87",
-      "testRef": "2c6308e770ace7cbce9d83e953e123571b5119ba",
+      "archiveIntegrity": "sha512-kqK1PdCXOjDK47VlUgZlt1Q0oboevdTDc4GkWpRdDYtgMaeHTr1bfmhBN+a6Ubzu8gcBd3nX11ax4usDXp0IzQ==",
+      "sourceRef": "npm:@ai-sdk/cartesia@3.0.94",
+      "testRef": "a57710c493348f2f5f67140938910ea2d23fbfee",
       "testRefRelationship": "matching-release",
       "contractFamilies": [
         "ProviderV4",
@@ -177,33 +177,33 @@
         "SpeechModelV4",
         "TranscriptionModelV4"
       ],
-      "contractReview": "Published JavaScript is identical after normalizing the package version. Refresh the @ai-sdk/cartesia request identity to 3.0.87."
+      "contractReview": "Preserve structured realtime error details and reject unsupported input-video-append events."
     },
     {
       "name": "@ai-sdk/cerebras",
-      "reviewedVersion": "3.0.106",
+      "reviewedVersion": "3.0.113",
       "ledgerKind": "provider",
-      "evidence": "`AIProviders.cerebras`, `CerebrasLanguageModel`, `CerebrasProviderTests.swift`; 2026-12-13 delta: Docs/Archive/WeeklyUpstreamAudit20261213.json",
+      "evidence": "Packages/swift-ai-cerebras/Porting/map.json and the package test suite. Matching-release comparison for 3.0.106 to 3.0.113.",
       "reviewStatus": "imported-reviewed-with-gaps",
-      "archiveIntegrity": "sha512-YLf85R6a8Cv9q7KukuARR2CxR9MWqsTmyrLT6eVXTlCMrAGa1HpQYJpePoD7QkwJuRb9wum3goCfAWxfgE0h8g==",
-      "sourceRef": "npm:@ai-sdk/cerebras@3.0.106",
-      "testRef": "2c6308e770ace7cbce9d83e953e123571b5119ba",
+      "archiveIntegrity": "sha512-OArsfazKiM1j4matq+dpJFkzN/mjtQbK1XsBk7xQyWWtOplmlTvLpQXLeoXX1EipwFvsVt7Y+qNx5YuKgwvJwg==",
+      "sourceRef": "npm:@ai-sdk/cerebras@3.0.113",
+      "testRef": "a57710c493348f2f5f67140938910ea2d23fbfee",
       "testRefRelationship": "matching-release",
       "contractFamilies": [
         "LanguageModelV4",
         "ProviderV4"
       ],
-      "contractReview": "Published JavaScript is identical after normalizing the package version. Refresh the @ai-sdk/cerebras request identity to 3.0.106."
+      "contractReview": "Update the request identity. The release changes provider option inference in TypeScript. The native options and the published model entries have the same runtime contract."
     },
     {
       "name": "@ai-sdk/cohere",
-      "reviewedVersion": "4.0.97",
+      "reviewedVersion": "4.0.104",
       "ledgerKind": "provider",
-      "evidence": "CohereTranscriptionTests.swift, CohereDecemberUpstreamTests.swift and existing package suites. See Packages/swift-ai-cohere/Porting/upstream-tests.json.",
+      "evidence": "Packages/swift-ai-cohere/Porting/map.json and the package test suite. Matching-release comparison for 4.0.97 to 4.0.104.",
       "reviewStatus": "imported-reviewed-with-gaps",
-      "archiveIntegrity": "sha512-8iTd1/Ubsr6AKTgdEvsCHgDjKvkfvnrZLKavxhntKRbPdXyLbLMrwIh2Sp2uMUCnpdZLmKQ3y1AvJmHTYYohkQ==",
-      "sourceRef": "npm:@ai-sdk/cohere@4.0.97",
-      "testRef": "2c6308e770ace7cbce9d83e953e123571b5119ba",
+      "archiveIntegrity": "sha512-UV5CwR//YOVM1nO60R/AdERslM6f2NGNu7WobEtJh/Td45mGohuEtIG5Pd//O2nfBDsnXGAhdh8t6g/nQlUFGw==",
+      "sourceRef": "npm:@ai-sdk/cohere@4.0.104",
+      "testRef": "a57710c493348f2f5f67140938910ea2d23fbfee",
       "testRefRelationship": "matching-release",
       "contractFamilies": [
         "EmbeddingModelV4",
@@ -212,34 +212,34 @@
         "RerankingModelV4",
         "TranscriptionModelV4"
       ],
-      "contractReview": "Cohere chat options, billing, reasoning and log probabilities, image embeddings, Rerank 5 spans and Transcribe reviewed against the versioned archive. Earlier gaps remain."
+      "contractReview": "Update the request identity. The release changes provider option inference in TypeScript. The native options and the published model entries have the same runtime contract."
     },
     {
       "name": "@ai-sdk/deepgram",
-      "reviewedVersion": "3.1.66",
+      "reviewedVersion": "3.1.73",
       "ledgerKind": "provider",
-      "evidence": "Packages/swift-ai-deepgram/Porting/upstream-tests.json and Docs/Archive/WeeklyUpstreamAudit20261213.json",
+      "evidence": "Packages/swift-ai-deepgram/Porting/map.json and the package test suite. Matching-release comparison for 3.1.66 to 3.1.73.",
       "reviewStatus": "imported-reviewed-with-gaps",
-      "archiveIntegrity": "sha512-ASjBfUx4MWjcXviNIDY1kHVh+vzddQJgDMbIx1hz65zWhr/DgqBrCECB8Jy6oA4qAP1nvMfodXdnFk0PNE7cvA==",
-      "sourceRef": "npm:@ai-sdk/deepgram@3.1.66",
-      "testRef": "2c6308e770ace7cbce9d83e953e123571b5119ba",
+      "archiveIntegrity": "sha512-QeScMe3vNc0u8DuwMd3RlCVaDTAd0KrcfuE+Km+gDpkwDVfvyKvW/IU7C3K0Ksr/S/HfzgZ2iviRzj+gjTfVaw==",
+      "sourceRef": "npm:@ai-sdk/deepgram@3.1.73",
+      "testRef": "a57710c493348f2f5f67140938910ea2d23fbfee",
       "testRefRelationship": "matching-release",
       "contractFamilies": [
         "ProviderV4",
         "SpeechModelV4",
         "TranscriptionModelV4"
       ],
-      "contractReview": "Expose transcription intelligence, entity and speaker metadata, response warnings, repeated keyterms, usage redaction and repeated speech tags. Audio usage stays in seconds. Feature token counts live in provider metadata. Only final Nova parts carry per-channel speaker and entity data. Flux warns on entity detection."
+      "contractReview": "The published runtime matches after normalizing the version, whitespace and comments. Refresh the request identity. TypeScript model option inference is specific to the upstream API."
     },
     {
       "name": "@ai-sdk/deepinfra",
-      "reviewedVersion": "3.0.107",
+      "reviewedVersion": "3.0.114",
       "ledgerKind": "provider",
-      "evidence": "`AIProviders.deepInfra`, `OpenAICompatibleProvider`, `DeepInfraProviderTests.swift`; 2026-12-13 delta: Docs/Archive/WeeklyUpstreamAudit20261213.json",
+      "evidence": "Packages/swift-ai-deepinfra/Porting/map.json and the package test suite. Matching-release comparison for 3.0.107 to 3.0.114.",
       "reviewStatus": "imported-reviewed-with-gaps",
-      "archiveIntegrity": "sha512-4AsmzqSrJhqGi6PbE11c8wqGPvac2DB43VomgvL+709CQE4NPgI/G6OECjXuMmqjSHY53Yfzjwjp0uDYNs1TYA==",
-      "sourceRef": "npm:@ai-sdk/deepinfra@3.0.107",
-      "testRef": "2c6308e770ace7cbce9d83e953e123571b5119ba",
+      "archiveIntegrity": "sha512-cVT+wbNP0lDcM2CDIH4EUQ5RuREAiRp0UG3aBTP4NRCJC3cHvpWa8lPKtgsWuu2b+2uYFXfcdqxbaD9MY4pBMA==",
+      "sourceRef": "npm:@ai-sdk/deepinfra@3.0.114",
+      "testRef": "a57710c493348f2f5f67140938910ea2d23fbfee",
       "testRefRelationship": "matching-release",
       "contractFamilies": [
         "EmbeddingModelV4",
@@ -247,50 +247,50 @@
         "LanguageModelV4",
         "ProviderV4"
       ],
-      "contractReview": "Tree-shakeable Zod imports and type inference preserve the provider schemas and wire behavior. Refresh the @ai-sdk/deepinfra request identity to 3.0.107."
+      "contractReview": "Update the request identity. The release changes provider option inference in TypeScript. The native options and the published model entries have the same runtime contract."
     },
     {
       "name": "@ai-sdk/deepseek",
-      "reviewedVersion": "3.0.98",
+      "reviewedVersion": "3.0.105",
       "ledgerKind": "provider",
-      "evidence": "`AIProviders.deepSeek`, `DeepSeekLanguageModel`, `DeepSeekFileClient`, `DeepSeekProviderTests.swift`, `DeepSeekVisionAndFilesUpstreamParityTests.swift`; 2026-12-13 delta: Docs/Archive/WeeklyUpstreamAudit20261213.json",
+      "evidence": "Packages/swift-ai-deepseek/Porting/map.json and the package test suite. Matching-release comparison for 3.0.98 to 3.0.105.",
       "reviewStatus": "imported-reviewed-with-gaps",
-      "archiveIntegrity": "sha512-NJNw6CqGBsPV9p9+DuP7hFIcHecaspcShANR3sDVFkz3vNq3xYmVcSPHmktvsa4WC8qxqcC9UmIE692ccLq3WQ==",
-      "sourceRef": "npm:@ai-sdk/deepseek@3.0.98",
-      "testRef": "2c6308e770ace7cbce9d83e953e123571b5119ba",
+      "archiveIntegrity": "sha512-xkqUChmDMM8yDflWNA07ZE88lzCTMPGhHJYP4glVBohuhg5Vhq8vgcqrRZECTBHaUu/1C9riUCGErM8cNEV0Xw==",
+      "sourceRef": "npm:@ai-sdk/deepseek@3.0.105",
+      "testRef": "a57710c493348f2f5f67140938910ea2d23fbfee",
       "testRefRelationship": "matching-release",
       "contractFamilies": [
         "LanguageModelV4",
         "ProviderV4"
       ],
-      "contractReview": "Published JavaScript is identical after normalizing the package version. Refresh the @ai-sdk/deepseek request identity to 3.0.98."
+      "contractReview": "The published runtime matches after normalizing the version, whitespace and comments. Refresh the request identity. TypeScript model option inference is specific to the upstream API."
     },
     {
       "name": "@ai-sdk/elevenlabs",
-      "reviewedVersion": "3.0.97",
+      "reviewedVersion": "3.0.104",
       "ledgerKind": "provider",
-      "evidence": "`AIProviders.elevenLabs`, `ElevenLabsSpeechModel`, `ElevenLabsTranscriptionModel`, `ElevenLabsProviderTests.swift`; 2026-12-13 delta: Docs/Archive/WeeklyUpstreamAudit20261213.json",
+      "evidence": "Packages/swift-ai-elevenlabs/Porting/map.json and the package test suite. Matching-release comparison for 3.0.97 to 3.0.104.",
       "reviewStatus": "imported-reviewed-with-gaps",
-      "archiveIntegrity": "sha512-/CHRbztINmqtB2BRoaicAjMRD/ZGVizOyZxzoOHrYUv4hxobj+ZaTvQ4B1aHeG4Z6OT2j6xCkpKtfgNC46bd9g==",
-      "sourceRef": "npm:@ai-sdk/elevenlabs@3.0.97",
-      "testRef": "2c6308e770ace7cbce9d83e953e123571b5119ba",
+      "archiveIntegrity": "sha512-hE9QVTdcoZCqNjEXsaWb8lDLMiTRHWGlG0TXZ/+uaF4iJKaJl9DqRSVZsEwu/qh3cmJsnuiy7Jl2pZmrdlqKrg==",
+      "sourceRef": "npm:@ai-sdk/elevenlabs@3.0.104",
+      "testRef": "a57710c493348f2f5f67140938910ea2d23fbfee",
       "testRefRelationship": "matching-release",
       "contractFamilies": [
         "ProviderV4",
         "SpeechModelV4",
         "TranscriptionModelV4"
       ],
-      "contractReview": "Published JavaScript is identical after normalizing the package version. Refresh the @ai-sdk/elevenlabs request identity to 3.0.97."
+      "contractReview": "Scribe v3 batch and v3 Live with transcript metadata, speaker merges, bounded follow-ups, redaction completeness, cancellation, and retry classification. Swift reports socket failures with AIStreamingTranscriptionError and the provider event."
     },
     {
       "name": "@ai-sdk/fal",
-      "reviewedVersion": "3.0.95",
+      "reviewedVersion": "3.0.102",
       "ledgerKind": "provider",
-      "evidence": "`AIProviders.fal`, `FalMediaProviderTests.swift`, `FalProviderTests.swift`; 2026-12-13 delta: Docs/Archive/WeeklyUpstreamAudit20261213.json",
+      "evidence": "Packages/swift-ai-fal/Porting/map.json and the package test suite. Matching-release comparison for 3.0.95 to 3.0.102.",
       "reviewStatus": "imported-reviewed-with-gaps",
-      "archiveIntegrity": "sha512-sdBQCe9lwqBd5t0J2z+h1zc5ZDIGlm7fJRR00PHgs2KcoQbk/e90rV2MDlRt/TOAEq79QQE1zzgoP5S+7iDBtg==",
-      "sourceRef": "npm:@ai-sdk/fal@3.0.95",
-      "testRef": "2c6308e770ace7cbce9d83e953e123571b5119ba",
+      "archiveIntegrity": "sha512-XMpoBaIHS273S7p/jD+dRWPiQ6XiAtzvnyWnFRVvO4Ps6tlwXceW+tgBWa5yaJZADj+IDScEqHkNZGBm3un6tw==",
+      "sourceRef": "npm:@ai-sdk/fal@3.0.102",
+      "testRef": "a57710c493348f2f5f67140938910ea2d23fbfee",
       "testRefRelationship": "matching-release",
       "contractFamilies": [
         "ImageModelV4",
@@ -299,34 +299,34 @@
         "TranscriptionModelV4",
         "VideoModelV4"
       ],
-      "contractReview": "Published JavaScript is identical after normalizing the package version. Refresh the @ai-sdk/fal request identity to 3.0.95."
+      "contractReview": "Preserve queue error text for non-JSON response bodies and use status text for empty responses."
     },
     {
       "name": "@ai-sdk/fish-audio",
-      "reviewedVersion": "3.0.70",
+      "reviewedVersion": "3.0.78",
       "ledgerKind": "provider",
-      "evidence": "`AIProviders.fishAudio`, `FishAudioProvider`, `FishAudioSpeechModel`, `FishAudioTranscriptionModel`, `FishAudio*Tests.swift`; 2026-12-13 delta: Docs/Archive/WeeklyUpstreamAudit20261213.json",
+      "evidence": "Packages/swift-ai-fish-audio/Porting/map.json and the package test suite. Matching-release comparison for 3.0.70 to 3.0.78.",
       "reviewStatus": "imported-reviewed-with-gaps",
-      "archiveIntegrity": "sha512-gYe5D+MCU1bFZ6BLmqp1/SJKV3VJKB6wzPu06l72+HLBbrk9fCubkGTxwDELQL2QaSfDqOLauC3ZCFPLZQIuNQ==",
-      "sourceRef": "npm:@ai-sdk/fish-audio@3.0.70",
-      "testRef": "2c6308e770ace7cbce9d83e953e123571b5119ba",
+      "archiveIntegrity": "sha512-uFRcHAv2xD50X2r8vBq2vTqwHqWQmu1Twn2YAkYdRVwzWjgWQThpv4z/BbN9BvTmvAkUEG/f4h7gWvF4N7u9QA==",
+      "sourceRef": "npm:@ai-sdk/fish-audio@3.0.78",
+      "testRef": "a57710c493348f2f5f67140938910ea2d23fbfee",
       "testRefRelationship": "matching-release",
       "contractFamilies": [
         "ProviderV4",
         "SpeechModelV4",
         "TranscriptionModelV4"
       ],
-      "contractReview": "Published JavaScript is identical after normalizing the package version. Refresh the @ai-sdk/fish-audio request identity to 3.0.70."
+      "contractReview": "Send the transcription model in the model header. Preserve existing multipart fields and authentication."
     },
     {
       "name": "@ai-sdk/fireworks",
-      "reviewedVersion": "3.0.109",
+      "reviewedVersion": "3.0.116",
       "ledgerKind": "provider",
-      "evidence": "`AIProviders.fireworks`, `FireworksProviderTests.swift`; 2026-12-13 delta: Docs/Archive/WeeklyUpstreamAudit20261213.json",
+      "evidence": "Packages/swift-ai-fireworks/Porting/map.json and the package test suite. Matching-release comparison for 3.0.109 to 3.0.116.",
       "reviewStatus": "imported-reviewed-with-gaps",
-      "archiveIntegrity": "sha512-YTEb25I+aPRxJ8F+7DjOkhnIWzTWtWqjMckUDyej5vb3R7/xTb8slucRtwLE/NKhp/wqZx3CeNzdglYn7oK0Lw==",
-      "sourceRef": "npm:@ai-sdk/fireworks@3.0.109",
-      "testRef": "2c6308e770ace7cbce9d83e953e123571b5119ba",
+      "archiveIntegrity": "sha512-KKSoelQhgArU/RH40Qvqf7MXoZacTM560eio1wU1pyb64TS7yvYAQSqV9KX3snd6ZltWJkBwofVVYmcaZ1ElcA==",
+      "sourceRef": "npm:@ai-sdk/fireworks@3.0.116",
+      "testRef": "a57710c493348f2f5f67140938910ea2d23fbfee",
       "testRefRelationship": "matching-release",
       "contractFamilies": [
         "EmbeddingModelV4",
@@ -334,17 +334,17 @@
         "LanguageModelV4",
         "ProviderV4"
       ],
-      "contractReview": "Tree-shakeable Zod imports and type inference preserve the provider schemas and wire behavior. Refresh the @ai-sdk/fireworks request identity to 3.0.109."
+      "contractReview": "The published runtime matches after normalizing the version, whitespace and comments. Refresh the request identity. TypeScript model option inference is specific to the upstream API."
     },
     {
       "name": "@ai-sdk/gateway",
-      "reviewedVersion": "4.0.167",
+      "reviewedVersion": "4.0.180",
       "ledgerKind": "provider",
-      "evidence": "Packages/swift-ai-gateway/Porting/upstream-tests.json and Docs/Archive/WeeklyUpstreamAudit20261213.json",
+      "evidence": "Packages/swift-ai-gateway/Porting/map.json and the package test suite. Matching-release comparison for 4.0.167 to 4.0.180.",
       "reviewStatus": "imported-reviewed-with-gaps",
-      "archiveIntegrity": "sha512-VonYPckLc/AtydRUcgEj0NbazkY65uHBcpp/V1KyIPpofIqL+HaP2hjf86qRq7GLPuhDQtoxQi0JUW3rtqipSg==",
-      "sourceRef": "npm:@ai-sdk/gateway@4.0.167",
-      "testRef": "2c6308e770ace7cbce9d83e953e123571b5119ba",
+      "archiveIntegrity": "sha512-JPgnzUlyiu9Olu2Fie4eHbJ+8V2azMpWZ++jA5HQzRelQVno3qBfkymlj59DkpF20ObgX3uZ/bW5l7cNOTAsCg==",
+      "sourceRef": "npm:@ai-sdk/gateway@4.0.180",
+      "testRef": "a57710c493348f2f5f67140938910ea2d23fbfee",
       "testRefRelationship": "matching-release",
       "contractFamilies": [
         "DecisionModelV4",
@@ -360,49 +360,49 @@
         "TranscriptionModelV4",
         "VideoModelV4"
       ],
-      "contractReview": "Refresh the Gateway request identifier and verify Live input and context validation with the 4.0.167 scenarios. Swift already validates single-part messages and omits unset properties. Existing open model strings accept the additional upstream IDs."
+      "contractReview": "Expose the 544-model static catalog and namespace support, verify signed webhooks, add GPT Live 1.2 and speech eagerness, forward video input and image media types and preserve credentials in application data while redacting telemetry. Limit automatic Vercel OIDC headers to the default origin. Node request context, TypeScript generation and Fetch body cloning are platform-specific."
     },
     {
       "name": "@ai-sdk/gmicloud",
-      "reviewedVersion": "3.0.78",
+      "reviewedVersion": "3.0.85",
       "ledgerKind": "provider",
-      "evidence": "`AIProviders.gmiCloud`, `GMICloudProvider`, `OpenAICompatibleChatModel`, `GMICloudProviderTests.swift`; 2026-12-13 delta: Docs/Archive/WeeklyUpstreamAudit20261213.json",
+      "evidence": "Packages/swift-ai-gmicloud/Porting/map.json and the package test suite. Matching-release comparison for 3.0.78 to 3.0.85.",
       "reviewStatus": "imported-reviewed-with-gaps",
-      "archiveIntegrity": "sha512-mp+oTsjEKxZ4R10myX6LrgQokJo15O0uXuVBwaF19gfFlTxn0VbgunfpgnH/+W1w30l3bTPdkX6KLPsJX0CtgA==",
-      "sourceRef": "npm:@ai-sdk/gmicloud@3.0.78",
-      "testRef": "2c6308e770ace7cbce9d83e953e123571b5119ba",
+      "archiveIntegrity": "sha512-zFB3GVrwwIm62aB1YjznRLMkMUsnc9ZmCz68lDYRFqP9Aamxm6xf29VDq21ZVcxsG4RASDWhjRoetAc2Jkfk/w==",
+      "sourceRef": "npm:@ai-sdk/gmicloud@3.0.85",
+      "testRef": "a57710c493348f2f5f67140938910ea2d23fbfee",
       "testRefRelationship": "matching-release",
       "contractFamilies": [
         "LanguageModelV4",
         "ProviderV4"
       ],
-      "contractReview": "Published JavaScript is identical after normalizing the package version. Refresh the @ai-sdk/gmicloud request identity to 3.0.78."
+      "contractReview": "Update the request identity. The published source behavior is unchanged. The bundle changes generated declarations and JavaScript formatting."
     },
     {
       "name": "@ai-sdk/gladia",
-      "reviewedVersion": "3.0.93",
+      "reviewedVersion": "3.0.100",
       "ledgerKind": "provider",
-      "evidence": "`AIProviders.gladia`, `GladiaTranscriptionModel`, `GladiaProviderTests.swift`; 2026-12-13 delta: Docs/Archive/WeeklyUpstreamAudit20261213.json",
+      "evidence": "Packages/swift-ai-gladia/Porting/map.json and the package test suite. Matching-release comparison for 3.0.93 to 3.0.100.",
       "reviewStatus": "imported-reviewed-with-gaps",
-      "archiveIntegrity": "sha512-XlFtuu+fYncesduIiUlrZTkAzUcG6/aGFF5pAGRRfMbiL5pY5LP0ffEDJy8yAj1dX5iAvNYiNhV6CWmcJYWBWA==",
-      "sourceRef": "npm:@ai-sdk/gladia@3.0.93",
-      "testRef": "2c6308e770ace7cbce9d83e953e123571b5119ba",
+      "archiveIntegrity": "sha512-6ytDreASCKsCsOgMTPPmloOP6sFDx8wwcJp0UHUTMT9CF1SblAF2RuCFY1peAiA1nuLwx8S9qK02prryihpTNw==",
+      "sourceRef": "npm:@ai-sdk/gladia@3.0.100",
+      "testRef": "a57710c493348f2f5f67140938910ea2d23fbfee",
       "testRefRelationship": "matching-release",
       "contractFamilies": [
         "ProviderV4",
         "TranscriptionModelV4"
       ],
-      "contractReview": "Published JavaScript is identical after normalizing the package version. Refresh the @ai-sdk/gladia request identity to 3.0.93."
+      "contractReview": "The published runtime matches after normalizing the version, whitespace and comments. Refresh the request identity. TypeScript model option inference is specific to the upstream API."
     },
     {
       "name": "@ai-sdk/google",
-      "reviewedVersion": "4.0.139",
+      "reviewedVersion": "4.0.149",
       "ledgerKind": "provider",
-      "evidence": "Packages/swift-ai-google/Porting/upstream-tests.json and Docs/Archive/WeeklyUpstreamAudit20261213.json",
+      "evidence": "Packages/swift-ai-google/Porting/map.json and the package test suite. Matching-release comparison for 4.0.139 to 4.0.149.",
       "reviewStatus": "imported-reviewed-with-gaps",
-      "archiveIntegrity": "sha512-VXhPsCwVp/vX5RRCR00/Y3i0l77QiKBW/2ZAHGBOrQAZAAlC05VnPBQoqN1o82rmW7Yq4qF3z6sGTdpEJ5TzWg==",
-      "sourceRef": "npm:@ai-sdk/google@4.0.139",
-      "testRef": "2c6308e770ace7cbce9d83e953e123571b5119ba",
+      "archiveIntegrity": "sha512-3Ojtf8AR4fAy7beuJQAt143oUWCEByVDyEEjWGQlOvaDrXKGYDnXCPUbDhjba7NvNgnmcab1wyjPbNqk1vobBA==",
+      "sourceRef": "npm:@ai-sdk/google@4.0.149",
+      "testRef": "a57710c493348f2f5f67140938910ea2d23fbfee",
       "testRefRelationship": "matching-release",
       "contractFamilies": [
         "DecisionModelV4",
@@ -417,19 +417,20 @@
         "TranscriptionModelV4",
         "VideoModelV4"
       ],
-      "contractReview": "Support Gemini Nano Banana 3, 8K output, image tasks, base images and masks. Preserve signed built-in tool calls, errors and MCP identity in Interactions history and streams. Image references are language model file options. The image model still rejects a separate mask. Unknown provider-executed tools are dropped with warnings. Client functions retain their own step types."
+      "contractReview": "Add Gemini Helium and Decisions 2, Gemini Live Interactions, per-file processing and cache controls. Validate upload and realtime token responses at public endpoints. Swift uses typed URL references, native event streams and explicit turn detection."
     },
     {
       "name": "@ai-sdk/google-vertex",
-      "reviewedVersion": "5.0.161",
+      "reviewedVersion": "5.0.172",
       "ledgerKind": "provider",
-      "evidence": "Packages/swift-ai-google-vertex/Porting/upstream-tests.json and Docs/Archive/WeeklyUpstreamAudit20261213.json",
+      "evidence": "Packages/swift-ai-google-vertex/Porting/map.json and the package test suite. Matching-release comparison for 5.0.161 to 5.0.172.",
       "reviewStatus": "imported-reviewed-with-gaps",
-      "archiveIntegrity": "sha512-/F/jD1r1yiPdCvnQycUFkV4OVhR7MMTTDqTt7Yz39iRK3no+KjhiLKek6rztyG6K9T2n/vb7aN/HB211ys79PQ==",
-      "sourceRef": "npm:@ai-sdk/google-vertex@5.0.161",
-      "testRef": "2c6308e770ace7cbce9d83e953e123571b5119ba",
+      "archiveIntegrity": "sha512-m8TSnWAjlkaa9ecw+6c+h+IHqmHjdNuFfGPG64G1aEy5kzPMuqBm4B5rGDCW6GThM7gIzmCz72wMd3IrqDISJQ==",
+      "sourceRef": "npm:@ai-sdk/google-vertex@5.0.172",
+      "testRef": "a57710c493348f2f5f67140938910ea2d23fbfee",
       "testRefRelationship": "matching-release",
       "contractFamilies": [
+        "DecisionModelV4",
         "EmbeddingModelV4",
         "ImageModelV4",
         "LanguageModelV4",
@@ -438,90 +439,90 @@
         "TranscriptionModelV4",
         "VideoModelV4"
       ],
-      "contractReview": "Adopt the shared Google signed Interactions replay and image metadata on Vertex AI. Requires swift-ai-google 1.8.0. Vertex 5.0.161 preserves embedding slice behavior. The direct test edits remove unused bindings or casts. GoogleVertexFileInspectionTests covers a signed MCP round trip through the shared converter."
+      "contractReview": "Route Decisions to a location-scoped endpoint with OAuth or a service account. Reject Express Mode for Decisions, forward cache controls and retain raw Gemini image usage in both namespaces. Edge Fetch mocks and TypeScript option inference are platform-specific."
     },
     {
       "name": "@ai-sdk/groq",
-      "reviewedVersion": "4.0.95",
+      "reviewedVersion": "4.0.102",
       "ledgerKind": "provider",
-      "evidence": "`AIProviders.groq`, `GroqLanguageModel`, `GroqTranscriptionModel`, `GroqProviderTests.swift`; 2026-12-13 delta: Docs/Archive/WeeklyUpstreamAudit20261213.json",
+      "evidence": "Packages/swift-ai-groq/Porting/map.json and the package test suite. Matching-release comparison for 4.0.95 to 4.0.102.",
       "reviewStatus": "imported-reviewed-with-gaps",
-      "archiveIntegrity": "sha512-50l26ev0zC8z2Paslj1f/afAYnImnU9Hfq64LAw1Y9OMJxsxjrFQk5AnoSvStSTqxoYriyp2ApsglcWUu4RjdA==",
-      "sourceRef": "npm:@ai-sdk/groq@4.0.95",
-      "testRef": "2c6308e770ace7cbce9d83e953e123571b5119ba",
+      "archiveIntegrity": "sha512-Ix/cbHuQB3ug5igZDsjSIMWVu2vRzV8c820TLT1u+kVgIRPvePIhzgdk20qVqCwS94pXDN6xcNKMrXyu/tgReg==",
+      "sourceRef": "npm:@ai-sdk/groq@4.0.102",
+      "testRef": "a57710c493348f2f5f67140938910ea2d23fbfee",
       "testRefRelationship": "matching-release",
       "contractFamilies": [
         "LanguageModelV4",
         "ProviderV4",
         "TranscriptionModelV4"
       ],
-      "contractReview": "Published JavaScript is identical after normalizing the package version. Refresh the @ai-sdk/groq request identity to 4.0.95."
+      "contractReview": "Update the request identity. The release changes provider option inference in TypeScript. The native options and the published model entries have the same runtime contract."
     },
     {
       "name": "@ai-sdk/heygen",
-      "reviewedVersion": "3.0.36",
+      "reviewedVersion": "3.0.43",
       "ledgerKind": "provider",
-      "evidence": "`AIProviders.heyGen`, `HeyGenVideoModel`, `HeyGenVideoModelOptions`, `HeyGenVideoAsset`, `HeyGen*Tests.swift`; 2026-12-13 delta: Docs/Archive/WeeklyUpstreamAudit20261213.json",
+      "evidence": "Packages/swift-ai-heygen/Porting/map.json and the package test suite. Matching-release comparison for 3.0.36 to 3.0.43.",
       "reviewStatus": "imported-reviewed-with-gaps",
-      "archiveIntegrity": "sha512-LDkeVN5/uEeURWcIyjExS1VUF855agRHoJoqCQyS+/WW1wGhAV3eOcXPKMA4fFby7LQT33Li3FMuClGIoMe8yg==",
-      "sourceRef": "npm:@ai-sdk/heygen@3.0.36",
-      "testRef": "2c6308e770ace7cbce9d83e953e123571b5119ba",
+      "archiveIntegrity": "sha512-KCpys46IQ3sicbjNCbnvTxu8EgKhJO5xz9uk75JMnHYc3vSb68MSFRNy1dyZZ2Z35REtdc7luCpxpDa/Srx1HA==",
+      "sourceRef": "npm:@ai-sdk/heygen@3.0.43",
+      "testRef": "a57710c493348f2f5f67140938910ea2d23fbfee",
       "testRefRelationship": "matching-release",
       "contractFamilies": [
         "DecisionModelV4",
         "ProviderV4",
         "VideoModelV4"
       ],
-      "contractReview": "Published JavaScript is identical after normalizing the package version. Refresh the @ai-sdk/heygen request identity to 3.0.36."
+      "contractReview": "Update the request identity. The published source behavior is unchanged. The bundle changes generated declarations and JavaScript formatting."
     },
     {
       "name": "@ai-sdk/huggingface",
-      "reviewedVersion": "2.0.107",
+      "reviewedVersion": "2.0.114",
       "ledgerKind": "provider",
-      "evidence": "`AIProviders.huggingFace`, `HuggingFaceProvider`, `HuggingFaceResponsesLanguageModel`, `HuggingFaceProviderTests.swift`; 2026-12-13 delta: Docs/Archive/WeeklyUpstreamAudit20261213.json",
+      "evidence": "Packages/swift-ai-huggingface/Porting/map.json and the package test suite. Matching-release comparison for 2.0.107 to 2.0.114.",
       "reviewStatus": "imported-reviewed-with-gaps",
-      "archiveIntegrity": "sha512-oYg2iO1z2ttqWOx8zvV04o6cDZ0FwBNplB4uWlSFLGtANiPfUCcjiMw9chyREzcCqJeCU0eH5ZAYhIyB5TunRw==",
-      "sourceRef": "npm:@ai-sdk/huggingface@2.0.107",
-      "testRef": "2c6308e770ace7cbce9d83e953e123571b5119ba",
+      "archiveIntegrity": "sha512-He/6xISczlEw43ueXUPnK38H0IjhyMthxkD/d/VEkemneNijkHwLaGMT7OefImS13Hgl1UWrkuwkm1GksKqGuA==",
+      "sourceRef": "npm:@ai-sdk/huggingface@2.0.114",
+      "testRef": "a57710c493348f2f5f67140938910ea2d23fbfee",
       "testRefRelationship": "matching-release",
       "contractFamilies": [
         "LanguageModelV4",
         "ProviderV4"
       ],
-      "contractReview": "The shared record guard for error and response.failed events matches Swift object decoding. Keep the independent Swift request identifier."
+      "contractReview": "Update the request identity. The release changes provider option inference in TypeScript. The native options and the published model entries have the same runtime contract."
     },
     {
       "name": "@ai-sdk/hume",
-      "reviewedVersion": "3.0.92",
+      "reviewedVersion": "3.0.99",
       "ledgerKind": "provider",
-      "evidence": "`AIProviders.hume`, `HumeSpeechModel`, `HumeProviderTests.swift`; 2026-12-13 delta: Docs/Archive/WeeklyUpstreamAudit20261213.json",
+      "evidence": "Packages/swift-ai-hume/Porting/map.json and the package test suite. Matching-release comparison for 3.0.92 to 3.0.99.",
       "reviewStatus": "imported-reviewed-with-gaps",
-      "archiveIntegrity": "sha512-JtS4faXYh2P8M0ppNGLjqMAc3wUnLkVNPSn20u2e0/ginKvDoDCbSKoDNsy1D6GOS2MvRwBCg5a9tqiwrhQmSA==",
-      "sourceRef": "npm:@ai-sdk/hume@3.0.92",
-      "testRef": "2c6308e770ace7cbce9d83e953e123571b5119ba",
+      "archiveIntegrity": "sha512-nU1TE7aHtSnGwxwWVEJu84d0RbCAQD42SMdobHodNhu2sCruKXJinEdInm4joeGBhlYbl0iZeyXPEy48FX/yLQ==",
+      "sourceRef": "npm:@ai-sdk/hume@3.0.99",
+      "testRef": "a57710c493348f2f5f67140938910ea2d23fbfee",
       "testRefRelationship": "matching-release",
       "contractFamilies": [
         "ProviderV4",
         "SpeechModelV4"
       ],
-      "contractReview": "Published JavaScript is identical after normalizing the package version. Refresh the @ai-sdk/hume request identity to 3.0.92."
+      "contractReview": "The published runtime matches after normalizing the version, whitespace and comments. Refresh the request identity. TypeScript model option inference is specific to the upstream API."
     },
     {
       "name": "@ai-sdk/klingai",
-      "reviewedVersion": "4.0.96",
+      "reviewedVersion": "4.0.103",
       "ledgerKind": "provider",
-      "evidence": "KlingAIV4Tests.swift, KlingAIProviderTests.swift and Packages/swift-ai-klingai/Porting/upstream-tests.json",
+      "evidence": "Packages/swift-ai-klingai/Porting/map.json and the package test suite. Matching-release comparison for 4.0.96 to 4.0.103.",
       "reviewStatus": "imported-reviewed-with-gaps",
-      "archiveIntegrity": "sha512-B1Hcq8SLEeATZyC0IeG3zObMzW6yH6MimJTdXvuTVStoTV4f9o5KObF/H8yNK6PcKLzE/iZ/cd+nAGuySyISWw==",
-      "sourceRef": "npm:@ai-sdk/klingai@4.0.96",
-      "testRef": "2c6308e770ace7cbce9d83e953e123571b5119ba",
+      "archiveIntegrity": "sha512-AqJDfliZBfocMj4Qcm8+nqwR2dAHG/bTjSaQkXS7QkQaaO58oLfNcvQq+X6E3NizaLYvzZYRGRxAE6Or8nfeHA==",
+      "sourceRef": "npm:@ai-sdk/klingai@4.0.103",
+      "testRef": "a57710c493348f2f5f67140938910ea2d23fbfee",
       "testRefRelationship": "matching-release",
       "contractFamilies": [
         "ImageModelV4",
         "ProviderV4",
         "VideoModelV4"
       ],
-      "contractReview": "Kling 4 image and video generation with key-only authentication, task queries, input routing, validated downloads, billing and usage. Preserve legacy video passthrough."
+      "contractReview": "Route Kling 4.5 Preview text, first/last frame and draft rendering requests. Validate endpoint selection and forward output IDs and resolution."
     },
     {
       "name": "@ai-sdk/lmnt",
@@ -538,44 +539,44 @@
     },
     {
       "name": "@ai-sdk/luma",
-      "reviewedVersion": "3.0.95",
+      "reviewedVersion": "3.0.102",
       "ledgerKind": "provider",
-      "evidence": "`AIProviders.luma`, `LumaImageModel`, `LumaProviderTests.swift`; 2026-12-13 delta: Docs/Archive/WeeklyUpstreamAudit20261213.json",
+      "evidence": "Packages/swift-ai-luma/Porting/map.json and the package test suite. Matching-release comparison for 3.0.95 to 3.0.102.",
       "reviewStatus": "imported-reviewed-with-gaps",
-      "archiveIntegrity": "sha512-gU7rT3xedks9Q8Nm3chXAM+/5ztLqz0fbyy5Ch9MebPWsIGde78v7n4Vbni7XyhJsRWedaGbirEdjmvul8pk+Q==",
-      "sourceRef": "npm:@ai-sdk/luma@3.0.95",
-      "testRef": "2c6308e770ace7cbce9d83e953e123571b5119ba",
+      "archiveIntegrity": "sha512-vRv8/6ZdnDSzTYVgYJoI+SyB0YY3ealFMDVhfUlqUpYJMliv+qtZWQS4GmXD3u51Ho1DuDHXWTjqn/x9iRFyXw==",
+      "sourceRef": "npm:@ai-sdk/luma@3.0.102",
+      "testRef": "a57710c493348f2f5f67140938910ea2d23fbfee",
       "testRefRelationship": "matching-release",
       "contractFamilies": [
         "ImageModelV4",
         "ProviderV4"
       ],
-      "contractReview": "Published JavaScript is identical after normalizing the package version. Refresh the @ai-sdk/luma request identity to 3.0.95."
+      "contractReview": "The published runtime matches after normalizing the version, whitespace and comments. Refresh the request identity. TypeScript model option inference is specific to the upstream API."
     },
     {
       "name": "@ai-sdk/mcp",
-      "reviewedVersion": "2.0.115",
+      "reviewedVersion": "2.0.122",
       "ledgerKind": "provider",
-      "evidence": "Packages/swift-ai-mcp/Porting/upstream-tests.json and Docs/Archive/WeeklyUpstreamAudit20261213.json",
+      "evidence": "Packages/swift-ai-mcp/Porting/map.json and the package test suite. Matching-release comparison for 2.0.115 to 2.0.122.",
       "reviewStatus": "imported-reviewed-with-gaps",
-      "archiveIntegrity": "sha512-2U3geBPLuyzaWWYlxOqM+8grCxG4utAPnx2/D/ZCgVm1e0JaZPk1inkcTS4SODuhQqKoZSm3tppEFAsXPUT6BA==",
-      "sourceRef": "npm:@ai-sdk/mcp@2.0.115",
-      "testRef": "2c6308e770ace7cbce9d83e953e123571b5119ba",
+      "archiveIntegrity": "sha512-rqYzyeIV1+2HIAHkFkBupYKPGoRuWO5zIlAv07eNk5fWe6j6xlHSIt85/KtVkcXm8/yetwhhIe1YPaThEoRexg==",
+      "sourceRef": "npm:@ai-sdk/mcp@2.0.122",
+      "testRef": "a57710c493348f2f5f67140938910ea2d23fbfee",
       "testRefRelationship": "matching-release",
       "contractFamilies": [
         "MCPClient"
       ],
-      "contractReview": "Bound automatic MCP tool pagination, route progress and cancellation, and add acknowledged change subscriptions on protocol 2026-07-28. Client identity stays at 1.0.0. The HTTP user agent follows the 2.0.115 archive. Custom transports retain default implementations and can opt into inbound notifications. Manual pagination stays unbounded."
+      "contractReview": "Forward pagination cursors for resource templates, restrict retries after possible delivery to repeatable tools and guard OAuth metadata and token parsing. Preserve the configured origin for long loopback hosts and reject cross-origin credentials."
     },
     {
       "name": "@ai-sdk/minimax",
-      "reviewedVersion": "3.0.97",
+      "reviewedVersion": "3.0.105",
       "ledgerKind": "provider",
-      "evidence": "`AIProviders.miniMax`, `MiniMaxProvider`, `AnthropicLanguageModel`, `MiniMaxVideoModel`, `MiniMaxProviderTests.swift`, `MediaStatusRedirectUpstreamTests.swift`; 2026-12-13 delta: Docs/Archive/WeeklyUpstreamAudit20261213.json",
+      "evidence": "Packages/swift-ai-minimax/Porting/map.json and the package test suite. Matching-release comparison for 3.0.97 to 3.0.105.",
       "reviewStatus": "imported-reviewed-with-gaps",
-      "archiveIntegrity": "sha512-8XnykvI3xDKlw3a4WaYfNaeIrbhvDaIHV6fnPQ4s1w109mQChhvmfrRR+yZwXP/0f60qzWjx2DacW4Va5+KI1w==",
-      "sourceRef": "npm:@ai-sdk/minimax@3.0.97",
-      "testRef": "2c6308e770ace7cbce9d83e953e123571b5119ba",
+      "archiveIntegrity": "sha512-cvzQuzti9/3tjqzE8QwaoJFEHsV6XlzdbMOEi5/4+f/cGQb+fbt9zh3Hf9N41Sf7cisuJRwZdSLU0yLbkNrW6w==",
+      "sourceRef": "npm:@ai-sdk/minimax@3.0.105",
+      "testRef": "a57710c493348f2f5f67140938910ea2d23fbfee",
       "testRefRelationship": "matching-release",
       "contractFamilies": [
         "ImageModelV4",
@@ -583,17 +584,17 @@
         "ProviderV4",
         "VideoModelV4"
       ],
-      "contractReview": "Published JavaScript is identical after normalizing the package version. Refresh the @ai-sdk/minimax request identity to 3.0.97."
+      "contractReview": "Refresh the provider identity and retain native options for chat, image and video."
     },
     {
       "name": "@ai-sdk/mistral",
-      "reviewedVersion": "4.0.99",
+      "reviewedVersion": "4.0.107",
       "ledgerKind": "provider",
-      "evidence": "`AIProviders.mistral`, `MistralLanguageModel`, `MistralEmbeddingModel`, `MistralTranscriptionModel`, `MistralSpeechModel`, `PerplexityMistralUpstreamTests.swift`; 2026-12-13 delta: Docs/Archive/WeeklyUpstreamAudit20261213.json",
+      "evidence": "Packages/swift-ai-mistral/Porting/map.json and the package test suite. Matching-release comparison for 4.0.99 to 4.0.107.",
       "reviewStatus": "imported-reviewed-with-gaps",
-      "archiveIntegrity": "sha512-seDyJ52aYBWGogZGt/ZU4n27PZp58WehJKkAymizJqtxejIsQzWFG6eSqVih+6QURvh7g9fLIUg2I9qbTEAT1Q==",
-      "sourceRef": "npm:@ai-sdk/mistral@4.0.99",
-      "testRef": "2c6308e770ace7cbce9d83e953e123571b5119ba",
+      "archiveIntegrity": "sha512-PhC7E2H+mKiJw3ETIPpmFDahsSUK0QTTgeQIspaEJQb+pRTIrTVr1/i+JivBJwQctmmtWBnTA72PS2iP74HT1A==",
+      "sourceRef": "npm:@ai-sdk/mistral@4.0.107",
+      "testRef": "a57710c493348f2f5f67140938910ea2d23fbfee",
       "testRefRelationship": "matching-release",
       "contractFamilies": [
         "EmbeddingModelV4",
@@ -603,49 +604,49 @@
         "SpeechModelV4",
         "TranscriptionModelV4"
       ],
-      "contractReview": "Chat and stream usage now split reasoning from text and preserve raw usage. Null reasoning remains absent and text is clamped at zero."
+      "contractReview": "Add Mistral 5 Flash and Nano capability rows and map their supported reasoning efforts."
     },
     {
       "name": "@ai-sdk/moonshotai",
-      "reviewedVersion": "3.0.104",
+      "reviewedVersion": "3.0.111",
       "ledgerKind": "provider",
-      "evidence": "`AIProviders.moonshotAI`, `MoonshotLanguageModel`, `MoonshotAIProviderTests.swift`; 2026-12-13 delta: Docs/Archive/WeeklyUpstreamAudit20261213.json",
+      "evidence": "Packages/swift-ai-moonshotai/Porting/map.json and the package test suite. Matching-release comparison for 3.0.104 to 3.0.111.",
       "reviewStatus": "imported-reviewed-with-gaps",
-      "archiveIntegrity": "sha512-h024CwfaHBq7cklEpeyLNwgzfEAqWQCZMu3kvJw7z++kqLYrsDZF35eKyahAdGbatFfa6uvKeArO0oc6mlGC3Q==",
-      "sourceRef": "npm:@ai-sdk/moonshotai@3.0.104",
-      "testRef": "2c6308e770ace7cbce9d83e953e123571b5119ba",
+      "archiveIntegrity": "sha512-9gpTxie6sGznuJpKX5F6TaB30OT2EG5sRE4dMGeZ5zD+UDQWg3POMEY1UvXPzhG0igANI38mfDhwQfVK1KYTqQ==",
+      "sourceRef": "npm:@ai-sdk/moonshotai@3.0.111",
+      "testRef": "a57710c493348f2f5f67140938910ea2d23fbfee",
       "testRefRelationship": "matching-release",
       "contractFamilies": [
         "LanguageModelV4",
         "ProviderV4"
       ],
-      "contractReview": "Published JavaScript is identical after normalizing the package version. Refresh the @ai-sdk/moonshotai request identity to 3.0.104."
+      "contractReview": "The published runtime matches after normalizing the version, whitespace and comments. Refresh the request identity. TypeScript model option inference is specific to the upstream API."
     },
     {
       "name": "@ai-sdk/open-responses",
-      "reviewedVersion": "2.0.99",
+      "reviewedVersion": "2.0.106",
       "ledgerKind": "provider",
-      "evidence": "`AIProviders.openResponses`, `ResponsesRequestMode.openResponses`, `OpenResponsesTools`, `ResponsesEndpointTests.swift`, `OpenAIResponsesMessageConversionTests.swift`; 2026-12-13 delta: Docs/Archive/WeeklyUpstreamAudit20261213.json",
+      "evidence": "Packages/swift-ai-open-responses/Porting/map.json and the package test suite. Matching-release comparison for 2.0.99 to 2.0.106.",
       "reviewStatus": "imported-reviewed-with-gaps",
-      "archiveIntegrity": "sha512-aERtBAg8t8pyJvv8l4Ov9BcMhOpb9FrEJ93S4ongobox+X1cHBi372HQnehI8JNZ6KPID+dgxZM6MpFjcJXZPA==",
-      "sourceRef": "npm:@ai-sdk/open-responses@2.0.99",
-      "testRef": "2c6308e770ace7cbce9d83e953e123571b5119ba",
+      "archiveIntegrity": "sha512-7GFwVMqdF42Bt9dRfIoiZwwAQ0KaejG/SLSBkD/swt93G7kzF9kAZtWH35DrjAgVB3lRO2baLvH3fpJnzuVXdw==",
+      "sourceRef": "npm:@ai-sdk/open-responses@2.0.106",
+      "testRef": "a57710c493348f2f5f67140938910ea2d23fbfee",
       "testRefRelationship": "matching-release",
       "contractFamilies": [
         "LanguageModelV4",
         "ProviderV4"
       ],
-      "contractReview": "Tree-shakeable Zod imports and type inference preserve the provider schemas and wire behavior. Refresh the @ai-sdk/open-responses request identity to 2.0.99."
+      "contractReview": "The published runtime matches after normalizing the version, whitespace and comments. Refresh the request identity. TypeScript model option inference is specific to the upstream API."
     },
     {
       "name": "@ai-sdk/openai",
-      "reviewedVersion": "4.0.134",
+      "reviewedVersion": "4.0.144",
       "ledgerKind": "provider",
-      "evidence": "Packages/swift-ai-openai/Porting/upstream-tests.json and Docs/Archive/WeeklyUpstreamAudit20261213.json",
+      "evidence": "Packages/swift-ai-openai/Porting/map.json and the package test suite. Matching-release comparison for 4.0.134 to 4.0.144.",
       "reviewStatus": "imported-reviewed-with-gaps",
-      "archiveIntegrity": "sha512-KCkHSc22EoqCXaxfI6mgYAZz/eng2sP5uO6zsu5Nu+HHZeEADJeRaQFhoxGWcNlR4vUUTASAOU4m3qRV1dm1oA==",
-      "sourceRef": "npm:@ai-sdk/openai@4.0.134",
-      "testRef": "2c6308e770ace7cbce9d83e953e123571b5119ba",
+      "archiveIntegrity": "sha512-h7jr9xOYoj9Q1BfWyby3m7cxq9Ir/NpwI0fcfIqiGvMhdGXlxvj0e1MqEmX94rSQDYGg7QFuONfUAHMiJW7Sfg==",
+      "sourceRef": "npm:@ai-sdk/openai@4.0.144",
+      "testRef": "a57710c493348f2f5f67140938910ea2d23fbfee",
       "testRefRelationship": "matching-release",
       "contractFamilies": [
         "DecisionModelV4",
@@ -659,17 +660,17 @@
         "SpeechTranslationModelV4",
         "TranscriptionModelV4"
       ],
-      "contractReview": "Add Responses audio and hosted or client video understanding on gpt-6.3-astra. Support a custom Responses provider option key and control automatic encrypted reasoning with previousResponseId. Chat and dated snapshots do not acquire media support. Clients fulfill video metadata and read calls. Client execution defaults to stateless requests without a conversation and rejects previousResponseId."
+      "contractReview": "Server realtime connections, isolated event mapping, GPT Live 1.2, image search, cache breakpoints with provider prefixes and Responses replay."
     },
     {
       "name": "@ai-sdk/openai-compatible",
-      "reviewedVersion": "3.0.105",
+      "reviewedVersion": "3.0.112",
       "ledgerKind": "provider",
-      "evidence": "`AIProviders.openAICompatible`, `OpenAICompatibleProvider`, `OpenAICompatibleTests.swift`; 2026-12-13 delta: Docs/Archive/WeeklyUpstreamAudit20261213.json",
+      "evidence": "Packages/swift-ai-openai-compatible/Porting/map.json and the package test suite. Matching-release comparison for 3.0.105 to 3.0.112.",
       "reviewStatus": "imported-reviewed-with-gaps",
-      "archiveIntegrity": "sha512-IXgd8ieolSI+eEssyhndNAGTUCJdrRNIi0kFXQ9+CvMDSs5YC/cruDnxpfS1Dj1EVEX42C2wNoY3mihEiFy1Kw==",
-      "sourceRef": "npm:@ai-sdk/openai-compatible@3.0.105",
-      "testRef": "2c6308e770ace7cbce9d83e953e123571b5119ba",
+      "archiveIntegrity": "sha512-w64DK7qDJYzKd0blOmN3kYW1V0nN39yULNsyC2Cn7FAx4lMlIAZoP27QaME441hQbEP3m6RGPsrWJ4OepGWU1Q==",
+      "sourceRef": "npm:@ai-sdk/openai-compatible@3.0.112",
+      "testRef": "a57710c493348f2f5f67140938910ea2d23fbfee",
       "testRefRelationship": "matching-release",
       "contractFamilies": [
         "EmbeddingModelV4",
@@ -677,17 +678,17 @@
         "LanguageModelV4",
         "ProviderV4"
       ],
-      "contractReview": "Tree-shakeable Zod imports and type inference preserve the provider schemas and wire behavior. Refresh the @ai-sdk/openai-compatible request identity to 3.0.105."
+      "contractReview": "The new TypeScript provider-name generics have no Swift equivalent. Preserve the existing provider namespace and update request identity."
     },
     {
       "name": "@ai-sdk/perplexity",
-      "reviewedVersion": "5.0.47",
+      "reviewedVersion": "5.0.55",
       "ledgerKind": "provider",
-      "evidence": "`AIProviders.perplexity`, `PerplexityLanguageModel`, `PerplexitySonarLanguageModel`, `PerplexityEmbeddingModel`, `PerplexityDecisionModel`, `WeeklyPerplexity20261023Tests.swift`, `PerplexityMistralUpstreamTests.swift`; 2026-12-13 delta: Docs/Archive/WeeklyUpstreamAudit20261213.json",
+      "evidence": "Packages/swift-ai-perplexity/Porting/map.json and the package test suite. Matching-release comparison for 5.0.47 to 5.0.55.",
       "reviewStatus": "imported-reviewed-with-gaps",
-      "archiveIntegrity": "sha512-2JU+e2AWhqr0r5oMVO+n4nqLn0B00fh/x3sUHBSxThYNMhmkZWXUJ2xLof6yJBe2kPku8hCRNciy0tv58g1fqw==",
-      "sourceRef": "npm:@ai-sdk/perplexity@5.0.47",
-      "testRef": "2c6308e770ace7cbce9d83e953e123571b5119ba",
+      "archiveIntegrity": "sha512-kCSGl8CC3o8FW3UrSVYSHPwezA6rpnU1/f0BEdhd9dGf1OA3YqiuccQh0tcj9wa2Q/q5rzLl/Az3+SbFF9t6Fw==",
+      "sourceRef": "npm:@ai-sdk/perplexity@5.0.55",
+      "testRef": "a57710c493348f2f5f67140938910ea2d23fbfee",
       "testRefRelationship": "matching-release",
       "contractFamilies": [
         "DecisionModelV4",
@@ -695,17 +696,17 @@
         "LanguageModelV4",
         "ProviderV4"
       ],
-      "contractReview": "Tree-shakeable Zod imports and type inference preserve the provider schemas and wire behavior. Refresh the @ai-sdk/perplexity request identity to 5.0.47."
+      "contractReview": "Expose the new decision models and aliases in capability lookup and preserve their identifiers in requests."
     },
     {
       "name": "@ai-sdk/prodia",
-      "reviewedVersion": "2.0.95",
+      "reviewedVersion": "2.0.102",
       "ledgerKind": "provider",
-      "evidence": "`AIProviders.prodia`, `ProdiaLanguageModel`, `ProdiaMediaModel`, `ProdiaProviderTests.swift`; 2026-12-13 delta: Docs/Archive/WeeklyUpstreamAudit20261213.json",
+      "evidence": "Packages/swift-ai-prodia/Porting/map.json and the package test suite. Matching-release comparison for 2.0.95 to 2.0.102.",
       "reviewStatus": "imported-reviewed-with-gaps",
-      "archiveIntegrity": "sha512-4e+nOEzo/lTGwsiSazbGFZgQgSvMD71nPtIh1x26vLTnoUHQ37sKNMnYY2BG9FYNz5csVoEcFlayK6w/RxNvWg==",
-      "sourceRef": "npm:@ai-sdk/prodia@2.0.95",
-      "testRef": "2c6308e770ace7cbce9d83e953e123571b5119ba",
+      "archiveIntegrity": "sha512-dpi7p11a/2A7JcJwEgNEjGl7VhyNknjh3sRK9MORBCy0CiVjH+P3+fEc9SANdgv51SMZdp67GPNZgZ2n9qJzFA==",
+      "sourceRef": "npm:@ai-sdk/prodia@2.0.102",
+      "testRef": "a57710c493348f2f5f67140938910ea2d23fbfee",
       "testRefRelationship": "matching-release",
       "contractFamilies": [
         "ImageModelV4",
@@ -713,67 +714,67 @@
         "ProviderV4",
         "VideoModelV4"
       ],
-      "contractReview": "Published JavaScript is identical after normalizing the package version. Refresh the @ai-sdk/prodia request identity to 2.0.95."
+      "contractReview": "The published runtime matches after normalizing the version, whitespace and comments. Refresh the request identity. TypeScript model option inference is specific to the upstream API."
     },
     {
       "name": "@ai-sdk/quiverai",
-      "reviewedVersion": "2.0.95",
+      "reviewedVersion": "2.0.103",
       "ledgerKind": "provider",
-      "evidence": "`AIProviders.quiverAI`, `OpenAICompatibleResponsesModel`, `QuiverAITools`, `QuiverAIImageModel`, `QuiverAIProviderTests.swift`; 2026-12-13 delta: Docs/Archive/WeeklyUpstreamAudit20261213.json",
+      "evidence": "Packages/swift-ai-quiverai/Porting/map.json and the package test suite. Matching-release comparison for 2.0.95 to 2.0.103.",
       "reviewStatus": "imported-reviewed-with-gaps",
-      "archiveIntegrity": "sha512-i4kTTrZDBeNDC4A8hRWdyPq3NB3zx2Ek4c8lqdL1Hc3XaU3LMJYFeB9AhcZMj4/re34Vk5YdOqQOp9MBtffPWg==",
-      "sourceRef": "npm:@ai-sdk/quiverai@2.0.95",
-      "testRef": "2c6308e770ace7cbce9d83e953e123571b5119ba",
+      "archiveIntegrity": "sha512-tXXBzuNNxy24pDAmMw3nrrZH8ywlchkugPhQChC1udK4R9oY/iUWUvUmyfwqmqj9ebqL/rcaD95S2iqJiqjbcA==",
+      "sourceRef": "npm:@ai-sdk/quiverai@2.0.103",
+      "testRef": "a57710c493348f2f5f67140938910ea2d23fbfee",
       "testRefRelationship": "matching-release",
       "contractFamilies": [
         "ImageModelV4",
         "LanguageModelV4",
         "ProviderV4"
       ],
-      "contractReview": "Published JavaScript is identical after normalizing the package version. Refresh the @ai-sdk/quiverai request identity to 2.0.95."
+      "contractReview": "Add Arrow 2.5 and Telos, model-specific sampling, per-image MIME types, SVG animation and editing, and error metadata in generation and streaming. Native configuration replaces JS workflow serialization."
     },
     {
       "name": "@ai-sdk/replicate",
-      "reviewedVersion": "3.0.95",
+      "reviewedVersion": "3.0.102",
       "ledgerKind": "provider",
-      "evidence": "`AIProviders.replicate`, `ReplicateImageModel`, `ReplicateVideoModel`, `ReplicateProviderTests.swift`; 2026-12-13 delta: Docs/Archive/WeeklyUpstreamAudit20261213.json",
+      "evidence": "Packages/swift-ai-replicate/Porting/map.json and the package test suite. Matching-release comparison for 3.0.95 to 3.0.102.",
       "reviewStatus": "imported-reviewed-with-gaps",
-      "archiveIntegrity": "sha512-HQhwV7TewASB3OV8t+6QDSplc/JjafRvoquXyae0n6td5CDxH8hCJWBGxLza/nnXePc0y5Oh9vDZiWFJPXkkgg==",
-      "sourceRef": "npm:@ai-sdk/replicate@3.0.95",
-      "testRef": "2c6308e770ace7cbce9d83e953e123571b5119ba",
+      "archiveIntegrity": "sha512-VOkBBIpzwG0siP+Ey2LaPZTQoIp4ihshHMK4xMFFB60Q7HdDgU7O9GNpFkxkFTBVVSk09x/KCrxsnE4SbZeY5Q==",
+      "sourceRef": "npm:@ai-sdk/replicate@3.0.102",
+      "testRef": "a57710c493348f2f5f67140938910ea2d23fbfee",
       "testRefRelationship": "matching-release",
       "contractFamilies": [
         "ImageModelV4",
         "ProviderV4",
         "VideoModelV4"
       ],
-      "contractReview": "Published JavaScript is identical after normalizing the package version. Refresh the @ai-sdk/replicate request identity to 3.0.95."
+      "contractReview": "The published runtime matches after normalizing the version, whitespace and comments. Refresh the request identity. TypeScript model option inference is specific to the upstream API."
     },
     {
       "name": "@ai-sdk/revai",
-      "reviewedVersion": "3.0.92",
+      "reviewedVersion": "3.0.99",
       "ledgerKind": "provider",
-      "evidence": "`AIProviders.revAI`, `RevAITranscriptionModel`, `RevAIProviderTests.swift`; 2026-12-13 delta: Docs/Archive/WeeklyUpstreamAudit20261213.json",
+      "evidence": "Packages/swift-ai-revai/Porting/map.json and the package test suite. Matching-release comparison for 3.0.92 to 3.0.99.",
       "reviewStatus": "imported-reviewed-with-gaps",
-      "archiveIntegrity": "sha512-tvIKlwBWIUltHpGH2LY3PEEiGErXDsyzmRW75PhJWH1PYd6uyr8Q+cpvdOpGoi3yU0vVzT5WHvap1gF/C6Vi6w==",
-      "sourceRef": "npm:@ai-sdk/revai@3.0.92",
-      "testRef": "2c6308e770ace7cbce9d83e953e123571b5119ba",
+      "archiveIntegrity": "sha512-DV7I9/tywWwsdvMheXseK2e88p8lzAh8q2lIq633ShZ01e5HhJ8z/2dPJ24y5RVO9MpeHxXSicfWf1PvvT6Peg==",
+      "sourceRef": "npm:@ai-sdk/revai@3.0.99",
+      "testRef": "a57710c493348f2f5f67140938910ea2d23fbfee",
       "testRefRelationship": "matching-release",
       "contractFamilies": [
         "ProviderV4",
         "TranscriptionModelV4"
       ],
-      "contractReview": "Published JavaScript is identical after normalizing the package version. Refresh the @ai-sdk/revai request identity to 3.0.92."
+      "contractReview": "Support pollTimeoutMs for transcription polling. Omit empty configuration for poll-only calls."
     },
     {
       "name": "@ai-sdk/togetherai",
-      "reviewedVersion": "3.0.108",
+      "reviewedVersion": "3.0.115",
       "ledgerKind": "provider",
-      "evidence": "`AIProviders.togetherAI`, `TogetherAIImageModel`, `TogetherAIRerankingModel`, `TogetherAIProviderTests.swift`; 2026-12-13 delta: Docs/Archive/WeeklyUpstreamAudit20261213.json",
+      "evidence": "Packages/swift-ai-togetherai/Porting/map.json and the package test suite. Matching-release comparison for 3.0.108 to 3.0.115.",
       "reviewStatus": "imported-reviewed-with-gaps",
-      "archiveIntegrity": "sha512-Y1JgJoRUGao1R3zzvsFeez6yVkqCkLf5g8cdHbdB6Y773KYSTH49JjBegKWT/7do53BzB/GHJMhkgYKLDRdJfQ==",
-      "sourceRef": "npm:@ai-sdk/togetherai@3.0.108",
-      "testRef": "2c6308e770ace7cbce9d83e953e123571b5119ba",
+      "archiveIntegrity": "sha512-ww+ID0md3mYSDoW2GneJbuIb9WEH1TMPsd1YgWUZtjd3qSirla4T+9sCK1vfXMoZNniaNaE4FQ7/cRmHpYfxog==",
+      "sourceRef": "npm:@ai-sdk/togetherai@3.0.115",
+      "testRef": "a57710c493348f2f5f67140938910ea2d23fbfee",
       "testRefRelationship": "matching-release",
       "contractFamilies": [
         "EmbeddingModelV4",
@@ -782,40 +783,40 @@
         "ProviderV4",
         "RerankingModelV4"
       ],
-      "contractReview": "Tree-shakeable Zod imports and type inference preserve the provider schemas and wire behavior. Refresh the @ai-sdk/togetherai request identity to 3.0.108."
+      "contractReview": "The published runtime matches after normalizing the version, whitespace and comments. Refresh the request identity. TypeScript model option inference is specific to the upstream API."
     },
     {
       "name": "@ai-sdk/topaz",
-      "reviewedVersion": "3.0.39",
+      "reviewedVersion": "3.0.46",
       "ledgerKind": "provider",
-      "evidence": "`AIProviders.topaz`, `TopazImageModel`, `TopazVideoModel`, `TopazProviderTests.swift`; 2026-12-13 delta: Docs/Archive/WeeklyUpstreamAudit20261213.json",
+      "evidence": "Packages/swift-ai-topaz/Porting/map.json and the package test suite. Matching-release comparison for 3.0.39 to 3.0.46.",
       "reviewStatus": "imported-reviewed-with-gaps",
-      "archiveIntegrity": "sha512-1ryBx0yb51Cyemt6kWMpaeT06OwmNX591mXPmwZeXBxkjOwOCCp9MQfpQyQUiPywbH8HoU7CqbCpRrTMTD/caQ==",
-      "sourceRef": "npm:@ai-sdk/topaz@3.0.39",
-      "testRef": "2c6308e770ace7cbce9d83e953e123571b5119ba",
+      "archiveIntegrity": "sha512-Y0N8fXwXzJn/mMBfsvG2SZon7t11H8bxgf5MtaZhrndtR9hlAe6si/iNoy4w6/1jvxvBEJRAy4k+PZJgMrjqoA==",
+      "sourceRef": "npm:@ai-sdk/topaz@3.0.46",
+      "testRef": "a57710c493348f2f5f67140938910ea2d23fbfee",
       "testRefRelationship": "matching-release",
       "contractFamilies": [
         "ImageModelV4",
         "ProviderV4",
         "VideoModelV4"
       ],
-      "contractReview": "Published JavaScript is identical after normalizing the package version. Refresh the @ai-sdk/topaz request identity to 3.0.39."
+      "contractReview": "The published runtime matches after normalizing the version, whitespace and comments. Refresh the request identity. TypeScript model option inference is specific to the upstream API."
     },
     {
       "name": "@ai-sdk/typesafe-ai",
-      "reviewedVersion": "3.0.51",
+      "reviewedVersion": "3.0.59",
       "ledgerKind": "provider",
-      "evidence": "`AIProviders.typeSafeAI`, `TypeSafeAIProvider`, `TypeSafeAIEvaluationModel`, `TypeSafeAIDecisionModel`, `TypeSafeAIDecisionModelOptions`, `WeeklyCore20261018Tests.swift`, `TypesafeAIProviderTests.swift`, `DecisionProviderTests.swift`; 2026-12-13 delta: Docs/Archive/WeeklyUpstreamAudit20261213.json",
+      "evidence": "Packages/swift-ai-typesafe-ai/Porting/map.json and the package test suite. Matching-release comparison for 3.0.51 to 3.0.59.",
       "reviewStatus": "imported-reviewed-with-gaps",
-      "archiveIntegrity": "sha512-8zOh4uPF6+j4jQiSD90IYLYxyMjqYvZ4cOZn+V/qNQXzb9fFGYsKo/Iup7WOBbmD9NLKnTgGC0lj9D0ULOOFkw==",
-      "sourceRef": "npm:@ai-sdk/typesafe-ai@3.0.51",
-      "testRef": "2c6308e770ace7cbce9d83e953e123571b5119ba",
+      "archiveIntegrity": "sha512-q06FtBGXVflDITqhgqQtrKNIuR2OvtpwEWXBE0ekPm48gZ7iXieYwxrjz9O15qROwzpcjyDVOT1N6ixcGKimWw==",
+      "sourceRef": "npm:@ai-sdk/typesafe-ai@3.0.59",
+      "testRef": "a57710c493348f2f5f67140938910ea2d23fbfee",
       "testRefRelationship": "matching-release",
       "contractFamilies": [
         "DecisionModelV4",
         "ProviderV4"
       ],
-      "contractReview": "Published JavaScript is identical after normalizing the package version. Refresh the @ai-sdk/typesafe-ai request identity to 3.0.51."
+      "contractReview": "Add the Jev 1.16.0 decision model and its catalog capabilities."
     },
     {
       "name": "@ai-sdk/vercel",
@@ -832,30 +833,30 @@
     },
     {
       "name": "@ai-sdk/voyage",
-      "reviewedVersion": "2.0.94",
+      "reviewedVersion": "2.0.101",
       "ledgerKind": "provider",
-      "evidence": "`AIProviders.voyage`, `VoyageEmbeddingModel`, `VoyageRerankingModel`, `VoyageProviderOptionSchemaTests.swift`; 2026-12-13 delta: Docs/Archive/WeeklyUpstreamAudit20261213.json",
+      "evidence": "Packages/swift-ai-voyage/Porting/map.json and the package test suite. Matching-release comparison for 2.0.94 to 2.0.101.",
       "reviewStatus": "imported-reviewed-with-gaps",
-      "archiveIntegrity": "sha512-q+Ghn+W1TFUfW0V8aq3kqXoiBdmXvtafIrDD49K8qg9Psj6/dDYpErVzqANXFIjH/l+rFIhe6leYRRDoUDfEhQ==",
-      "sourceRef": "npm:@ai-sdk/voyage@2.0.94",
-      "testRef": "2c6308e770ace7cbce9d83e953e123571b5119ba",
+      "archiveIntegrity": "sha512-DjcV04kAtZ31Cmk2c+s/dn7O16JLOYVFHzP64vnmrdLyhvKo9794QG44e0qM20emxRDQdAGe/M8iw3ojVvGVeg==",
+      "sourceRef": "npm:@ai-sdk/voyage@2.0.101",
+      "testRef": "a57710c493348f2f5f67140938910ea2d23fbfee",
       "testRefRelationship": "matching-release",
       "contractFamilies": [
         "EmbeddingModelV4",
         "ProviderV4",
         "RerankingModelV4"
       ],
-      "contractReview": "Published JavaScript is identical after normalizing the package version. Refresh the @ai-sdk/voyage request identity to 2.0.94."
+      "contractReview": "The published runtime matches after normalizing the version, whitespace and comments. Refresh the request identity. TypeScript model option inference is specific to the upstream API."
     },
     {
       "name": "@ai-sdk/xai",
-      "reviewedVersion": "5.0.62",
+      "reviewedVersion": "5.0.70",
       "ledgerKind": "provider",
-      "evidence": "`AIProviders.xAI`, `XAIResponses.swift`, `XAIResponsesBatchLanguageModel.swift`, `XAITools`, `XAIImageModel`, `XAIVideoModel`, `XAIProviderTests.swift`, `ProviderGroupBUpstreamParity20260831Tests.swift`; 2026-12-13 delta: Docs/Archive/WeeklyUpstreamAudit20261213.json",
+      "evidence": "Packages/swift-ai-xai/Porting/map.json and the package test suite. Matching-release comparison for 5.0.62 to 5.0.70.",
       "reviewStatus": "imported-reviewed-with-gaps",
-      "archiveIntegrity": "sha512-DPYzIVvep2ySqD1aZ4fSMMdHO8JeQmQ6lqna0i05p/4CdHbazzPwZoQ6xovIjMZrnJhr335rAD9iP4Vh3nQLLw==",
-      "sourceRef": "npm:@ai-sdk/xai@5.0.62",
-      "testRef": "2c6308e770ace7cbce9d83e953e123571b5119ba",
+      "archiveIntegrity": "sha512-d1dIpkwehWCsEoE9iPeJpMKuo6VHFkBoSUAYDqSOSh7q0kGYs4hBle3YtZZSsZcJ6Y2BSiwhJrB7crE5TnL5GA==",
+      "sourceRef": "npm:@ai-sdk/xai@5.0.70",
+      "testRef": "a57710c493348f2f5f67140938910ea2d23fbfee",
       "testRefRelationship": "matching-release",
       "contractFamilies": [
         "ImageModelV4",
@@ -866,33 +867,33 @@
         "TranscriptionModelV4",
         "VideoModelV4"
       ],
-      "contractReview": "Tree-shakeable Zod imports and type inference preserve the provider schemas and wire behavior. Refresh the @ai-sdk/xai request identity to 5.0.62."
+      "contractReview": "Route Grok Imagine Video 1.5 Lite with 1080p support and warnings for keyframes and last_frame. Drop realtime video input, validate client secret responses and preserve typed HTTP errors and raw Grok 4.7 usage."
     },
     {
       "name": "@ai-sdk/zai",
-      "reviewedVersion": "3.0.69",
+      "reviewedVersion": "3.0.76",
       "ledgerKind": "provider",
-      "evidence": "`AIProviders.zai`, `ZAIProvider`, `ZAILanguageModel`, `ZAIProviderTests.swift`; 2026-12-13 delta: Docs/Archive/WeeklyUpstreamAudit20261213.json",
+      "evidence": "Packages/swift-ai-zai/Porting/map.json and the package test suite. Matching-release comparison for 3.0.69 to 3.0.76.",
       "reviewStatus": "imported-reviewed-with-gaps",
-      "archiveIntegrity": "sha512-A/x47RuZzI2hnbn+P3BqHZH0SPrs8lbXiHHBJB/c9YG+osBl5r8JVuj6rg8qXbP+a+h6DsIl0YNIo2XF43Xw1A==",
-      "sourceRef": "npm:@ai-sdk/zai@3.0.69",
-      "testRef": "2c6308e770ace7cbce9d83e953e123571b5119ba",
+      "archiveIntegrity": "sha512-lx9P+2Qef58nyTUwZjs+Y17ON7XYyLZ8DIPXms3Fd2uv6+TNhewJmlnPGWo4JehH3dIB/dydUds1fxO+eD5BlA==",
+      "sourceRef": "npm:@ai-sdk/zai@3.0.76",
+      "testRef": "a57710c493348f2f5f67140938910ea2d23fbfee",
       "testRefRelationship": "matching-release",
       "contractFamilies": [
         "LanguageModelV4",
         "ProviderV4"
       ],
-      "contractReview": "Published JavaScript is identical after normalizing the package version. Refresh the @ai-sdk/zai request identity to 3.0.69."
+      "contractReview": "Refresh the provider identity. The TypeScript provider types narrow options at compile time."
     },
     {
       "name": "ai",
-      "reviewedVersion": "7.1.5",
+      "reviewedVersion": "7.1.20",
       "ledgerKind": "core",
-      "evidence": "Packages/swift-ai-core/Porting/upstream-tests-ai.json and Docs/Archive/WeeklyUpstreamAudit20261213.json",
+      "evidence": "Packages/swift-ai-core/Porting/map.json and the package test suite. Matching-release comparison for 7.1.5 to 7.1.20.",
       "reviewStatus": "imported-reviewed-with-gaps",
-      "archiveIntegrity": "sha512-6d/PNtC8xld2BgqLedvrjTfGuR3i8Blw3kWFdQzUb2cvYBgtujIqrE5qMG1uHdMZfLkUipUBHmGYdNLO4gKWyg==",
-      "sourceRef": "npm:ai@7.1.5",
-      "testRef": "2c6308e770ace7cbce9d83e953e123571b5119ba",
+      "archiveIntegrity": "sha512-G9WB3ySgM3Bz+0YsHcupuokODZAZucSgMZFXwa7GV8MjxD0njAM6lTabQ7n1K8YMpzTmvNUJtJ1Jgw0T6yIZsg==",
+      "sourceRef": "npm:ai@7.1.20",
+      "testRef": "f4c3032cce263d949347549d5e4d0404d63e91c5",
       "testRefRelationship": "matching-release",
       "contractFamilies": [
         "DecisionMockModelV4",
@@ -937,17 +938,17 @@
         "VideoModelV3",
         "VideoModelV4"
       ],
-      "contractReview": "Port message summaries, exchange grouping and bounded selection, history validation, tool output rewriting and usage accumulation. Share the request retry budget across setup and retryable pre-output errors. Check OpenAI accepted SSE and custom provider lookup. Browser WebSocket chat envelope validation, Firefox Fetch reconnect and Node integrations are outside existing Swift adapters."
+      "contractReview": "Direct realtime server connections, ordered commands and finalization, streaming text replay, tool approval cancellation, background execution, array retries, tagged values and typed UI history. Browser capture and TypeScript declaration checks are platform-specific."
     },
     {
       "name": "@ai-sdk/provider",
-      "reviewedVersion": "4.0.40",
+      "reviewedVersion": "4.0.43",
       "ledgerKind": "core",
-      "evidence": "Docs/CoreV6Parity.md; 2026-11-01 delta: Docs/Archive/WeeklyUpstreamAudit20261101.json; 2026-11-08 delta: Docs/Archive/WeeklyUpstreamAudit20261108.json; 2026-11-14 delta: Docs/Archive/WeeklyUpstreamAudit20261114.json; 2026-11-22 delta: Docs/Archive/WeeklyUpstreamAudit20261122.json; 2026-12-06 delta: Docs/Archive/WeeklyUpstreamAudit20261206.json",
+      "evidence": "Packages/swift-ai-core/Porting/map.json and the package test suite. Matching-release comparison for 4.0.40 to 4.0.43.",
       "reviewStatus": "imported-reviewed-with-gaps",
-      "archiveIntegrity": "sha512-NtOF+ZFG6L1LIADoPAWy3yKMJgUOMlnB26eF/Qo9G5rMT6QkorqjJ03jX+i0t0Qm8fpC6ZkL7cInn92r6cmngA==",
-      "sourceRef": "npm:@ai-sdk/provider@4.0.40",
-      "testRef": "2052b77ab22e6a6f86389752557e260db939d152",
+      "archiveIntegrity": "sha512-DjOYOdZ3dzi5aexmgNpea2TXVOCFqgnfpMmOovSzo8QOXwVLHI4PiG6Xm6YPL283bcPzJ/lfv1QTtdD0HnzTmg==",
+      "sourceRef": "npm:@ai-sdk/provider@4.0.43",
+      "testRef": "187b1b2b9cc07f4eee90acd186cad2ec6fe4bf04",
       "testRefRelationship": "matching-release",
       "contractFamilies": [
         "DecisionModelV4",
@@ -972,17 +973,17 @@
         "VideoModelV3",
         "VideoModelV4"
       ],
-      "contractReview": "Reviewed the published archive and the matching-release behavior delta. The referenced audit records current translations and retained historical coverage limits."
+      "contractReview": "Add per-image media types, realtime video frames and tagged serializable values. Swift trees model big integers, special numbers, dates, views, maps and sets with value semantics. JS property descriptors and TypeScript option inference are platform-specific."
     },
     {
       "name": "@ai-sdk/provider-utils",
-      "reviewedVersion": "5.0.92",
+      "reviewedVersion": "5.0.99",
       "ledgerKind": "core",
-      "evidence": "Packages/swift-ai-core/Porting/upstream-tests-provider-utils.json and Docs/Archive/WeeklyUpstreamAudit20261213.json",
+      "evidence": "Packages/swift-ai-core/Porting/map.json and the package test suite. Matching-release comparison for 5.0.92 to 5.0.99.",
       "reviewStatus": "imported-reviewed-with-gaps",
-      "archiveIntegrity": "sha512-Eg94P7wF2/iaVn5hYcpbfCbvy+6PO9e7srTQS9+6sx/rXyzcP00iOrTz4inRjfsV5m+csThYt5jg6WR04GLY/g==",
-      "sourceRef": "npm:@ai-sdk/provider-utils@5.0.92",
-      "testRef": "2c6308e770ace7cbce9d83e953e123571b5119ba",
+      "archiveIntegrity": "sha512-ipq+05Rc8X9CrtCHGBi/t9HUs6BQpW7rlAKp9ddCuJufNufdcbO7adsywg/FUswF0mzap+sGDrdls1K0PoYMlg==",
+      "sourceRef": "npm:@ai-sdk/provider-utils@5.0.99",
+      "testRef": "a57710c493348f2f5f67140938910ea2d23fbfee",
       "testRefRelationship": "matching-release",
       "contractFamilies": [
         "DecisionModelV4",
@@ -991,122 +992,141 @@
         "StreamingSpeechModelV4",
         "TranscriptionModelV4"
       ],
-      "contractReview": "Represent summary markers on native AIMessage and omit them from provider prompt conversion. Reviewed in-place header merging with the Swift dictionary precedence. The eight release test edits emit the same JavaScript. Verified native history, binary data, typed references and GET response behavior."
+      "contractReview": "Add the tagged JSON codec, native value validation and linear trailing-dot normalization. Handle bounded background work through the Anthropic wait tool. JavaScript schema libraries, browser prototypes, Symbol keys and durable Harness replay are outside the native runtime."
     },
     {
       "name": "@ai-sdk/react",
-      "reviewedVersion": "4.0.201",
+      "reviewedVersion": "4.0.216",
       "ledgerKind": "core",
-      "evidence": "Docs/CoreV6Parity.md; 2026-12-13 delta: Docs/Archive/WeeklyUpstreamAudit20261213.json",
+      "evidence": "Docs/CoreV6Parity.md. Matching-release comparison for 4.0.201 to 4.0.216.",
       "reviewStatus": "imported-reviewed-with-gaps",
-      "archiveIntegrity": "sha512-z/bemkwGxf0ijLBDpMHPINUDRLUxHttJhThp/V1FQ/BwlhAIHkEMC0XAVyi6ekyEkX0ehUV+8qmcH2w3CpTu7A==",
-      "sourceRef": "npm:@ai-sdk/react@4.0.201",
-      "testRef": "2c6308e770ace7cbce9d83e953e123571b5119ba",
+      "archiveIntegrity": "sha512-cQmRSFj0qxIBXdH+DZaI73leBjcFVbeP/lvJAMnLcGTswqmalLqQpHgaCX3N50fq0wclcKd6m8IhPp2ro5ODzQ==",
+      "sourceRef": "npm:@ai-sdk/react@4.0.216",
+      "testRef": "f4c3032cce263d949347549d5e4d0404d63e91c5",
       "testRefRelationship": "matching-release",
       "contractFamilies": [
         "Swift native API equivalents"
       ],
-      "contractReview": "Published JavaScript is identical after normalizing the package version. React metadata casts and MCP app renderer type defaults have no native effect."
+      "contractReview": "Review MCP App Frame hydration, iframe navigation and postMessage changes. The React component and browser lifecycle are specific to JavaScript. SwiftAIUI exposes native MCP app metadata and resources."
     },
     {
       "name": "@ai-sdk/tencent",
-      "reviewedVersion": "3.0.16",
+      "reviewedVersion": "3.0.23",
       "ledgerKind": "provider",
-      "evidence": "Packages/swift-ai-tencent/Porting/upstream-tests.json; Packages/swift-ai-tencent/Porting/integration.json; 2026-12-13 delta: Docs/Archive/WeeklyUpstreamAudit20261213.json",
-      "reviewStatus": "reviewed",
-      "archiveIntegrity": "sha512-HrM5qohyah8Zbq7fcnwX2NBXFZ6EimhM1JWRdf3hghL7GliqkRgUTxe6PVQmozFXz5WyRDBYJDgwDMTkCyJeGw==",
-      "sourceRef": "npm:@ai-sdk/tencent@3.0.16",
-      "testRef": "2c6308e770ace7cbce9d83e953e123571b5119ba",
+      "evidence": "Packages/swift-ai-tencent/Porting/map.json and the package test suite. Matching-release comparison for 3.0.16 to 3.0.23.",
+      "reviewStatus": "imported-reviewed-with-gaps",
+      "archiveIntegrity": "sha512-5trLhqi2XuFs6V0NxV6PPnDNfM45hQUyY+zmeWzRehYEscoY0c3GdYk3NDCt1mRy05cmlRPGJLvHl2SwT4FpMQ==",
+      "sourceRef": "npm:@ai-sdk/tencent@3.0.23",
+      "testRef": "a57710c493348f2f5f67140938910ea2d23fbfee",
       "testRefRelationship": "matching-release",
       "contractFamilies": [
         "LanguageModelV4",
         "ProviderV4",
         "VideoModelV4"
       ],
-      "contractReview": "Published JavaScript is identical after normalizing the package version. Refresh the @ai-sdk/tencent request identity to 3.0.16."
+      "contractReview": "The published runtime matches after normalizing the version, whitespace and comments. Refresh the request identity. TypeScript model option inference is specific to the upstream API."
     },
     {
       "name": "@ai-sdk/parallel",
-      "reviewedVersion": "3.0.20",
+      "reviewedVersion": "3.0.27",
       "ledgerKind": "provider",
-      "evidence": "Packages/swift-ai-parallel/Porting/map.json; Packages/swift-ai-parallel/Porting/integration.json; ParallelRequestUpstreamTests.swift; ParallelResponseUpstreamTests.swift; 2026-12-13 delta: Docs/Archive/WeeklyUpstreamAudit20261213.json",
-      "reviewStatus": "reviewed",
-      "archiveIntegrity": "sha512-Y26f1KEsaT+dEJHqR8cXTC28nRBQj5iaWWcqRhDHdU/u9V9QBezszmtxinHY79SDVurHqOKJvobN0qgn71hsHg==",
-      "sourceRef": "npm:@ai-sdk/parallel@3.0.20",
-      "testRef": "2c6308e770ace7cbce9d83e953e123571b5119ba",
+      "evidence": "Packages/swift-ai-parallel/Porting/map.json and the package test suite. Matching-release comparison for 3.0.20 to 3.0.27.",
+      "reviewStatus": "imported-reviewed-with-gaps",
+      "archiveIntegrity": "sha512-2bExRQJnwfyGSw1DC2dYr81BnwsFBdgjKAb9n49A2EzxJK7wuyWpneK7PdfSwZfMGqlPm6Gz+hC8eqEZVgSh5g==",
+      "sourceRef": "npm:@ai-sdk/parallel@3.0.27",
+      "testRef": "a57710c493348f2f5f67140938910ea2d23fbfee",
       "testRefRelationship": "matching-release",
       "contractFamilies": [
         "DecisionModelV4",
         "ProviderV4"
       ],
-      "contractReview": "Published JavaScript is identical after normalizing the package version. Refresh the @ai-sdk/parallel request identity to 3.0.20."
+      "contractReview": "The published runtime matches after normalizing the version, whitespace and comments. Refresh the request identity. TypeScript model option inference is specific to the upstream API."
     },
     {
       "name": "@ai-sdk/scaledown",
-      "reviewedVersion": "3.0.12",
+      "reviewedVersion": "3.0.19",
       "ledgerKind": "provider",
-      "evidence": "Packages/swift-ai-scaledown/Porting/upstream-tests.json; ScaleDownDecisionUpstreamTests.swift; ScaleDownExtractionUpstreamTests.swift; ScaleDownNativeTests.swift; 2026-12-13 delta: Docs/Archive/WeeklyUpstreamAudit20261213.json",
-      "reviewStatus": "reviewed",
-      "archiveIntegrity": "sha512-mgMNxDXeXFB2lOa7BkWhjPjABqVuXr9grhZi6RW0wc3nHzWsGPz8jFb83XfjxCFs6EukTxTpD0k2XpIZ3D9atQ==",
-      "sourceRef": "npm:@ai-sdk/scaledown@3.0.12",
-      "testRef": "2c6308e770ace7cbce9d83e953e123571b5119ba",
+      "evidence": "Packages/swift-ai-scaledown/Porting/map.json and the package test suite. Matching-release comparison for 3.0.12 to 3.0.19.",
+      "reviewStatus": "imported-reviewed-with-gaps",
+      "archiveIntegrity": "sha512-VCHRl5aJCz21NNe8AF8IWLLArrnmAWppai5YFob2dx5FwVbfcrW63aecVGgC+AomVQRUM+dEmabnFzmAwHL8lw==",
+      "sourceRef": "npm:@ai-sdk/scaledown@3.0.19",
+      "testRef": "a57710c493348f2f5f67140938910ea2d23fbfee",
       "testRefRelationship": "matching-release",
       "contractFamilies": [
         "DecisionModelV4",
         "ExtractionModelV4",
         "ProviderV4"
       ],
-      "contractReview": "Published JavaScript is identical after normalizing the package version. Refresh the @ai-sdk/scaledown request identity to 3.0.12."
+      "contractReview": "The published runtime matches after normalizing the version, whitespace and comments. Refresh the request identity. TypeScript model option inference is specific to the upstream API."
     },
     {
       "name": "@ai-sdk/liquid",
-      "reviewedVersion": "3.0.10",
+      "reviewedVersion": "3.0.17",
       "ledgerKind": "provider",
-      "evidence": "Packages/swift-ai-liquid/Porting/map.json; Packages/swift-ai-liquid/Porting/upstream-tests.json; Liquid*UpstreamTests.swift; 2026-12-13 delta: Docs/Archive/WeeklyUpstreamAudit20261213.json",
-      "reviewStatus": "reviewed",
-      "archiveIntegrity": "sha512-4rwBbTb4cAWlZbl20X7ZLr08N5gbQx2gYL0uineQW+QT0lal0LVvwbMZLyoIohBx4Askz557mbpg0gz0DAYh3w==",
-      "sourceRef": "npm:@ai-sdk/liquid@3.0.10",
-      "testRef": "2c6308e770ace7cbce9d83e953e123571b5119ba",
+      "evidence": "Packages/swift-ai-liquid/Porting/map.json and the package test suite. Matching-release comparison for 3.0.10 to 3.0.17.",
+      "reviewStatus": "imported-reviewed-with-gaps",
+      "archiveIntegrity": "sha512-6N00/VjvUuuhP4zcJYsTFADYhftv9u3aieHtjdVEICvLoKtVwnIG/IIsTkU0On5f5s36cewrjYFTJbjlLRvTaQ==",
+      "sourceRef": "npm:@ai-sdk/liquid@3.0.17",
+      "testRef": "a57710c493348f2f5f67140938910ea2d23fbfee",
       "testRefRelationship": "matching-release",
       "contractFamilies": [
         "DecisionModelV4",
         "ProviderV4"
       ],
-      "contractReview": "Published JavaScript is identical after normalizing the package version. Refresh the @ai-sdk/liquid request identity to 3.0.10."
+      "contractReview": "Refresh the provider identity and preserve the existing decision model behavior."
     },
     {
       "name": "@ai-sdk/subquadratic",
-      "reviewedVersion": "3.0.7",
+      "reviewedVersion": "3.0.15",
       "ledgerKind": "provider",
-      "evidence": "Packages/swift-ai-subquadratic/Porting/upstream-tests.json; 2026-12-13 delta: Docs/Archive/WeeklyUpstreamAudit20261213.json",
-      "reviewStatus": "reviewed",
-      "archiveIntegrity": "sha512-AH7cdz1B4Xlqe3L3nhaVYXRJb+qryTr7X+o+nfl8USSRwVW6ku7r0waFpl4y9VrzNe/V/k5Lnz0QHQ1YdsUqwQ==",
-      "sourceRef": "npm:@ai-sdk/subquadratic@3.0.7",
-      "testRef": "2c6308e770ace7cbce9d83e953e123571b5119ba",
+      "evidence": "Packages/swift-ai-subquadratic/Porting/map.json and the package test suite. Matching-release comparison for 3.0.7 to 3.0.15.",
+      "reviewStatus": "imported-reviewed-with-gaps",
+      "archiveIntegrity": "sha512-fzRPb0kC3fAgp+mrAwFt/gWtVgeB7une8Pfvb4Lp52qYADHsnpN5YKNuaksibqw7JNbdlHeIYYuguusac6rTsg==",
+      "sourceRef": "npm:@ai-sdk/subquadratic@3.0.15",
+      "testRef": "a57710c493348f2f5f67140938910ea2d23fbfee",
       "testRefRelationship": "matching-release",
       "contractFamilies": [
         "DecisionModelV4",
         "LanguageModelV4",
         "ProviderV4"
       ],
-      "contractReview": "Published JavaScript is identical after normalizing the package version. Refresh the @ai-sdk/subquadratic request identity to 3.0.7."
+      "contractReview": "Preserve decision usage including multimodal token counts in provider metadata."
     },
     {
       "name": "@ai-sdk/inworld",
-      "reviewedVersion": "3.0.1",
+      "reviewedVersion": "3.0.8",
       "ledgerKind": "provider",
-      "evidence": "Packages/swift-ai-inworld/Porting/upstream-tests.json",
-      "reviewStatus": "reviewed",
-      "archiveIntegrity": "sha512-bq/9qSvFcv6nHAabVTG1khJdrLK5iEQSwMgCaQFirNrjAKJUXhva8GfFg3tsqQ9IEA6UJJQck/GdACnPeJpQMQ==",
-      "sourceRef": "npm:@ai-sdk/inworld@3.0.1",
-      "testRef": "2c6308e770ace7cbce9d83e953e123571b5119ba",
+      "evidence": "Packages/swift-ai-inworld/Porting/map.json and the package test suite. Matching-release comparison for 3.0.1 to 3.0.8.",
+      "reviewStatus": "imported-reviewed-with-gaps",
+      "archiveIntegrity": "sha512-37fceIyeC5pddqb8jMvKrn0NCkxNpe0qxoXKB75lIqMmIvjJBULLubB8oyxpPicFnTnbLifVgYghVnyq6UmtjA==",
+      "sourceRef": "npm:@ai-sdk/inworld@3.0.8",
+      "testRef": "a57710c493348f2f5f67140938910ea2d23fbfee",
       "testRefRelationship": "matching-release",
       "contractFamilies": [
         "ProviderV4",
         "SpeechModelV4",
         "TranscriptionModelV4"
       ],
-      "contractReview": "Reviewed Inworld TTS 2, Flash, batch transcription, model descriptions and matching-release tests."
+      "contractReview": "The published runtime matches after normalizing the version, whitespace and comments. Refresh the request identity. TypeScript model option inference is specific to the upstream API."
+    },
+    {
+      "name": "@ai-sdk/meta",
+      "reviewedVersion": "3.0.10",
+      "ledgerKind": "provider",
+      "evidence": "Packages/swift-ai-meta/Porting/upstream-tests.json",
+      "reviewStatus": "imported-reviewed-with-gaps",
+      "archiveIntegrity": "sha512-rUGOQzn+yVWNzH9xK6GpnIPuE1lt1CpSzn+3UyZz7RkGGTEyeItAEFQvBeA5a6F4TiRxUfbYCjeJZ/FeydLrLQ==",
+      "sourceRef": "npm:@ai-sdk/meta@3.0.10",
+      "testRef": "a57710c493348f2f5f67140938910ea2d23fbfee",
+      "testRefRelationship": "matching-release",
+      "contractFamilies": [
+        "ProviderV4",
+        "LanguageModelV4",
+        "ImageModelV4",
+        "VideoModelV4",
+        "RealtimeModelV4"
+      ],
+      "contractReview": "Meta Responses with encrypted reasoning, web search, image generation and editing, asynchronous video and server-owned voice. Native tests cover the released fixtures and five response snapshots. The 0.0.0 provisioning archive exports nothing and has no provider tests. Baseline and fixtures use 3.0.10."
     }
   ]
 }

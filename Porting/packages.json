@@ -99,7 +99,7 @@
       "dependencies": [
         {
           "package": "swift-ai-core",
-          "from": "1.9.0"
+          "from": "2.0.0"
         }
       ],
       "capabilityRows": [
@@ -134,7 +134,7 @@
       "guides": [
         "docs-site/scripts/provider-guides/alibaba.md"
       ],
-      "umbrellaFrom": "1.4.0"
+      "umbrellaFrom": "1.5.0"
     },
     {
       "id": "swift-ai-amazon-bedrock",
@@ -164,19 +164,19 @@
       "dependencies": [
         {
           "package": "swift-ai-core",
-          "from": "1.6.0"
+          "from": "2.0.0"
         },
         {
           "package": "swift-ai-anthropic",
-          "from": "1.6.0"
+          "from": "1.9.0"
         },
         {
           "package": "swift-ai-openai",
-          "from": "1.2.0"
+          "from": "1.9.0"
         },
         {
           "package": "swift-ai-openai-compatible",
-          "from": "1.4.0"
+          "from": "1.5.0"
         }
       ],
       "capabilityRows": [
@@ -332,7 +332,7 @@
         "docs-site/scripts/provider-guides/amazon-bedrock-anthropic.md",
         "docs-site/scripts/provider-guides/bedrock-mantle.md"
       ],
-      "umbrellaFrom": "1.5.1"
+      "umbrellaFrom": "1.6.0"
     },
     {
       "id": "swift-ai-anthropic",
@@ -362,7 +362,7 @@
       "dependencies": [
         {
           "package": "swift-ai-core",
-          "from": "1.9.0"
+          "from": "2.0.0"
         }
       ],
       "capabilityRows": [
@@ -398,7 +398,7 @@
       "guides": [
         "docs-site/scripts/provider-guides/anthropic.md"
       ],
-      "umbrellaFrom": "1.8.0"
+      "umbrellaFrom": "1.9.0"
     },
     {
       "id": "swift-ai-anthropic-aws",
@@ -426,11 +426,11 @@
       "dependencies": [
         {
           "package": "swift-ai-core",
-          "from": "1.9.0"
+          "from": "2.0.0"
         },
         {
           "package": "swift-ai-anthropic",
-          "from": "1.8.0"
+          "from": "1.9.0"
         }
       ],
       "capabilityRows": [
@@ -483,7 +483,7 @@
       "guides": [
         "docs-site/scripts/provider-guides/anthropic-aws.md"
       ],
-      "umbrellaFrom": "1.6.0"
+      "umbrellaFrom": "1.6.1"
     },
     {
       "id": "swift-ai-assemblyai",
@@ -513,7 +513,7 @@
       "dependencies": [
         {
           "package": "swift-ai-core",
-          "from": "1.9.0"
+          "from": "2.0.0"
         }
       ],
       "capabilityRows": [
@@ -543,7 +543,7 @@
       "guides": [
         "docs-site/scripts/provider-guides/assemblyai.md"
       ],
-      "umbrellaFrom": "1.4.1"
+      "umbrellaFrom": "1.4.2"
     },
     {
       "id": "swift-ai-azure",
@@ -573,19 +573,19 @@
       "dependencies": [
         {
           "package": "swift-ai-core",
-          "from": "1.3.0"
+          "from": "2.0.0"
         },
         {
           "package": "swift-ai-openai",
-          "from": "1.6.0"
+          "from": "1.9.0"
         },
         {
           "package": "swift-ai-openai-compatible",
-          "from": "1.2.0"
+          "from": "1.5.0"
         },
         {
           "package": "swift-ai-deepseek",
-          "from": "1.1.1"
+          "from": "1.4.2"
         }
       ],
       "capabilityRows": [
@@ -623,7 +623,7 @@
       "guides": [
         "docs-site/scripts/provider-guides/azure.md"
       ],
-      "umbrellaFrom": "1.5.2"
+      "umbrellaFrom": "1.6.0"
     },
     {
       "id": "swift-ai-baseten",
@@ -654,11 +654,11 @@
       "dependencies": [
         {
           "package": "swift-ai-core",
-          "from": "1.9.0"
+          "from": "2.0.0"
         },
         {
           "package": "swift-ai-openai-compatible",
-          "from": "1.4.0"
+          "from": "1.5.0"
         }
       ],
       "capabilityRows": [
@@ -689,7 +689,7 @@
       "guides": [
         "docs-site/scripts/provider-guides/baseten.md"
       ],
-      "umbrellaFrom": "1.4.1"
+      "umbrellaFrom": "1.4.2"
     },
     {
       "id": "swift-ai-black-forest-labs",
@@ -716,7 +716,7 @@
       "dependencies": [
         {
           "package": "swift-ai-core",
-          "from": "1.9.0"
+          "from": "2.0.0"
         }
       ],
       "capabilityRows": [
@@ -750,7 +750,7 @@
       "guides": [
         "docs-site/scripts/provider-guides/black-forest-labs.md"
       ],
-      "umbrellaFrom": "1.4.0"
+      "umbrellaFrom": "1.4.1"
     },
     {
       "id": "swift-ai-bytedance",
@@ -777,7 +777,7 @@
       "dependencies": [
         {
           "package": "swift-ai-core",
-          "from": "1.9.0"
+          "from": "2.0.0"
         }
       ],
       "capabilityRows": [
@@ -801,13 +801,13 @@
               "description": "ModelArk API key, sent as a bearer token. Required unless `apiKey` is set in settings."
             }
           ],
-          "notes": "Seedance video generation and Seedream image generation through BytePlus ModelArk. Video comes from text, first and last frames or reference media; tasks are polled until the video is ready, or run as resumable start/status operations."
+          "notes": "Seedance video generation including 2.5 and 2.6 reference audio and MOV output, and Seedream image generation through BytePlus ModelArk. Video comes from text, first and last frames or reference media; tasks are polled until the video is ready, or run as resumable start/status operations."
         }
       ],
       "guides": [
         "docs-site/scripts/provider-guides/bytedance.md"
       ],
-      "umbrellaFrom": "1.2.0"
+      "umbrellaFrom": "1.3.0"
     },
     {
       "id": "swift-ai-cartesia",
@@ -834,7 +834,7 @@
       "dependencies": [
         {
           "package": "swift-ai-core",
-          "from": "1.9.0"
+          "from": "2.0.0"
         }
       ],
       "capabilityRows": [
@@ -864,7 +864,7 @@
       "guides": [
         "docs-site/scripts/provider-guides/cartesia.md"
       ],
-      "umbrellaFrom": "1.4.1"
+      "umbrellaFrom": "1.4.2"
     },
     {
       "id": "swift-ai-cerebras",
@@ -892,11 +892,11 @@
       "dependencies": [
         {
           "package": "swift-ai-core",
-          "from": "1.9.0"
+          "from": "2.0.0"
         },
         {
           "package": "swift-ai-openai-compatible",
-          "from": "1.4.0"
+          "from": "1.5.0"
         }
       ],
       "capabilityRows": [
@@ -925,7 +925,7 @@
       "guides": [
         "docs-site/scripts/provider-guides/cerebras.md"
       ],
-      "umbrellaFrom": "1.5.1"
+      "umbrellaFrom": "1.5.2"
     },
     {
       "id": "swift-ai-cohere",
@@ -955,7 +955,7 @@
       "dependencies": [
         {
           "package": "swift-ai-core",
-          "from": "1.9.0"
+          "from": "2.0.0"
         }
       ],
       "capabilityRows": [
@@ -987,7 +987,7 @@
       "guides": [
         "docs-site/scripts/provider-guides/cohere.md"
       ],
-      "umbrellaFrom": "1.5.0"
+      "umbrellaFrom": "1.5.1"
     },
     {
       "id": "swift-ai-core",
@@ -1013,6 +1013,9 @@
           "dependencies": [
             "SwiftAIProvider",
             "SwiftAITransport"
+          ],
+          "testResources": [
+            "Fixtures"
           ]
         },
         {
@@ -1030,7 +1033,7 @@
       "dependencies": [],
       "capabilityRows": [],
       "guides": [],
-      "umbrellaFrom": "1.10.0"
+      "umbrellaFrom": "2.0.0"
     },
     {
       "id": "swift-ai-deepgram",
@@ -1060,7 +1063,7 @@
       "dependencies": [
         {
           "package": "swift-ai-core",
-          "from": "1.9.0"
+          "from": "2.0.0"
         }
       ],
       "capabilityRows": [
@@ -1090,7 +1093,7 @@
       "guides": [
         "docs-site/scripts/provider-guides/deepgram.md"
       ],
-      "umbrellaFrom": "1.5.0"
+      "umbrellaFrom": "1.5.1"
     },
     {
       "id": "swift-ai-deepinfra",
@@ -1118,11 +1121,11 @@
       "dependencies": [
         {
           "package": "swift-ai-core",
-          "from": "1.9.0"
+          "from": "2.0.0"
         },
         {
           "package": "swift-ai-openai-compatible",
-          "from": "1.4.0"
+          "from": "1.5.0"
         }
       ],
       "capabilityRows": [
@@ -1154,7 +1157,7 @@
       "guides": [
         "docs-site/scripts/provider-guides/deepinfra.md"
       ],
-      "umbrellaFrom": "1.3.1"
+      "umbrellaFrom": "1.3.2"
     },
     {
       "id": "swift-ai-deepseek",
@@ -1181,7 +1184,7 @@
       "dependencies": [
         {
           "package": "swift-ai-core",
-          "from": "1.9.0"
+          "from": "2.0.0"
         }
       ],
       "capabilityRows": [
@@ -1210,7 +1213,7 @@
       "guides": [
         "docs-site/scripts/provider-guides/deepseek.md"
       ],
-      "umbrellaFrom": "1.4.1"
+      "umbrellaFrom": "1.4.2"
     },
     {
       "id": "swift-ai-elevenlabs",
@@ -1237,7 +1240,7 @@
       "dependencies": [
         {
           "package": "swift-ai-core",
-          "from": "1.9.0"
+          "from": "2.0.0"
         }
       ],
       "capabilityRows": [
@@ -1264,13 +1267,13 @@
               "description": "API key, sent in the `xi-api-key` header. Required unless passed in settings."
             }
           ],
-          "notes": "ElevenLabs text-to-speech (including WebSocket streaming and multi-speaker dialogue) and Scribe speech-to-text. The provider also exposes music, sound effects, voice changer, voice isolator and dubbing."
+          "notes": "ElevenLabs text-to-speech (including WebSocket streaming and multi-speaker dialogue) and Scribe speech-to-text, including Scribe v2 Realtime and v3 Live over WebSocket. The provider also exposes music, sound effects, voice changer, voice isolator and dubbing."
         }
       ],
       "guides": [
         "docs-site/scripts/provider-guides/elevenlabs.md"
       ],
-      "umbrellaFrom": "1.4.1"
+      "umbrellaFrom": "1.5.0"
     },
     {
       "id": "swift-ai-fal",
@@ -1297,7 +1300,7 @@
       "dependencies": [
         {
           "package": "swift-ai-core",
-          "from": "1.9.0"
+          "from": "2.0.0"
         }
       ],
       "capabilityRows": [
@@ -1333,7 +1336,7 @@
       "guides": [
         "docs-site/scripts/provider-guides/fal.md"
       ],
-      "umbrellaFrom": "1.3.1"
+      "umbrellaFrom": "1.3.2"
     },
     {
       "id": "swift-ai-fireworks",
@@ -1361,11 +1364,11 @@
       "dependencies": [
         {
           "package": "swift-ai-core",
-          "from": "1.9.0"
+          "from": "2.0.0"
         },
         {
           "package": "swift-ai-openai-compatible",
-          "from": "1.4.0"
+          "from": "1.5.0"
         }
       ],
       "capabilityRows": [
@@ -1397,7 +1400,7 @@
       "guides": [
         "docs-site/scripts/provider-guides/fireworks.md"
       ],
-      "umbrellaFrom": "1.3.1"
+      "umbrellaFrom": "1.3.2"
     },
     {
       "id": "swift-ai-fish-audio",
@@ -1424,7 +1427,7 @@
       "dependencies": [
         {
           "package": "swift-ai-core",
-          "from": "1.9.0"
+          "from": "2.0.0"
         }
       ],
       "capabilityRows": [
@@ -1454,7 +1457,7 @@
       "guides": [
         "docs-site/scripts/provider-guides/fish-audio.md"
       ],
-      "umbrellaFrom": "1.2.1"
+      "umbrellaFrom": "1.2.2"
     },
     {
       "id": "swift-ai-gateway",
@@ -1485,7 +1488,7 @@
       "dependencies": [
         {
           "package": "swift-ai-core",
-          "from": "1.8.0"
+          "from": "2.0.0"
         }
       ],
       "capabilityRows": [
@@ -1521,13 +1524,13 @@
               "description": "Vercel OIDC token, used when no API key is configured. Read for each request so refreshed tokens are picked up."
             }
           ],
-          "notes": "One provider for hundreds of models from many vendors through the Vercel AI Gateway: text, embeddings, images, video, speech, transcription, reranking, decisions, realtime and batches. It adds routing and fallback controls, Gateway-executed search tools and account APIs for credits and spend. Includes native Extraction V4 and continuous Realtime Live alongside the turn-based route."
+          "notes": "One provider for hundreds of models from many vendors through the Vercel AI Gateway: text, embeddings, images, video, speech, transcription, reranking, decisions, realtime and batches. It adds routing and fallback controls, Gateway-executed search tools and account APIs for credits and spend. Includes native Extraction V4 and continuous Realtime Live alongside the turn-based route. Inspect published model support with gatewayModelCapabilities and verify signed batch and video webhooks with verifyGatewayWebhook."
         }
       ],
       "guides": [
         "docs-site/scripts/provider-guides/gateway.md"
       ],
-      "umbrellaFrom": "1.7.1"
+      "umbrellaFrom": "1.8.0"
     },
     {
       "id": "swift-ai-gladia",
@@ -1554,7 +1557,7 @@
       "dependencies": [
         {
           "package": "swift-ai-core",
-          "from": "1.9.0"
+          "from": "2.0.0"
         }
       ],
       "capabilityRows": [
@@ -1583,7 +1586,7 @@
       "guides": [
         "docs-site/scripts/provider-guides/gladia.md"
       ],
-      "umbrellaFrom": "1.4.1"
+      "umbrellaFrom": "1.4.2"
     },
     {
       "id": "swift-ai-gmicloud",
@@ -1611,11 +1614,11 @@
       "dependencies": [
         {
           "package": "swift-ai-core",
-          "from": "1.9.0"
+          "from": "2.0.0"
         },
         {
           "package": "swift-ai-openai-compatible",
-          "from": "1.4.0"
+          "from": "1.5.0"
         }
       ],
       "capabilityRows": [
@@ -1644,7 +1647,7 @@
       "guides": [
         "docs-site/scripts/provider-guides/gmicloud.md"
       ],
-      "umbrellaFrom": "1.3.1"
+      "umbrellaFrom": "1.3.2"
     },
     {
       "id": "swift-ai-google",
@@ -1674,7 +1677,7 @@
       "dependencies": [
         {
           "package": "swift-ai-core",
-          "from": "1.9.0"
+          "from": "2.0.0"
         }
       ],
       "capabilityRows": [
@@ -1714,13 +1717,13 @@
               "description": "Alternative API key variable, read when neither of the variables above is set."
             }
           ],
-          "notes": "Gemini GenerateContent, signed Interactions history, embeddings, image editing with base and mask parts, speech, video, unary and Live transcription, streaming speech translation, files, decisions, extraction, realtime and batches."
+          "notes": "Gemini GenerateContent, signed Interactions history, embeddings, image editing with base and mask parts, speech, video, unary and Live transcription, streaming speech translation, files, decisions, extraction, Gemini Live and Interactions realtime, and batches."
         }
       ],
       "guides": [
         "docs-site/scripts/provider-guides/google-generative-ai.md"
       ],
-      "umbrellaFrom": "1.8.0"
+      "umbrellaFrom": "1.9.0"
     },
     {
       "id": "swift-ai-google-vertex",
@@ -1751,23 +1754,23 @@
       "dependencies": [
         {
           "package": "swift-ai-core",
-          "from": "1.4.0"
+          "from": "2.0.0"
         },
         {
           "package": "swift-ai-google",
-          "from": "1.8.0"
+          "from": "1.9.0"
         },
         {
           "package": "swift-ai-anthropic",
-          "from": "1.4.0"
+          "from": "1.9.0"
         },
         {
           "package": "swift-ai-openai-compatible",
-          "from": "1.4.0"
+          "from": "1.5.0"
         },
         {
           "package": "swift-ai-openai",
-          "from": "1.0.0"
+          "from": "1.9.0"
         }
       ],
       "capabilityRows": [
@@ -1785,7 +1788,8 @@
             "image",
             "speech",
             "transcription",
-            "video"
+            "video",
+            "decision"
           ],
           "files": false,
           "skills": false,
@@ -1823,7 +1827,7 @@
               "description": "Optional service-account key ID added to the signed JWT."
             }
           ],
-          "notes": "Gemini language, signed Interactions history, embedding, image, speech, transcription and Veo video models on Google Cloud Vertex AI. Authenticate with an Express Mode API key, an OAuth access token, or a service account; OAuth and service accounts also need a project and location."
+          "notes": "Gemini language, signed Interactions history, embedding, image, speech, transcription and Veo video models on Google Cloud Vertex AI. Gemini Decisions requires an OAuth access token or a service account with a project and location. Express Mode supports a subset of the models."
         },
         {
           "order": 26,
@@ -1934,7 +1938,7 @@
         "docs-site/scripts/provider-guides/googlevertex-maas.md",
         "docs-site/scripts/provider-guides/googlevertex-xai.md"
       ],
-      "umbrellaFrom": "1.7.0"
+      "umbrellaFrom": "1.8.0"
     },
     {
       "id": "swift-ai-groq",
@@ -1961,7 +1965,7 @@
       "dependencies": [
         {
           "package": "swift-ai-core",
-          "from": "1.9.0"
+          "from": "2.0.0"
         }
       ],
       "capabilityRows": [
@@ -1991,7 +1995,7 @@
       "guides": [
         "docs-site/scripts/provider-guides/groq.md"
       ],
-      "umbrellaFrom": "1.4.1"
+      "umbrellaFrom": "1.4.2"
     },
     {
       "id": "swift-ai-heygen",
@@ -2018,7 +2022,7 @@
       "dependencies": [
         {
           "package": "swift-ai-core",
-          "from": "1.9.0"
+          "from": "2.0.0"
         }
       ],
       "capabilityRows": [
@@ -2051,7 +2055,7 @@
         "docs-site/scripts/provider-guides/heygen.md",
         "Packages/swift-ai-heygen/README.md"
       ],
-      "umbrellaFrom": "1.3.1"
+      "umbrellaFrom": "1.3.2"
     },
     {
       "id": "swift-ai-huggingface",
@@ -2078,7 +2082,7 @@
       "dependencies": [
         {
           "package": "swift-ai-core",
-          "from": "1.9.0"
+          "from": "2.0.0"
         }
       ],
       "capabilityRows": [
@@ -2107,7 +2111,7 @@
       "guides": [
         "docs-site/scripts/provider-guides/huggingface.md"
       ],
-      "umbrellaFrom": "1.3.0"
+      "umbrellaFrom": "1.3.1"
     },
     {
       "id": "swift-ai-hume",
@@ -2134,7 +2138,7 @@
       "dependencies": [
         {
           "package": "swift-ai-core",
-          "from": "1.9.0"
+          "from": "2.0.0"
         }
       ],
       "capabilityRows": [
@@ -2163,7 +2167,7 @@
       "guides": [
         "docs-site/scripts/provider-guides/hume.md"
       ],
-      "umbrellaFrom": "1.3.1"
+      "umbrellaFrom": "1.3.2"
     },
     {
       "id": "swift-ai-inworld",
@@ -2190,7 +2194,7 @@
       "dependencies": [
         {
           "package": "swift-ai-core",
-          "from": "1.9.0"
+          "from": "2.0.0"
         }
       ],
       "capabilityRows": [
@@ -2222,7 +2226,7 @@
       "guides": [
         "docs-site/scripts/provider-guides/inworld.md"
       ],
-      "umbrellaFrom": "1.0.0"
+      "umbrellaFrom": "1.0.1"
     },
     {
       "id": "swift-ai-klingai",
@@ -2252,7 +2256,7 @@
       "dependencies": [
         {
           "package": "swift-ai-core",
-          "from": "1.10.0"
+          "from": "2.0.0"
         }
       ],
       "capabilityRows": [
@@ -2284,13 +2288,13 @@
               "description": "Legacy secret key paired with KLINGAI_ACCESS_KEY."
             }
           ],
-          "notes": "Kling Image 4.0 with reference files and series output, Kling 4 video with keyframes and Omni inputs, and legacy suffix-based video and motion control. Version 4 requires an API key."
+          "notes": "Kling Image 4.0 with reference files and series output, Kling 4 video with keyframes and Omni inputs, Kling 4.5 Preview with draft rendering, and legacy suffix-based video and motion control. Version 4 requires an API key."
         }
       ],
       "guides": [
         "docs-site/scripts/provider-guides/klingai.md"
       ],
-      "umbrellaFrom": "1.3.0"
+      "umbrellaFrom": "1.4.0"
     },
     {
       "id": "swift-ai-liquid",
@@ -2317,7 +2321,7 @@
       "dependencies": [
         {
           "package": "swift-ai-core",
-          "from": "1.9.0"
+          "from": "2.0.0"
         }
       ],
       "capabilityRows": [
@@ -2348,7 +2352,7 @@
       "guides": [
         "docs-site/scripts/provider-guides/liquid.md"
       ],
-      "umbrellaFrom": "1.1.1"
+      "umbrellaFrom": "1.1.2"
     },
     {
       "id": "swift-ai-lmnt",
@@ -2375,7 +2379,7 @@
       "dependencies": [
         {
           "package": "swift-ai-core",
-          "from": "1.1.0"
+          "from": "2.0.0"
         }
       ],
       "capabilityRows": [
@@ -2404,7 +2408,7 @@
       "guides": [
         "docs-site/scripts/provider-guides/lmnt.md"
       ],
-      "umbrellaFrom": "1.1.0"
+      "umbrellaFrom": "1.1.1"
     },
     {
       "id": "swift-ai-luma",
@@ -2431,7 +2435,7 @@
       "dependencies": [
         {
           "package": "swift-ai-core",
-          "from": "1.9.0"
+          "from": "2.0.0"
         }
       ],
       "capabilityRows": [
@@ -2460,7 +2464,7 @@
       "guides": [
         "docs-site/scripts/provider-guides/luma.md"
       ],
-      "umbrellaFrom": "1.2.1"
+      "umbrellaFrom": "1.2.2"
     },
     {
       "id": "swift-ai-mcp",
@@ -2488,12 +2492,77 @@
       "dependencies": [
         {
           "package": "swift-ai-core",
-          "from": "1.3.0"
+          "from": "2.0.0"
         }
       ],
       "capabilityRows": [],
       "guides": [],
-      "umbrellaFrom": "1.6.1"
+      "umbrellaFrom": "1.7.0"
+    },
+    {
+      "id": "swift-ai-meta",
+      "kind": "provider",
+      "directory": "Packages/swift-ai-meta",
+      "repository": "https://github.com/SwiftAISDK/swift-ai-meta.git",
+      "state": "extracted",
+      "modules": [
+        {
+          "name": "SwiftAIMeta",
+          "dependencies": [
+            "swift-ai-core/SwiftAIProvider",
+            "swift-ai-core/SwiftAITransport",
+            "swift-ai-core/SwiftAIProviderUtilities",
+            "swift-ai-openai/SwiftAIOpenAI"
+          ],
+          "testResources": [
+            "Fixtures"
+          ]
+        }
+      ],
+      "upstream": [
+        "@ai-sdk/meta"
+      ],
+      "dependencies": [
+        {
+          "package": "swift-ai-core",
+          "from": "2.0.0"
+        },
+        {
+          "package": "swift-ai-openai",
+          "from": "1.9.0"
+        }
+      ],
+      "capabilityRows": [
+        {
+          "order": 66,
+          "providerID": "meta",
+          "displayName": "Meta",
+          "upstreamPackage": "@ai-sdk/meta",
+          "factoryNames": [
+            "AIProviders.meta",
+            "createMeta",
+            "meta"
+          ],
+          "capabilities": [
+            "language",
+            "image",
+            "video"
+          ],
+          "files": false,
+          "skills": false,
+          "credentials": [
+            {
+              "env": "META_API_KEY",
+              "description": "Meta Model API key. Required unless provided through MetaProviderSettings."
+            }
+          ],
+          "notes": "Muse Responses with web search and encrypted reasoning, image generation and edits, asynchronous video and server-owned realtime voice."
+        }
+      ],
+      "guides": [
+        "docs-site/scripts/provider-guides/meta.md"
+      ],
+      "umbrellaFrom": "1.0.0"
     },
     {
       "id": "swift-ai-minimax",
@@ -2521,11 +2590,11 @@
       "dependencies": [
         {
           "package": "swift-ai-core",
-          "from": "1.9.0"
+          "from": "2.0.0"
         },
         {
           "package": "swift-ai-anthropic",
-          "from": "1.3.0"
+          "from": "1.9.0"
         }
       ],
       "capabilityRows": [
@@ -2556,7 +2625,7 @@
       "guides": [
         "docs-site/scripts/provider-guides/minimax.md"
       ],
-      "umbrellaFrom": "1.5.1"
+      "umbrellaFrom": "1.5.2"
     },
     {
       "id": "swift-ai-mistral",
@@ -2586,7 +2655,7 @@
       "dependencies": [
         {
           "package": "swift-ai-core",
-          "from": "1.9.0"
+          "from": "2.0.0"
         }
       ],
       "capabilityRows": [
@@ -2618,7 +2687,7 @@
       "guides": [
         "docs-site/scripts/provider-guides/mistral.md"
       ],
-      "umbrellaFrom": "1.4.1"
+      "umbrellaFrom": "1.4.2"
     },
     {
       "id": "swift-ai-moonshotai",
@@ -2646,11 +2715,11 @@
       "dependencies": [
         {
           "package": "swift-ai-core",
-          "from": "1.9.0"
+          "from": "2.0.0"
         },
         {
           "package": "swift-ai-openai-compatible",
-          "from": "1.4.0"
+          "from": "1.5.0"
         }
       ],
       "capabilityRows": [
@@ -2679,7 +2748,7 @@
       "guides": [
         "docs-site/scripts/provider-guides/moonshotai.md"
       ],
-      "umbrellaFrom": "1.4.1"
+      "umbrellaFrom": "1.4.2"
     },
     {
       "id": "swift-ai-open-responses",
@@ -2707,11 +2776,11 @@
       "dependencies": [
         {
           "package": "swift-ai-core",
-          "from": "1.6.0"
+          "from": "2.0.0"
         },
         {
           "package": "swift-ai-openai",
-          "from": "1.5.0"
+          "from": "1.9.0"
         }
       ],
       "capabilityRows": [
@@ -2735,7 +2804,7 @@
       "guides": [
         "docs-site/scripts/provider-guides/open-responses-responses.md"
       ],
-      "umbrellaFrom": "1.2.1"
+      "umbrellaFrom": "1.3.0"
     },
     {
       "id": "swift-ai-openai",
@@ -2766,11 +2835,11 @@
       "dependencies": [
         {
           "package": "swift-ai-core",
-          "from": "1.9.0"
+          "from": "2.0.0"
         },
         {
           "package": "swift-ai-openai-compatible",
-          "from": "1.4.0"
+          "from": "1.5.0"
         }
       ],
       "capabilityRows": [
@@ -2812,7 +2881,7 @@
       "guides": [
         "docs-site/scripts/provider-guides/openai.md"
       ],
-      "umbrellaFrom": "1.8.0"
+      "umbrellaFrom": "1.9.0"
     },
     {
       "id": "swift-ai-openai-compatible",
@@ -2839,7 +2908,7 @@
       "dependencies": [
         {
           "package": "swift-ai-core",
-          "from": "1.6.0"
+          "from": "2.0.0"
         }
       ],
       "capabilityRows": [
@@ -2866,7 +2935,7 @@
       "guides": [
         "docs-site/scripts/provider-guides/openai-compatible.md"
       ],
-      "umbrellaFrom": "1.4.4"
+      "umbrellaFrom": "1.5.0"
     },
     {
       "id": "swift-ai-parallel",
@@ -2896,7 +2965,7 @@
       "dependencies": [
         {
           "package": "swift-ai-core",
-          "from": "1.9.0"
+          "from": "2.0.0"
         }
       ],
       "capabilityRows": [
@@ -2928,7 +2997,7 @@
         "Packages/swift-ai-parallel/README.md",
         "docs-site/scripts/provider-guides/parallel.md"
       ],
-      "umbrellaFrom": "1.1.1"
+      "umbrellaFrom": "1.1.2"
     },
     {
       "id": "swift-ai-perplexity",
@@ -2955,7 +3024,7 @@
       "dependencies": [
         {
           "package": "swift-ai-core",
-          "from": "1.9.0"
+          "from": "2.0.0"
         }
       ],
       "capabilityRows": [
@@ -2986,7 +3055,7 @@
       "guides": [
         "docs-site/scripts/provider-guides/perplexity.md"
       ],
-      "umbrellaFrom": "1.4.1"
+      "umbrellaFrom": "1.4.2"
     },
     {
       "id": "swift-ai-prodia",
@@ -3013,7 +3082,7 @@
       "dependencies": [
         {
           "package": "swift-ai-core",
-          "from": "1.9.0"
+          "from": "2.0.0"
         }
       ],
       "capabilityRows": [
@@ -3048,7 +3117,7 @@
       "guides": [
         "docs-site/scripts/provider-guides/prodia.md"
       ],
-      "umbrellaFrom": "1.3.1"
+      "umbrellaFrom": "1.3.2"
     },
     {
       "id": "swift-ai-quiverai",
@@ -3076,11 +3145,11 @@
       "dependencies": [
         {
           "package": "swift-ai-core",
-          "from": "1.9.0"
+          "from": "2.0.0"
         },
         {
           "package": "swift-ai-open-responses",
-          "from": "1.2.0"
+          "from": "1.3.0"
         }
       ],
       "capabilityRows": [
@@ -3108,13 +3177,13 @@
               "description": "Optional base URL override; defaults to https://api.quiver.ai/v1."
             }
           ],
-          "notes": "QuiverAI Arrow models for SVG generation, vectorization, animation and editing, plus Arrow language models over the Responses API. Image results are SVG documents returned as base64-encoded markup."
+          "notes": "QuiverAI Arrow models including Arrow 2.5 and Telos for SVG generation, vectorization, animation and editing, plus Arrow language models over the Responses API. Image results are SVG documents returned as base64-encoded markup."
         }
       ],
       "guides": [
         "docs-site/scripts/provider-guides/quiverai.md"
       ],
-      "umbrellaFrom": "1.3.1"
+      "umbrellaFrom": "1.4.0"
     },
     {
       "id": "swift-ai-replicate",
@@ -3141,7 +3210,7 @@
       "dependencies": [
         {
           "package": "swift-ai-core",
-          "from": "1.9.0"
+          "from": "2.0.0"
         }
       ],
       "capabilityRows": [
@@ -3171,7 +3240,7 @@
       "guides": [
         "docs-site/scripts/provider-guides/replicate.md"
       ],
-      "umbrellaFrom": "1.3.1"
+      "umbrellaFrom": "1.3.2"
     },
     {
       "id": "swift-ai-revai",
@@ -3201,7 +3270,7 @@
       "dependencies": [
         {
           "package": "swift-ai-core",
-          "from": "1.9.0"
+          "from": "2.0.0"
         }
       ],
       "capabilityRows": [
@@ -3230,7 +3299,7 @@
       "guides": [
         "docs-site/scripts/provider-guides/revai.md"
       ],
-      "umbrellaFrom": "1.3.1"
+      "umbrellaFrom": "1.4.0"
     },
     {
       "id": "swift-ai-scaledown",
@@ -3257,7 +3326,7 @@
       "dependencies": [
         {
           "package": "swift-ai-core",
-          "from": "1.9.0"
+          "from": "2.0.0"
         }
       ],
       "capabilityRows": [
@@ -3288,7 +3357,7 @@
         "Packages/swift-ai-scaledown/README.md",
         "docs-site/scripts/provider-guides/scaledown.md"
       ],
-      "umbrellaFrom": "1.2.1"
+      "umbrellaFrom": "1.2.2"
     },
     {
       "id": "swift-ai-subquadratic",
@@ -3316,11 +3385,11 @@
       "dependencies": [
         {
           "package": "swift-ai-core",
-          "from": "1.9.0"
+          "from": "2.0.0"
         },
         {
           "package": "swift-ai-openai-compatible",
-          "from": "1.4.0"
+          "from": "1.5.0"
         }
       ],
       "capabilityRows": [
@@ -3352,7 +3421,7 @@
       "guides": [
         "docs-site/scripts/provider-guides/subquadratic.md"
       ],
-      "umbrellaFrom": "1.0.1"
+      "umbrellaFrom": "1.0.2"
     },
     {
       "id": "swift-ai-tencent",
@@ -3380,11 +3449,11 @@
       "dependencies": [
         {
           "package": "swift-ai-core",
-          "from": "1.9.0"
+          "from": "2.0.0"
         },
         {
           "package": "swift-ai-openai-compatible",
-          "from": "1.4.0"
+          "from": "1.5.0"
         }
       ],
       "capabilityRows": [
@@ -3431,7 +3500,7 @@
         "Packages/swift-ai-tencent/README.md",
         "docs-site/scripts/provider-guides/tencent.md"
       ],
-      "umbrellaFrom": "1.1.1"
+      "umbrellaFrom": "1.1.2"
     },
     {
       "id": "swift-ai-togetherai",
@@ -3462,11 +3531,11 @@
       "dependencies": [
         {
           "package": "swift-ai-core",
-          "from": "1.9.0"
+          "from": "2.0.0"
         },
         {
           "package": "swift-ai-openai-compatible",
-          "from": "1.4.0"
+          "from": "1.5.0"
         }
       ],
       "capabilityRows": [
@@ -3503,7 +3572,7 @@
       "guides": [
         "docs-site/scripts/provider-guides/togetherai.md"
       ],
-      "umbrellaFrom": "1.3.1"
+      "umbrellaFrom": "1.3.2"
     },
     {
       "id": "swift-ai-topaz",
@@ -3530,7 +3599,7 @@
       "dependencies": [
         {
           "package": "swift-ai-core",
-          "from": "1.9.0"
+          "from": "2.0.0"
         }
       ],
       "capabilityRows": [
@@ -3560,7 +3629,7 @@
       "guides": [
         "docs-site/scripts/provider-guides/topaz.md"
       ],
-      "umbrellaFrom": "1.3.1"
+      "umbrellaFrom": "1.3.2"
     },
     {
       "id": "swift-ai-typesafe-ai",
@@ -3587,7 +3656,7 @@
       "dependencies": [
         {
           "package": "swift-ai-core",
-          "from": "1.9.0"
+          "from": "2.0.0"
         }
       ],
       "capabilityRows": [
@@ -3617,7 +3686,7 @@
       "guides": [
         "docs-site/scripts/provider-guides/typesafe.md"
       ],
-      "umbrellaFrom": "1.4.1"
+      "umbrellaFrom": "1.4.2"
     },
     {
       "id": "swift-ai-ui",
@@ -3646,12 +3715,12 @@
       "dependencies": [
         {
           "package": "swift-ai-core",
-          "from": "1.3.0"
+          "from": "2.0.0"
         }
       ],
       "capabilityRows": [],
       "guides": [],
-      "umbrellaFrom": "1.4.0"
+      "umbrellaFrom": "1.5.0"
     },
     {
       "id": "swift-ai-vercel",
@@ -3679,11 +3748,11 @@
       "dependencies": [
         {
           "package": "swift-ai-core",
-          "from": "1.0.0"
+          "from": "2.0.0"
         },
         {
           "package": "swift-ai-openai-compatible",
-          "from": "1.0.0"
+          "from": "1.5.0"
         }
       ],
       "capabilityRows": [
@@ -3712,7 +3781,7 @@
       "guides": [
         "docs-site/scripts/provider-guides/vercel.md"
       ],
-      "umbrellaFrom": "1.1.0"
+      "umbrellaFrom": "1.1.1"
     },
     {
       "id": "swift-ai-voyage",
@@ -3739,7 +3808,7 @@
       "dependencies": [
         {
           "package": "swift-ai-core",
-          "from": "1.9.0"
+          "from": "2.0.0"
         }
       ],
       "capabilityRows": [
@@ -3769,7 +3838,7 @@
       "guides": [
         "docs-site/scripts/provider-guides/voyage.md"
       ],
-      "umbrellaFrom": "1.3.1"
+      "umbrellaFrom": "1.3.2"
     },
     {
       "id": "swift-ai-xai",
@@ -3801,15 +3870,15 @@
       "dependencies": [
         {
           "package": "swift-ai-core",
-          "from": "1.9.0"
+          "from": "2.0.0"
         },
         {
           "package": "swift-ai-openai",
-          "from": "1.6.0"
+          "from": "1.9.0"
         },
         {
           "package": "swift-ai-openai-compatible",
-          "from": "1.4.0"
+          "from": "1.5.0"
         }
       ],
       "capabilityRows": [
@@ -3842,7 +3911,7 @@
       "guides": [
         "docs-site/scripts/provider-guides/xai.md"
       ],
-      "umbrellaFrom": "1.6.1"
+      "umbrellaFrom": "1.7.0"
     },
     {
       "id": "swift-ai-zai",
@@ -3870,11 +3939,11 @@
       "dependencies": [
         {
           "package": "swift-ai-core",
-          "from": "1.9.0"
+          "from": "2.0.0"
         },
         {
           "package": "swift-ai-openai-compatible",
-          "from": "1.4.0"
+          "from": "1.5.0"
         }
       ],
       "capabilityRows": [
@@ -3903,7 +3972,7 @@
       "guides": [
         "docs-site/scripts/provider-guides/zai.md"
       ],
-      "umbrellaFrom": "1.3.1"
+      "umbrellaFrom": "1.3.2"
     }
   ]
 }

@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "package": "swift-ai-cartesia",
+  "upstream": "@ai-sdk/cartesia",
+  "version": "3.0.94",
+  "testRef": "a57710c493348f2f5f67140938910ea2d23fbfee",
+  "archiveIntegrity": "sha512-kqK1PdCXOjDK47VlUgZlt1Q0oboevdTDc4GkWpRdDYtgMaeHTr1bfmhBN+a6Ubzu8gcBd3nX11ax4usDXp0IzQ==",
+  "archiveSHA256": "691ee0661013af98a5c6e3e70298cf211fd51400c383723a5438f6cb38e1c91e",
+  "scope": "Matching-release changes and previously unmapped tests reviewed in this pass. The dated audit retains unchanged file hashes, historical evidence boundaries and downstream owners.",
+  "testDispositions": [
+    {
+      "path": "packages/cartesia/src/cartesia-realtime-model.test.ts",
+      "sha256": "048cc2243184c2a2995087ba03034bbe565035adc28f49b4f8927fd851e5eafc",
+      "disposition": "translated-delta",
+      "swiftTests": [
+        "Packages/swift-ai-cartesia/Tests/SwiftAICartesiaTests/CartesiaUpstreamParityTests.swift"
+      ],
+      "detail": "Structured provider errors and unsupported video input. Case-insensitive HTTP headers are checked in normalized form."
+    }
+  ],
+  "fixtures": []
+}

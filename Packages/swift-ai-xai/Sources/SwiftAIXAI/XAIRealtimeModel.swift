@@ -38,16 +38,22 @@ public final class XAIRealtimeModel: AIRealtimeModelV4, @unchecked Sendable {
         )
         let response = try await config.transport.send(request)
         guard (200..<300).contains(response.statusCode) else {
-            throw AIError.apiCall(AIAPICallError(
+            var failure = AIAPICallError(
                 provider: providerID,
                 url: request.url.absoluteString,
                 requestBody: requestBody,
                 statusCode: response.statusCode,
                 responseHeaders: response.headers,
-                responseBody:
-                    "xAI realtime client secret request failed: "
-                        + "\(response.statusCode) \(response.bodyText)"
-            ))
+                responseBody: response.bodyText
+            )
+            if let raw = try? response.jsonValue() {
+                if let message = raw["error"]?.stringValue {
+                    failure.message = raw["code"]?.stringValue.map { "\($0): \(message)" } ?? message
+                } else {
+                    failure.message = raw["error"]?["message"]?.stringValue
+                }
+            }
+            throw AIError.apiCall(failure)
         }
 
         let raw: JSONValue
@@ -59,13 +65,16 @@ public final class XAIRealtimeModel: AIRealtimeModelV4, @unchecked Sendable {
                 message: "Client secret response was not valid JSON."
             )
         }
-        guard let token = raw["value"]?.stringValue, !token.isEmpty else {
+        guard let token = raw["value"]?.stringValue else {
             throw AIError.invalidResponse(
                 provider: providerID,
                 message: "Client secret response is missing value."
             )
         }
 
+        if let expiry = raw["expires_at"], expiry != .null, expiry.doubleValue == nil {
+            throw AIError.invalidResponse(provider: providerID, message: "Client secret expires_at must be a number or null.")
+        }
         return AIRealtimeClientSecretResult(
             token: token,
             url: try realtimeWebSocketURL(),
@@ -318,6 +327,7 @@ public final class XAIRealtimeModel: AIRealtimeModelV4, @unchecked Sendable {
                 "audio": .string(audio)
             ])
 
+        case .inputVideoAppend: return nil
         case .inputAudioCommit:
             raw = ["type": "input_audio_buffer.commit"]
 

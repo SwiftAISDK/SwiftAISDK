@@ -24,13 +24,13 @@ a mismatch becomes an error tool result and does not execute the tool.
 
 | Symbol kind | Count |
 | --- | --- |
-| Case | 41 |
+| Case | 42 |
 | Enumeration | 4 |
 | Function | 11 |
 | Global Variable | 2 |
 | Initializer | 34 |
 | Instance Method | 7 |
-| Instance Property | 166 |
+| Instance Property | 167 |
 | Structure | 28 |
 | Type Alias | 9 |
 | Type Method | 5 |
@@ -59,6 +59,7 @@ a mismatch becomes an error tool result and does not execute the tool.
 | Case | `SwiftAIProvider.LanguageStreamPart.reasoningFile(_:)` | `case reasoningFile(AIStreamFile)` | [Packages/swift-ai-core/Sources/SwiftAIProvider/CoreTools.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-core/Sources/SwiftAIProvider/CoreTools.swift) |
 | Case | `SwiftAIProvider.LanguageStreamPart.reasoningStart(id:providerMetadata:)` | `case reasoningStart(id: String, providerMetadata: [String : JSONValue] = [:])` | [Packages/swift-ai-core/Sources/SwiftAIProvider/CoreTools.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-core/Sources/SwiftAIProvider/CoreTools.swift) |
 | Case | `SwiftAIProvider.LanguageStreamPart.requestMetadata(_:)` | `case requestMetadata(AIRequestMetadata)` | [Packages/swift-ai-core/Sources/SwiftAIProvider/CoreTools.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-core/Sources/SwiftAIProvider/CoreTools.swift) |
+| Case | `SwiftAIProvider.LanguageStreamPart.resetStep` | `case resetStep` | [Packages/swift-ai-core/Sources/SwiftAIProvider/CoreTools.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-core/Sources/SwiftAIProvider/CoreTools.swift) |
 | Case | `SwiftAIProvider.LanguageStreamPart.responseMetadata(_:)` | `case responseMetadata(AIResponseMetadata)` | [Packages/swift-ai-core/Sources/SwiftAIProvider/CoreTools.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-core/Sources/SwiftAIProvider/CoreTools.swift) |
 | Case | `SwiftAIProvider.LanguageStreamPart.source(_:)` | `case source(AISource)` | [Packages/swift-ai-core/Sources/SwiftAIProvider/CoreTools.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-core/Sources/SwiftAIProvider/CoreTools.swift) |
 | Case | `SwiftAIProvider.LanguageStreamPart.steeringMessage(id:message:stepNumber:)` | `case steeringMessage(id: String, message: AIMessage, stepNumber: Int)` | [Packages/swift-ai-core/Sources/SwiftAIProvider/CoreTools.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-core/Sources/SwiftAIProvider/CoreTools.swift) |
@@ -154,7 +155,7 @@ a mismatch becomes an error tool result and does not execute the tool.
 | Instance Property | `SwiftAI.description` | `var description: String { get }` | [Packages/swift-ai-core/Sources/SwiftAI/ToolChoicePreparation.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-core/Sources/SwiftAI/ToolChoicePreparation.swift) |
 | Instance Property | `SwiftAI.dynamic` | `var dynamic: Bool` | [Packages/swift-ai-core/Sources/SwiftAI/CoreTools.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-core/Sources/SwiftAI/CoreTools.swift) |
 | Instance Property | `SwiftAI.error` | `var error: any Error` | [Packages/swift-ai-core/Sources/SwiftAI/CoreTools.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-core/Sources/SwiftAI/CoreTools.swift) |
-| Instance Property | `SwiftAI.evaluate` | `var evaluate: @Sendable (AIStopConditionContext) async throws -> Bool` | [Packages/swift-ai-core/Sources/SwiftAI/CoreTools.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-core/Sources/SwiftAI/CoreTools.swift) |
+| Instance Property | `SwiftAI.evaluate` | `var evaluate: @Sendable (AIStopConditionContext) async throws -> Bool { get set }` | [Packages/swift-ai-core/Sources/SwiftAI/CoreTools.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-core/Sources/SwiftAI/CoreTools.swift) |
 | Instance Property | `SwiftAI.executableTools` | `var executableTools: [AITool]?` | [Packages/swift-ai-core/Sources/SwiftAI/CoreTools.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-core/Sources/SwiftAI/CoreTools.swift) |
 | Instance Property | `SwiftAI.execute` | `var execute: @Sendable (JSONValue) async throws -> JSONValue` | [Packages/swift-ai-core/Sources/SwiftAI/CoreTools.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-core/Sources/SwiftAI/CoreTools.swift) |
 | Instance Property | `SwiftAI.executeWithContext` | `var executeWithContext: @Sendable (JSONValue, AIToolExecutionContext) async throws -> JSONValue` | [Packages/swift-ai-core/Sources/SwiftAI/CoreTools.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-core/Sources/SwiftAI/CoreTools.swift) |
@@ -277,6 +278,7 @@ a mismatch becomes an error tool result and does not execute the tool.
 | Instance Property | `SwiftAIProvider.sources` | `var sources: [AISource]` | [Packages/swift-ai-core/Sources/SwiftAIProvider/CoreTools.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-core/Sources/SwiftAIProvider/CoreTools.swift) |
 | Instance Property | `SwiftAIProvider.sourceType` | `var sourceType: String` | [Packages/swift-ai-core/Sources/SwiftAIProvider/CoreTools.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-core/Sources/SwiftAIProvider/CoreTools.swift) |
 | Instance Property | `SwiftAIProvider.text` | `var text: String` | [Packages/swift-ai-core/Sources/SwiftAIProvider/CoreTools.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-core/Sources/SwiftAIProvider/CoreTools.swift) |
+| Instance Property | `SwiftAIProvider.text` | `var text: String? { get }` | [Packages/swift-ai-core/Sources/SwiftAIProvider/CoreTools.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-core/Sources/SwiftAIProvider/CoreTools.swift) |
 | Instance Property | `SwiftAIProvider.timestamp` | `var timestamp: Date?` | [Packages/swift-ai-core/Sources/SwiftAIProvider/CoreTools.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-core/Sources/SwiftAIProvider/CoreTools.swift) |
 | Instance Property | `SwiftAIProvider.title` | `var title: String?` | [Packages/swift-ai-core/Sources/SwiftAIProvider/CoreTools.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-core/Sources/SwiftAIProvider/CoreTools.swift) |
 | Instance Property | `SwiftAIProvider.title` | `var title: String?` | [Packages/swift-ai-core/Sources/SwiftAIProvider/CoreTools.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-core/Sources/SwiftAIProvider/CoreTools.swift) |

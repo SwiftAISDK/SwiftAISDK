@@ -80,6 +80,13 @@ untrusted hints for presentation and planning; do not use them as an
 authorization boundary. Malformed values for a known annotation field make
 `tools/list` fail instead of silently changing its meaning.
 
+Tool retries default to zero. When you set `maxRetries`, the client retries
+transient failures after possible delivery only for tools marked
+`readOnlyHint` or `idempotentHint`. Direct `callTool` requests and unannotated
+tools retry only when the connection could not be opened. To fetch the next
+page of resource templates, pass the returned `nextCursor` to
+`listResourceTemplates(cursor:)`.
+
 Servers may return `structuredContent` without a text `content` array. The
 client serializes that value into canonical JSON text for the dynamic tool's
 model-facing result while preserving the structured value.

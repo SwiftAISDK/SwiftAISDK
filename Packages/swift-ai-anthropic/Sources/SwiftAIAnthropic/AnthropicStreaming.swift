@@ -107,8 +107,11 @@ public struct AnthropicStreamingContentBlocks {
                 if needsStart {
                     blocks[index] = .reasoning()
                 }
+                let estimated = delta?["estimated_tokens"]?.doubleValue.map { ["estimatedTokens": JSONValue.number($0)] }
                 return (needsStart ? [.reasoningStart(id: id)] : []) + [
-                    .reasoningDeltaPart(id: id, delta: thinking)
+                    .reasoningDeltaPart(id: id, delta: thinking, providerMetadata: estimated.map {
+                        anthropicContentBlockProviderMetadata($0, providerID: providerID)
+                    } ?? [:])
                 ]
             case "signature_delta":
                 guard case .reasoning = blocks[index],
@@ -382,6 +385,12 @@ public struct AnthropicStreamingToolCalls {
     }
 
     var validationError: AIError?
+
+    mutating func finishIncompleteCalls() -> [LanguageStreamPart] {
+        buffers.keys.sorted().flatMap { index in
+            apply(event: ["type": "content_block_stop", "index": .number(Double(index))])
+        }
+    }
 
     public mutating func apply(messageStartContent value: JSONValue?) -> [LanguageStreamPart] {
         guard let blocks = value?.arrayValue else { return [] }

@@ -2,121 +2,205 @@
   "schemaVersion": 1,
   "package": "swift-ai-openai",
   "upstream": "@ai-sdk/openai",
-  "version": "4.0.134",
-  "testRef": "2c6308e770ace7cbce9d83e953e123571b5119ba",
-  "archiveIntegrity": "sha512-KCkHSc22EoqCXaxfI6mgYAZz/eng2sP5uO6zsu5Nu+HHZeEADJeRaQFhoxGWcNlR4vUUTASAOU4m3qRV1dm1oA==",
-  "archiveSHA256": "83d6bd3a7949a12b0a59fc20dc21bee8119d7ec186fbd50a459fcf15188208ef",
-  "scope": "Changed release tests. See Docs/Archive/WeeklyUpstreamAudit20261213.json for unchanged files and previous coverage limits.",
+  "version": "4.0.144",
+  "testRef": "a57710c493348f2f5f67140938910ea2d23fbfee",
+  "archiveIntegrity": "sha512-h7jr9xOYoj9Q1BfWyby3m7cxq9Ir/NpwI0fcfIqiGvMhdGXlxvj0e1MqEmX94rSQDYGg7QFuONfUAHMiJW7Sfg==",
+  "archiveSHA256": "5e408dbb0c5b5fda8ae4f5e3d312c071ca8518d0df43d990d54f067ce2876842",
+  "scope": "Matching-release changes and previously unmapped tests reviewed in this pass. The dated audit retains unchanged file hashes, historical evidence boundaries and downstream owners.",
   "testDispositions": [
     {
       "path": "packages/openai/src/chat/convert-to-openai-chat-messages.test.ts",
-      "sha256": "48ad5b8a8d5a433a98932181d5b34af943b35d621dd2026724f84464dd0776d8",
-      "disposition": "typescript-only-delta",
-      "swiftTests": [],
-      "exclusion": "The release removes TypeScript casts, bindings, import or non-null assertions, or simplifies equivalent expressions. It introduces no changed Swift runtime expectation in this file."
+      "sha256": "0235fde89931005a44f4e30ca6a21fbdd9863698be9b2d3e90d5a2af1f70947f",
+      "disposition": "translated-delta",
+      "swiftTests": [
+        "Packages/swift-ai-azure/Tests/SwiftAIAzureTests/ParityAzureTests.swift",
+        "Packages/swift-ai-openai/Tests/SwiftAIOpenAITests/ParityOpenAIChatTests.swift"
+      ],
+      "detail": "Provider namespaces, prompt cache keys, removal of unsupported breakpoints and warnings for OpenAI and Azure."
     },
     {
-      "path": "packages/openai/src/files/openai-files.test.ts",
-      "sha256": "00a0f3b7714bc309e2ebe53727dcccda322b0f7282a2da51d02ba2057be6aef1",
-      "disposition": "typescript-only-delta",
-      "swiftTests": [],
-      "exclusion": "The release removes TypeScript casts, bindings, import or non-null assertions, or simplifies equivalent expressions. It introduces no changed Swift runtime expectation in this file."
+      "path": "packages/openai/src/chat/openai-chat-language-model.test.ts",
+      "sha256": "a9996f9acf88e762a494fdba3b2f557a0c813b3ccc37ff4133e587257bea363d",
+      "disposition": "translated-delta",
+      "swiftTests": [
+        "Packages/swift-ai-azure/Tests/SwiftAIAzureTests/ParityAzureTests.swift",
+        "Packages/swift-ai-openai/Tests/SwiftAIOpenAITests/ParityOpenAIChatTests.swift"
+      ],
+      "detail": "Provider namespaces, prompt cache keys, removal of unsupported breakpoints and warnings for OpenAI and Azure."
     },
     {
       "path": "packages/openai/src/image/openai-image-model.test.ts",
-      "sha256": "e52dbebeac1945288cff383850ceecb8a75cf5a3ad877ff5880f5ed9c974980f",
-      "disposition": "typescript-only-delta",
+      "sha256": "038501b86a25f0eee90d18af0443ea27bb2c64c10a37183803a191901983787e",
+      "disposition": "translated-delta",
+      "swiftTests": [
+        "Packages/swift-ai-openai/Tests/SwiftAIOpenAITests/OpenAIMediaTests.swift"
+      ],
+      "detail": "SVG generation, edit counts and raster decoding."
+    },
+    {
+      "path": "packages/openai/src/live/openai-live-event-mapper.test.ts",
+      "sha256": "c3206920c510ab77d4bc165ef627f4f560a2a3c08dcc7ce83ab0767bacf6cf33",
+      "disposition": "translated-with-js-exclusions",
+      "swiftTests": [
+        "Packages/swift-ai-openai/Tests/SwiftAIOpenAITests/OpenAILiveModelTests.swift"
+      ],
+      "exclusion": "Test GPT Live 1.2 WebSocket frames, supported speechEagerness values, omission and invalid values. Browser WebRTC and JavaScript WebSocket mocks are platform-specific."
+    },
+    {
+      "path": "packages/openai/src/live/openai-live-session-config.test.ts",
+      "sha256": "5c2547cd3571484d256e1f1de41f631047e2b32cf06b81564aa2d9d89e1ec98d",
+      "disposition": "translated-with-js-exclusions",
+      "swiftTests": [
+        "Packages/swift-ai-openai/Tests/SwiftAIOpenAITests/OpenAILiveModelTests.swift"
+      ],
+      "exclusion": "Test GPT Live 1.2 WebSocket frames, supported speechEagerness values, omission and invalid values. Browser WebRTC and JavaScript WebSocket mocks are platform-specific."
+    },
+    {
+      "path": "packages/openai/src/live/openai-realtime-model-live.test-d.ts",
+      "sha256": "7d7714072884e04e756c832e0dce754c5ddd0c3d063c472be1b2a5ef3be2044a",
+      "disposition": "type-only",
       "swiftTests": [],
-      "exclusion": "The release removes TypeScript casts, bindings, import or non-null assertions, or simplifies equivalent expressions. It introduces no changed Swift runtime expectation in this file."
+      "exclusion": "The delta checks TypeScript inference at compile time. It has no Swift runtime equivalent."
     },
     {
       "path": "packages/openai/src/openai-batch.test.ts",
-      "sha256": "ef88a67803d2452dfe51585d90faaccbd6184be066fccdf612e86925fa5db0db",
-      "disposition": "typescript-only-delta",
-      "swiftTests": [],
-      "exclusion": "The release removes TypeScript casts, bindings, import or non-null assertions, or simplifies equivalent expressions. It introduces no changed Swift runtime expectation in this file."
-    },
-    {
-      "path": "packages/openai/src/openai-error.test.ts",
-      "sha256": "2a5c2dc19feae82061ca593ee59c257322fac5967ffe58d5bb6a8c8f5674c786",
-      "disposition": "ported-delta",
+      "sha256": "837cf203e3281da52547908f921065e5ac6465b4435f8ab8737692bde6cc1d44",
+      "disposition": "translated-delta",
       "swiftTests": [
-        "Packages/swift-ai-openai/Tests/SwiftAIOpenAITests/OpenAIResponsesMediaTests.swift"
+        "Packages/swift-ai-openai/Tests/SwiftAIOpenAITests/OpenAIResponsesBatchV4UpstreamTests.swift",
+        "Packages/swift-ai-openai/Tests/SwiftAIOpenAITests/ParityOpenAIChatTests.swift"
       ],
-      "exclusion": "The escaped OpenRouter resource exhaustion example passes through the HTTP error path. Both the parsed value and the original JSON value are asserted."
+      "detail": "Batch routing and request bodies under model-specific capabilities and provider prefixes."
     },
     {
       "path": "packages/openai/src/openai-language-model-capabilities.test.ts",
-      "sha256": "6654897963302d8974b3a52c2035ce052e8c5280a5f8df13f203127820869807",
-      "disposition": "ported-delta",
+      "sha256": "0eba65ddb5a1c8c7c25463619c320bc95542e924140d7d417d2c127a4d6e3a5b",
+      "disposition": "translated-delta",
       "swiftTests": [
-        "Packages/swift-ai-openai/Tests/SwiftAIOpenAITests/OpenAIResponsesMediaTests.swift"
+        "Packages/swift-ai-openai/Tests/SwiftAIOpenAITests/OpenAIResponsesBatchV4UpstreamTests.swift",
+        "Packages/swift-ai-openai/Tests/SwiftAIOpenAITests/OpenAIResponsesMediaTests.swift",
+        "Packages/swift-ai-openai/Tests/SwiftAIOpenAITests/ParityOpenAIChatTests.swift"
       ],
-      "exclusion": "Gate Responses audio and video by exact model ID and retain the sampling, caching and tool policies for dated aliases."
+      "detail": "Batch routing and request bodies under model-specific capabilities and provider prefixes."
     },
     {
       "path": "packages/openai/src/openai-provider.test-d.ts",
-      "sha256": "baa0e27a80d0c6f701b1e1445e1eedc5339be0ff5cd04b5fd0e2577cc448eb30",
-      "disposition": "ported-delta",
-      "swiftTests": [
-        "Packages/swift-ai-openai/Tests/SwiftAIOpenAITests/OpenAIResponsesMediaTests.swift"
-      ],
-      "exclusion": "Typed audioFormat and promptCacheBreakpoint can be combined and mapped to Swift provider metadata."
+      "sha256": "2adb02efad350f3c1aa40ba72df090004641ca1f5815e119a490218f0214a370",
+      "disposition": "type-only",
+      "swiftTests": [],
+      "exclusion": "The delta checks TypeScript inference at compile time. It has no Swift runtime equivalent."
     },
     {
-      "path": "packages/openai/src/openai-provider.test.ts",
-      "sha256": "137458dbf6a7950cf5b30145be878d06a823de5e60a9439e5231be3ca3aa061d",
-      "disposition": "typescript-only-delta",
+      "path": "packages/openai/src/realtime/openai-realtime-event-mapper.test.ts",
+      "sha256": "bf06ccadd3e7d92838c88dfa70e614594a9472ec0351a7eee663d069ca585e7c",
+      "disposition": "translated-delta",
+      "swiftTests": [
+        "Packages/swift-ai-openai/Tests/SwiftAIOpenAITests/OpenAILiveModelTests.swift",
+        "Packages/swift-ai-openai/Tests/SwiftAIOpenAITests/OpenAIRealtimeModelTests.swift",
+        "Tests/SwiftAISDKTests/WeeklyOpenAIXAI20260920Tests.swift"
+      ],
+      "detail": "Direct server and client-secret configuration, Live/Realtime routing, isolated codecs, null audio output, transcription and video handling."
+    },
+    {
+      "path": "packages/openai/src/realtime/openai-realtime-factory.test-d.ts",
+      "sha256": "9904987d552e8c2e604297918eab6145603ca18cf8ff79e1ca909e784a294722",
+      "disposition": "type-only",
       "swiftTests": [],
-      "exclusion": "The release removes TypeScript casts, bindings, import or non-null assertions, or simplifies equivalent expressions. It introduces no changed Swift runtime expectation in this file."
+      "exclusion": "The delta checks TypeScript inference at compile time. It has no Swift runtime equivalent."
+    },
+    {
+      "path": "packages/openai/src/realtime/openai-realtime-factory.test.ts",
+      "sha256": "ae9fdc537c675d2cc3614909e3bc82c7663fbc8bab005722729de90adea127bd",
+      "disposition": "translated-delta",
+      "swiftTests": [
+        "Packages/swift-ai-openai/Tests/SwiftAIOpenAITests/OpenAILiveModelTests.swift",
+        "Packages/swift-ai-openai/Tests/SwiftAIOpenAITests/OpenAIRealtimeModelTests.swift",
+        "Tests/SwiftAISDKTests/WeeklyOpenAIXAI20260920Tests.swift"
+      ],
+      "detail": "Direct server and client-secret configuration, Live/Realtime routing, isolated codecs, null audio output, transcription and video handling."
     },
     {
       "path": "packages/openai/src/realtime/openai-realtime-model.test.ts",
-      "sha256": "a005475e9501bab13fa5a9ea23a5add6a95c26b2e26c1cded606646f14f84e98",
-      "disposition": "typescript-only-delta",
-      "swiftTests": [],
-      "exclusion": "The release removes TypeScript casts, bindings, import or non-null assertions, or simplifies equivalent expressions. It introduces no changed Swift runtime expectation in this file."
+      "sha256": "3bc5acf8571a139b98dc1f4093730a35f3562247f6179e16fb8c9c3d782de962",
+      "disposition": "translated-delta",
+      "swiftTests": [
+        "Packages/swift-ai-openai/Tests/SwiftAIOpenAITests/OpenAILiveModelTests.swift",
+        "Packages/swift-ai-openai/Tests/SwiftAIOpenAITests/OpenAIRealtimeModelTests.swift",
+        "Tests/SwiftAISDKTests/WeeklyOpenAIXAI20260920Tests.swift"
+      ],
+      "detail": "Direct server and client-secret configuration, Live/Realtime routing, isolated codecs, null audio output, transcription and video handling."
+    },
+    {
+      "path": "packages/openai/src/remove-unsupported-prompt-cache-breakpoints.test.ts",
+      "sha256": "4e4c7a44751e99865108b0c1cd5febfc11eb4a8856e5c217ffa9ddb925c9cb48",
+      "disposition": "translated-delta",
+      "swiftTests": [
+        "Packages/swift-ai-azure/Tests/SwiftAIAzureTests/ParityAzureTests.swift",
+        "Packages/swift-ai-openai/Tests/SwiftAIOpenAITests/ParityOpenAIChatTests.swift"
+      ],
+      "detail": "Provider namespaces, prompt cache keys, removal of unsupported breakpoints and warnings for OpenAI and Azure."
     },
     {
       "path": "packages/openai/src/responses/convert-to-openai-responses-input.test.ts",
-      "sha256": "818f59dd0ec87aa7bbc5695e401bb1599caaf97bc3b6635a3549ddc260c5e8b7",
-      "disposition": "typescript-only-delta",
-      "swiftTests": [],
-      "exclusion": "The release removes TypeScript casts, bindings, import or non-null assertions, or simplifies equivalent expressions. It introduces no changed Swift runtime expectation in this file."
+      "sha256": "9e49f173e32468570acaa5c1588d656219972b785177290f86ddeb2caee5d77c",
+      "disposition": "translated-delta",
+      "swiftTests": [
+        "Packages/swift-ai-azure/Tests/SwiftAIAzureTests/ParityAzureTests.swift",
+        "Packages/swift-ai-openai/Tests/SwiftAIOpenAITests/OpenAIResponsesMessageConversionTests.swift",
+        "Packages/swift-ai-openai/Tests/SwiftAIOpenAITests/OpenAIResponsesProviderExecutedToolFilteringTests.swift"
+      ],
+      "detail": "Image search replay with and without actions under store=false, including provider-scoped metadata."
     },
     {
-      "path": "packages/openai/src/responses/openai-responses-audio.test.ts",
-      "sha256": "5a64923216f892f9ac38610fb7896a9f236f5c0c8f3072050e3470b3c5ab7498",
-      "disposition": "ported-delta",
+      "path": "packages/openai/src/responses/openai-responses-api.test.ts",
+      "sha256": "f751229f2d5218b819335ada961d6bd7de8bcedb8855bbb59b54ca114131c66f",
+      "disposition": "translated-with-js-exclusions",
       "swiftTests": [
-        "Packages/swift-ai-openai/Tests/SwiftAIOpenAITests/OpenAIResponsesMediaTests.swift"
+        "Packages/swift-ai-openai/Tests/SwiftAIOpenAITests/OpenAIResponsesHostedSearchAndShellToolsTests.swift",
+        "Packages/swift-ai-openai/Tests/SwiftAIOpenAITests/OpenAIResponsesStreamingCitationTests.swift",
+        "Packages/swift-ai-openai/Tests/SwiftAIOpenAITests/OpenAIResponsesStreamingCodeAndImageFixturesTests.swift",
+        "Packages/swift-ai-openai/Tests/SwiftAIOpenAITests/OpenAIResponsesStreamingFileSearchFixturesTests.swift"
       ],
-      "exclusion": "All 26 scenarios with 37 calls including mixed media, cache options and failures. Swift Data is always binary. Legacy file IDs are converted by uploadedFile. Remote audio URLs are rejected."
+      "exclusion": "Test image and text results in web search responses, including absent actions. Zod to TypeScript type checks are platform-specific."
     },
     {
       "path": "packages/openai/src/responses/openai-responses-language-model.test.ts",
-      "sha256": "8a9ff46f68987eda173ea825cb97ff6ebd74a5bdb2d27a334356fa7583a7242d",
-      "disposition": "ported-delta",
+      "sha256": "cefea072bc8f00b620b88f4cd807ac8087643a828d7333cf56a20a6e573c2098",
+      "disposition": "translated-delta",
       "swiftTests": [
-        "Packages/swift-ai-openai/Tests/SwiftAIOpenAITests/OpenAIResponsesMediaTests.swift"
+        "Packages/swift-ai-openai/Tests/SwiftAIOpenAITests/OpenAIResponsesHostedSearchAndShellToolsTests.swift",
+        "Packages/swift-ai-openai/Tests/SwiftAIOpenAITests/OpenAIResponsesMediaTests.swift",
+        "Packages/swift-ai-openai/Tests/SwiftAIOpenAITests/OpenAIResponsesMessageConversionTests.swift",
+        "Packages/swift-ai-openai/Tests/SwiftAIOpenAITests/OpenAIResponsesStreamingSearchTests.swift",
+        "Packages/swift-ai-openai/Tests/SwiftAIOpenAITests/ParityOpenAIChatTests.swift"
       ],
-      "exclusion": "Custom option key and fallback, response and text metadata, four encrypted reasoning combinations."
+      "detail": "Responses hosted search results and provider-specific prompt-cache handling."
     },
     {
       "path": "packages/openai/src/responses/openai-responses-prepare-tools.test.ts",
-      "sha256": "741251ac721467a649743ba4bbae8e295f5fadecd1a371b1a99969bf0c0df128",
-      "disposition": "typescript-only-delta",
-      "swiftTests": [],
-      "exclusion": "The release removes TypeScript casts, bindings, import or non-null assertions, or simplifies equivalent expressions. It introduces no changed Swift runtime expectation in this file."
+      "sha256": "901debee426c5dd9f5a05fdd387022ec95adfb380320fa8444b95bbf933e0ff1",
+      "disposition": "translated-delta",
+      "swiftTests": [
+        "Packages/swift-ai-openai/Tests/SwiftAIOpenAITests/OpenAIResponsesHostedSearchAndShellToolsTests.swift"
+      ],
+      "detail": "Test image settings and result types. Reject empty lists and invalid limits."
     },
     {
-      "path": "packages/openai/src/responses/openai-responses-video.test.ts",
-      "sha256": "11ad99d67b88b6a9ea9451952bc801d358e3c3ce254ef2d38331e44175c44c78",
-      "disposition": "ported-delta",
+      "path": "packages/openai/src/tool/web-search.test-d.ts",
+      "sha256": "9355a8b84a631e6fd7fb00e3e9452521096710343d6dfc30f60bd7683cf31884",
+      "disposition": "type-only",
+      "swiftTests": [],
+      "exclusion": "The delta checks TypeScript inference at compile time. It has no Swift runtime equivalent."
+    },
+    {
+      "path": "packages/openai/src/transcription/openai-transcription-model.test.ts",
+      "sha256": "a818d797f30c59f120234b0ac88af4ed9eae7b3ac1e116e3c9d2704537f264ad",
+      "disposition": "translated-delta",
       "swiftTests": [
-        "Packages/swift-ai-openai/Tests/SwiftAIOpenAITests/OpenAIResponsesMediaTests.swift"
+        "Packages/swift-ai-openai/Tests/SwiftAIOpenAITests/OpenAIReleasedStreamingTests.swift",
+        "Packages/swift-ai-openai/Tests/SwiftAIOpenAITests/Weekly20261101OpenAICredentialsTests.swift"
       ],
-      "exclusion": "All 29 scenarios with 41 calls including tool preparation, video inputs, tool history, generation and stream events. Compare serialized tool input as parsed JSON because dictionary order is unspecified."
+      "detail": "Test per-model prompts and warnings during streaming transcription."
     }
   ],
   "fixtures": [

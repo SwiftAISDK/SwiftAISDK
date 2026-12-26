@@ -52,8 +52,9 @@ Invalid values fail before the request is sent.
 
 ## Transcription
 
-Fish Audio has a single ASR model. The model ID is a local label and defaults to
-`transcribe-1`.
+Transcription sends the model ID in the `model` header on `/v1/asr`.
+The default is `transcribe-1`. Use `provider.transcription("transcribe-2-pro")`
+to request that model. The service falls back to `transcribe-1` for unknown IDs.
 
 ```swift
 let asr = try provider.transcription()

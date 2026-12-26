@@ -6,6 +6,90 @@ import SwiftAIProviderUtilities
 import SwiftAITransport
 
 @Suite struct Weekly20261108VertexTests {
+    @Test(arguments: ["googleVertex", "vertex", "google"])
+    func vertexContextCacheControl(_ namespace: String) async throws {
+        let transport = RecordingTransport(response: jsonResponse(#"{"candidates":[{"content":{"parts":[{"text":"Done"}],"role":"model"},"finishReason":"STOP","index":0}]}"#))
+        let provider = try GoogleVertexProvider(settings: .init(apiKey: "test-api-key", transport: transport))
+        let model = try provider.languageModel("gemini-2.5-flash")
+        _ = try await model.generate(.init(messages: [.user("Hello")], providerOptions: [namespace: ["cacheControl": ["mode": "OFF"]]]))
+        let body = try decodeJSONBody(#require(await transport.requests().first?.body))
+        #expect(body["cacheControl"] == ["mode": "OFF"])
+    }
+
+    @Test func vertexGeminiImageUsagePreservesRawModalityDetails() async throws {
+        let usage: JSONValue = ["promptTokenCount": 20, "candidatesTokenCount": 200, "totalTokenCount": 220,
+            "candidatesTokensDetails": [["modality": "IMAGE", "tokenCount": 180], ["modality": "TEXT", "tokenCount": 20]]]
+        let response: JSONValue = ["candidates": [["content": ["parts": [["inlineData": ["mimeType": "image/png", "data": "AQID"]]]]]]]
+        let raw: JSONValue = .object(try #require(response.objectValue).merging(["usageMetadata": usage]) { _, newer in newer })
+        let transport = RecordingTransport(responses: [
+            jsonResponse(String(decoding: try encodeJSONBody(raw), as: UTF8.self), headers: ["request-id": "test-request-id"]),
+            jsonResponse(String(decoding: try encodeJSONBody(response), as: UTF8.self))
+        ])
+        let provider = try GoogleVertexProvider(settings: .init(apiKey: "test-api-key", transport: transport))
+        let model = try provider.imageModel("gemini-2.5-flash-image")
+        let result = try await model.generateImage(.init(prompt: "Paint"))
+        #expect(result.usage?.inputTokens == 20)
+        #expect(result.usage?.outputTokens == 200)
+        #expect(result.usage?.totalTokens == 220)
+        let metadata: JSONValue = ["images": [[:]], "usageMetadata": usage]
+        #expect(result.providerMetadata == ["googleVertex": metadata, "vertex": metadata])
+        let withoutUsage = try await model.generateImage(.init(prompt: "Paint"))
+        #expect(withoutUsage.providerMetadata == ["googleVertex": ["images": [[:]]], "vertex": ["images": [[:]]]])
+    }
+
+    @Test(arguments: ["global", "eu"])
+    func vertexDecisionsUseLocationScopedEndpoints(_ location: String) async throws {
+        let transport = RecordingTransport(response: jsonResponse(#"{"answers":{"yes":{"type":"noul","noul":0.9}}}"#))
+        let provider = try GoogleVertexProvider(settings: .init(project: "test-project", location: location,
+            accessToken: "token", transport: transport))
+        let model = try provider.decisionModel("gemini-decision-2")
+        #expect(model.providerID == "google.vertex.decision")
+        #expect(model.modelID == "gemini-decision-2")
+        #expect(provider.supportedCapabilities.contains(.decision))
+        let result = try await model.doDecide(.init(state: [.text("Hello")],
+            questions: ["yes": .boolean(instructions: "Is it true?", criteria: nil)]))
+        #expect(result.answers["yes"] == .boolean(probability: 0.9))
+        let request = try #require(await transport.requests().first)
+        let host = location == "global" ? "aiplatform.googleapis.com" : "aiplatform.eu.rep.googleapis.com"
+        #expect(request.url.absoluteString == "https://\(host)/v1beta1/projects/test-project/locations/\(location)/decisions")
+        #expect(request.headers["Authorization"] == "Bearer token")
+        #expect(try decodeJSONBody(#require(request.body))["model"] == "gemini-decision-2")
+    }
+
+    @Test func vertexDecisionsResolveProviderAndPerFileNamespaces() async throws {
+        let transport = RecordingTransport(response: jsonResponse(#"{"answers":{"yes":{"type":"noul","noul":0.9}}}"#))
+        let provider = try GoogleVertexProvider(settings: .init(project: "test-project", location: "global",
+            accessToken: "token", transport: transport))
+        let model = try provider.decisionModel("gemini-decision-2")
+        let result = try await model.doDecide(.init(state: [
+            .file(mediaType: "image/png", data: .base64("AQID")),
+            .file(mediaType: "image/png", data: .base64("AQID"), providerOptions: ["vertex": ["resolution": "ultra_high"]]),
+            .file(mediaType: "image/png", data: .base64("AQID"), providerOptions: ["google": ["resolution": "medium"]])
+        ], questions: ["yes": .boolean(instructions: "Is it true?")],
+        providerOptions: ["googleVertex": ["mediaResolution": "low", "cachedContent": "cache-id"], "google": ["mediaResolution": "high"]]))
+        #expect(result.warnings == [AIWarning(type: "unsupported", feature: "providerOptions.googleVertex.cachedContent")])
+        let request = try #require(await transport.requests().first)
+        #expect(request.url.absoluteString == "https://aiplatform.googleapis.com/v1beta1/projects/test-project/locations/global/decisions")
+        let body = try decodeJSONBody(#require(request.body))
+        #expect(body["input"]?.arrayValue?.compactMap { $0["resolution"]?.stringValue } == ["low", "ultra_high", "medium"])
+        await #expect(throws: AIError.invalidArgument(argument: "state[0].providerOptions.googleVertex.resolution", message: "Google Decisions does not support resolution for audio.")) {
+            try await model.doDecide(.init(state: [
+                .file(mediaType: "audio/mp3", data: .base64("BwgJ"), providerOptions: ["googleVertex": ["resolution": "low"]])
+            ], questions: ["yes": .boolean(instructions: "Is it true?")]))
+        }
+        #expect(await transport.requests().count == 1)
+    }
+
+    @Test func vertexDecisionsRejectExpressModeBeforeNetworkIO() async throws {
+        let transport = RecordingTransport(response: jsonResponse("{}"))
+        let provider = try GoogleVertexProvider(settings: .init(project: "test-project", location: "global",
+            apiKey: "test-key", transport: transport))
+        #expect(throws: AIError.invalidArgument(argument: "modelID", message: "Google Vertex decision models do not support Express Mode API keys. Use standard Google Cloud credentials instead.")) {
+            _ = try provider.decisionModel("gemini-decision-2")
+        }
+        #expect(await transport.requests().isEmpty)
+    }
+
     @Test func originalFactoryFunctionReferencesRemainAvailable() throws {
         let providerFactory: (GoogleVertexProviderSettings) throws -> GoogleVertexProvider = GoogleVertexProvider.init(settings:)
         let settingsFactory = GoogleVertexHostedProviderSettings.init(apiKey:baseURL:headers:queryParams:transport:includeUsage:supportsStructuredOutputs:supportsMultiPartToolContent:maxEmbeddingsPerCall:transformRequestBody:transformRequestBodyWithWarnings:apiKeyProvider:)

@@ -183,7 +183,7 @@ public final class FishAudioTranscriptionModel: TranscriptionModel, @unchecked S
             modelID: modelID,
             body: form.finalize(),
             contentType: "multipart/form-data; boundary=\(form.boundary)",
-            headers: request.headers,
+            headers: ["model": modelID].mergingHeaders(request.headers),
             abortSignal: request.abortSignal
         ))
         guard (200..<300).contains(response.statusCode) else {

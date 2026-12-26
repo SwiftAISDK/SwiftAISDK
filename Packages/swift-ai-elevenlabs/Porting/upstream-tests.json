@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "package": "swift-ai-elevenlabs",
+  "upstream": "@ai-sdk/elevenlabs",
+  "version": "3.0.104",
+  "testRef": "a57710c493348f2f5f67140938910ea2d23fbfee",
+  "archiveIntegrity": "sha512-hE9QVTdcoZCqNjEXsaWb8lDLMiTRHWGlG0TXZ/+uaF4iJKaJl9DqRSVZsEwu/qh3cmJsnuiy7Jl2pZmrdlqKrg==",
+  "archiveSHA256": "f0e9e502eb2c547d3148c21866d01ba84f4da4e20adb41a93c83f98759e7b345",
+  "scope": "Matching-release changes and previously unmapped tests reviewed in this pass. The dated audit retains unchanged file hashes, historical evidence boundaries and downstream owners.",
+  "testDispositions": [
+    {
+      "path": "packages/elevenlabs/src/elevenlabs-model-capabilities.test.ts",
+      "sha256": "04eafcc8600eeb850339af8deaf1f75303fac0d34b5259219bc4df8fac713540",
+      "disposition": "translated-delta",
+      "swiftTests": [
+        "Packages/swift-ai-elevenlabs/Tests/SwiftAIElevenLabsTests/ElevenLabsTranscriptionParityTests.swift"
+      ],
+      "detail": "Scribe v3 batch and v3 Live with transcript metadata, speaker merges, bounded follow-ups, redaction completeness, cancellation, and retry classification. Swift reports socket failures with AIStreamingTranscriptionError and the provider event."
+    },
+    {
+      "path": "packages/elevenlabs/src/elevenlabs-transcription-model.test.ts",
+      "sha256": "5c39adefd647f7550258ba7b1c6614780dd143ac3f658a2a329688258151858b",
+      "disposition": "translated-delta",
+      "swiftTests": [
+        "Packages/swift-ai-elevenlabs/Tests/SwiftAIElevenLabsTests/ElevenLabsScribeLiveTests.swift",
+        "Packages/swift-ai-elevenlabs/Tests/SwiftAIElevenLabsTests/ElevenLabsTranscriptionParityTests.swift"
+      ],
+      "detail": "Live Scribe deadlines, service errors, language selection and empty edits use a controlled transport."
+    }
+  ],
+  "fixtures": []
+}

@@ -179,7 +179,14 @@ private func openAILanguageModelPolicy(
 }
 
 /// Returns the request capabilities of an exact model or its dated base alias.
-public func openAILanguageModelCapabilities(_ modelID: String) -> OpenAILanguageModelCapabilities {
+func openAIUnprefixedModelID(_ requestedID: String) -> String {
+    guard requestedID.contains("openai.") else { return requestedID }
+    return requestedID.replacingOccurrences(
+        of: #"^(?:(?:global|us|eu|apac|us-gov|jp|au|ca)\.)?openai\."#, with: "", options: .regularExpression)
+}
+
+public func openAILanguageModelCapabilities(_ requestedID: String) -> OpenAILanguageModelCapabilities {
+    let modelID = openAIUnprefixedModelID(requestedID)
     if var policy = openAILanguageModelPolicies[modelID] {
         // Dated aliases inherit sampling policy, but not the Responses media gates.
         policy.supportsAudioUnderstanding = modelID == "gpt-6.3-astra"

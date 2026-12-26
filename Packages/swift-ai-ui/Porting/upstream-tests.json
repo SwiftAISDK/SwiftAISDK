@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "package": "swift-ai-ui",
+  "upstream": "@ai-sdk/react",
+  "version": "4.0.216",
+  "testRef": "f4c3032cce263d949347549d5e4d0404d63e91c5",
+  "archiveIntegrity": "sha512-cQmRSFj0qxIBXdH+DZaI73leBjcFVbeP/lvJAMnLcGTswqmalLqQpHgaCX3N50fq0wclcKd6m8IhPp2ro5ODzQ==",
+  "archiveSHA256": "aa03068c900f7fd381a770531477fb87b7e22e9677567d008eff064b82ab693d",
+  "scope": "Matching-release changes and previously unmapped tests reviewed in this pass. The dated audit retains unchanged file hashes, historical evidence boundaries and downstream owners.",
+  "testDispositions": [
+    {
+      "path": "packages/react/src/mcp-apps/app-frame.test.tsx",
+      "sha256": "911aa661eff5b9d45798bdaad489bf2fbf41f83501f89a6bf2f5aa2bf7886de0",
+      "disposition": "platform-only",
+      "swiftTests": [],
+      "exclusion": "Hydration, iframe.src, window.postMessage, location.replace and React effect lifecycles rely on the browser and React."
+    }
+  ],
+  "fixtures": []
+}

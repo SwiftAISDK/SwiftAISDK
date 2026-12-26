@@ -76,9 +76,12 @@ The umbrella accepts the same options through
 `AIProviders.alibaba(settings:videoBaseURL:embeddingBaseURL:includeUsage:)`; when
 the umbrella leaves a URL unset, it keeps deriving it from a custom `baseURL`.
 
-User messages accept text and image parts (URLs or inline data; a bare `image`
-media type is detected from the bytes). Other file types and provider file
-references throw `AIError.invalidArgument` before the request is sent.
+User messages accept text, images, audio and video. Supply inline audio with
+`.data(mimeType: "audio/wav", data: bytes)` or a hosted recording with
+`.providerReference(mimeType: "audio/mpeg", reference: ["alibaba": url])`.
+The chat API takes the format separately from the audio data. For inline
+`audio/*`, the SDK detects the subtype from the bytes. Unsupported file
+types and provider file IDs throw `AIError.invalidArgument` before sending.
 
 ## Thinking and reasoning
 

@@ -2,23 +2,23 @@
 
 Source URL: https://swiftaisdk.github.io/SwiftAISDK/providers/
 
-Each provider page shows its Swift package, credentials, factories, capabilities and provider-specific behavior. Every provider is also included in the complete `SwiftAISDK` umbrella package.
+Each provider page shows its Swift package, credentials, factories, capabilities and provider-specific behavior. The complete `SwiftAISDK` umbrella includes the providers in its released package selection.
 
 | Capability | Providers |
 | --- | --- |
-| [Language](https://swiftaisdk.github.io/SwiftAISDK/core/generate-text/) | 37 |
+| [Language](https://swiftaisdk.github.io/SwiftAISDK/core/generate-text/) | 38 |
 | [Completion](https://swiftaisdk.github.io/SwiftAISDK/core/generate-text/) | 7 |
 | [Embedding](https://swiftaisdk.github.io/SwiftAISDK/core/embeddings/) | 17 |
-| [Image](https://swiftaisdk.github.io/SwiftAISDK/core/generate-image/) | 22 |
+| [Image](https://swiftaisdk.github.io/SwiftAISDK/core/generate-image/) | 23 |
 | [Transcription](https://swiftaisdk.github.io/SwiftAISDK/core/transcribe/) | 18 |
 | [Speech](https://swiftaisdk.github.io/SwiftAISDK/core/generate-speech/) | 16 |
 | [Audio generation](https://swiftaisdk.github.io/SwiftAISDK/core/generate-audio/) | 1 |
 | [Audio transformation](https://swiftaisdk.github.io/SwiftAISDK/core/transform-audio/) | 1 |
 | [Dubbing](https://swiftaisdk.github.io/SwiftAISDK/core/dubbing/) | 1 |
-| [Video](https://swiftaisdk.github.io/SwiftAISDK/core/generate-video/) | 15 |
+| [Video](https://swiftaisdk.github.io/SwiftAISDK/core/generate-video/) | 16 |
 | [Reranking](https://swiftaisdk.github.io/SwiftAISDK/core/rerank/) | 5 |
 | [Evaluation](https://swiftaisdk.github.io/SwiftAISDK/core/evaluate/) | 5 |
-| [Decision](https://swiftaisdk.github.io/SwiftAISDK/core/decide/) | 12 |
+| [Decision](https://swiftaisdk.github.io/SwiftAISDK/core/decide/) | 13 |
 | [Extraction](https://swiftaisdk.github.io/SwiftAISDK/core/extract/) | 5 |
 | [Files](https://swiftaisdk.github.io/SwiftAISDK/core/files/) | 6 |
 | [Skills](https://swiftaisdk.github.io/SwiftAISDK/core/files/) | 3 |
@@ -50,7 +50,7 @@ Each provider page shows its Swift package, credentials, factories, capabilities
 | [GMI Cloud](https://swiftaisdk.github.io/SwiftAISDK/providers/gmicloud/) | `gmicloud` | `AIProviders.gmiCloud` | Language |
 | [Gladia](https://swiftaisdk.github.io/SwiftAISDK/providers/gladia/) | `gladia` | `AIProviders.gladia` | Transcription |
 | [Google Generative AI (Gemini API)](https://swiftaisdk.github.io/SwiftAISDK/providers/google-generative-ai/) | `google.generative-ai` | `AIProviders.google` | Language, Embedding, Image, Transcription, Speech, Video, Evaluation, Decision, Extraction, Files |
-| [Google Vertex AI](https://swiftaisdk.github.io/SwiftAISDK/providers/google-vertex/) | `google.vertex` | `AIProviders.googleVertex` | Language, Embedding, Image, Transcription, Speech, Video |
+| [Google Vertex AI](https://swiftaisdk.github.io/SwiftAISDK/providers/google-vertex/) | `google.vertex` | `AIProviders.googleVertex` | Language, Embedding, Image, Transcription, Speech, Video, Decision |
 | [Google Vertex AI — Model Garden (MaaS)](https://swiftaisdk.github.io/SwiftAISDK/providers/googlevertex-maas/) | `googleVertex.maas` | `AIProviders.googleVertexMaaS` | Language, Completion, Embedding, Image |
 | [Google Vertex AI — xAI Grok](https://swiftaisdk.github.io/SwiftAISDK/providers/googlevertex-xai/) | `googleVertex.xai` | `AIProviders.googleVertexXAI` | Language |
 | [Google Vertex AI — Anthropic Claude](https://swiftaisdk.github.io/SwiftAISDK/providers/googlevertex-anthropic/) | `googleVertex.anthropic` | `AIProviders.googleVertexAnthropic` | Language |
@@ -85,5 +85,6 @@ Each provider page shows its Swift package, credentials, factories, capabilities
 | [Liquid AI](https://swiftaisdk.github.io/SwiftAISDK/providers/liquid/) | `liquid` | `AIProviders.liquid`, `createLiquid`, `liquid` | Decision |
 | [Subquadratic](https://swiftaisdk.github.io/SwiftAISDK/providers/subquadratic/) | `subquadratic` | `AIProviders.subquadratic`, `createSubquadratic`, `subquadratic` | Language, Decision |
 | [Inworld](https://swiftaisdk.github.io/SwiftAISDK/providers/inworld/) | `inworld` | `AIProviders.inworld`, `createInworld`, `inworld` | Transcription, Speech |
+| [Meta](https://swiftaisdk.github.io/SwiftAISDK/providers/meta/) | `meta` | `AIProviders.meta`, `createMeta`, `meta` | Language, Image, Video |
 
 This page is generated from [Porting/packages.json](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Porting/packages.json) by `npm --prefix docs-site run generate`.

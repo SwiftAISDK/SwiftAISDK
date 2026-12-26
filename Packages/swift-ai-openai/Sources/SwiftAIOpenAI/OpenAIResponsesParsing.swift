@@ -84,12 +84,18 @@ func openAIResponsesResultContent(
     mode: ResponsesRequestMode = .openAICompatible,
     toolNameAliases: [String: String] = [:],
     functionToolNames: Set<String> = [],
-    shellProviderExecuted: Bool? = nil
+    shellProviderExecuted: Bool? = nil,
+    extensions: OpenResponsesExtensionRegistry? = nil
 ) -> [AIResultContentPart] {
     var content: [AIResultContentPart] = []
     var hostedToolSearchCallIDs: [String] = []
     var approvalToolCallIndex = 0
+    var sourceIndex = 0
     for item in raw["output"]?.arrayValue ?? [] {
+        if let parts = extensions?.decode(item, mode: .generate) {
+            content += parts.map(\.content)
+            continue
+        }
         let approvalToolCallIDOverride: String?
         if item["type"]?.stringValue == "mcp_approval_request" {
             approvalToolCallIDOverride = openAIResponsesApprovalToolCallID(from: item, generatedIndex: approvalToolCallIndex)
@@ -137,8 +143,16 @@ func openAIResponsesResultContent(
         ) {
             content.append(.toolApprovalRequest(approvalRequest))
         }
+        if providerID == "meta", item["type"] == "web_search_call", item["action"]?["type"] == "search" {
+            // Meta returns the sources immediately after each search result.
+            for source in item["action"]?["sources"]?.arrayValue ?? [] where source["type"] == "url" && source["url"]?.stringValue != nil {
+                guard sources.indices.contains(sourceIndex) else { break }
+                content.append(.source(sources[sourceIndex]))
+                sourceIndex += 1
+            }
+        }
     }
-    content.append(contentsOf: sources.map(AIResultContentPart.source))
+    content.append(contentsOf: sources.dropFirst(sourceIndex).map(AIResultContentPart.source))
     return content
 }
 
@@ -516,7 +530,7 @@ func openAIResponsesToolResult(from item: JSONValue, providerID: String, toolCal
         return AIToolResult(
             toolCallID: item["id"]?.stringValue ?? "web-search-call",
             toolName: toolNameAliases["web_search"] ?? "web_search",
-            result: isError ? .object(["status": item["status"] ?? .null]) : openAIResponsesWebSearchResult(from: item["action"], providerID: providerID),
+            result: isError ? .object(["status": item["status"] ?? .null]) : openAIResponsesWebSearchResult(from: item["action"], results: item["results"], providerID: providerID),
             isError: isError
         )
     case "computer_call":
@@ -664,8 +678,10 @@ private func openAIResponsesComputerActionForModel(_ action: JSONValue) -> JSONV
     return .object(object)
 }
 
-func openAIResponsesWebSearchResult(from action: JSONValue?, providerID: String = "openai.responses") -> JSONValue {
-    guard let action, let type = action["type"]?.stringValue else { return .object([:]) }
+func openAIResponsesWebSearchResult(from action: JSONValue?, results: JSONValue? = nil, providerID: String = "openai.responses") -> JSONValue {
+    var result: [String: JSONValue] = [:]
+    if let results { result["results"] = openAIWebSearchResults(results, toWire: false) }
+    guard let action, let type = action["type"]?.stringValue else { return .object(result) }
     var mappedAction: [String: JSONValue]
     switch type {
     case "search":
@@ -682,7 +698,7 @@ func openAIResponsesWebSearchResult(from action: JSONValue?, providerID: String 
     default:
         mappedAction = ["type": .string(type)]
     }
-    var result: [String: JSONValue] = ["action": .object(mappedAction)]
+    result["action"] = .object(mappedAction)
     if let sources = action["sources"]?.arrayValue {
         let mappedSources = sources.compactMap { source -> JSONValue? in
             switch source["type"]?.stringValue {

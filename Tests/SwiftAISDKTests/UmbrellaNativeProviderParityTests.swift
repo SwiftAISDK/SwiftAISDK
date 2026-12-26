@@ -78,6 +78,16 @@ struct UmbrellaNativeProviderParityTests {
         #expect(await transport.requests().first?.headers["authorization"] == "Bearer api-key")
     }
 
+    @Test func metaProviderFactories() throws {
+        let provider = AIProviders.meta(settings: .init(apiKey: "test", environment: [:]))
+        #expect(provider("muse-spark-1.3").providerID == "meta.responses")
+        #expect(provider.image("muse-image-1.0").providerID == "meta.image")
+        #expect(provider.video("muse-video-2.0").providerID == "meta.video")
+        let realtime = provider.experimentalRealtime("muse-realtime-voice-1.0")
+        #expect(try realtime.getServerWebSocketConfig().url == "wss://api.meta.ai/v1/voice/realtime")
+        #expect(AIProviderCapabilities.row(providerID: "meta")?.supportedCapabilities == provider.supportedCapabilities)
+    }
+
     @Test func inworldAndCohereTranscriptionFactories() async throws {
         let inworldProvider = AIProviders.inworld(settings: .init(apiKey: "test", environment: [:]))
         #expect(inworldProvider.transcription().modelID == "inworld/inworld-stt-1")
@@ -94,7 +104,7 @@ struct UmbrellaNativeProviderParityTests {
         #expect(result.durationInSeconds == 1.5)
         let request = try #require(await transport.requests().first)
         #expect(request.url.absoluteString == "https://api.cohere.com/v2/audio/transcriptions")
-        #expect(request.headers["user-agent"]?.contains("ai-sdk-cohere/4.0.97") == true)
+        #expect(request.headers["user-agent"]?.contains("ai-sdk-cohere/4.0.104") == true)
     }
 
     @Test func byteDanceImagesAndDeepgramStreamingAreAvailable() throws {
@@ -141,7 +151,7 @@ struct UmbrellaNativeProviderParityTests {
         let transport = RecordingTransport(response: jsonResponse(chatResponse))
         let compatible = try AIProviders.openAICompatible(name: "custom", baseURL: "https://example.com/v1", apiKey: "key", transport: transport)
         _ = try await compatible.chatModel("m").generate(LanguageModelRequest(messages: [.user("Hi")]))
-        #expect(await transport.requests().first?.headers["user-agent"] == "ai-sdk-openai-compatible/3.0.105")
+        #expect(await transport.requests().first?.headers["user-agent"] == "ai-sdk-openai-compatible/3.0.112")
 
         let settings = ProviderSettings(apiKey: "key", environment: [:])
         let byteDance = try OpenAICompatibleProvider.buildHeaders(providerID: "bytedance", authorization: .none, settings: settings)

@@ -1,6 +1,6 @@
 # Porting Status
 
-Snapshot date: 2026-12-13
+Snapshot date: 2026-12-26
 
 SwiftAISDK ports the provider-facing parts of Vercel AI SDK into SwiftPM
 packages: a Swift-native facade, provider registry, provider implementations,
@@ -15,8 +15,9 @@ them only when investigating an earlier pass.
 
 ## Release State
 
-- The source catalog tracks 60 npm packages and 58 Swift packages. All 58
-  Swift packages are available as standalone releases. The latest update
+- The source catalog tracks 61 npm packages and 59 Swift packages. Meta is
+  under local review with five translated response snapshots. The 58 published
+  Swift packages are available as standalone releases. The latest release
   verified 54 new versions, including Inworld 1.0.0 and MCP 1.6.1.
   See the [upstream audit](Archive/WeeklyUpstreamAudit20261213.md),
   [modular release set](../Releases/sets/weekly-upstream-20261213.json),
@@ -68,6 +69,10 @@ them only when investigating an earlier pass.
   connection and can use a WebMCP model context supplied by the host app.
   MCP clients route progress on both protocol generations and can subscribe
   to resource and list changes after modern protocol discovery.
+- The core value codec preserves tagged numbers, binary views and collection
+  types. MCP template requests accept cursors and retries account for delivery.
+  Gemini supports Helium and per-file video processing. OpenAI Responses
+  supports image search results and model-specific streaming hints.
 - Message history supports marked summaries, atomic exchange splitting, validation
   of approvals and pending calls, and model-visible tool result rewrites. The
   usage accumulator records per-step totals and supports Codable snapshots.
@@ -103,16 +108,21 @@ them only when investigating an earlier pass.
 | Upstream test inventory | `Docs/UpstreamTestInventory.md` |
 | Latest pass dispositions and retained gaps | `Docs/Archive/WeeklyUpstreamAudit20261213.md` |
 
+Core 2.0.0 adds direct realtime WebSocket connections, command tracking and
+retry boundaries. The UI package provides a realtime transcript reducer and a
+provider-owned media session. Open Responses supports registered tool, item,
+replay and streaming codecs. All provider packages, MCP and UI target the same
+Core major. Upgrade them together when leaving Core 1.x.
+
 ## Active Product Gaps
 
 | Priority | Gap | Next action |
 | --- | --- | --- |
-| P1 | Open Responses extension codecs remain outside the native provider surface. | Port the request, streaming and replay contracts together. |
 | P0 | Completion evidence can drift as npm packages and upstream tests change. | Before release, rerun package discovery, regenerate upstream inventory, compare ledgers, run `node Scripts/test-packages.mjs`, and record the audit in `Docs/Archive/`. |
 | P0 | Live verification is representative, not exhaustive. | Add opt-in live smoke only for distinct transport families or concrete production risks. Keep it disabled by default. |
 | P2 | Native Anthropic Messages ends and cancels its body at the first message_stop; the JS codec can consume multiple messages in one body. | Keep the existing single-response cancellation contract. A future multi-message session needs an explicit lifecycle/EOF mode and independent cleanup tests. |
 | P2 | The URLSession byte adapter is now demand-driven, but still produces one Data value per byte; Foundation and higher-level parser/tool-loop buffers do not have a whole-facade memory bound. | Use the offline memory probe before a separate chunked-delegate or low-memory API design; retain injected-session compatibility and cancellation behavior. |
-| P1 | xAI, OpenAI Live, Google and Gateway native WebSocket sessions are represented. Browser WebRTC, client permissions, provider-backed Responses delegation, non-Live OpenAI Realtime and ElevenLabs realtime STT remain deferred. | Extend `AIRealtimeModelV4` one complete transport and provider at a time. |
+| P1 | Native WebSocket sessions cover xAI, OpenAI Realtime and Live, Google, Gateway and Meta. Google Interactions Live and ElevenLabs Scribe realtime transcription have focused tests. Browser WebRTC, client permissions and provider-backed Responses delegation remain deferred. | Complete the matching-release realtime test matrices and verify the new session flows. |
 | P1 | Batch V4 has Anthropic, OpenAI Responses, Gateway, Google, and xAI adapters. Async Video V4 has Alibaba, Black Forest Labs, Fal, ByteDance, Gateway, KlingAI, Topaz and HeyGen adapters, but other capable providers still use unary or internal-polling paths. | Migrate additional batch/video providers incrementally when persisted operation state, native webhook behavior, and provider-specific cancellation semantics can be translated with focused tests. |
 | P1 | Browser HTTP/WebSocket chat framing, Node stream-response helpers, tracing-channel/workflow codecs and legacy EventSource SSE are not native adapters. | Add a complete native public adapter only after lifecycle, replay, auth and serialization behavior are designed and tested. |
 | P1 | Upstream preserves repeated tool-call IDs across explicit UI stream steps; Swift stream parts do not expose step boundaries. | Add a public step-boundary representation, then scope reducer tool-part identity to the active step with backwards lookup for late results. |

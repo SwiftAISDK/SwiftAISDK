@@ -145,6 +145,9 @@ uses base64 and warns if URL response or file storage is requested.
 
 ## Videos
 
+`grok-imagine-video-1.5-lite` supports 1080p output. Use the full model
+for keyframes and last-frame controls.
+
 ```swift
 let video = try xai.videoModel("grok-imagine-video-1.5")
 let clip = try await video.generateVideo("A paper plane over a canyon", aspectRatio: "16:9", durationSeconds: 6)

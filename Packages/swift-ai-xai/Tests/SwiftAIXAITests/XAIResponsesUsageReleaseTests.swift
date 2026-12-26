@@ -4,7 +4,7 @@ import SwiftAITransport
 import Testing
 import SwiftAIXAI
 
-// @ai-sdk/xai 5.0.62, responses/xai-responses-raw-usage.test.ts.
+// @ai-sdk/xai 5.0.70, responses/xai-responses-raw-usage.test.ts.
 private let rawUsage: JSONValue = [
     "input_tokens": 100, "output_tokens": 50, "total_tokens": 150,
     "input_tokens_details": ["cached_tokens": 20, "provider_input_metadata": ["preserved": true]],
@@ -15,7 +15,7 @@ private let rawUsage: JSONValue = [
 ]
 
 private func response(usage: JSONValue, status: String = "completed") -> JSONValue {
-    ["id": "resp_123", "object": "response", "status": .string(status), "model": "grok-4-fast-non-reasoning", "output": [], "usage": usage]
+    ["id": "resp_123", "object": "response", "status": .string(status), "model": "grok-4.7", "output": [], "usage": usage]
 }
 
 private func assertUsage(_ usage: TokenUsage?) throws {
@@ -31,7 +31,7 @@ private func assertUsage(_ usage: TokenUsage?) throws {
     let bytes = try [response(usage: rawUsage), response(usage: .object(invalid))].map(encodeJSONBody)
     for (index, body) in bytes.enumerated() {
         let http = RecordingTransport(response: jsonResponse(String(decoding: body, as: UTF8.self)))
-        let model = try XAIProvider(configuration: .init(apiKey: "test-key", transport: http)).responses("grok-4-fast-non-reasoning")
+        let model = try XAIProvider(configuration: .init(apiKey: "test-key", transport: http)).responses("grok-4.7")
         if index == 0 {
             try assertUsage(try await model.generate(.init(messages: [.user("hello")])).usage)
         } else {
@@ -49,7 +49,7 @@ private func assertUsage(_ usage: TokenUsage?) throws {
     ]
     let sse = try frames.map { "data: " + String(decoding: try encodeJSONBody($0), as: UTF8.self) + "\n\n" }.joined() + "data: [DONE]\n\n"
     let http = RecordingTransport(response: sseResponse(sse))
-    let model = try XAIProvider(configuration: .init(apiKey: "test-key", transport: http)).responses("grok-4-fast-non-reasoning")
+    let model = try XAIProvider(configuration: .init(apiKey: "test-key", transport: http)).responses("grok-4.7")
     var reports: [TokenUsage] = []
     for try await part in model.stream(.init(messages: [.user("hello")])) {
         if case .finishMetadata(_, let usage?, _) = part { reports.append(usage) }
@@ -81,7 +81,7 @@ func xaiResponsesNormalizesReleasedUsageVectors(_ example: ([Int], [Int])) async
     }
     let body = try encodeJSONBody(response(usage: .object(usage)))
     let http = RecordingTransport(response: jsonResponse(String(decoding: body, as: UTF8.self)))
-    let model = try XAIProvider(configuration: .init(apiKey: "test-key", transport: http)).responses("grok-4-fast-non-reasoning")
+    let model = try XAIProvider(configuration: .init(apiKey: "test-key", transport: http)).responses("grok-4.7")
     let result = try await model.generate(.init(messages: [.user("hello")]))
     let actual = try #require(result.usage)
     #expect([

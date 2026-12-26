@@ -387,7 +387,9 @@ import Testing
                 "type": "web_search_call",
                 "id": "web-1",
                 "status": "completed",
-                "action": ["type": "search", "query": "Paris weather"]
+                "action": ["type": "search", "query": "weather in Paris"],
+                "results": [["type": "image_result", "image_url": "https://cdn.example/paris.jpg",
+                             "source_website_url": "https://example.com/paris", "caption": "Paris skyline"]]
             ],
             [
                 "type": "file_search_call",
@@ -428,6 +430,12 @@ import Testing
     #expect(calls.map(\.name) == ["web_search", "file_search", "code_interpreter"])
     #expect(calls.allSatisfy { $0.providerExecuted && $0.dynamic })
     #expect(calls[2].providerMetadata.isEmpty)
+    guard case let .toolResult(search) = result.content[1] else { Issue.record("Missing web search result"); return }
+    #expect(search.result == [
+        "action": ["type": "search", "query": "weather in Paris"],
+        "results": [["type": "imageResult", "imageUrl": "https://cdn.example/paris.jpg",
+                     "sourceWebsiteUrl": "https://example.com/paris", "caption": "Paris skyline"]]
+    ])
 }
 
 @Test func openAIResponsesBatchV4RejectsMalformedOuterJSONLEnvelopesLikeUpstream() async throws {

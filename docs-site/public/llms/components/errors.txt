@@ -14,7 +14,8 @@ These declarations follow the canonical repository's main branch. Match your ins
 | Enumeration | 2 |
 | Function | 1 |
 | Initializer | 14 |
-| Instance Property | 72 |
+| Instance Property | 73 |
+| Protocol | 1 |
 | Structure | 13 |
 | Type Method | 1 |
 | Type Property | 1 |
@@ -63,6 +64,7 @@ These declarations follow the canonical repository's main branch. Match your ins
 | Instance Property | `SwiftAI.provider` | `var provider: String?` | [Packages/swift-ai-core/Sources/SwiftAI/Errors.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-core/Sources/SwiftAI/Errors.swift) |
 | Instance Property | `SwiftAI.responses` | `var responses: [AIResponseMetadata]` | [Packages/swift-ai-core/Sources/SwiftAI/Errors.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-core/Sources/SwiftAI/Errors.swift) |
 | Instance Property | `SwiftAI.structuredOutputKind` | `var structuredOutputKind: AIOutputKind?` | [Packages/swift-ai-core/Sources/SwiftAI/Errors.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-core/Sources/SwiftAI/Errors.swift) |
+| Instance Property | `SwiftAIProvider.apiCallError` | `var apiCallError: AIAPICallError { get }` | [Packages/swift-ai-core/Sources/SwiftAIProvider/Errors.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-core/Sources/SwiftAIProvider/Errors.swift) |
 | Instance Property | `SwiftAIProvider.apiCallError` | `var apiCallError: AIAPICallError? { get }` | [Packages/swift-ai-core/Sources/SwiftAIProvider/Errors.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-core/Sources/SwiftAIProvider/Errors.swift) |
 | Instance Property | `SwiftAIProvider.approvalID` | `var approvalID: String` | [Packages/swift-ai-core/Sources/SwiftAIProvider/Errors.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-core/Sources/SwiftAIProvider/Errors.swift) |
 | Instance Property | `SwiftAIProvider.approvalID` | `var approvalID: String` | [Packages/swift-ai-core/Sources/SwiftAIProvider/Errors.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-core/Sources/SwiftAIProvider/Errors.swift) |
@@ -128,6 +130,7 @@ These declarations follow the canonical repository's main branch. Match your ins
 | Instance Property | `SwiftAIProvider.validationError` | `var validationError: AITypeValidationError?` | [Packages/swift-ai-core/Sources/SwiftAIProvider/Errors.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-core/Sources/SwiftAIProvider/Errors.swift) |
 | Instance Property | `SwiftAIProvider.value` | `var value: JSONValue?` | [Packages/swift-ai-core/Sources/SwiftAIProvider/Errors.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-core/Sources/SwiftAIProvider/Errors.swift) |
 | Instance Property | `SwiftAIProvider.values` | `var values: [String]` | [Packages/swift-ai-core/Sources/SwiftAIProvider/Errors.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-core/Sources/SwiftAIProvider/Errors.swift) |
+| Protocol | `SwiftAIProvider.AIHTTPFailure` | `protocol AIHTTPFailure : Error` | [Packages/swift-ai-core/Sources/SwiftAIProvider/Errors.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-core/Sources/SwiftAIProvider/Errors.swift) |
 | Structure | `SwiftAI.AINoOutputError` | `struct AINoOutputError` | [Packages/swift-ai-core/Sources/SwiftAI/Errors.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-core/Sources/SwiftAI/Errors.swift) |
 | Structure | `SwiftAIProvider.AIAPICallError` | `struct AIAPICallError` | [Packages/swift-ai-core/Sources/SwiftAIProvider/Errors.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-core/Sources/SwiftAIProvider/Errors.swift) |
 | Structure | `SwiftAIProvider.AIInvalidToolApprovalError` | `struct AIInvalidToolApprovalError` | [Packages/swift-ai-core/Sources/SwiftAIProvider/Errors.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-core/Sources/SwiftAIProvider/Errors.swift) |

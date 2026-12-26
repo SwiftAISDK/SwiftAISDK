@@ -71,10 +71,11 @@ struct SubquadraticDecisionModel: AIDecisionModelV4 {
             answers: decoded.answers.mapValues(\.answer),
             usage: decoded.usage.map { .init(inputTokens: $0.inputTokens, outputTokens: $0.outputTokens) },
             warnings: warnings,
-            providerMetadata: ["subquadratic": [
+            providerMetadata: ["subquadratic": .object([
+                "usage": decoded.usage == nil ? nil : raw["usage"],
                 "confidence": .object(decoded.answers.compactMapValues { $0.confidence.map(JSONValue.number) }),
                 "legend": .object(decoded.answers.compactMapValues { $0.legend.map(JSONValue.object) }),
-            ]],
+            ])],
             response: AIResponseMetadata(modelID: decoded.model ?? modelID, headers: response.headers, body: raw)
         )
     }
@@ -159,8 +160,13 @@ private struct SubquadraticDecisionResponse: Decodable {
     struct Usage: Decodable {
         let inputTokens: Int?
         let outputTokens: Int?
+        let details: Details?
+        struct Details: Decodable {
+            let multimodalTokens: [String: Double]?
+            enum CodingKeys: String, CodingKey { case multimodalTokens = "multimodal_tokens" }
+        }
         enum CodingKeys: String, CodingKey {
-            case inputTokens = "input_tokens", outputTokens = "output_tokens"
+            case inputTokens = "input_tokens", outputTokens = "output_tokens", details = "input_tokens_details"
         }
     }
 

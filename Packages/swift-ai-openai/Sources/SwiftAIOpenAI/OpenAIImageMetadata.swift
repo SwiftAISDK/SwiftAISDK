@@ -27,6 +27,12 @@ public func openAIImageProviderMetadata(from raw: JSONValue, providerID: String,
                 if let outputFormat = raw["output_format"] {
                     metadata["outputFormat"] = outputFormat
                 }
+                if let usage = raw["svg_usage"]?.objectValue {
+                    metadata["svgUsage"] = .object([
+                        "model": usage["model"], "inputTokens": usage["input_tokens"], "outputTokens": usage["output_tokens"],
+                        "reasoningTokens": usage["reasoning_tokens"], "totalTokens": usage["total_tokens"]
+                    ].filter { $0.value != .null })
+                }
                 metadata.merge(openAIImageTokenDetails(from: raw["usage"]?["input_tokens_details"], index: index, total: images.count)) { _, new in new }
                 return .object(metadata)
             })

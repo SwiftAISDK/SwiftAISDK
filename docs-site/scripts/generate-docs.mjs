@@ -94,7 +94,7 @@ function providerInstall(row) {
   const coreVersion = versions.get('swift-ai-core');
   // Only published packages get an installation snippet.
   if (!pkg || pkg.state !== 'extracted' || !version || !coreVersion) {
-    lines.push('This provider is available through the complete `SwiftAISDK` umbrella (`import SwiftAISDK`).', '');
+    lines.push('This provider is available in the local source catalog. Its first standalone release and inclusion in the published umbrella are pending.', '');
     return lines.join('\n') + '\n';
   }
   const module = pkg.modules[0].name;
@@ -187,7 +187,7 @@ function generateProviders() {
 
   writeGenerated(
     join(contentRoot, 'providers/index.mdx'),
-    `---\ntitle: Providers\ndescription: Compare SwiftAISDK providers by capability and open each provider's setup guide.\n---\n\nEach provider page shows its Swift package, credentials, factories, capabilities and provider-specific behavior. Every provider is also included in the complete \`SwiftAISDK\` umbrella package.\n\n| Capability | Providers |\n| --- | --- |\n${capabilityList}\n\n| Provider | Provider ID | Swift factory | Capabilities |\n| --- | --- | --- | --- |\n${table}\n\nThis page is generated from [Porting/packages.json](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Porting/packages.json) by \`npm --prefix docs-site run generate\`.\n`,
+    `---\ntitle: Providers\ndescription: Compare SwiftAISDK providers by capability and open each provider's setup guide.\n---\n\nEach provider page shows its Swift package, credentials, factories, capabilities and provider-specific behavior. The complete \`SwiftAISDK\` umbrella includes the providers in its released package selection.\n\n| Capability | Providers |\n| --- | --- |\n${capabilityList}\n\n| Provider | Provider ID | Swift factory | Capabilities |\n| --- | --- | --- | --- |\n${table}\n\nThis page is generated from [Porting/packages.json](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Porting/packages.json) by \`npm --prefix docs-site run generate\`.\n`,
   );
 
   for (const row of rows) {

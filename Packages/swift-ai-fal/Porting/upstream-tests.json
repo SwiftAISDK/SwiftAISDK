@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "package": "swift-ai-fal",
+  "upstream": "@ai-sdk/fal",
+  "version": "3.0.102",
+  "testRef": "a57710c493348f2f5f67140938910ea2d23fbfee",
+  "archiveIntegrity": "sha512-XMpoBaIHS273S7p/jD+dRWPiQ6XiAtzvnyWnFRVvO4Ps6tlwXceW+tgBWa5yaJZADj+IDScEqHkNZGBm3un6tw==",
+  "archiveSHA256": "7102d5ec0abaa45d55e23e5667ef6253e65840bef2b60f31fb3be59c3e3c6ef5",
+  "scope": "Matching-release changes and previously unmapped tests reviewed in this pass. The dated audit retains unchanged file hashes, historical evidence boundaries and downstream owners.",
+  "testDispositions": [
+    {
+      "path": "packages/fal/src/fal-error.test.ts",
+      "sha256": "2924c32e7304958a2728a09350ed5e9ea56ab0c45e966d3bfc83a3834907440b",
+      "disposition": "translated-delta",
+      "swiftTests": [
+        "Packages/swift-ai-fal/Tests/SwiftAIFalTests/FalUpstreamParityTests.swift"
+      ],
+      "detail": "Preserve queue error text for non-JSON response bodies and use status text for empty responses."
+    }
+  ],
+  "fixtures": []
+}

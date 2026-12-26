@@ -209,7 +209,7 @@ struct ByteDanceVideoReferenceUpstreamTests {
         ]))
         #expect(result.warnings.contains(AIWarning(
             type: "unsupported", feature: "inputReferences",
-            message: "ByteDance requires an explicit mediaType to route URL references as video or image. Pass { data: url, mediaType: \"video/mp4\" } for video references. The reference was treated as an image.")))
+            message: "ByteDance requires an explicit mediaType to route URL references as video, audio or image. Pass { data: url, mediaType: \"video/mp4\" } for video references. The reference was treated as an image.")))
         #expect(body["content"] == [
             ["type": "text", "text": .string(videoPrompt)],
             ["type": "image_url", "image_url": ["url": "https://example.com/a.mp4"], "role": "reference_image"]

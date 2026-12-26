@@ -5,7 +5,16 @@ import SwiftAITransport
 import SwiftAIProviderUtilities
 @testable import SwiftAIOpenAI
 
-// openai-transcription-model.test.ts, @ai-sdk/openai@4.0.125.
+// openai-transcription-model.test.ts, @ai-sdk/openai@4.0.144.
+@Test(arguments: [("gpt-live-transcribe", true, true), ("gpt-transcribe", true, true),
+                  ("whisper-1", false, true), ("gpt-4o-transcribe", false, true),
+                  ("gpt-4o-mini-transcribe", false, true), ("gpt-realtime-whisper", false, false)])
+func openAIStreamingTranscriptionHintCapabilities(_ modelID: String, _ keywords: Bool, _ prompt: Bool) throws {
+    let capabilities = try #require(openaiModelCapabilities(modelID)?.endpoints["transcription"]?.capabilities)
+    #expect(capabilities["streamingKeywords"] == .bool(keywords))
+    #expect(capabilities["streamingPrompt"] == .bool(prompt))
+}
+
 @Test(arguments: ["whisper-1", "gpt-4o-transcribe", "gpt-4o-mini-transcribe"])
 func openAIReleasedRealtimeTranscriptionModels(_ modelID: String) async throws {
     let transport = RealtimeTestWebSocketTransport()
@@ -14,7 +23,8 @@ func openAIReleasedRealtimeTranscriptionModels(_ modelID: String) async throws {
     audio.writer.send(Data([1, 2, 3]))
     audio.writer.finish()
     let result = try await provider.streamingTranscriptionModel(modelID).stream(.init(
-        audio: audio.input, inputAudioFormat: .init(mediaType: "audio/pcm", sampleRate: 24_000)
+        audio: audio.input, inputAudioFormat: .init(mediaType: "audio/pcm", sampleRate: 24_000),
+        providerOptions: ["openai": ["keywords": ["AC-42"], "prompt": "A customer support call."]]
     ))
     let collector = Task {
         var parts: [StreamingTranscriptionPart] = []
@@ -32,7 +42,7 @@ func openAIReleasedRealtimeTranscriptionModels(_ modelID: String) async throws {
             "type": "transcription",
             "audio": ["input": [
                 "format": ["type": "audio/pcm", "rate": 24_000],
-                "transcription": ["model": .string(modelID)],
+                "transcription": ["model": .string(modelID), "prompt": "A customer support call."],
                 "turn_detection": .null
             ]]
         ]
@@ -41,6 +51,30 @@ func openAIReleasedRealtimeTranscriptionModels(_ modelID: String) async throws {
         "type": "conversation.item.input_audio_transcription.completed", "item_id": "item-1", "transcript": "Hello"
     ])
     let parts = try await collector.value
+    #expect(parts.first == .streamStart(warnings: [.init(type: "unsupported", feature: "providerOptions.openai.keywords",
+        message: "OpenAI streaming transcription with \(modelID) does not support keywords.")]))
+    #expect(parts.contains(.transcriptFinal(id: "item-1", text: "Hello")))
+}
+
+@Test func openAIWhisperStreamingOmitsUnsupportedHints() async throws {
+    let socket = RealtimeTestWebSocketTransport()
+    let provider = try OpenAIProvider(configuration: .init(apiKey: "test-api-key", webSocketTransport: socket))
+    let result = try await provider.streamingTranscriptionModel("gpt-realtime-whisper").stream(.init(
+        audio: .chunks([Data([1, 2, 3])]), inputAudioFormat: .init(mediaType: "audio/pcm", sampleRate: 24000),
+        providerOptions: ["openai": ["languages": ["en"], "keywords": ["AC-42"], "prompt": "A customer support call.", "temperature": 0.5]]
+    ))
+    socket.connection.open()
+    #expect(await realtimeWait { !socket.connection.sentMessages().isEmpty })
+    let update = try #require(socket.connection.sentJSONMessages().first)
+    #expect(update["session"]?["audio"]?["input"]?["transcription"] == ["model": "gpt-realtime-whisper"])
+    socket.connection.sendJSON(["type": "conversation.item.input_audio_transcription.completed", "item_id": "item-1", "transcript": "Hello"])
+    let warnings = ["languages", "keywords", "prompt", "temperature"].map {
+        AIWarning(type: "unsupported", feature: "providerOptions.openai.\($0)",
+                  message: "OpenAI streaming transcription with gpt-realtime-whisper does not support \($0).")
+    }
+    var parts: [StreamingTranscriptionPart] = []
+    for try await part in result.stream { parts.append(part) }
+    #expect(parts.first == .streamStart(warnings: warnings))
     #expect(parts.contains(.transcriptFinal(id: "item-1", text: "Hello")))
 }
 

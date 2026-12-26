@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "package": "swift-ai-fish-audio",
+  "upstream": "@ai-sdk/fish-audio",
+  "version": "3.0.78",
+  "testRef": "a57710c493348f2f5f67140938910ea2d23fbfee",
+  "archiveIntegrity": "sha512-uFRcHAv2xD50X2r8vBq2vTqwHqWQmu1Twn2YAkYdRVwzWjgWQThpv4z/BbN9BvTmvAkUEG/f4h7gWvF4N7u9QA==",
+  "archiveSHA256": "ecc2672b3ad3da4265b3f52a47d6f88b79ddf510d4803f277708210bef699c0f",
+  "scope": "Matching-release changes and previously unmapped tests reviewed in this pass. The dated audit retains unchanged file hashes, historical evidence boundaries and downstream owners.",
+  "testDispositions": [
+    {
+      "path": "packages/fish-audio/src/fish-audio-transcription-model.test.ts",
+      "sha256": "cda789edcda05560b19372e1dc7b85d67ce3d9733271c521e4deda6b03b7abf0",
+      "disposition": "translated-delta",
+      "swiftTests": [
+        "Packages/swift-ai-fish-audio/Tests/SwiftAIFishAudioTests/FishAudioTranscriptionModelTests.swift"
+      ],
+      "detail": "Send the transcription model in the model header. Preserve existing multipart fields and authentication."
+    }
+  ],
+  "fixtures": []
+}

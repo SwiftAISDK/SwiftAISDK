@@ -9,7 +9,7 @@ public final class AlibabaLanguageModel: LanguageModel, @unchecked Sendable {
     public let modelID: String
     public var supportedURLs: [String: [AISupportedURLPattern]] {
         let http = AISupportedURLPattern { $0.hasPrefix("http://") || $0.hasPrefix("https://") }
-        return ["image/*": [http], "video/*": [http]]
+        return ["audio/*": [http], "image/*": [http], "video/*": [http]]
     }
     private let config: AlibabaModelConfiguration
 

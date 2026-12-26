@@ -80,6 +80,52 @@ import Testing
     )
 }
 
+@Test(arguments: ["gpt-live-1", "gpt-live-1.1", "gpt-live-1.2"])
+func openAILiveFactorySelectsPublishedModels(_ id: String) throws {
+    let provider = try AIProviders.openAI(configuration: OpenAIProviderSettings(apiKey: "test-key"))
+    let model = try provider.experimentalRealtime(id)
+    #expect(model is OpenAILiveModel)
+    #expect(model.modelID == id)
+    #expect(model.capabilities?.conversation == .continuous)
+}
+
+@Test(arguments: ["low", "medium", "high"])
+func openAILiveSpeechEagernessIsSentOnStartup(_ level: String) async throws {
+    let model = try openAILiveTestModel()
+    let config = AIRealtimeSessionConfiguration(providerOptions: ["openai": ["speechEagerness": .string(level)]])
+    let message = try await model.serializeClientEvent(.sessionStart(config))
+    guard case let .json(wire) = message else { Issue.record("Expected session.start"); return }
+    #expect(wire["type"] == "session.start")
+    #expect(wire["session"]?["speech_eagerness"] == .string(level))
+    #expect(wire["session"]?["speechEagerness"] == nil)
+    let unset = try model.buildValidatedSessionConfig(.init(providerOptions: ["openai": [:]]))
+    #expect(unset["speech_eagerness"] == nil)
+    #expect(unset["speechEagerness"] == nil)
+}
+
+@Test(arguments: ["HIGH", "extreme", "", .null, 1] as [JSONValue])
+func openAILiveRejectsInvalidSpeechEagerness(_ level: JSONValue) async throws {
+    let model = try openAILiveTestModel()
+    let config = AIRealtimeSessionConfiguration(providerOptions: ["openai": ["speechEagerness": level]])
+    await #expect(throws: AIError.self) { try await model.serializeClientEvent(.sessionStart(config)) }
+}
+
+@Test func openAILive12SessionFramesUseNativeUsageAndErrors() throws {
+    let model = try openAILiveTestModel()
+    let session: JSONValue = ["id": "live_1", "expires_at": 1797885224, "model": "gpt-live-1.2",
+        "instructions": "Be concise.", "audio": ["output": ["voice": "marin"], "format": ["type": "audio/pcm", "rate": 24000]],
+        "delegation": ["type": "client"], "status": "active", "speech_eagerness": "high", "input": []]
+    let start: JSONValue = ["event_id": "event_1", "type": "session.started", "client_event_id": "evt_start", "session": session]
+    let close: JSONValue = ["event_id": "event_2", "type": "session.closed", "reason": "close_requested",
+        "session": session, "usage": ["seconds": 18], "client_event_id": "evt_close"]
+    #expect(model.parseServerEvent(start) == [.sessionStarted(sessionID: "live_1", delegationMode: .client, raw: start)])
+    #expect(model.parseServerEvent(close) == [.sessionClosed(sessionID: "live_1", usage: .init(seconds: 18), reason: "close_requested", raw: close)])
+    let reason = "Invalid value: 'extreme'. Supported values are: 'low', 'medium', and 'high'."
+    let error: JSONValue = ["type": "error", "event_id": "event_3", "error": ["type": "invalid_request_error",
+        "code": "invalid_value", "message": .string(reason), "param": "session.speech_eagerness"]]
+    #expect(model.parseServerEvent(error) == [.error(message: reason, code: "invalid_value", raw: error)])
+}
+
 @Test func openAILiveBuildsStartupHistoryFormatsAndCustomVoice() throws {
     let model = try openAILiveTestModel()
     let input: JSONValue = .array([

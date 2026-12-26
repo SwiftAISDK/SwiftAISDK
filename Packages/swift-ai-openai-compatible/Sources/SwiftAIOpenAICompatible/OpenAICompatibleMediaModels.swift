@@ -148,7 +148,7 @@ public final class OpenAICompatibleImageModel: ImageModel, @unchecked Sendable {
         guard case let .array(data) = raw["data"] else {
             throw AIError.invalidResponse(provider: providerID, message: "No image data found.")
         }
-        return ImageGenerationResult(
+        var result = ImageGenerationResult(
             urls: data.compactMap { $0["url"]?.stringValue },
             base64Images: try await resolvedImages(data, request: httpRequest),
             rawValue: raw,
@@ -158,6 +158,13 @@ public final class OpenAICompatibleImageModel: ImageModel, @unchecked Sendable {
             requestMetadata: imageGenerationRequestMetadata(request, body: .object(body)),
             responseMetadata: openAICompatibleResponseMetadata(from: raw, response: response, modelID: modelID)
         )
+        if isOpenAIBackedProvider(providerID, config: config) {
+            let format = raw["output_format"]?.stringValue ?? (imageOptions["output_format"] == "svg" ? "svg" : nil)
+            if let format, let type = ["png": "image/png", "jpeg": "image/jpeg", "webp": "image/webp", "gif": "image/gif", "svg": "image/svg+xml"][format] {
+                result.mediaTypes = Array(repeating: type, count: result.base64Images.count)
+            }
+        }
+        return result
     }
 
     private func editImage(_ request: ImageGenerationRequest, warnings: [AIWarning]) async throws -> ImageGenerationResult {
@@ -243,7 +250,7 @@ public final class OpenAICompatibleImageModel: ImageModel, @unchecked Sendable {
         guard case let .array(data) = raw["data"] else {
             throw AIError.invalidResponse(provider: providerID, message: "No image data found.")
         }
-        return ImageGenerationResult(
+        var result = ImageGenerationResult(
             urls: data.compactMap { $0["url"]?.stringValue },
             base64Images: try await resolvedImages(data, request: httpRequest),
             rawValue: raw,
@@ -253,14 +260,38 @@ public final class OpenAICompatibleImageModel: ImageModel, @unchecked Sendable {
             requestMetadata: imageGenerationRequestMetadata(request),
             responseMetadata: openAICompatibleResponseMetadata(from: raw, response: response, modelID: modelID)
         )
+        if isOpenAIBackedProvider(providerID, config: config) {
+            let format = raw["output_format"]?.stringValue ?? (openAIOptions?["output_format"] == "svg" ? "svg" : nil)
+            if let format, let type = ["png": "image/png", "jpeg": "image/jpeg", "webp": "image/webp", "gif": "image/gif", "svg": "image/svg+xml"][format] {
+                result.mediaTypes = Array(repeating: type, count: result.base64Images.count)
+            }
+        }
+        return result
     }
 
     private func validatedOpenAIImageOptions(_ request: ImageGenerationRequest, editing: Bool) throws -> [String: JSONValue] {
         var options = openAIImageOptions(providerOptions: request.providerOptions, extraBody: request.extraBody, providerID: providerID, providerRoot: config.openAIBackedProviderRoot)
-        func reject(_ key: String) throws { throw AIError.invalidArgument(argument: "providerOptions.openai.\(key)", message: "Invalid OpenAI image option \(key).") }
+        func reject(_ key: String) throws -> Never { throw AIError.invalidArgument(argument: "providerOptions.openai.\(key)", message: "Invalid OpenAI image option \(key).") }
         if let complexity = options["complexity"], !["low", "medium", "high"].contains(complexity.stringValue ?? "") { try reject("complexity") }
         if let safety = options["safety_identifier"], safety.stringValue == nil || (safety.stringValue?.count ?? 0) > 128 { try reject("safetyIdentifier") }
-        if let format = options["output_format"], !(editing ? ["png", "jpeg", "webp"] : ["png", "jpeg", "webp", "gif"]).contains(format.stringValue ?? "") { try reject("outputFormat") }
+        if let format = options["output_format"], !(editing ? ["png", "jpeg", "webp", "svg"] : ["png", "jpeg", "webp", "gif", "svg"]).contains(format.stringValue ?? "") { try reject("outputFormat") }
+        if options["output_format"] == "svg", (request.count ?? 1) > 1 {
+            throw AIError.invalidArgument(argument: "n", message: "OpenAI SVG output only supports `n: 1` per request. Set `maxImagesPerCall: 1` in `generateImage` to generate multiple SVGs.")
+        }
+        if let svg = options["svg"] {
+            guard svg.objectValue != nil, svg["model"] == nil || svg["model"]?.stringValue?.isEmpty == false,
+                  svg["reasoning"] == nil || svg["reasoning"]?.objectValue != nil else { try reject("svg") }
+            if let effort = svg["reasoning"]?["effort"], !["none", "minimal", "low", "medium", "high", "xhigh", "max"].contains(effort.stringValue ?? "") {
+                try reject("svg.reasoning.effort")
+            }
+            if editing {
+                options["svg"] = nil
+                options["svg[model]"] = svg["model"]
+                options["svg[reasoning][effort]"] = svg["reasoning"]?["effort"]
+            } else {
+                options["svg"] = .object(["model": svg["model"], "reasoning": svg["reasoning"].map { .object(["effort": $0["effort"]]) }])
+            }
+        }
         for (key, range) in [("frame_count", 2...64), ("frame_duration_ms", 20...2000)] {
             if let value = options[key], value.intValue.map({ !range.contains($0) || value.doubleValue != Double($0) }) ?? true { try reject(key) }
             if editing { options[key] = nil }

@@ -45,7 +45,7 @@ func checkHeaders(_ request: AIHTTPRequest, url: String) {
     #expect(headers["authorization"] == "Basic \(inworldTestKey)")
     #expect(headers["x-custom-provider"] == "provider-value")
     #expect(headers["x-custom-request"] == "request-value")
-    #expect(headers["user-agent"]?.contains("ai-sdk-inworld/3.0.1") == true)
+    #expect(headers["user-agent"]?.contains("ai-sdk-inworld/3.0.8") == true)
 }
 
 @Test func inworldProviderAndModels() throws {

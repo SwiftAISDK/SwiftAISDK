@@ -32,6 +32,37 @@ func openAICompatibleStreamError(from raw: JSONValue) -> (message: String, rawVa
     }
     return nil
 }
+/// Remove only wire-level breakpoints on message and tool output blocks.
+/// The contents of JSON tool arguments and provider metadata are opaque.
+public func openAIWithoutPromptCacheBreakpoints(_ messages: [JSONValue], chat: Bool, warnings: inout [AIWarning]) -> [JSONValue] {
+    var removed = false
+    let cleaned = messages.map { message -> JSONValue in
+        guard var item = message.objectValue else { return message }
+        for key in ["content", "output"] {
+            guard let blocks = item[key]?.arrayValue else { continue }
+            var changed = false
+            let parts = blocks.map { value -> JSONValue in
+                guard var block = value.objectValue, block.removeValue(forKey: "prompt_cache_breakpoint") != nil else { return value }
+                changed = true
+                return .object(block)
+            }
+            guard changed else { continue }
+            removed = true
+            if chat, parts.count == 1, parts[0]["type"] == "text", let text = parts[0]["text"] {
+                item[key] = text
+            } else {
+                item[key] = .array(parts)
+            }
+        }
+        return .object(item)
+    }
+    if removed {
+        warnings.append(AIWarning(type: "unsupported", feature: "promptCacheBreakpoint",
+            message: "This model does not support prompt cache breakpoints, so they were not sent."))
+    }
+    return cleaned
+}
+
 func openAICompatibleJSONString(_ value: JSONValue) -> String? {
     guard let data = try? encodeJSONBody(value) else { return nil }
     return String(data: data, encoding: .utf8)

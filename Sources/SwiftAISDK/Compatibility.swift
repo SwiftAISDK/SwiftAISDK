@@ -1830,10 +1830,24 @@ public static func streamObject<Object: Decodable & Sendable>(
         return try await SwiftAI.AI.streamTranscribe(model: model, request: request, telemetry: telemetry)
     }
 
+    /// Waits for the server WebSocket and the startup write. Pass nil to start manually.
+    public static func connectRealtime(
+        model: any AIRealtimeModelV4,
+        sessionConfiguration: AIRealtimeSessionConfiguration? = .init(),
+        intent: AIRealtimeSessionIntent = .conversation,
+        webSocketTransport: any AIDuplexWebSocketTransport = URLSessionDuplexWebSocketTransport.shared,
+        maxPendingEvents: Int = 512,
+        maxPendingBytes: Int = 8 * 1024 * 1024,
+        abortSignal: AIAbortSignal? = nil
+    ) async throws -> AIRealtimeConnection {
+        return try await SwiftAI.AI.connectRealtime(model: model, sessionConfiguration: sessionConfiguration, intent: intent, webSocketTransport: webSocketTransport, maxPendingEvents: maxPendingEvents, maxPendingBytes: maxPendingBytes, abortSignal: abortSignal)
+    }
+
     public static func experimentalCreateSteering() -> AISteering {
         return SwiftAI.AI.experimentalCreateSteering()
     }
-public static func generateText(
+
+    public static func generateText(
         _ prompt: String,
         using model: any LanguageModel,
         options: LanguageGenerationOptions = .default,
@@ -1841,7 +1855,9 @@ public static func generateText(
     ) async throws -> TextGenerationResult {
         return try await SwiftAI.AI.generateText(prompt, using: model, options: options, tools: tools)
     }
-public static func generateText(
+
+
+    public static func generateText(
         messages: [AIMessage],
         using model: any LanguageModel,
         options: LanguageGenerationOptions = .default,
@@ -1849,7 +1865,9 @@ public static func generateText(
     ) async throws -> TextGenerationResult {
         return try await SwiftAI.AI.generateText(messages: messages, using: model, options: options, tools: tools)
     }
-public static func generateText<FinalOutput: Sendable, PartialOutput: Sendable>(
+
+
+    public static func generateText<FinalOutput: Sendable, PartialOutput: Sendable>(
         _ prompt: String,
         using model: any LanguageModel,
         output: AIOutput<FinalOutput, PartialOutput>,
@@ -1859,7 +1877,9 @@ public static func generateText<FinalOutput: Sendable, PartialOutput: Sendable>(
     ) async throws -> AIOutputGenerationResult<FinalOutput> {
         return try await SwiftAI.AI.generateText(prompt, using: model, output: output, options: options, jsonInstruction: jsonInstruction, repairText: repairText)
     }
-public static func generateObject<Object: Decodable & Sendable>(
+
+
+    public static func generateObject<Object: Decodable & Sendable>(
         _ prompt: String,
         using model: any LanguageModel,
         as type: Object.Type = Object.self,
@@ -1873,7 +1893,9 @@ public static func generateObject<Object: Decodable & Sendable>(
     ) async throws -> ObjectGenerationResult<Object> {
         return try await SwiftAI.AI.generateObject(prompt, using: model, as: type, schema: schema, schemaName: schemaName, schemaDescription: schemaDescription, options: options, callbacks: callbacks, jsonInstruction: jsonInstruction, repairText: repairText)
     }
-public static func generateObject<Schema: AIObjectSchema>(
+
+
+    public static func generateObject<Schema: AIObjectSchema>(
         _ prompt: String,
         using model: any LanguageModel,
         schema: Schema,
@@ -1886,7 +1908,9 @@ public static func generateObject<Schema: AIObjectSchema>(
     ) async throws -> ObjectGenerationResult<Schema.Output> {
         return try await SwiftAI.AI.generateObject(prompt, using: model, schema: schema, schemaName: schemaName, schemaDescription: schemaDescription, options: options, callbacks: callbacks, jsonInstruction: jsonInstruction, repairText: repairText)
     }
-public static func streamText(
+
+
+    public static func streamText(
         _ prompt: String,
         using model: any LanguageModel,
         options: LanguageGenerationOptions = .default,
@@ -1895,7 +1919,9 @@ public static func streamText(
     ) -> AsyncThrowingStream<LanguageStreamPart, Error> {
         return SwiftAI.AI.streamText(prompt, using: model, options: options, tools: tools, timeoutNanoseconds: timeoutNanoseconds)
     }
-public static func streamText(
+
+
+    public static func streamText(
         messages: [AIMessage],
         using model: any LanguageModel,
         options: LanguageGenerationOptions = .default,
@@ -1904,7 +1930,9 @@ public static func streamText(
     ) -> AsyncThrowingStream<LanguageStreamPart, Error> {
         return SwiftAI.AI.streamText(messages: messages, using: model, options: options, tools: tools, timeoutNanoseconds: timeoutNanoseconds)
     }
-public static func streamText<FinalOutput: Sendable, PartialOutput: Sendable>(
+
+
+    public static func streamText<FinalOutput: Sendable, PartialOutput: Sendable>(
         _ prompt: String,
         using model: any LanguageModel,
         output: AIOutput<FinalOutput, PartialOutput>,
@@ -1915,7 +1943,9 @@ public static func streamText<FinalOutput: Sendable, PartialOutput: Sendable>(
     ) -> AsyncThrowingStream<AIOutputStreamPart<FinalOutput, PartialOutput>, Error> {
         return SwiftAI.AI.streamText(prompt, using: model, output: output, options: options, timeoutNanoseconds: timeoutNanoseconds, jsonInstruction: jsonInstruction, repairText: repairText)
     }
-public static func embed(
+
+
+    public static func embed(
         _ value: String,
         using model: any EmbeddingModel,
         dimensions: Int? = nil,
@@ -1928,7 +1958,9 @@ public static func embed(
     ) async throws -> EmbeddingResult {
         return try await SwiftAI.AI.embed(value, using: model, dimensions: dimensions, providerOptions: providerOptions, extraBody: extraBody, headers: headers, abortSignal: abortSignal, retryPolicy: retryPolicy, telemetry: telemetry)
     }
-public static func embedMany(
+
+
+    public static func embedMany(
         _ values: [String],
         using model: any EmbeddingModel,
         dimensions: Int? = nil,
@@ -1942,7 +1974,9 @@ public static func embedMany(
     ) async throws -> EmbeddingResult {
         return try await SwiftAI.AI.embedMany(values, using: model, dimensions: dimensions, chunkSize: chunkSize, providerOptions: providerOptions, extraBody: extraBody, headers: headers, abortSignal: abortSignal, retryPolicy: retryPolicy, telemetry: telemetry)
     }
-public static func generateImage(
+
+
+    public static func generateImage(
         _ prompt: String,
         using model: any ImageModel,
         size: String? = nil,
@@ -1960,7 +1994,9 @@ public static func generateImage(
     ) async throws -> ImageGenerationResult {
         return try await SwiftAI.AI.generateImage(prompt, using: model, size: size, aspectRatio: aspectRatio, seed: seed, count: count, files: files, mask: mask, providerOptions: providerOptions, extraBody: extraBody, headers: headers, abortSignal: abortSignal, retryPolicy: retryPolicy, telemetry: telemetry)
     }
-public static func transcribe(
+
+
+    public static func transcribe(
         audio: Data,
         using model: any TranscriptionModel,
         fileName: String = "audio.wav",
@@ -1976,7 +2012,9 @@ public static func transcribe(
     ) async throws -> TranscriptionResult {
         return try await SwiftAI.AI.transcribe(audio: audio, using: model, fileName: fileName, mimeType: mimeType, language: language, prompt: prompt, providerOptions: providerOptions, extraBody: extraBody, headers: headers, abortSignal: abortSignal, retryPolicy: retryPolicy, telemetry: telemetry)
     }
-public static func generateSpeech(
+
+
+    public static func generateSpeech(
         _ text: String,
         using model: any SpeechModel,
         voice: String? = nil,
@@ -1993,7 +2031,9 @@ public static func generateSpeech(
     ) async throws -> SpeechResult {
         return try await SwiftAI.AI.generateSpeech(text, using: model, voice: voice, format: format, speed: speed, language: language, instructions: instructions, providerOptions: providerOptions, extraBody: extraBody, headers: headers, abortSignal: abortSignal, retryPolicy: retryPolicy, telemetry: telemetry)
     }
-public static func generateAudio(
+
+
+    public static func generateAudio(
         _ prompt: String,
         using model: any AudioGenerationModel,
         durationSeconds: Double? = nil,
@@ -2008,7 +2048,9 @@ public static func generateAudio(
     ) async throws -> AudioGenerationResult {
         return try await SwiftAI.AI.generateAudio(prompt, using: model, durationSeconds: durationSeconds, format: format, seed: seed, providerOptions: providerOptions, extraBody: extraBody, headers: headers, abortSignal: abortSignal, retryPolicy: retryPolicy, telemetry: telemetry)
     }
-public static func transformAudio(
+
+
+    public static func transformAudio(
         audio: Data,
         using model: any AudioTransformationModel,
         fileName: String = "audio.wav",
@@ -2024,7 +2066,9 @@ public static func transformAudio(
     ) async throws -> AudioTransformationResult {
         return try await SwiftAI.AI.transformAudio(audio: audio, using: model, fileName: fileName, mimeType: mimeType, voice: voice, format: format, providerOptions: providerOptions, extraBody: extraBody, headers: headers, abortSignal: abortSignal, retryPolicy: retryPolicy, telemetry: telemetry)
     }
-public static func generateVideo(
+
+
+    public static func generateVideo(
         _ prompt: String,
         using model: any VideoModel,
         aspectRatio: String? = nil,
@@ -2044,7 +2088,9 @@ public static func generateVideo(
     ) async throws -> VideoGenerationResult {
         return try await SwiftAI.AI.generateVideo(prompt, using: model, aspectRatio: aspectRatio, durationSeconds: durationSeconds, image: image, resolution: resolution, fps: fps, generateAudio: generateAudio, seed: seed, count: count, providerOptions: providerOptions, extraBody: extraBody, headers: headers, abortSignal: abortSignal, retryPolicy: retryPolicy, telemetry: telemetry)
     }
-public static func rerank(
+
+
+    public static func rerank(
         query: String,
         documents: [String],
         using model: any RerankingModel,
@@ -2132,9 +2178,11 @@ public static func rerank(
         onError: AIGenerationOnError? = nil,
         onAbort: AIStreamTextOnAbort? = nil,
         onWarning: AICallback<AIWarningLogEvent>? = nil,
+        retention: AITextStreamRetention = .replay,
+        onChunk: AICallback<LanguageStreamPart>? = nil,
         onEnd: AICallback<AIStreamTextEndEvent>? = nil
     ) -> AITextStreamingResult {
-        return SwiftAI.AI.streamTextResult(model: model, request: request, executableTools: executableTools, maxSteps: maxSteps, stopWhen: stopWhen, prepareStep: prepareStep, toolCallers: toolCallers, toolApproval: toolApproval, toolApprovalSecret: toolApprovalSecret, repairToolCall: repairToolCall, timeoutNanoseconds: timeoutNanoseconds, timeout: timeout, retryPolicy: retryPolicy, streamRetries: streamRetries, telemetry: telemetry, experimentalSteering: experimentalSteering, onStepError: onStepError, onError: onError, onAbort: onAbort, onWarning: onWarning, onEnd: onEnd)
+        return SwiftAI.AI.streamTextResult(model: model, request: request, executableTools: executableTools, maxSteps: maxSteps, stopWhen: stopWhen, prepareStep: prepareStep, toolCallers: toolCallers, toolApproval: toolApproval, toolApprovalSecret: toolApprovalSecret, repairToolCall: repairToolCall, timeoutNanoseconds: timeoutNanoseconds, timeout: timeout, retryPolicy: retryPolicy, streamRetries: streamRetries, telemetry: telemetry, experimentalSteering: experimentalSteering, onStepError: onStepError, onError: onError, onAbort: onAbort, onWarning: onWarning, retention: retention, onChunk: onChunk, onEnd: onEnd)
     }
 
     /// Starts one asynchronous video operation without waiting for completion.
@@ -2436,7 +2484,8 @@ extension AIProviders {
     ) -> AIProviderRegistry {
         return SwiftAI.AIProviders.experimentalCreateProviderRegistry(providers, separator: separator, languageModelMiddleware: languageModelMiddleware, imageModelMiddleware: imageModelMiddleware)
     }
-public static func customProvider(
+
+    public static func customProvider(
         providerID: String = "custom",
         languageModels: [String: any LanguageModel] = [:],
         extractionModels: [String: AIExtractionModelReference],
@@ -2444,7 +2493,9 @@ public static func customProvider(
     ) -> AICustomProvider {
         return AICustomProvider(providerID: providerID, languageModels: languageModels, extractionModels: extractionModels, fallbackProvider: fallbackProvider)
     }
-public static func customProvider(
+
+
+    public static func customProvider(
         providerID: String = "custom",
         languageModels: [String: any LanguageModel] = [:],
         decisionModels: [String: AIDecisionModelReference],

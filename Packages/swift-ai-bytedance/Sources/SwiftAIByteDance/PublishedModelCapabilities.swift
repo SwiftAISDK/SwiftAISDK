@@ -5,7 +5,7 @@ public func byteDanceModelCapabilities(_ modelID: String) -> AIModelCapabilityDe
     publishedModelCatalog.description(for: modelID)
 }
 
-// Source: @ai-sdk/bytedance@2.0.93 published model capability lookup.
+// Source: @ai-sdk/bytedance@2.0.105 published model capability lookup.
 private let publishedModelCatalog = try! AIModelCapabilityCatalog(
     provider: "bytedance",
     groupsJSON: #"""
@@ -61,7 +61,7 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
           "video": {
             "capabilities": {
               "aspectRatio": true,
-              "description": "T2V, I2V, reference videos (up to 3), reference audio (up to 3), audio-video sync. Duration: 4-15s. Resolution: 480p, 720p.",
+              "description": "T2V, I2V, reference videos (up to 3), reference audio (up to 3), audio-video sync. Duration: 4-15s. Resolution: 480p, 720p, 1080p, 4k.",
               "duration": true,
               "fps": false,
               "generateAudio": {
@@ -81,7 +81,7 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                   "condition": "Requires a model supporting reference images."
                 },
                 "referenceVideo": {
-                  "condition": "Requires Seedance 2.0."
+                  "condition": "Requires Seedance 2.0 or later."
                 },
                 "text": true
               },
@@ -107,6 +107,14 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
               "lastFrameImage": {
                 "description": "lastFrameImage",
                 "support": "unknown"
+              },
+              "omniReferenceTaskType": {
+                "description": "Task type for an omni reference request (`auto`, `reference`, `edit`, or `extend`). Seedance 2.5 and later only.",
+                "support": false
+              },
+              "outputFormat": {
+                "description": "Container format of the generated video (`mp4` or `mov`). Seedance 2.5 and later only.",
+                "support": false
               },
               "pollIntervalMs": {
                 "description": "pollIntervalMs",
@@ -172,7 +180,7 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                   "condition": "Requires a model supporting reference images."
                 },
                 "referenceVideo": {
-                  "condition": "Requires Seedance 2.0."
+                  "condition": "Requires Seedance 2.0 or later."
                 },
                 "text": true
               },
@@ -198,6 +206,14 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
               "lastFrameImage": {
                 "description": "lastFrameImage",
                 "support": "unknown"
+              },
+              "omniReferenceTaskType": {
+                "description": "Task type for an omni reference request (`auto`, `reference`, `edit`, or `extend`). Seedance 2.5 and later only.",
+                "support": false
+              },
+              "outputFormat": {
+                "description": "Container format of the generated video (`mp4` or `mov`). Seedance 2.5 and later only.",
+                "support": false
               },
               "pollIntervalMs": {
                 "description": "pollIntervalMs",
@@ -243,6 +259,402 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
           "video": {
             "capabilities": {
               "aspectRatio": true,
+              "description": "T2V, I2V, reference videos (up to 3), reference audio (up to 3), audio-video sync. Duration: 4-15s. Resolution: 480p, 720p.",
+              "duration": true,
+              "fps": false,
+              "generateAudio": {
+                "condition": "Requires an audio-capable Seedance model."
+              },
+              "inputs": {
+                "firstFrame": {
+                  "condition": "Requires an image-capable Seedance model."
+                },
+                "image": {
+                  "condition": "Requires an image-capable Seedance model."
+                },
+                "lastFrame": {
+                  "condition": "Requires a model supporting first and last frames."
+                },
+                "referenceImage": {
+                  "condition": "Requires a model supporting reference images."
+                },
+                "referenceVideo": {
+                  "condition": "Requires Seedance 2.0 or later."
+                },
+                "text": true
+              },
+              "maxVideosPerCall": 1,
+              "name": "Seedance 2.0 Mini",
+              "resolution": true,
+              "seed": true
+            },
+            "operation": "video",
+            "providerOptions": {
+              "cameraFixed": {
+                "description": "cameraFixed",
+                "support": "unknown"
+              },
+              "draft": {
+                "description": "draft",
+                "support": "unknown"
+              },
+              "generateAudio": {
+                "description": "generateAudio",
+                "support": "unknown"
+              },
+              "lastFrameImage": {
+                "description": "lastFrameImage",
+                "support": "unknown"
+              },
+              "omniReferenceTaskType": {
+                "description": "Task type for an omni reference request (`auto`, `reference`, `edit`, or `extend`). Seedance 2.5 and later only.",
+                "support": false
+              },
+              "outputFormat": {
+                "description": "Container format of the generated video (`mp4` or `mov`). Seedance 2.5 and later only.",
+                "support": false
+              },
+              "pollIntervalMs": {
+                "description": "pollIntervalMs",
+                "support": "unknown"
+              },
+              "pollTimeoutMs": {
+                "description": "pollTimeoutMs",
+                "support": "unknown"
+              },
+              "referenceAudio": {
+                "description": "referenceAudio",
+                "support": "unknown"
+              },
+              "referenceImages": {
+                "description": "referenceImages",
+                "support": "unknown"
+              },
+              "referenceVideos": {
+                "description": "referenceVideos",
+                "support": "unknown"
+              },
+              "returnLastFrame": {
+                "description": "returnLastFrame",
+                "support": "unknown"
+              },
+              "serviceTier": {
+                "description": "serviceTier",
+                "support": "unknown"
+              },
+              "watermark": {
+                "description": "watermark",
+                "support": "unknown"
+              }
+            }
+          }
+        },
+        "modelIDs": [
+          "dreamina-seedance-2-0-mini-260615"
+        ]
+      },
+      {
+        "endpoints": {
+          "video": {
+            "capabilities": {
+              "aspectRatio": true,
+              "description": "T2V, I2V (first frame), I2V (first+last frame), reference images (up to 30), videos (up to 10), and audio (up to 10), video editing and extension, audio-video sync, draft mode. Duration: 4-30s. Resolution: 480p, 720p, 1080p, 4k.",
+              "duration": true,
+              "fps": false,
+              "generateAudio": {
+                "condition": "Requires an audio-capable Seedance model."
+              },
+              "inputs": {
+                "firstFrame": {
+                  "condition": "Requires an image-capable Seedance model."
+                },
+                "image": {
+                  "condition": "Requires an image-capable Seedance model."
+                },
+                "lastFrame": {
+                  "condition": "Requires a model supporting first and last frames."
+                },
+                "referenceImage": {
+                  "condition": "Requires a model supporting reference images."
+                },
+                "referenceVideo": {
+                  "condition": "Requires Seedance 2.0 or later."
+                },
+                "text": true
+              },
+              "maxVideosPerCall": 1,
+              "name": "Seedance 2.5",
+              "resolution": true,
+              "seed": true
+            },
+            "operation": "video",
+            "providerOptions": {
+              "cameraFixed": {
+                "description": "cameraFixed",
+                "support": "unknown"
+              },
+              "draft": {
+                "description": "draft",
+                "support": "unknown"
+              },
+              "generateAudio": {
+                "description": "generateAudio",
+                "support": "unknown"
+              },
+              "lastFrameImage": {
+                "description": "lastFrameImage",
+                "support": "unknown"
+              },
+              "omniReferenceTaskType": {
+                "description": "Task type for an omni reference request (`auto`, `reference`, `edit`, or `extend`). Seedance 2.5 and later only.",
+                "support": true
+              },
+              "outputFormat": {
+                "description": "Container format of the generated video (`mp4` or `mov`). Seedance 2.5 and later only.",
+                "support": true
+              },
+              "pollIntervalMs": {
+                "description": "pollIntervalMs",
+                "support": "unknown"
+              },
+              "pollTimeoutMs": {
+                "description": "pollTimeoutMs",
+                "support": "unknown"
+              },
+              "referenceAudio": {
+                "description": "referenceAudio",
+                "support": "unknown"
+              },
+              "referenceImages": {
+                "description": "referenceImages",
+                "support": "unknown"
+              },
+              "referenceVideos": {
+                "description": "referenceVideos",
+                "support": "unknown"
+              },
+              "returnLastFrame": {
+                "description": "returnLastFrame",
+                "support": "unknown"
+              },
+              "serviceTier": {
+                "description": "serviceTier",
+                "support": "unknown"
+              },
+              "watermark": {
+                "description": "watermark",
+                "support": "unknown"
+              }
+            }
+          }
+        },
+        "modelIDs": [
+          "dreamina-seedance-2-5-260628"
+        ]
+      },
+      {
+        "endpoints": {
+          "video": {
+            "capabilities": {
+              "aspectRatio": true,
+              "description": "T2V, I2V (first frame), I2V (first+last frame), reference images (up to 10), videos (up to 5), and audio (up to 5), video editing and extension, audio-video sync. Duration: 4-30s. Resolution: 480p, 720p.",
+              "duration": true,
+              "fps": false,
+              "generateAudio": {
+                "condition": "Requires an audio-capable Seedance model."
+              },
+              "inputs": {
+                "firstFrame": {
+                  "condition": "Requires an image-capable Seedance model."
+                },
+                "image": {
+                  "condition": "Requires an image-capable Seedance model."
+                },
+                "lastFrame": {
+                  "condition": "Requires a model supporting first and last frames."
+                },
+                "referenceImage": {
+                  "condition": "Requires a model supporting reference images."
+                },
+                "referenceVideo": {
+                  "condition": "Requires Seedance 2.0 or later."
+                },
+                "text": true
+              },
+              "maxVideosPerCall": 1,
+              "name": "Seedance 2.5 Flash",
+              "resolution": true,
+              "seed": true
+            },
+            "operation": "video",
+            "providerOptions": {
+              "cameraFixed": {
+                "description": "cameraFixed",
+                "support": "unknown"
+              },
+              "draft": {
+                "description": "draft",
+                "support": "unknown"
+              },
+              "generateAudio": {
+                "description": "generateAudio",
+                "support": "unknown"
+              },
+              "lastFrameImage": {
+                "description": "lastFrameImage",
+                "support": "unknown"
+              },
+              "omniReferenceTaskType": {
+                "description": "Task type for an omni reference request (`auto`, `reference`, `edit`, or `extend`). Seedance 2.5 and later only.",
+                "support": true
+              },
+              "outputFormat": {
+                "description": "Container format of the generated video (`mp4` or `mov`). Seedance 2.5 and later only.",
+                "support": true
+              },
+              "pollIntervalMs": {
+                "description": "pollIntervalMs",
+                "support": "unknown"
+              },
+              "pollTimeoutMs": {
+                "description": "pollTimeoutMs",
+                "support": "unknown"
+              },
+              "referenceAudio": {
+                "description": "referenceAudio",
+                "support": "unknown"
+              },
+              "referenceImages": {
+                "description": "referenceImages",
+                "support": "unknown"
+              },
+              "referenceVideos": {
+                "description": "referenceVideos",
+                "support": "unknown"
+              },
+              "returnLastFrame": {
+                "description": "returnLastFrame",
+                "support": "unknown"
+              },
+              "serviceTier": {
+                "description": "serviceTier",
+                "support": "unknown"
+              },
+              "watermark": {
+                "description": "watermark",
+                "support": "unknown"
+              }
+            }
+          }
+        },
+        "modelIDs": [
+          "dreamina-seedance-2-5-flash-261115"
+        ]
+      },
+      {
+        "endpoints": {
+          "video": {
+            "capabilities": {
+              "aspectRatio": true,
+              "description": "T2V, I2V (first frame), I2V (first+last frame), reference images (up to 30), videos (up to 10), and audio (up to 10), video editing and extension, audio-video sync. Duration: 4-30s. Resolution: 720p, 1080p, 4k.",
+              "duration": true,
+              "fps": false,
+              "generateAudio": {
+                "condition": "Requires an audio-capable Seedance model."
+              },
+              "inputs": {
+                "firstFrame": {
+                  "condition": "Requires an image-capable Seedance model."
+                },
+                "image": {
+                  "condition": "Requires an image-capable Seedance model."
+                },
+                "lastFrame": {
+                  "condition": "Requires a model supporting first and last frames."
+                },
+                "referenceImage": {
+                  "condition": "Requires a model supporting reference images."
+                },
+                "referenceVideo": {
+                  "condition": "Requires Seedance 2.0 or later."
+                },
+                "text": true
+              },
+              "maxVideosPerCall": 1,
+              "name": "Seedance 2.6",
+              "resolution": true,
+              "seed": true
+            },
+            "operation": "video",
+            "providerOptions": {
+              "cameraFixed": {
+                "description": "cameraFixed",
+                "support": "unknown"
+              },
+              "draft": {
+                "description": "draft",
+                "support": "unknown"
+              },
+              "generateAudio": {
+                "description": "generateAudio",
+                "support": "unknown"
+              },
+              "lastFrameImage": {
+                "description": "lastFrameImage",
+                "support": "unknown"
+              },
+              "omniReferenceTaskType": {
+                "description": "Task type for an omni reference request (`auto`, `reference`, `edit`, or `extend`). Seedance 2.5 and later only.",
+                "support": true
+              },
+              "outputFormat": {
+                "description": "Container format of the generated video (`mp4` or `mov`). Seedance 2.5 and later only.",
+                "support": true
+              },
+              "pollIntervalMs": {
+                "description": "pollIntervalMs",
+                "support": "unknown"
+              },
+              "pollTimeoutMs": {
+                "description": "pollTimeoutMs",
+                "support": "unknown"
+              },
+              "referenceAudio": {
+                "description": "referenceAudio",
+                "support": "unknown"
+              },
+              "referenceImages": {
+                "description": "referenceImages",
+                "support": "unknown"
+              },
+              "referenceVideos": {
+                "description": "referenceVideos",
+                "support": "unknown"
+              },
+              "returnLastFrame": {
+                "description": "returnLastFrame",
+                "support": "unknown"
+              },
+              "serviceTier": {
+                "description": "serviceTier",
+                "support": "unknown"
+              },
+              "watermark": {
+                "description": "watermark",
+                "support": "unknown"
+              }
+            }
+          }
+        },
+        "modelIDs": [
+          "dreamina-seedance-2-6-261215"
+        ]
+      },
+      {
+        "endpoints": {
+          "video": {
+            "capabilities": {
+              "aspectRatio": true,
               "description": "I2V (first frame), I2V (first+last frame), multi-reference images (1-4). Duration: 2-12s. Resolution: 480p, 720p.",
               "duration": true,
               "fps": false,
@@ -263,7 +675,7 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                   "condition": "Requires a model supporting reference images."
                 },
                 "referenceVideo": {
-                  "condition": "Requires Seedance 2.0."
+                  "condition": "Requires Seedance 2.0 or later."
                 },
                 "text": true
               },
@@ -289,6 +701,14 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
               "lastFrameImage": {
                 "description": "lastFrameImage",
                 "support": "unknown"
+              },
+              "omniReferenceTaskType": {
+                "description": "Task type for an omni reference request (`auto`, `reference`, `edit`, or `extend`). Seedance 2.5 and later only.",
+                "support": false
+              },
+              "outputFormat": {
+                "description": "Container format of the generated video (`mp4` or `mov`). Seedance 2.5 and later only.",
+                "support": false
               },
               "pollIntervalMs": {
                 "description": "pollIntervalMs",
@@ -354,7 +774,7 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                   "condition": "Requires a model supporting reference images."
                 },
                 "referenceVideo": {
-                  "condition": "Requires Seedance 2.0."
+                  "condition": "Requires Seedance 2.0 or later."
                 },
                 "text": true
               },
@@ -380,6 +800,14 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
               "lastFrameImage": {
                 "description": "lastFrameImage",
                 "support": "unknown"
+              },
+              "omniReferenceTaskType": {
+                "description": "Task type for an omni reference request (`auto`, `reference`, `edit`, or `extend`). Seedance 2.5 and later only.",
+                "support": false
+              },
+              "outputFormat": {
+                "description": "Container format of the generated video (`mp4` or `mov`). Seedance 2.5 and later only.",
+                "support": false
               },
               "pollIntervalMs": {
                 "description": "pollIntervalMs",
@@ -445,7 +873,7 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                   "condition": "Requires a model supporting reference images."
                 },
                 "referenceVideo": {
-                  "condition": "Requires Seedance 2.0."
+                  "condition": "Requires Seedance 2.0 or later."
                 },
                 "text": true
               },
@@ -471,6 +899,14 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
               "lastFrameImage": {
                 "description": "lastFrameImage",
                 "support": "unknown"
+              },
+              "omniReferenceTaskType": {
+                "description": "Task type for an omni reference request (`auto`, `reference`, `edit`, or `extend`). Seedance 2.5 and later only.",
+                "support": false
+              },
+              "outputFormat": {
+                "description": "Container format of the generated video (`mp4` or `mov`). Seedance 2.5 and later only.",
+                "support": false
               },
               "pollIntervalMs": {
                 "description": "pollIntervalMs",
@@ -536,7 +972,7 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                   "condition": "Requires a model supporting reference images."
                 },
                 "referenceVideo": {
-                  "condition": "Requires Seedance 2.0."
+                  "condition": "Requires Seedance 2.0 or later."
                 },
                 "text": true
               },
@@ -562,6 +998,14 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
               "lastFrameImage": {
                 "description": "lastFrameImage",
                 "support": "unknown"
+              },
+              "omniReferenceTaskType": {
+                "description": "Task type for an omni reference request (`auto`, `reference`, `edit`, or `extend`). Seedance 2.5 and later only.",
+                "support": false
+              },
+              "outputFormat": {
+                "description": "Container format of the generated video (`mp4` or `mov`). Seedance 2.5 and later only.",
+                "support": false
               },
               "pollIntervalMs": {
                 "description": "pollIntervalMs",
@@ -627,7 +1071,7 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                   "condition": "Requires a model supporting reference images."
                 },
                 "referenceVideo": {
-                  "condition": "Requires Seedance 2.0."
+                  "condition": "Requires Seedance 2.0 or later."
                 },
                 "text": true
               },
@@ -653,6 +1097,14 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
               "lastFrameImage": {
                 "description": "lastFrameImage",
                 "support": "unknown"
+              },
+              "omniReferenceTaskType": {
+                "description": "Task type for an omni reference request (`auto`, `reference`, `edit`, or `extend`). Seedance 2.5 and later only.",
+                "support": false
+              },
+              "outputFormat": {
+                "description": "Container format of the generated video (`mp4` or `mov`). Seedance 2.5 and later only.",
+                "support": false
               },
               "pollIntervalMs": {
                 "description": "pollIntervalMs",

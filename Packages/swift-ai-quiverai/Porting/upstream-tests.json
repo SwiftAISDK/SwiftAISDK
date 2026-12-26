@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "package": "swift-ai-quiverai",
+  "upstream": "@ai-sdk/quiverai",
+  "version": "2.0.103",
+  "testRef": "a57710c493348f2f5f67140938910ea2d23fbfee",
+  "archiveIntegrity": "sha512-tXXBzuNNxy24pDAmMw3nrrZH8ywlchkugPhQChC1udK4R9oY/iUWUvUmyfwqmqj9ebqL/rcaD95S2iqJiqjbcA==",
+  "archiveSHA256": "24b889a59bea82b569d13fd65fc1d2dd8d649ace470ab5e60489bbc89901dc55",
+  "scope": "Matching-release changes and previously unmapped tests reviewed in this pass. The dated audit retains unchanged file hashes, historical evidence boundaries and downstream owners.",
+  "testDispositions": [
+    {
+      "path": "packages/quiverai/src/quiverai-language-model.test.ts",
+      "sha256": "37cde42df6ceb5dc53e8ffbd0ed977d6f66a8b7d37426335760f637c5523be4a",
+      "disposition": "translated-delta",
+      "swiftTests": [
+        "Packages/swift-ai-quiverai/Tests/SwiftAIQuiverAITests/QuiverResponsesCompatibilityTests.swift"
+      ],
+      "detail": "Add Arrow 2.5 and Telos, model-specific sampling, per-image MIME types, SVG animation and editing, and error metadata in generation and streaming. Native configuration replaces JS workflow serialization."
+    },
+    {
+      "path": "packages/quiverai/src/quiverai-provider.test.ts",
+      "sha256": "c75f48e0f601722d982b58654f0a1426302b4fd83603a291412c0cb911261a61",
+      "disposition": "translated-delta",
+      "swiftTests": [
+        "Packages/swift-ai-quiverai/Tests/SwiftAIQuiverAITests/QuiverAIProviderTests.swift",
+        "Packages/swift-ai-quiverai/Tests/SwiftAIQuiverAITests/QuiverResponsesCompatibilityTests.swift"
+      ],
+      "detail": "Add Arrow 2.5 and Telos, model-specific sampling, per-image MIME types, SVG animation and editing, and error metadata in generation and streaming. Native configuration replaces JS workflow serialization."
+    }
+  ],
+  "fixtures": [],
+  "removedTests": [
+    {
+      "path": "packages/quiverai/src/quiverai-generate-image.test.ts",
+      "disposition": "removed-upstream",
+      "swiftTests": [
+        "Packages/swift-ai-quiverai/Tests/SwiftAIQuiverAITests/QuiverAIProviderTests.swift"
+      ],
+      "detail": "Upstream removed this test. Retain the existing Swift coverage.",
+      "oldSHA256": "51b59efafda8967aba97b716c843b1721374b8ab51c80944c1bada874c11dace"
+    }
+  ]
+}

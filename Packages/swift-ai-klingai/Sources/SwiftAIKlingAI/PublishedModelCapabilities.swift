@@ -5,7 +5,7 @@ public func klingaiModelCapabilities(_ modelID: String) -> AIModelCapabilityDesc
     publishedModelCatalog.description(for: modelID)
 }
 
-// Source: @ai-sdk/klingai@4.0.96 published model capability lookup.
+// Source: @ai-sdk/klingai@4.0.103 published model capability lookup.
 private let publishedModelCatalog = try! AIModelCapabilityCatalog(
     provider: "klingai",
     groupsJSON: #"""
@@ -63,6 +63,10 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                 "description": "Explicit structured `contents` array for Kling 4.0+ image-to-video and Omni requests (supports `middle_frame`, custom `@id` names, and mixed media). Overrides top-level media inputs.",
                 "support": true
               },
+              "draftId": {
+                "description": "Draft video output ID (`outputs[].id`) from a succeeded 480p draft task on `kling-4.5-preview`, used to render the final 1080p video via `/draft-to-video`. Only `'1080p'` resolution is accepted; any other resolution emits an unsupported warning and omits `settings`.",
+                "support": false
+              },
               "dynamicMasks": {
                 "description": "Dynamic brush configurations for I2V motion brush (Kling v1-v3). Up to 6 groups, each with a mask and motion trajectories.",
                 "support": false
@@ -76,7 +80,7 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                 "support": true
               },
               "endpoint": {
-                "description": "Explicit endpoint selection for Kling 4.0+ video models (`'text-to-video'`, `'image-to-video'`, or `'omni-video'`). Auto-selected from inputs when omitted.",
+                "description": "Explicit endpoint selection for Kling 4.0+ video models (`'text-to-video'`, `'image-to-video'`, `'omni-video'` on Kling 4.0, or `'draft-to-video'` on `kling-4.5-preview`). Auto-selected from inputs when omitted.",
                 "support": true
               },
               "externalTaskId": {
@@ -115,12 +119,16 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                 "description": "Maximum time in milliseconds to wait for video generation. Default: 600000 (10 minutes).",
                 "support": false
               },
+              "promptMode": {
+                "description": "Prompt interpretation mode for `kling-4.5-preview` text-to-video and image-to-video (`'director'` or `'precision'`). `'precision'` requires Kling enterprise allowlisting and returns an error otherwise.",
+                "support": false
+              },
               "referenceVideoType": {
                 "description": "Role for video files passed via `inputReferences` on Kling 4.0+ models (`'feature'` for `feature_video`, `'base'` for `base_video`). Defaults to `'feature'`.",
                 "support": true
               },
               "resolution": {
-                "description": "Output video resolution tier for Kling 4.0+ models (`'720p'`, `'1080p'`, or `'4k'`). Overrides top-level `resolution`.",
+                "description": "Output video resolution tier for Kling 4.0+ models (`'720p'`, `'1080p'`, or `'4k'` on `kling-4.0`; `'720p'` on `kling-4.0-flash`; `'480p'` or `'1080p'` on `kling-4.5-preview`; `'1080p'` only on `/draft-to-video` — any other resolution emits an unsupported warning and omits `settings`). Overrides top-level `resolution`.",
                 "support": true
               },
               "shotType": {
@@ -209,6 +217,10 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                 "description": "Explicit structured `contents` array for Kling 4.0+ image-to-video and Omni requests (supports `middle_frame`, custom `@id` names, and mixed media). Overrides top-level media inputs.",
                 "support": true
               },
+              "draftId": {
+                "description": "Draft video output ID (`outputs[].id`) from a succeeded 480p draft task on `kling-4.5-preview`, used to render the final 1080p video via `/draft-to-video`. Only `'1080p'` resolution is accepted; any other resolution emits an unsupported warning and omits `settings`.",
+                "support": false
+              },
               "dynamicMasks": {
                 "description": "Dynamic brush configurations for I2V motion brush (Kling v1-v3). Up to 6 groups, each with a mask and motion trajectories.",
                 "support": false
@@ -222,7 +234,7 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                 "support": true
               },
               "endpoint": {
-                "description": "Explicit endpoint selection for Kling 4.0+ video models (`'text-to-video'`, `'image-to-video'`, or `'omni-video'`). Auto-selected from inputs when omitted.",
+                "description": "Explicit endpoint selection for Kling 4.0+ video models (`'text-to-video'`, `'image-to-video'`, `'omni-video'` on Kling 4.0, or `'draft-to-video'` on `kling-4.5-preview`). Auto-selected from inputs when omitted.",
                 "support": true
               },
               "externalTaskId": {
@@ -261,12 +273,16 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                 "description": "Maximum time in milliseconds to wait for video generation. Default: 600000 (10 minutes).",
                 "support": false
               },
+              "promptMode": {
+                "description": "Prompt interpretation mode for `kling-4.5-preview` text-to-video and image-to-video (`'director'` or `'precision'`). `'precision'` requires Kling enterprise allowlisting and returns an error otherwise.",
+                "support": false
+              },
               "referenceVideoType": {
                 "description": "Role for video files passed via `inputReferences` on Kling 4.0+ models (`'feature'` for `feature_video`, `'base'` for `base_video`). Defaults to `'feature'`.",
                 "support": true
               },
               "resolution": {
-                "description": "Output video resolution tier for Kling 4.0+ models (`'720p'`, `'1080p'`, or `'4k'`). Overrides top-level `resolution`.",
+                "description": "Output video resolution tier for Kling 4.0+ models (`'720p'`, `'1080p'`, or `'4k'` on `kling-4.0`; `'720p'` on `kling-4.0-flash`; `'480p'` or `'1080p'` on `kling-4.5-preview`; `'1080p'` only on `/draft-to-video` — any other resolution emits an unsupported warning and omits `settings`). Overrides top-level `resolution`.",
                 "support": true
               },
               "shotType": {
@@ -298,6 +314,164 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
         },
         "modelIDs": [
           "kling-4.0-flash"
+        ]
+      },
+      {
+        "endpoints": {
+          "video": {
+            "capabilities": {
+              "aspectRatio": {
+                "condition": "Supported for text-to-video (including adaptive); image-to-video uses the first frame aspect ratio."
+              },
+              "description": "Kling 4.5 Preview T2V, first/last-frame I2V, and 480p-to-1080p Draft Mode (480p/1080p, 3-45s or prompt duration/30s default, native audio)",
+              "duration": true,
+              "fps": false,
+              "generateAudio": {
+                "condition": "Audio is always generated natively; disabling audio is not supported."
+              },
+              "inputs": {
+                "firstFrame": true,
+                "image": true,
+                "lastFrame": {
+                  "condition": "Requires a first frame; last frame alone is not supported."
+                },
+                "referenceImage": false,
+                "referenceVideo": false,
+                "text": true
+              },
+              "maxVideosPerCall": 1,
+              "resolution": {
+                "condition": "480p (draft) and 1080p."
+              },
+              "seed": false
+            },
+            "operation": "video",
+            "providerOptions": {
+              "aspectRatio": {
+                "description": "Aspect ratio of the generated video for Kling 4.0+ models (`'21:9'`, `'16:9'`, `'9:16'`, `'1:1'`, `'4:3'`, `'3:4'`, or `'adaptive'`). Overrides top-level `aspectRatio`.",
+                "support": true
+              },
+              "audio": {
+                "description": "Audio handling mode for Kling 4.0+ Omni video generation (`'native'` or `'original'`). Defaults to `'native'`.",
+                "support": false
+              },
+              "callbackUrl": {
+                "description": "Callback URL for asynchronous Kling 4.0+ video task status notifications. Overrides top-level `webhookUrl` when both are provided.",
+                "support": true
+              },
+              "cameraControl": {
+                "description": "Camera movement control (Kling v1-v3). If not specified, the model will intelligently match based on the input text/images.",
+                "support": false
+              },
+              "cfgScale": {
+                "description": "Flexibility in video generation (Kling v1.x). The higher the value, the lower the model's flexibility, and the stronger the relevance to the user's prompt. Value range: [0, 1].",
+                "support": false
+              },
+              "characterOrientation": {
+                "description": "Orientation of the characters in the generated video for motion control (Kling v2.6-v3.0). - `'image'`: Same orientation as the person in the image. - `'video'`: Same orientation as the person in the video.",
+                "support": false
+              },
+              "contents": {
+                "description": "Explicit structured `contents` array for Kling 4.0+ image-to-video and Omni requests (supports `middle_frame`, custom `@id` names, and mixed media). Overrides top-level media inputs.",
+                "support": true
+              },
+              "draftId": {
+                "description": "Draft video output ID (`outputs[].id`) from a succeeded 480p draft task on `kling-4.5-preview`, used to render the final 1080p video via `/draft-to-video`. Only `'1080p'` resolution is accepted; any other resolution emits an unsupported warning and omits `settings`.",
+                "support": true
+              },
+              "dynamicMasks": {
+                "description": "Dynamic brush configurations for I2V motion brush (Kling v1-v3). Up to 6 groups, each with a mask and motion trajectories.",
+                "support": false
+              },
+              "elementList": {
+                "description": "Reference elements for element control (Kling v3.0). Supports video character elements and multi-image elements.",
+                "support": false
+              },
+              "elements": {
+                "description": "Reference elements for Kling 4.0+ Omni video generation, referenced via `@id` in the prompt.",
+                "support": false
+              },
+              "endpoint": {
+                "description": "Explicit endpoint selection for Kling 4.0+ video models (`'text-to-video'`, `'image-to-video'`, `'omni-video'` on Kling 4.0, or `'draft-to-video'` on `kling-4.5-preview`). Auto-selected from inputs when omitted.",
+                "support": true
+              },
+              "externalTaskId": {
+                "description": "User-defined external task ID for Kling 4.0+ video tasks.",
+                "support": true
+              },
+              "imageTail": {
+                "description": "End frame image for I2V start+end frame control. Supports image URL or raw base64-encoded image data. Requires `mode: 'pro'` for most legacy models.",
+                "support": true
+              },
+              "keepOriginalSound": {
+                "description": "Whether to keep the original sound of the reference video for motion control (Kling v2.6-v3.0). Default: `'yes'`.",
+                "support": false
+              },
+              "mode": {
+                "description": "Video generation mode (Kling v1-v3). - `'std'`: Standard mode — cost-effective. - `'pro'`: Professional mode — higher quality but longer generation time.",
+                "support": false
+              },
+              "multiPrompt": {
+                "description": "Per-shot details for multi-shot video generation (Kling v3.0). Required when multiShot is true and shotType is 'customize'. Up to 6 shots. Each shot has an index, prompt (max 512 chars), and duration in seconds. Shot durations must sum to the total duration.",
+                "support": false
+              },
+              "multiShot": {
+                "description": "Enable multi-shot video generation (Kling v3.0). When true, the video is split into up to 6 storyboard shots with individual prompts and durations. When multiShot is true with shotType 'customize', multiPrompt is required. When multiShot is true, the main prompt parameter is ignored by the API.",
+                "support": false
+              },
+              "negativePrompt": {
+                "description": "Negative text prompt to specify what to avoid (Kling v1-v3). Cannot exceed 2500 characters.",
+                "support": false
+              },
+              "pollIntervalMs": {
+                "description": "Polling interval in milliseconds for checking task status. Default: 5000 (5 seconds).",
+                "support": false
+              },
+              "pollTimeoutMs": {
+                "description": "Maximum time in milliseconds to wait for video generation. Default: 600000 (10 minutes).",
+                "support": false
+              },
+              "promptMode": {
+                "description": "Prompt interpretation mode for `kling-4.5-preview` text-to-video and image-to-video (`'director'` or `'precision'`). `'precision'` requires Kling enterprise allowlisting and returns an error otherwise.",
+                "support": true
+              },
+              "referenceVideoType": {
+                "description": "Role for video files passed via `inputReferences` on Kling 4.0+ models (`'feature'` for `feature_video`, `'base'` for `base_video`). Defaults to `'feature'`.",
+                "support": false
+              },
+              "resolution": {
+                "description": "Output video resolution tier for Kling 4.0+ models (`'720p'`, `'1080p'`, or `'4k'` on `kling-4.0`; `'720p'` on `kling-4.0-flash`; `'480p'` or `'1080p'` on `kling-4.5-preview`; `'1080p'` only on `/draft-to-video` — any other resolution emits an unsupported warning and omits `settings`). Overrides top-level `resolution`.",
+                "support": true
+              },
+              "shotType": {
+                "description": "Storyboard method for multi-shot video generation (Kling v3.0). Required when multiShot is true. - `'customize'`: User-defined shots via multiPrompt. - `'intelligence'`: Model auto-segments based on the main prompt.",
+                "support": false
+              },
+              "sound": {
+                "description": "Whether to generate sound simultaneously when generating videos (Kling v2.6-v3.0). Requires `mode: 'pro'`.",
+                "support": false
+              },
+              "staticMask": {
+                "description": "Static brush mask image for I2V motion brush (Kling v1-v3). Supports image URL or raw base64-encoded image data.",
+                "support": false
+              },
+              "videoUrl": {
+                "description": "URL of the reference video for motion control (Kling v2.6-v3.0). Supports .mp4/.mov, max 100MB, side lengths 340px-3850px, duration 3-30 seconds.",
+                "support": false
+              },
+              "voiceList": {
+                "description": "Voice references for voice control (Kling v3.0). Up to 2 voice references. Referenced via `<<<voice_1>>>` template syntax in the prompt.",
+                "support": false
+              },
+              "watermarkEnabled": {
+                "description": "Whether to generate watermarked results simultaneously.",
+                "support": true
+              }
+            }
+          }
+        },
+        "modelIDs": [
+          "kling-4.5-preview"
         ]
       },
       {
@@ -423,6 +597,10 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                 "description": "Explicit structured `contents` array for Kling 4.0+ image-to-video and Omni requests (supports `middle_frame`, custom `@id` names, and mixed media). Overrides top-level media inputs.",
                 "support": false
               },
+              "draftId": {
+                "description": "Draft video output ID (`outputs[].id`) from a succeeded 480p draft task on `kling-4.5-preview`, used to render the final 1080p video via `/draft-to-video`. Only `'1080p'` resolution is accepted; any other resolution emits an unsupported warning and omits `settings`.",
+                "support": false
+              },
               "dynamicMasks": {
                 "description": "Dynamic brush configurations for I2V motion brush (Kling v1-v3). Up to 6 groups, each with a mask and motion trajectories.",
                 "support": "unknown"
@@ -436,7 +614,7 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                 "support": false
               },
               "endpoint": {
-                "description": "Explicit endpoint selection for Kling 4.0+ video models (`'text-to-video'`, `'image-to-video'`, or `'omni-video'`). Auto-selected from inputs when omitted.",
+                "description": "Explicit endpoint selection for Kling 4.0+ video models (`'text-to-video'`, `'image-to-video'`, `'omni-video'` on Kling 4.0, or `'draft-to-video'` on `kling-4.5-preview`). Auto-selected from inputs when omitted.",
                 "support": false
               },
               "externalTaskId": {
@@ -475,12 +653,16 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                 "description": "Maximum time in milliseconds to wait for video generation. Default: 600000 (10 minutes).",
                 "support": "unknown"
               },
+              "promptMode": {
+                "description": "Prompt interpretation mode for `kling-4.5-preview` text-to-video and image-to-video (`'director'` or `'precision'`). `'precision'` requires Kling enterprise allowlisting and returns an error otherwise.",
+                "support": false
+              },
               "referenceVideoType": {
                 "description": "Role for video files passed via `inputReferences` on Kling 4.0+ models (`'feature'` for `feature_video`, `'base'` for `base_video`). Defaults to `'feature'`.",
                 "support": false
               },
               "resolution": {
-                "description": "Output video resolution tier for Kling 4.0+ models (`'720p'`, `'1080p'`, or `'4k'`). Overrides top-level `resolution`.",
+                "description": "Output video resolution tier for Kling 4.0+ models (`'720p'`, `'1080p'`, or `'4k'` on `kling-4.0`; `'720p'` on `kling-4.0-flash`; `'480p'` or `'1080p'` on `kling-4.5-preview`; `'1080p'` only on `/draft-to-video` — any other resolution emits an unsupported warning and omits `settings`). Overrides top-level `resolution`.",
                 "support": false
               },
               "shotType": {
@@ -567,6 +749,10 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                 "description": "Explicit structured `contents` array for Kling 4.0+ image-to-video and Omni requests (supports `middle_frame`, custom `@id` names, and mixed media). Overrides top-level media inputs.",
                 "support": false
               },
+              "draftId": {
+                "description": "Draft video output ID (`outputs[].id`) from a succeeded 480p draft task on `kling-4.5-preview`, used to render the final 1080p video via `/draft-to-video`. Only `'1080p'` resolution is accepted; any other resolution emits an unsupported warning and omits `settings`.",
+                "support": false
+              },
               "dynamicMasks": {
                 "description": "Dynamic brush configurations for I2V motion brush (Kling v1-v3). Up to 6 groups, each with a mask and motion trajectories.",
                 "support": "unknown"
@@ -580,7 +766,7 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                 "support": false
               },
               "endpoint": {
-                "description": "Explicit endpoint selection for Kling 4.0+ video models (`'text-to-video'`, `'image-to-video'`, or `'omni-video'`). Auto-selected from inputs when omitted.",
+                "description": "Explicit endpoint selection for Kling 4.0+ video models (`'text-to-video'`, `'image-to-video'`, `'omni-video'` on Kling 4.0, or `'draft-to-video'` on `kling-4.5-preview`). Auto-selected from inputs when omitted.",
                 "support": false
               },
               "externalTaskId": {
@@ -619,12 +805,16 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                 "description": "Maximum time in milliseconds to wait for video generation. Default: 600000 (10 minutes).",
                 "support": "unknown"
               },
+              "promptMode": {
+                "description": "Prompt interpretation mode for `kling-4.5-preview` text-to-video and image-to-video (`'director'` or `'precision'`). `'precision'` requires Kling enterprise allowlisting and returns an error otherwise.",
+                "support": false
+              },
               "referenceVideoType": {
                 "description": "Role for video files passed via `inputReferences` on Kling 4.0+ models (`'feature'` for `feature_video`, `'base'` for `base_video`). Defaults to `'feature'`.",
                 "support": false
               },
               "resolution": {
-                "description": "Output video resolution tier for Kling 4.0+ models (`'720p'`, `'1080p'`, or `'4k'`). Overrides top-level `resolution`.",
+                "description": "Output video resolution tier for Kling 4.0+ models (`'720p'`, `'1080p'`, or `'4k'` on `kling-4.0`; `'720p'` on `kling-4.0-flash`; `'480p'` or `'1080p'` on `kling-4.5-preview`; `'1080p'` only on `/draft-to-video` — any other resolution emits an unsupported warning and omits `settings`). Overrides top-level `resolution`.",
                 "support": false
               },
               "shotType": {
@@ -715,6 +905,10 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                 "description": "Explicit structured `contents` array for Kling 4.0+ image-to-video and Omni requests (supports `middle_frame`, custom `@id` names, and mixed media). Overrides top-level media inputs.",
                 "support": false
               },
+              "draftId": {
+                "description": "Draft video output ID (`outputs[].id`) from a succeeded 480p draft task on `kling-4.5-preview`, used to render the final 1080p video via `/draft-to-video`. Only `'1080p'` resolution is accepted; any other resolution emits an unsupported warning and omits `settings`.",
+                "support": false
+              },
               "dynamicMasks": {
                 "description": "Dynamic brush configurations for I2V motion brush (Kling v1-v3). Up to 6 groups, each with a mask and motion trajectories.",
                 "support": "unknown"
@@ -728,7 +922,7 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                 "support": false
               },
               "endpoint": {
-                "description": "Explicit endpoint selection for Kling 4.0+ video models (`'text-to-video'`, `'image-to-video'`, or `'omni-video'`). Auto-selected from inputs when omitted.",
+                "description": "Explicit endpoint selection for Kling 4.0+ video models (`'text-to-video'`, `'image-to-video'`, `'omni-video'` on Kling 4.0, or `'draft-to-video'` on `kling-4.5-preview`). Auto-selected from inputs when omitted.",
                 "support": false
               },
               "externalTaskId": {
@@ -767,12 +961,16 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                 "description": "Maximum time in milliseconds to wait for video generation. Default: 600000 (10 minutes).",
                 "support": "unknown"
               },
+              "promptMode": {
+                "description": "Prompt interpretation mode for `kling-4.5-preview` text-to-video and image-to-video (`'director'` or `'precision'`). `'precision'` requires Kling enterprise allowlisting and returns an error otherwise.",
+                "support": false
+              },
               "referenceVideoType": {
                 "description": "Role for video files passed via `inputReferences` on Kling 4.0+ models (`'feature'` for `feature_video`, `'base'` for `base_video`). Defaults to `'feature'`.",
                 "support": false
               },
               "resolution": {
-                "description": "Output video resolution tier for Kling 4.0+ models (`'720p'`, `'1080p'`, or `'4k'`). Overrides top-level `resolution`.",
+                "description": "Output video resolution tier for Kling 4.0+ models (`'720p'`, `'1080p'`, or `'4k'` on `kling-4.0`; `'720p'` on `kling-4.0-flash`; `'480p'` or `'1080p'` on `kling-4.5-preview`; `'1080p'` only on `/draft-to-video` — any other resolution emits an unsupported warning and omits `settings`). Overrides top-level `resolution`.",
                 "support": false
               },
               "shotType": {
@@ -863,6 +1061,10 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                 "description": "Explicit structured `contents` array for Kling 4.0+ image-to-video and Omni requests (supports `middle_frame`, custom `@id` names, and mixed media). Overrides top-level media inputs.",
                 "support": false
               },
+              "draftId": {
+                "description": "Draft video output ID (`outputs[].id`) from a succeeded 480p draft task on `kling-4.5-preview`, used to render the final 1080p video via `/draft-to-video`. Only `'1080p'` resolution is accepted; any other resolution emits an unsupported warning and omits `settings`.",
+                "support": false
+              },
               "dynamicMasks": {
                 "description": "Dynamic brush configurations for I2V motion brush (Kling v1-v3). Up to 6 groups, each with a mask and motion trajectories.",
                 "support": "unknown"
@@ -876,7 +1078,7 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                 "support": false
               },
               "endpoint": {
-                "description": "Explicit endpoint selection for Kling 4.0+ video models (`'text-to-video'`, `'image-to-video'`, or `'omni-video'`). Auto-selected from inputs when omitted.",
+                "description": "Explicit endpoint selection for Kling 4.0+ video models (`'text-to-video'`, `'image-to-video'`, `'omni-video'` on Kling 4.0, or `'draft-to-video'` on `kling-4.5-preview`). Auto-selected from inputs when omitted.",
                 "support": false
               },
               "externalTaskId": {
@@ -915,12 +1117,16 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                 "description": "Maximum time in milliseconds to wait for video generation. Default: 600000 (10 minutes).",
                 "support": "unknown"
               },
+              "promptMode": {
+                "description": "Prompt interpretation mode for `kling-4.5-preview` text-to-video and image-to-video (`'director'` or `'precision'`). `'precision'` requires Kling enterprise allowlisting and returns an error otherwise.",
+                "support": false
+              },
               "referenceVideoType": {
                 "description": "Role for video files passed via `inputReferences` on Kling 4.0+ models (`'feature'` for `feature_video`, `'base'` for `base_video`). Defaults to `'feature'`.",
                 "support": false
               },
               "resolution": {
-                "description": "Output video resolution tier for Kling 4.0+ models (`'720p'`, `'1080p'`, or `'4k'`). Overrides top-level `resolution`.",
+                "description": "Output video resolution tier for Kling 4.0+ models (`'720p'`, `'1080p'`, or `'4k'` on `kling-4.0`; `'720p'` on `kling-4.0-flash`; `'480p'` or `'1080p'` on `kling-4.5-preview`; `'1080p'` only on `/draft-to-video` — any other resolution emits an unsupported warning and omits `settings`). Overrides top-level `resolution`.",
                 "support": false
               },
               "shotType": {
@@ -1007,6 +1213,10 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                 "description": "Explicit structured `contents` array for Kling 4.0+ image-to-video and Omni requests (supports `middle_frame`, custom `@id` names, and mixed media). Overrides top-level media inputs.",
                 "support": false
               },
+              "draftId": {
+                "description": "Draft video output ID (`outputs[].id`) from a succeeded 480p draft task on `kling-4.5-preview`, used to render the final 1080p video via `/draft-to-video`. Only `'1080p'` resolution is accepted; any other resolution emits an unsupported warning and omits `settings`.",
+                "support": false
+              },
               "dynamicMasks": {
                 "description": "Dynamic brush configurations for I2V motion brush (Kling v1-v3). Up to 6 groups, each with a mask and motion trajectories.",
                 "support": "unknown"
@@ -1020,7 +1230,7 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                 "support": false
               },
               "endpoint": {
-                "description": "Explicit endpoint selection for Kling 4.0+ video models (`'text-to-video'`, `'image-to-video'`, or `'omni-video'`). Auto-selected from inputs when omitted.",
+                "description": "Explicit endpoint selection for Kling 4.0+ video models (`'text-to-video'`, `'image-to-video'`, `'omni-video'` on Kling 4.0, or `'draft-to-video'` on `kling-4.5-preview`). Auto-selected from inputs when omitted.",
                 "support": false
               },
               "externalTaskId": {
@@ -1059,12 +1269,16 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                 "description": "Maximum time in milliseconds to wait for video generation. Default: 600000 (10 minutes).",
                 "support": "unknown"
               },
+              "promptMode": {
+                "description": "Prompt interpretation mode for `kling-4.5-preview` text-to-video and image-to-video (`'director'` or `'precision'`). `'precision'` requires Kling enterprise allowlisting and returns an error otherwise.",
+                "support": false
+              },
               "referenceVideoType": {
                 "description": "Role for video files passed via `inputReferences` on Kling 4.0+ models (`'feature'` for `feature_video`, `'base'` for `base_video`). Defaults to `'feature'`.",
                 "support": false
               },
               "resolution": {
-                "description": "Output video resolution tier for Kling 4.0+ models (`'720p'`, `'1080p'`, or `'4k'`). Overrides top-level `resolution`.",
+                "description": "Output video resolution tier for Kling 4.0+ models (`'720p'`, `'1080p'`, or `'4k'` on `kling-4.0`; `'720p'` on `kling-4.0-flash`; `'480p'` or `'1080p'` on `kling-4.5-preview`; `'1080p'` only on `/draft-to-video` — any other resolution emits an unsupported warning and omits `settings`). Overrides top-level `resolution`.",
                 "support": false
               },
               "shotType": {
@@ -1155,6 +1369,10 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                 "description": "Explicit structured `contents` array for Kling 4.0+ image-to-video and Omni requests (supports `middle_frame`, custom `@id` names, and mixed media). Overrides top-level media inputs.",
                 "support": false
               },
+              "draftId": {
+                "description": "Draft video output ID (`outputs[].id`) from a succeeded 480p draft task on `kling-4.5-preview`, used to render the final 1080p video via `/draft-to-video`. Only `'1080p'` resolution is accepted; any other resolution emits an unsupported warning and omits `settings`.",
+                "support": false
+              },
               "dynamicMasks": {
                 "description": "Dynamic brush configurations for I2V motion brush (Kling v1-v3). Up to 6 groups, each with a mask and motion trajectories.",
                 "support": "unknown"
@@ -1168,7 +1386,7 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                 "support": false
               },
               "endpoint": {
-                "description": "Explicit endpoint selection for Kling 4.0+ video models (`'text-to-video'`, `'image-to-video'`, or `'omni-video'`). Auto-selected from inputs when omitted.",
+                "description": "Explicit endpoint selection for Kling 4.0+ video models (`'text-to-video'`, `'image-to-video'`, `'omni-video'` on Kling 4.0, or `'draft-to-video'` on `kling-4.5-preview`). Auto-selected from inputs when omitted.",
                 "support": false
               },
               "externalTaskId": {
@@ -1207,12 +1425,16 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                 "description": "Maximum time in milliseconds to wait for video generation. Default: 600000 (10 minutes).",
                 "support": "unknown"
               },
+              "promptMode": {
+                "description": "Prompt interpretation mode for `kling-4.5-preview` text-to-video and image-to-video (`'director'` or `'precision'`). `'precision'` requires Kling enterprise allowlisting and returns an error otherwise.",
+                "support": false
+              },
               "referenceVideoType": {
                 "description": "Role for video files passed via `inputReferences` on Kling 4.0+ models (`'feature'` for `feature_video`, `'base'` for `base_video`). Defaults to `'feature'`.",
                 "support": false
               },
               "resolution": {
-                "description": "Output video resolution tier for Kling 4.0+ models (`'720p'`, `'1080p'`, or `'4k'`). Overrides top-level `resolution`.",
+                "description": "Output video resolution tier for Kling 4.0+ models (`'720p'`, `'1080p'`, or `'4k'` on `kling-4.0`; `'720p'` on `kling-4.0-flash`; `'480p'` or `'1080p'` on `kling-4.5-preview`; `'1080p'` only on `/draft-to-video` — any other resolution emits an unsupported warning and omits `settings`). Overrides top-level `resolution`.",
                 "support": false
               },
               "shotType": {
@@ -1299,6 +1521,10 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                 "description": "Explicit structured `contents` array for Kling 4.0+ image-to-video and Omni requests (supports `middle_frame`, custom `@id` names, and mixed media). Overrides top-level media inputs.",
                 "support": false
               },
+              "draftId": {
+                "description": "Draft video output ID (`outputs[].id`) from a succeeded 480p draft task on `kling-4.5-preview`, used to render the final 1080p video via `/draft-to-video`. Only `'1080p'` resolution is accepted; any other resolution emits an unsupported warning and omits `settings`.",
+                "support": false
+              },
               "dynamicMasks": {
                 "description": "Dynamic brush configurations for I2V motion brush (Kling v1-v3). Up to 6 groups, each with a mask and motion trajectories.",
                 "support": "unknown"
@@ -1312,7 +1538,7 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                 "support": false
               },
               "endpoint": {
-                "description": "Explicit endpoint selection for Kling 4.0+ video models (`'text-to-video'`, `'image-to-video'`, or `'omni-video'`). Auto-selected from inputs when omitted.",
+                "description": "Explicit endpoint selection for Kling 4.0+ video models (`'text-to-video'`, `'image-to-video'`, `'omni-video'` on Kling 4.0, or `'draft-to-video'` on `kling-4.5-preview`). Auto-selected from inputs when omitted.",
                 "support": false
               },
               "externalTaskId": {
@@ -1351,12 +1577,16 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                 "description": "Maximum time in milliseconds to wait for video generation. Default: 600000 (10 minutes).",
                 "support": "unknown"
               },
+              "promptMode": {
+                "description": "Prompt interpretation mode for `kling-4.5-preview` text-to-video and image-to-video (`'director'` or `'precision'`). `'precision'` requires Kling enterprise allowlisting and returns an error otherwise.",
+                "support": false
+              },
               "referenceVideoType": {
                 "description": "Role for video files passed via `inputReferences` on Kling 4.0+ models (`'feature'` for `feature_video`, `'base'` for `base_video`). Defaults to `'feature'`.",
                 "support": false
               },
               "resolution": {
-                "description": "Output video resolution tier for Kling 4.0+ models (`'720p'`, `'1080p'`, or `'4k'`). Overrides top-level `resolution`.",
+                "description": "Output video resolution tier for Kling 4.0+ models (`'720p'`, `'1080p'`, or `'4k'` on `kling-4.0`; `'720p'` on `kling-4.0-flash`; `'480p'` or `'1080p'` on `kling-4.5-preview`; `'1080p'` only on `/draft-to-video` — any other resolution emits an unsupported warning and omits `settings`). Overrides top-level `resolution`.",
                 "support": false
               },
               "shotType": {
@@ -1447,6 +1677,10 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                 "description": "Explicit structured `contents` array for Kling 4.0+ image-to-video and Omni requests (supports `middle_frame`, custom `@id` names, and mixed media). Overrides top-level media inputs.",
                 "support": false
               },
+              "draftId": {
+                "description": "Draft video output ID (`outputs[].id`) from a succeeded 480p draft task on `kling-4.5-preview`, used to render the final 1080p video via `/draft-to-video`. Only `'1080p'` resolution is accepted; any other resolution emits an unsupported warning and omits `settings`.",
+                "support": false
+              },
               "dynamicMasks": {
                 "description": "Dynamic brush configurations for I2V motion brush (Kling v1-v3). Up to 6 groups, each with a mask and motion trajectories.",
                 "support": "unknown"
@@ -1460,7 +1694,7 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                 "support": false
               },
               "endpoint": {
-                "description": "Explicit endpoint selection for Kling 4.0+ video models (`'text-to-video'`, `'image-to-video'`, or `'omni-video'`). Auto-selected from inputs when omitted.",
+                "description": "Explicit endpoint selection for Kling 4.0+ video models (`'text-to-video'`, `'image-to-video'`, `'omni-video'` on Kling 4.0, or `'draft-to-video'` on `kling-4.5-preview`). Auto-selected from inputs when omitted.",
                 "support": false
               },
               "externalTaskId": {
@@ -1499,12 +1733,16 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                 "description": "Maximum time in milliseconds to wait for video generation. Default: 600000 (10 minutes).",
                 "support": "unknown"
               },
+              "promptMode": {
+                "description": "Prompt interpretation mode for `kling-4.5-preview` text-to-video and image-to-video (`'director'` or `'precision'`). `'precision'` requires Kling enterprise allowlisting and returns an error otherwise.",
+                "support": false
+              },
               "referenceVideoType": {
                 "description": "Role for video files passed via `inputReferences` on Kling 4.0+ models (`'feature'` for `feature_video`, `'base'` for `base_video`). Defaults to `'feature'`.",
                 "support": false
               },
               "resolution": {
-                "description": "Output video resolution tier for Kling 4.0+ models (`'720p'`, `'1080p'`, or `'4k'`). Overrides top-level `resolution`.",
+                "description": "Output video resolution tier for Kling 4.0+ models (`'720p'`, `'1080p'`, or `'4k'` on `kling-4.0`; `'720p'` on `kling-4.0-flash`; `'480p'` or `'1080p'` on `kling-4.5-preview`; `'1080p'` only on `/draft-to-video` — any other resolution emits an unsupported warning and omits `settings`). Overrides top-level `resolution`.",
                 "support": false
               },
               "shotType": {
@@ -1595,6 +1833,10 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                 "description": "Explicit structured `contents` array for Kling 4.0+ image-to-video and Omni requests (supports `middle_frame`, custom `@id` names, and mixed media). Overrides top-level media inputs.",
                 "support": false
               },
+              "draftId": {
+                "description": "Draft video output ID (`outputs[].id`) from a succeeded 480p draft task on `kling-4.5-preview`, used to render the final 1080p video via `/draft-to-video`. Only `'1080p'` resolution is accepted; any other resolution emits an unsupported warning and omits `settings`.",
+                "support": false
+              },
               "dynamicMasks": {
                 "description": "Dynamic brush configurations for I2V motion brush (Kling v1-v3). Up to 6 groups, each with a mask and motion trajectories.",
                 "support": "unknown"
@@ -1608,7 +1850,7 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                 "support": false
               },
               "endpoint": {
-                "description": "Explicit endpoint selection for Kling 4.0+ video models (`'text-to-video'`, `'image-to-video'`, or `'omni-video'`). Auto-selected from inputs when omitted.",
+                "description": "Explicit endpoint selection for Kling 4.0+ video models (`'text-to-video'`, `'image-to-video'`, `'omni-video'` on Kling 4.0, or `'draft-to-video'` on `kling-4.5-preview`). Auto-selected from inputs when omitted.",
                 "support": false
               },
               "externalTaskId": {
@@ -1647,12 +1889,16 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                 "description": "Maximum time in milliseconds to wait for video generation. Default: 600000 (10 minutes).",
                 "support": "unknown"
               },
+              "promptMode": {
+                "description": "Prompt interpretation mode for `kling-4.5-preview` text-to-video and image-to-video (`'director'` or `'precision'`). `'precision'` requires Kling enterprise allowlisting and returns an error otherwise.",
+                "support": false
+              },
               "referenceVideoType": {
                 "description": "Role for video files passed via `inputReferences` on Kling 4.0+ models (`'feature'` for `feature_video`, `'base'` for `base_video`). Defaults to `'feature'`.",
                 "support": false
               },
               "resolution": {
-                "description": "Output video resolution tier for Kling 4.0+ models (`'720p'`, `'1080p'`, or `'4k'`). Overrides top-level `resolution`.",
+                "description": "Output video resolution tier for Kling 4.0+ models (`'720p'`, `'1080p'`, or `'4k'` on `kling-4.0`; `'720p'` on `kling-4.0-flash`; `'480p'` or `'1080p'` on `kling-4.5-preview`; `'1080p'` only on `/draft-to-video` — any other resolution emits an unsupported warning and omits `settings`). Overrides top-level `resolution`.",
                 "support": false
               },
               "shotType": {
@@ -1739,6 +1985,10 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                 "description": "Explicit structured `contents` array for Kling 4.0+ image-to-video and Omni requests (supports `middle_frame`, custom `@id` names, and mixed media). Overrides top-level media inputs.",
                 "support": false
               },
+              "draftId": {
+                "description": "Draft video output ID (`outputs[].id`) from a succeeded 480p draft task on `kling-4.5-preview`, used to render the final 1080p video via `/draft-to-video`. Only `'1080p'` resolution is accepted; any other resolution emits an unsupported warning and omits `settings`.",
+                "support": false
+              },
               "dynamicMasks": {
                 "description": "Dynamic brush configurations for I2V motion brush (Kling v1-v3). Up to 6 groups, each with a mask and motion trajectories.",
                 "support": "unknown"
@@ -1752,7 +2002,7 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                 "support": false
               },
               "endpoint": {
-                "description": "Explicit endpoint selection for Kling 4.0+ video models (`'text-to-video'`, `'image-to-video'`, or `'omni-video'`). Auto-selected from inputs when omitted.",
+                "description": "Explicit endpoint selection for Kling 4.0+ video models (`'text-to-video'`, `'image-to-video'`, `'omni-video'` on Kling 4.0, or `'draft-to-video'` on `kling-4.5-preview`). Auto-selected from inputs when omitted.",
                 "support": false
               },
               "externalTaskId": {
@@ -1791,12 +2041,16 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                 "description": "Maximum time in milliseconds to wait for video generation. Default: 600000 (10 minutes).",
                 "support": "unknown"
               },
+              "promptMode": {
+                "description": "Prompt interpretation mode for `kling-4.5-preview` text-to-video and image-to-video (`'director'` or `'precision'`). `'precision'` requires Kling enterprise allowlisting and returns an error otherwise.",
+                "support": false
+              },
               "referenceVideoType": {
                 "description": "Role for video files passed via `inputReferences` on Kling 4.0+ models (`'feature'` for `feature_video`, `'base'` for `base_video`). Defaults to `'feature'`.",
                 "support": false
               },
               "resolution": {
-                "description": "Output video resolution tier for Kling 4.0+ models (`'720p'`, `'1080p'`, or `'4k'`). Overrides top-level `resolution`.",
+                "description": "Output video resolution tier for Kling 4.0+ models (`'720p'`, `'1080p'`, or `'4k'` on `kling-4.0`; `'720p'` on `kling-4.0-flash`; `'480p'` or `'1080p'` on `kling-4.5-preview`; `'1080p'` only on `/draft-to-video` — any other resolution emits an unsupported warning and omits `settings`). Overrides top-level `resolution`.",
                 "support": false
               },
               "shotType": {
@@ -1887,6 +2141,10 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                 "description": "Explicit structured `contents` array for Kling 4.0+ image-to-video and Omni requests (supports `middle_frame`, custom `@id` names, and mixed media). Overrides top-level media inputs.",
                 "support": false
               },
+              "draftId": {
+                "description": "Draft video output ID (`outputs[].id`) from a succeeded 480p draft task on `kling-4.5-preview`, used to render the final 1080p video via `/draft-to-video`. Only `'1080p'` resolution is accepted; any other resolution emits an unsupported warning and omits `settings`.",
+                "support": false
+              },
               "dynamicMasks": {
                 "description": "Dynamic brush configurations for I2V motion brush (Kling v1-v3). Up to 6 groups, each with a mask and motion trajectories.",
                 "support": "unknown"
@@ -1900,7 +2158,7 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                 "support": false
               },
               "endpoint": {
-                "description": "Explicit endpoint selection for Kling 4.0+ video models (`'text-to-video'`, `'image-to-video'`, or `'omni-video'`). Auto-selected from inputs when omitted.",
+                "description": "Explicit endpoint selection for Kling 4.0+ video models (`'text-to-video'`, `'image-to-video'`, `'omni-video'` on Kling 4.0, or `'draft-to-video'` on `kling-4.5-preview`). Auto-selected from inputs when omitted.",
                 "support": false
               },
               "externalTaskId": {
@@ -1939,12 +2197,16 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                 "description": "Maximum time in milliseconds to wait for video generation. Default: 600000 (10 minutes).",
                 "support": "unknown"
               },
+              "promptMode": {
+                "description": "Prompt interpretation mode for `kling-4.5-preview` text-to-video and image-to-video (`'director'` or `'precision'`). `'precision'` requires Kling enterprise allowlisting and returns an error otherwise.",
+                "support": false
+              },
               "referenceVideoType": {
                 "description": "Role for video files passed via `inputReferences` on Kling 4.0+ models (`'feature'` for `feature_video`, `'base'` for `base_video`). Defaults to `'feature'`.",
                 "support": false
               },
               "resolution": {
-                "description": "Output video resolution tier for Kling 4.0+ models (`'720p'`, `'1080p'`, or `'4k'`). Overrides top-level `resolution`.",
+                "description": "Output video resolution tier for Kling 4.0+ models (`'720p'`, `'1080p'`, or `'4k'` on `kling-4.0`; `'720p'` on `kling-4.0-flash`; `'480p'` or `'1080p'` on `kling-4.5-preview`; `'1080p'` only on `/draft-to-video` — any other resolution emits an unsupported warning and omits `settings`). Overrides top-level `resolution`.",
                 "support": false
               },
               "shotType": {
@@ -2031,6 +2293,10 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                 "description": "Explicit structured `contents` array for Kling 4.0+ image-to-video and Omni requests (supports `middle_frame`, custom `@id` names, and mixed media). Overrides top-level media inputs.",
                 "support": false
               },
+              "draftId": {
+                "description": "Draft video output ID (`outputs[].id`) from a succeeded 480p draft task on `kling-4.5-preview`, used to render the final 1080p video via `/draft-to-video`. Only `'1080p'` resolution is accepted; any other resolution emits an unsupported warning and omits `settings`.",
+                "support": false
+              },
               "dynamicMasks": {
                 "description": "Dynamic brush configurations for I2V motion brush (Kling v1-v3). Up to 6 groups, each with a mask and motion trajectories.",
                 "support": "unknown"
@@ -2044,7 +2310,7 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                 "support": false
               },
               "endpoint": {
-                "description": "Explicit endpoint selection for Kling 4.0+ video models (`'text-to-video'`, `'image-to-video'`, or `'omni-video'`). Auto-selected from inputs when omitted.",
+                "description": "Explicit endpoint selection for Kling 4.0+ video models (`'text-to-video'`, `'image-to-video'`, `'omni-video'` on Kling 4.0, or `'draft-to-video'` on `kling-4.5-preview`). Auto-selected from inputs when omitted.",
                 "support": false
               },
               "externalTaskId": {
@@ -2083,12 +2349,16 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                 "description": "Maximum time in milliseconds to wait for video generation. Default: 600000 (10 minutes).",
                 "support": "unknown"
               },
+              "promptMode": {
+                "description": "Prompt interpretation mode for `kling-4.5-preview` text-to-video and image-to-video (`'director'` or `'precision'`). `'precision'` requires Kling enterprise allowlisting and returns an error otherwise.",
+                "support": false
+              },
               "referenceVideoType": {
                 "description": "Role for video files passed via `inputReferences` on Kling 4.0+ models (`'feature'` for `feature_video`, `'base'` for `base_video`). Defaults to `'feature'`.",
                 "support": false
               },
               "resolution": {
-                "description": "Output video resolution tier for Kling 4.0+ models (`'720p'`, `'1080p'`, or `'4k'`). Overrides top-level `resolution`.",
+                "description": "Output video resolution tier for Kling 4.0+ models (`'720p'`, `'1080p'`, or `'4k'` on `kling-4.0`; `'720p'` on `kling-4.0-flash`; `'480p'` or `'1080p'` on `kling-4.5-preview`; `'1080p'` only on `/draft-to-video` — any other resolution emits an unsupported warning and omits `settings`). Overrides top-level `resolution`.",
                 "support": false
               },
               "shotType": {
@@ -2179,6 +2449,10 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                 "description": "Explicit structured `contents` array for Kling 4.0+ image-to-video and Omni requests (supports `middle_frame`, custom `@id` names, and mixed media). Overrides top-level media inputs.",
                 "support": false
               },
+              "draftId": {
+                "description": "Draft video output ID (`outputs[].id`) from a succeeded 480p draft task on `kling-4.5-preview`, used to render the final 1080p video via `/draft-to-video`. Only `'1080p'` resolution is accepted; any other resolution emits an unsupported warning and omits `settings`.",
+                "support": false
+              },
               "dynamicMasks": {
                 "description": "Dynamic brush configurations for I2V motion brush (Kling v1-v3). Up to 6 groups, each with a mask and motion trajectories.",
                 "support": "unknown"
@@ -2192,7 +2466,7 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                 "support": false
               },
               "endpoint": {
-                "description": "Explicit endpoint selection for Kling 4.0+ video models (`'text-to-video'`, `'image-to-video'`, or `'omni-video'`). Auto-selected from inputs when omitted.",
+                "description": "Explicit endpoint selection for Kling 4.0+ video models (`'text-to-video'`, `'image-to-video'`, `'omni-video'` on Kling 4.0, or `'draft-to-video'` on `kling-4.5-preview`). Auto-selected from inputs when omitted.",
                 "support": false
               },
               "externalTaskId": {
@@ -2231,12 +2505,16 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                 "description": "Maximum time in milliseconds to wait for video generation. Default: 600000 (10 minutes).",
                 "support": "unknown"
               },
+              "promptMode": {
+                "description": "Prompt interpretation mode for `kling-4.5-preview` text-to-video and image-to-video (`'director'` or `'precision'`). `'precision'` requires Kling enterprise allowlisting and returns an error otherwise.",
+                "support": false
+              },
               "referenceVideoType": {
                 "description": "Role for video files passed via `inputReferences` on Kling 4.0+ models (`'feature'` for `feature_video`, `'base'` for `base_video`). Defaults to `'feature'`.",
                 "support": false
               },
               "resolution": {
-                "description": "Output video resolution tier for Kling 4.0+ models (`'720p'`, `'1080p'`, or `'4k'`). Overrides top-level `resolution`.",
+                "description": "Output video resolution tier for Kling 4.0+ models (`'720p'`, `'1080p'`, or `'4k'` on `kling-4.0`; `'720p'` on `kling-4.0-flash`; `'480p'` or `'1080p'` on `kling-4.5-preview`; `'1080p'` only on `/draft-to-video` — any other resolution emits an unsupported warning and omits `settings`). Overrides top-level `resolution`.",
                 "support": false
               },
               "shotType": {
@@ -2321,6 +2599,10 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                 "description": "Explicit structured `contents` array for Kling 4.0+ image-to-video and Omni requests (supports `middle_frame`, custom `@id` names, and mixed media). Overrides top-level media inputs.",
                 "support": false
               },
+              "draftId": {
+                "description": "Draft video output ID (`outputs[].id`) from a succeeded 480p draft task on `kling-4.5-preview`, used to render the final 1080p video via `/draft-to-video`. Only `'1080p'` resolution is accepted; any other resolution emits an unsupported warning and omits `settings`.",
+                "support": false
+              },
               "dynamicMasks": {
                 "description": "Dynamic brush configurations for I2V motion brush (Kling v1-v3). Up to 6 groups, each with a mask and motion trajectories.",
                 "support": "unknown"
@@ -2334,7 +2616,7 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                 "support": false
               },
               "endpoint": {
-                "description": "Explicit endpoint selection for Kling 4.0+ video models (`'text-to-video'`, `'image-to-video'`, or `'omni-video'`). Auto-selected from inputs when omitted.",
+                "description": "Explicit endpoint selection for Kling 4.0+ video models (`'text-to-video'`, `'image-to-video'`, `'omni-video'` on Kling 4.0, or `'draft-to-video'` on `kling-4.5-preview`). Auto-selected from inputs when omitted.",
                 "support": false
               },
               "externalTaskId": {
@@ -2373,12 +2655,16 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                 "description": "Maximum time in milliseconds to wait for video generation. Default: 600000 (10 minutes).",
                 "support": "unknown"
               },
+              "promptMode": {
+                "description": "Prompt interpretation mode for `kling-4.5-preview` text-to-video and image-to-video (`'director'` or `'precision'`). `'precision'` requires Kling enterprise allowlisting and returns an error otherwise.",
+                "support": false
+              },
               "referenceVideoType": {
                 "description": "Role for video files passed via `inputReferences` on Kling 4.0+ models (`'feature'` for `feature_video`, `'base'` for `base_video`). Defaults to `'feature'`.",
                 "support": false
               },
               "resolution": {
-                "description": "Output video resolution tier for Kling 4.0+ models (`'720p'`, `'1080p'`, or `'4k'`). Overrides top-level `resolution`.",
+                "description": "Output video resolution tier for Kling 4.0+ models (`'720p'`, `'1080p'`, or `'4k'` on `kling-4.0`; `'720p'` on `kling-4.0-flash`; `'480p'` or `'1080p'` on `kling-4.5-preview`; `'1080p'` only on `/draft-to-video` — any other resolution emits an unsupported warning and omits `settings`). Overrides top-level `resolution`.",
                 "support": false
               },
               "shotType": {
@@ -2465,6 +2751,10 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                 "description": "Explicit structured `contents` array for Kling 4.0+ image-to-video and Omni requests (supports `middle_frame`, custom `@id` names, and mixed media). Overrides top-level media inputs.",
                 "support": false
               },
+              "draftId": {
+                "description": "Draft video output ID (`outputs[].id`) from a succeeded 480p draft task on `kling-4.5-preview`, used to render the final 1080p video via `/draft-to-video`. Only `'1080p'` resolution is accepted; any other resolution emits an unsupported warning and omits `settings`.",
+                "support": false
+              },
               "dynamicMasks": {
                 "description": "Dynamic brush configurations for I2V motion brush (Kling v1-v3). Up to 6 groups, each with a mask and motion trajectories.",
                 "support": "unknown"
@@ -2478,7 +2768,7 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                 "support": false
               },
               "endpoint": {
-                "description": "Explicit endpoint selection for Kling 4.0+ video models (`'text-to-video'`, `'image-to-video'`, or `'omni-video'`). Auto-selected from inputs when omitted.",
+                "description": "Explicit endpoint selection for Kling 4.0+ video models (`'text-to-video'`, `'image-to-video'`, `'omni-video'` on Kling 4.0, or `'draft-to-video'` on `kling-4.5-preview`). Auto-selected from inputs when omitted.",
                 "support": false
               },
               "externalTaskId": {
@@ -2517,12 +2807,16 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                 "description": "Maximum time in milliseconds to wait for video generation. Default: 600000 (10 minutes).",
                 "support": "unknown"
               },
+              "promptMode": {
+                "description": "Prompt interpretation mode for `kling-4.5-preview` text-to-video and image-to-video (`'director'` or `'precision'`). `'precision'` requires Kling enterprise allowlisting and returns an error otherwise.",
+                "support": false
+              },
               "referenceVideoType": {
                 "description": "Role for video files passed via `inputReferences` on Kling 4.0+ models (`'feature'` for `feature_video`, `'base'` for `base_video`). Defaults to `'feature'`.",
                 "support": false
               },
               "resolution": {
-                "description": "Output video resolution tier for Kling 4.0+ models (`'720p'`, `'1080p'`, or `'4k'`). Overrides top-level `resolution`.",
+                "description": "Output video resolution tier for Kling 4.0+ models (`'720p'`, `'1080p'`, or `'4k'` on `kling-4.0`; `'720p'` on `kling-4.0-flash`; `'480p'` or `'1080p'` on `kling-4.5-preview`; `'1080p'` only on `/draft-to-video` — any other resolution emits an unsupported warning and omits `settings`). Overrides top-level `resolution`.",
                 "support": false
               },
               "shotType": {
@@ -2613,6 +2907,10 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                 "description": "Explicit structured `contents` array for Kling 4.0+ image-to-video and Omni requests (supports `middle_frame`, custom `@id` names, and mixed media). Overrides top-level media inputs.",
                 "support": false
               },
+              "draftId": {
+                "description": "Draft video output ID (`outputs[].id`) from a succeeded 480p draft task on `kling-4.5-preview`, used to render the final 1080p video via `/draft-to-video`. Only `'1080p'` resolution is accepted; any other resolution emits an unsupported warning and omits `settings`.",
+                "support": false
+              },
               "dynamicMasks": {
                 "description": "Dynamic brush configurations for I2V motion brush (Kling v1-v3). Up to 6 groups, each with a mask and motion trajectories.",
                 "support": "unknown"
@@ -2626,7 +2924,7 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                 "support": false
               },
               "endpoint": {
-                "description": "Explicit endpoint selection for Kling 4.0+ video models (`'text-to-video'`, `'image-to-video'`, or `'omni-video'`). Auto-selected from inputs when omitted.",
+                "description": "Explicit endpoint selection for Kling 4.0+ video models (`'text-to-video'`, `'image-to-video'`, `'omni-video'` on Kling 4.0, or `'draft-to-video'` on `kling-4.5-preview`). Auto-selected from inputs when omitted.",
                 "support": false
               },
               "externalTaskId": {
@@ -2665,12 +2963,16 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                 "description": "Maximum time in milliseconds to wait for video generation. Default: 600000 (10 minutes).",
                 "support": "unknown"
               },
+              "promptMode": {
+                "description": "Prompt interpretation mode for `kling-4.5-preview` text-to-video and image-to-video (`'director'` or `'precision'`). `'precision'` requires Kling enterprise allowlisting and returns an error otherwise.",
+                "support": false
+              },
               "referenceVideoType": {
                 "description": "Role for video files passed via `inputReferences` on Kling 4.0+ models (`'feature'` for `feature_video`, `'base'` for `base_video`). Defaults to `'feature'`.",
                 "support": false
               },
               "resolution": {
-                "description": "Output video resolution tier for Kling 4.0+ models (`'720p'`, `'1080p'`, or `'4k'`). Overrides top-level `resolution`.",
+                "description": "Output video resolution tier for Kling 4.0+ models (`'720p'`, `'1080p'`, or `'4k'` on `kling-4.0`; `'720p'` on `kling-4.0-flash`; `'480p'` or `'1080p'` on `kling-4.5-preview`; `'1080p'` only on `/draft-to-video` — any other resolution emits an unsupported warning and omits `settings`). Overrides top-level `resolution`.",
                 "support": false
               },
               "shotType": {
@@ -2755,6 +3057,10 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                 "description": "Explicit structured `contents` array for Kling 4.0+ image-to-video and Omni requests (supports `middle_frame`, custom `@id` names, and mixed media). Overrides top-level media inputs.",
                 "support": false
               },
+              "draftId": {
+                "description": "Draft video output ID (`outputs[].id`) from a succeeded 480p draft task on `kling-4.5-preview`, used to render the final 1080p video via `/draft-to-video`. Only `'1080p'` resolution is accepted; any other resolution emits an unsupported warning and omits `settings`.",
+                "support": false
+              },
               "dynamicMasks": {
                 "description": "Dynamic brush configurations for I2V motion brush (Kling v1-v3). Up to 6 groups, each with a mask and motion trajectories.",
                 "support": "unknown"
@@ -2768,7 +3074,7 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                 "support": false
               },
               "endpoint": {
-                "description": "Explicit endpoint selection for Kling 4.0+ video models (`'text-to-video'`, `'image-to-video'`, or `'omni-video'`). Auto-selected from inputs when omitted.",
+                "description": "Explicit endpoint selection for Kling 4.0+ video models (`'text-to-video'`, `'image-to-video'`, `'omni-video'` on Kling 4.0, or `'draft-to-video'` on `kling-4.5-preview`). Auto-selected from inputs when omitted.",
                 "support": false
               },
               "externalTaskId": {
@@ -2807,12 +3113,16 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                 "description": "Maximum time in milliseconds to wait for video generation. Default: 600000 (10 minutes).",
                 "support": "unknown"
               },
+              "promptMode": {
+                "description": "Prompt interpretation mode for `kling-4.5-preview` text-to-video and image-to-video (`'director'` or `'precision'`). `'precision'` requires Kling enterprise allowlisting and returns an error otherwise.",
+                "support": false
+              },
               "referenceVideoType": {
                 "description": "Role for video files passed via `inputReferences` on Kling 4.0+ models (`'feature'` for `feature_video`, `'base'` for `base_video`). Defaults to `'feature'`.",
                 "support": false
               },
               "resolution": {
-                "description": "Output video resolution tier for Kling 4.0+ models (`'720p'`, `'1080p'`, or `'4k'`). Overrides top-level `resolution`.",
+                "description": "Output video resolution tier for Kling 4.0+ models (`'720p'`, `'1080p'`, or `'4k'` on `kling-4.0`; `'720p'` on `kling-4.0-flash`; `'480p'` or `'1080p'` on `kling-4.5-preview`; `'1080p'` only on `/draft-to-video` — any other resolution emits an unsupported warning and omits `settings`). Overrides top-level `resolution`.",
                 "support": false
               },
               "shotType": {
@@ -2899,6 +3209,10 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                 "description": "Explicit structured `contents` array for Kling 4.0+ image-to-video and Omni requests (supports `middle_frame`, custom `@id` names, and mixed media). Overrides top-level media inputs.",
                 "support": false
               },
+              "draftId": {
+                "description": "Draft video output ID (`outputs[].id`) from a succeeded 480p draft task on `kling-4.5-preview`, used to render the final 1080p video via `/draft-to-video`. Only `'1080p'` resolution is accepted; any other resolution emits an unsupported warning and omits `settings`.",
+                "support": false
+              },
               "dynamicMasks": {
                 "description": "Dynamic brush configurations for I2V motion brush (Kling v1-v3). Up to 6 groups, each with a mask and motion trajectories.",
                 "support": "unknown"
@@ -2912,7 +3226,7 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                 "support": false
               },
               "endpoint": {
-                "description": "Explicit endpoint selection for Kling 4.0+ video models (`'text-to-video'`, `'image-to-video'`, or `'omni-video'`). Auto-selected from inputs when omitted.",
+                "description": "Explicit endpoint selection for Kling 4.0+ video models (`'text-to-video'`, `'image-to-video'`, `'omni-video'` on Kling 4.0, or `'draft-to-video'` on `kling-4.5-preview`). Auto-selected from inputs when omitted.",
                 "support": false
               },
               "externalTaskId": {
@@ -2951,12 +3265,16 @@ private let publishedModelCatalog = try! AIModelCapabilityCatalog(
                 "description": "Maximum time in milliseconds to wait for video generation. Default: 600000 (10 minutes).",
                 "support": "unknown"
               },
+              "promptMode": {
+                "description": "Prompt interpretation mode for `kling-4.5-preview` text-to-video and image-to-video (`'director'` or `'precision'`). `'precision'` requires Kling enterprise allowlisting and returns an error otherwise.",
+                "support": false
+              },
               "referenceVideoType": {
                 "description": "Role for video files passed via `inputReferences` on Kling 4.0+ models (`'feature'` for `feature_video`, `'base'` for `base_video`). Defaults to `'feature'`.",
                 "support": false
               },
               "resolution": {
-                "description": "Output video resolution tier for Kling 4.0+ models (`'720p'`, `'1080p'`, or `'4k'`). Overrides top-level `resolution`.",
+                "description": "Output video resolution tier for Kling 4.0+ models (`'720p'`, `'1080p'`, or `'4k'` on `kling-4.0`; `'720p'` on `kling-4.0-flash`; `'480p'` or `'1080p'` on `kling-4.5-preview`; `'1080p'` only on `/draft-to-video` — any other resolution emits an unsupported warning and omits `settings`). Overrides top-level `resolution`.",
                 "support": false
               },
               "shotType": {

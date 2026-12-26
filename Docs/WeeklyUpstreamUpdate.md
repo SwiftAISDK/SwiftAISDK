@@ -271,3 +271,12 @@ machine-specific paths, credentials, and transient run journals outside public
 guides. When changing the scheduled task, read its stored actual next-run
 timestamp back and verify the local date/time in the intended IANA time zone;
 the schedule label or recurrence text alone does not prove execution time.
+
+### Previously empty npm packages
+
+When a seed gains an implementation, verify the old published archive against
+its registry integrity and inspect the complete file list and entry points.
+Record the digest and evidence of an empty export. If there was no runtime or
+testable behavior, an unavailable old test reference has no scenarios to block.
+Treat the first implementation as a full new port. Require the new release's
+matching source, tests and fixtures. A version number alone never proves a seed.

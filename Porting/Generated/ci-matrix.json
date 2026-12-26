@@ -354,6 +354,16 @@
       ]
     },
     {
+      "package": "swift-ai-meta",
+      "directory": "Packages/swift-ai-meta",
+      "state": "extracted",
+      "independentBuildReady": true,
+      "command": "swift test --package-path Packages/swift-ai-meta",
+      "upstream": [
+        "@ai-sdk/meta"
+      ]
+    },
+    {
       "package": "swift-ai-minimax",
       "directory": "Packages/swift-ai-minimax",
       "state": "extracted",

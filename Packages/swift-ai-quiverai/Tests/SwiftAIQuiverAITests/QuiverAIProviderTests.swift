@@ -46,7 +46,7 @@ struct QuiverAIProviderTests {
     let request = try #require(await transport.requests().first)
     #expect(request.url.absoluteString == "https://api.quiver.ai/v1/svgs/generations")
     #expect(request.headers["authorization"] == "Bearer quiver-key")
-    #expect(request.headers["user-agent"] == "ai-sdk-quiverai/2.0.95")
+    #expect(request.headers["user-agent"] == "ai-sdk-quiverai/2.0.103")
     let body = try decodeJSONBody(try #require(request.body))
     #expect(body["model"]?.stringValue == "arrow-1")
     #expect(body["prompt"]?.stringValue == "Draw a square icon.")
@@ -75,7 +75,7 @@ struct QuiverAIProviderTests {
 
     let request = try #require(await transport.requests().first)
     #expect(request.headers["authorization"] == "Bearer quiver-key")
-    #expect(request.headers["user-agent"] == "CustomApp/1.0 ai-sdk-quiverai/2.0.95")
+    #expect(request.headers["user-agent"] == "CustomApp/1.0 ai-sdk-quiverai/2.0.103")
 }
 
 @Test func quiverAIReadsEnvironmentSettingsLikeUpstream() async throws {
@@ -448,13 +448,14 @@ struct QuiverAIProviderTests {
     }
 }
 
-@Test func quiverAIArrow2ForwardsGenerationAndVectorizationOptionsLikeUpstream() async throws {
+@Test(arguments: ["arrow-2", "arrow-2-telos", "arrow-2.5", "arrow-2.5-telos"])
+func quiverAIArrow2ForwardsGenerationAndVectorizationOptionsLikeUpstream(_ modelID: String) async throws {
     let transport = RecordingTransport(responses: [
         quiverAIResponse(svg: "<svg/>", id: "arrow2-generate", usage: true),
         quiverAIResponse(svg: "<svg/>", id: "arrow2-vectorize", usage: true)
     ])
     let provider = try AIProviders.quiverAI(configuration: QuiverAIProviderSettings(apiKey: "quiver-key", baseURL: "https://api.quiver.ai/v1", transport: transport))
-    let model = try provider.imageModel("arrow-2")
+    let model = try provider.imageModel(modelID)
     let arrow2Options: JSONValue = .object([
         "reasoningEffort": "high",
         "attributes": .object([
@@ -485,6 +486,7 @@ struct QuiverAIProviderTests {
     ])
     let bodies = try requests.map { try decodeJSONBody(try #require($0.body)) }
     for body in bodies {
+        #expect(body["model"] == .string(modelID))
         #expect(body["reasoning_effort"]?.stringValue == "high")
         #expect(body["attributes"]?["viewBox"]?["minX"]?.intValue == -10)
         #expect(body["attributes"]?["viewBox"]?["width"]?.intValue == 100)
@@ -493,6 +495,29 @@ struct QuiverAIProviderTests {
     }
     #expect(bodies[0]["n"]?.intValue == 1)
     #expect(bodies[1]["n"] == nil)
+}
+
+@Test(arguments: ["arrow-2.5", "arrow-2.5-telos"])
+func quiverAIArrow25AnimatesSVGFromURL(_ modelID: String) async throws {
+    let transport = RecordingTransport(response: quiverAIResponse(svg: "<svg/>", id: "svg-animation-options"))
+    let provider = try AIProviders.quiverAI(configuration: .init(apiKey: "test-api-key", transport: transport))
+    let model = try provider.imageModel(modelID)
+    _ = try await model.generateImage(.init(prompt: "Draw", files: [.init(url: "https://example.com/source.svg")],
+        providerOptions: ["quiverai": ["operation": "animate"]]))
+    let request = try #require(await transport.requests().first)
+    #expect(request.url.absoluteString == "https://api.quiver.ai/v1/svgs/animations")
+    #expect(try decodeJSONBody(#require(request.body))["model"] == .string(modelID))
+}
+
+@Test(arguments: ["arrow-2", "arrow-2-telos", "arrow-2.5", "arrow-2.5-telos"])
+func quiverAIArrow2ImageBudgetIsBounded(_ modelID: String) async throws {
+    let transport = RecordingTransport(response: quiverAIResponse(svg: "<svg/>", id: "unexpected"))
+    let model = try AIProviders.quiverAI(configuration: .init(apiKey: "test-api-key", transport: transport)).imageModel(modelID)
+    await #expect(throws: AIError.invalidArgument(argument: "providerOptions.quiverai.maxOutputTokens",
+        message: "QuiverAI model \"\(modelID)\" supports at most 65536 output tokens.")) {
+        try await model.generateImage(.init(prompt: "Draw", providerOptions: ["quiverai": ["maxOutputTokens": 65_537]]))
+    }
+    #expect(await transport.requests().isEmpty)
 }
 
 @Test func quiverAIAnimatesSVGAndPreservesTimingMetadataLikeUpstream() async throws {

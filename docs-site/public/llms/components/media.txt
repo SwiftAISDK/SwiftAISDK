@@ -15,7 +15,7 @@ These declarations follow the canonical repository's main branch. Match your ins
 | Function | 13 |
 | Initializer | 18 |
 | Instance Method | 10 |
-| Instance Property | 63 |
+| Instance Property | 65 |
 | Structure | 10 |
 | Type Alias | 1 |
 | Type Method | 16 |
@@ -91,6 +91,8 @@ These declarations follow the canonical repository's main branch. Match your ins
 | Instance Property | `SwiftAIProvider.isRetryable` | `var isRetryable: Bool?` | [Packages/swift-ai-core/Sources/SwiftAIProvider/CoreMediaResults.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-core/Sources/SwiftAIProvider/CoreMediaResults.swift) |
 | Instance Property | `SwiftAIProvider.mask` | `var mask: ImageInputFile?` | [Packages/swift-ai-core/Sources/SwiftAIProvider/CoreMediaResults.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-core/Sources/SwiftAIProvider/CoreMediaResults.swift) |
 | Instance Property | `SwiftAIProvider.mediaType` | `var mediaType: String?` | [Packages/swift-ai-core/Sources/SwiftAIProvider/CoreMediaResults.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-core/Sources/SwiftAIProvider/CoreMediaResults.swift) |
+| Instance Property | `SwiftAIProvider.mediaTypes` | `var mediaTypes: [String?]?` | [Packages/swift-ai-core/Sources/SwiftAIProvider/CoreMediaResults.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-core/Sources/SwiftAIProvider/CoreMediaResults.swift) |
+| Instance Property | `SwiftAIProvider.mediaTypes` | `var mediaTypes: [String?]?` | [Packages/swift-ai-core/Sources/SwiftAIProvider/CoreMediaResults.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-core/Sources/SwiftAIProvider/CoreMediaResults.swift) |
 | Instance Property | `SwiftAIProvider.prompt` | `var prompt: String` | [Packages/swift-ai-core/Sources/SwiftAIProvider/CoreMediaResults.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-core/Sources/SwiftAIProvider/CoreMediaResults.swift) |
 | Instance Property | `SwiftAIProvider.providerMetadata` | `var providerMetadata: [String : JSONValue]` | [Packages/swift-ai-core/Sources/SwiftAIProvider/CoreMediaResults.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-core/Sources/SwiftAIProvider/CoreMediaResults.swift) |
 | Instance Property | `SwiftAIProvider.providerMetadata` | `var providerMetadata: [String : JSONValue]` | [Packages/swift-ai-core/Sources/SwiftAIProvider/CoreMediaResults.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-core/Sources/SwiftAIProvider/CoreMediaResults.swift) |

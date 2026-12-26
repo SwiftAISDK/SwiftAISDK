@@ -7,6 +7,105 @@ import Foundation
 import Testing
 @testable import SwiftAIOpenAI
 
+@Test func openAIWebSearchImageOptionsAndValidation() throws {
+    let tool = OpenAITools.webSearch(searchContentTypes: ["image"], imageSettings: ["maxResults": 5, "caption": false])
+    let prepared = try openAIResponsesTools(from: ["web_search": tool])
+    #expect(prepared.warnings.isEmpty)
+    #expect(prepared.tools == [["type": "web_search", "search_content_types": ["image"],
+                               "image_settings": ["caption": false, "max_results": 5]]])
+    for invalid in [OpenAITools.webSearch(searchContentTypes: []),
+                    OpenAITools.webSearch(searchContentTypes: ["audio"]),
+                    OpenAITools.webSearch(searchContentTypes: ["image"], imageSettings: ["maxResults": 0]),
+                    OpenAITools.webSearch(searchContentTypes: ["image"], imageSettings: ["maxResults": 1.5])] {
+        #expect(throws: AIError.self) { try openAIResponsesTools(from: ["web_search": invalid]) }
+    }
+}
+
+@Test(arguments: [false, true])
+func openAIWebSearchMapsImageAndTextResults(_ streaming: Bool) async throws {
+    let id = streaming ? "ws_stream_img" : "ws_images"
+    let settings: JSONValue = ["maxResults": streaming ? 2 : 3, "caption": true]
+    let action: JSONValue = ["type": "search", "query": "Golden Gate Bridge sunset", "queries": ["Golden Gate Bridge sunset"]]
+    let sources: JSONValue = [["type": "url", "url": "https://example.com/golden-gate"]]
+    var wireAction = action.objectValue ?? [:]
+    if !streaming { wireAction["sources"] = sources }
+    let base = streaming ? "https://cdn.example/golden-gate" : "https://cdn.example/golden-gate-sunset"
+    var results: [JSONValue] = [[
+        "type": "image_result", "image_url": .string(base + ".jpg"), "source_website_url": "https://example.com/golden-gate",
+        "thumbnail_url": .string(base + "-thumb.jpg"), "caption": "Golden Gate Bridge at sunset", "image_width": 2400,
+        "image_height": 1600, "thumbnail_width": 640, "thumbnail_height": 427
+    ]]
+    var expected: [JSONValue] = [[
+        "type": "imageResult", "imageUrl": .string(base + ".jpg"), "sourceWebsiteUrl": "https://example.com/golden-gate",
+        "thumbnailUrl": .string(base + "-thumb.jpg"), "caption": "Golden Gate Bridge at sunset", "imageWidth": 2400,
+        "imageHeight": 1600, "thumbnailWidth": 640, "thumbnailHeight": 427
+    ]]
+    if !streaming {
+        results.append(["type": "image_result", "image_url": "https://cdn.example/minimal.jpg",
+                        "source_website_url": "https://example.com/minimal", "thumbnail_url": .null, "caption": .null])
+        expected.append(["type": "imageResult", "imageUrl": "https://cdn.example/minimal.jpg", "sourceWebsiteUrl": "https://example.com/minimal"])
+    }
+    results.append(["type": "text_result", "url": "https://example.com/golden-gate", "title": "Golden Gate Bridge", "snippet": "Viewpoints at sunset."])
+    expected.append(["type": "textResult", "url": "https://example.com/golden-gate", "title": "Golden Gate Bridge", "snippet": "Viewpoints at sunset."])
+    let item: JSONValue = ["type": "web_search_call", "id": .string(id), "status": "completed", "action": .object(wireAction), "results": .array(results)]
+    let raw: JSONValue = ["id": "resp_image_results", "status": "completed", "model": "gpt-6-luna", "output": [item]]
+    let transport: RecordingTransport
+    if streaming {
+        let events: [JSONValue] = [
+            ["type": "response.created", "response": ["id": "resp_stream_images", "model": "gpt-6-luna", "status": "in_progress", "output": []]],
+            ["type": "response.output_item.added", "output_index": 0, "item": ["type": "web_search_call", "id": .string(id), "status": "in_progress"]],
+            ["type": "response.web_search_call.in_progress", "output_index": 0, "item_id": .string(id)],
+            ["type": "response.web_search_call.searching", "output_index": 0, "item_id": .string(id)],
+            ["type": "response.web_search_call.completed", "output_index": 0, "item_id": .string(id)],
+            ["type": "response.output_item.done", "output_index": 0, "item": item], ["type": "response.completed", "response": raw]
+        ]
+        let chunks = try events.map { "data:" + String(decoding: try encodeJSONBody($0), as: UTF8.self) + "\n\n" }
+        transport = RecordingTransport(response: sseResponse(chunks.joined() + "data: [DONE]\n\n"))
+    } else {
+        transport = RecordingTransport(response: jsonResponse(String(decoding: try encodeJSONBody(raw), as: UTF8.self)))
+    }
+    let model = try OpenAIProvider(configuration: .init(apiKey: "test-key", transport: transport)).responses("gpt-6-luna")
+    let tool: JSONValue = ["type": "provider", "name": "webSearch", "id": "openai.web_search",
+                           "args": ["searchContentTypes": ["image", "text"], "imageSettings": settings]]
+    let request = LanguageModelRequest(messages: [.user("Search")], tools: ["webSearch": tool])
+    var resultsOut: [AIToolResult] = []
+    if streaming {
+        for try await part in model.stream(request) {
+            if case .toolResult(let result) = part { resultsOut.append(result) }
+        }
+    } else {
+        resultsOut = try await model.generate(request).toolResults
+    }
+    let result = try #require(resultsOut.first)
+    #expect(result.toolName == "webSearch" && result.toolCallID == id)
+    var expectedResult: [String: JSONValue] = ["action": action, "results": .array(expected)]
+    if !streaming { expectedResult["sources"] = sources }
+    #expect(result.result == .object(expectedResult))
+    let body = try decodeJSONBody(#require(await transport.requests().first?.body))
+    #expect(body["include"] == ["web_search_call.action.sources", "web_search_call.results"])
+    #expect(body["tools"] == [["type": "web_search", "search_content_types": ["image", "text"],
+                               "image_settings": ["caption": true, "max_results": streaming ? 2 : 3]]])
+}
+
+@Test func openAIWebSearchWithoutActionAndTextOnlyInclude() async throws {
+    let raw = #"{"id":"resp","status":"completed","output":[{"type":"web_search_call","id":"ws_no_action","status":"completed","results":[{"type":"image_result","image_url":"https://cdn.example/eiffel.jpg","source_website_url":"https://example.com/eiffel"}]}]}"#
+    let transport = RecordingTransport(response: jsonResponse(raw))
+    let model = try OpenAIProvider(configuration: .init(apiKey: "key", transport: transport)).responses("gpt-6-luna")
+    for types in [["image"], ["text"]] {
+        let result = try await model.generate(.init(messages: [.user("Search")],
+            tools: ["web_search": OpenAITools.webSearch(searchContentTypes: types)]))
+        let body = try decodeJSONBody(#require(await transport.requests().last?.body))
+        if types == ["text"] {
+            #expect(body["include"] == ["web_search_call.action.sources"])
+        } else {
+            #expect(body["include"] == ["web_search_call.action.sources", "web_search_call.results"])
+            #expect(result.toolResults.first?.result == ["results": [
+                ["type": "imageResult", "imageUrl": "https://cdn.example/eiffel.jpg", "sourceWebsiteUrl": "https://example.com/eiffel"]
+            ]])
+        }
+    }
+}
+
 @Test func openAIResponsesPreparesLocalShellToolLikeUpstream() async throws {
     let transport = RecordingTransport(response: jsonResponse(#"{"id":"resp-1","status":"completed","output_text":"done"}"#))
     let provider = try AIProviders.openAI(configuration: OpenAIProviderSettings(apiKey: "test-key", transport: transport))

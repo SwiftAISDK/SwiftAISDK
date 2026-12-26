@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "package": "swift-ai-typesafe-ai",
+  "upstream": "@ai-sdk/typesafe-ai",
+  "version": "3.0.59",
+  "testRef": "a57710c493348f2f5f67140938910ea2d23fbfee",
+  "archiveIntegrity": "sha512-q06FtBGXVflDITqhgqQtrKNIuR2OvtpwEWXBE0ekPm48gZ7iXieYwxrjz9O15qROwzpcjyDVOT1N6ixcGKimWw==",
+  "archiveSHA256": "00b2e335f4a409d36dc74be53b2b8b9ad9e088de95d4ccba6a06581b757db521",
+  "scope": "Matching-release changes and previously unmapped tests reviewed in this pass. The dated audit retains unchanged file hashes, historical evidence boundaries and downstream owners.",
+  "testDispositions": [
+    {
+      "path": "packages/typesafe-ai/src/typesafe-ai-decision-model.test.ts",
+      "sha256": "8abc6dcdf291fe8ee3c00e8956edfa198dbb3c5625add3f0161f0909084a696a",
+      "disposition": "translated-delta",
+      "swiftTests": [
+        "Packages/swift-ai-typesafe-ai/Tests/SwiftAITypeSafeAITests/TypeSafeAIUpstreamParityTests.swift"
+      ],
+      "detail": "Add the Jev 1.16.0 decision model and its catalog capabilities."
+    }
+  ],
+  "fixtures": []
+}

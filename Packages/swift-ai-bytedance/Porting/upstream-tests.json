@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "package": "swift-ai-bytedance",
+  "upstream": "@ai-sdk/bytedance",
+  "version": "2.0.105",
+  "testRef": "a57710c493348f2f5f67140938910ea2d23fbfee",
+  "archiveIntegrity": "sha512-LZm48bEMElYmlRmAIP/loXw/eQHKKCJ5ngXSNMJIxA2XfhV4Nie4gxzkbGGredN/P6L6+2GJcAlPe/vnX75EJw==",
+  "archiveSHA256": "f4abfedc984a2ccdde25d3e6f01e285f6521d0747388540630903b5f4ef93929",
+  "scope": "Matching-release changes and previously unmapped tests reviewed in this pass. The dated audit retains unchanged file hashes, historical evidence boundaries and downstream owners.",
+  "testDispositions": [
+    {
+      "path": "packages/bytedance/src/bytedance-model-catalog.test.ts",
+      "sha256": "94a347ad74660fe86680d7a64b2dfba9957133f439981aa4ee40511419e07440",
+      "disposition": "translated-delta",
+      "swiftTests": [
+        "Packages/swift-ai-bytedance/Tests/SwiftAIByteDanceTests/ByteDanceProviderTests.swift"
+      ],
+      "detail": "Route audio references, add Seedance 2.5 and 2.6 media options and retain resolved reference counts across operation resume. Report MOV and output dimensions."
+    },
+    {
+      "path": "packages/bytedance/src/bytedance-video-model.test.ts",
+      "sha256": "90fe1532d0583e76472da1d82fe4a55a210837ec26e6c8ba7301dbe0ef4ef9db",
+      "disposition": "translated-delta",
+      "swiftTests": [
+        "Packages/swift-ai-bytedance/Tests/SwiftAIByteDanceTests/ByteDanceAsyncVideoUpstreamParityTests.swift",
+        "Packages/swift-ai-bytedance/Tests/SwiftAIByteDanceTests/ByteDanceImageAndReferenceUpstreamTests.swift"
+      ],
+      "detail": "Route audio references, add Seedance 2.5 and 2.6 media options and retain resolved reference counts across operation resume. Report MOV and output dimensions."
+    }
+  ],
+  "fixtures": []
+}

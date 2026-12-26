@@ -16,6 +16,10 @@ struct AnthropicMappedOptions {
     var midConversationSystemMessages: Bool? = nil
 }
 
+func anthropicUsesStrictSchemaEnforcement(_ modelID: String) -> Bool {
+    modelID.contains("claude-opus-5-6") || modelID.contains("claude-sonnet-5-6")
+}
+
 public struct AnthropicModelCapabilities {
     public var maxOutputTokens: Int
     public var supportsStructuredOutput: Bool
@@ -290,6 +294,10 @@ func anthropicAutomaticBetas(from body: [String: JSONValue]) -> [String] {
     if body["thinking"]?["display"]?.stringValue == "updates" {
         add("thinking-display-updates-2026-08-18")
     }
+    if body["thinking"]?["display"] == "titles" {
+        add("thinking-display-titles-2026-12-01")
+        add("thinking-token-count-2026-05-13")
+    }
 
     if body["thinking"]?["block_binding"] != nil {
         add("thinking-binding-controls-2026-08-01")
@@ -482,7 +490,7 @@ public func anthropicModelCapabilities(_ modelID: String) -> AnthropicModelCapab
         )
     }
 
-    if modelID.contains("claude-opus-5-5") || modelID.contains("claude-sonnet-5-5") {
+    if anthropicUsesStrictSchemaEnforcement(modelID) || modelID.contains("claude-opus-5-5") || modelID.contains("claude-sonnet-5-5") {
         return capabilities(maxOutputTokens: 128_000, supportsStructuredOutput: true, supportsAdaptiveThinking: true, rejectsSamplingParameters: true, supportsXhighEffort: true, rejectsThinkingDisabledAboveHighEffort: true, rejectsThinkingDisabled: true, rejectsBudgetThinking: true, rejectsForcedToolUse: true, isKnownModel: true)
     }
     if modelID.contains("claude-haiku-5-5") {
@@ -728,6 +736,10 @@ func anthropicNormalizeThinkingForCapabilities(
     if capabilities.rejectsThinkingDisabled, thinkingType == "disabled", capabilities.supportsBetweenToolsThinking {
         body["thinking"] = ["type": "between_tools"]
         warnings.append(AIWarning(type: "unsupported", feature: "providerOptions.anthropic.thinking", message: "thinking cannot be disabled for \(modelID). Using 'between_tools' thinking, the lowest thinking setting, instead."))
+    } else if capabilities.rejectsThinkingDisabled, !capabilities.supportsBetweenToolsThinking, thinkingType == "between_tools" {
+        body["thinking"] = ["type": "adaptive"]
+        warnings.append(AIWarning(type: "unsupported", feature: "providerOptions.anthropic.thinking",
+            message: "'between_tools' thinking is not supported by \(modelID). Using adaptive thinking instead."))
     } else if capabilities.rejectsThinkingDisabled, thinkingType == "disabled" {
         body.removeValue(forKey: "thinking")
         warnings.append(AIWarning(

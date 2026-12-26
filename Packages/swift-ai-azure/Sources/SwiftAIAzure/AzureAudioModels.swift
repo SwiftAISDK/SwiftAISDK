@@ -40,7 +40,7 @@ struct AzureAudioConfig: Sendable {
 
     func requestHeaders(api: String) -> [String: String] {
         let authentication = tokenProvider == nil ? apiKey.map { [api == "speech" ? "Ocp-Apim-Subscription-Key" : "api-key": $0] } ?? [:] : [:]
-        return withUserAgentSuffix(authentication.mergingHeaders(headers), "ai-sdk-azure/4.0.142")
+        return withUserAgentSuffix(authentication.mergingHeaders(headers), "ai-sdk-azure/4.0.152")
     }
 }
 
@@ -254,7 +254,11 @@ func azureAudioUnusedOptions(_ options: [String: JSONValue], api: String) -> [AI
     options.keys.sorted().map { AIWarning(type: "unsupported", feature: "providerOptions.azure.\($0)", message: api == "Speech" ? "This option requires the Azure Speech API." : "This option requires MAI streaming transcription.") }
 }
 private let azureVoiceModels = ["mai-voice-2.1-flash": "MAI-Voice-2.1-Flash", "mai-voice-2.1": "MAI-Voice-2.1", "mai-voice-2-flash": "MAI-Voice-2-Flash", "mai-voice-2": "MAI-Voice-2"]
-private let azureTranscribeModels = ["mai-transcribe-2": "MAI-Transcribe-2", "mai-transcribe-1.5": "MAI-Transcribe-1.5"]
+private let azureTranscribeModels = [
+    "mai-transcribe-2.5": "MAI-Transcribe-2.5",
+    "mai-transcribe-2": "MAI-Transcribe-2",
+    "mai-transcribe-1.5": "MAI-Transcribe-1.5"
+]
 private let azureDefaultVoices = ["de": "de-DE-Mia", "en": "en-US-Harper", "es": "es-MX-Valeria", "fr": "fr-FR-Soleil", "hi": "hi-IN-Kavya", "hu": "hu-HU-Lilla", "it": "it-IT-Rosa", "ko": "ko-KR-Haena", "nl": "nl-NL-Fleur", "pt": "pt-BR-Luana", "ro": "ro-RO-Elena", "ru": "ru-RU-Masha", "th": "th-TH-Krit", "tr": "tr-TR-Elif", "zh": "zh-CN-Mei"]
 private func azureVoiceLocale(_ voice: String) -> String? {
     let parts = voice.split(separator: "-")

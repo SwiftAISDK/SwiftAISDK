@@ -4,6 +4,8 @@ Source URL: https://swiftaisdk.github.io/SwiftAISDK/core/generate-image/
 
 Use `generateImage` when a provider exposes an image model. The Swift-native convenience accepts the prompt directly and builds an `ImageGenerationRequest` for you.
 
+`mediaTypes` follows the order of `base64Images`, including when the SDK splits a request across calls. The SDK prefers a MIME type reported by the provider. For missing, empty or generic binary types, it checks the image bytes and defaults to `image/png` when the format is unknown. Successful image batch items use the same rule.
+
 ```swift title="Examples/Sources/GenerateImage/main.swift"
 import SwiftAISDK
 

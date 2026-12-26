@@ -174,8 +174,8 @@ to the bridge and convert its serialized JSON result into an MCP tool result.
 | Function | 5 |
 | Global Variable | 1 |
 | Initializer | 66 |
-| Instance Method | 120 |
-| Instance Property | 346 |
+| Instance Method | 121 |
+| Instance Property | 347 |
 | Protocol | 7 |
 | Structure | 67 |
 | Type Alias | 6 |
@@ -381,6 +381,7 @@ to the bridge and convert its serialized JSON result into an MCP tool result.
 | Instance Method | `SwiftAIMCP.list(cursor:options:)` | `func list(cursor: String? = nil, options: MCPRequestOptions? = nil) async throws -> MCPListEventsResult` | [Packages/swift-ai-mcp/Sources/SwiftAIMCP/MCPEvents.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-mcp/Sources/SwiftAIMCP/MCPEvents.swift) |
 | Instance Method | `SwiftAIMCP.listPrompts(cursor:options:)` | `func listPrompts(cursor: String? = nil, options: MCPRequestOptions? = nil) async throws -> MCPListPromptsResult` | [Packages/swift-ai-mcp/Sources/SwiftAIMCP/MCPClientActor.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-mcp/Sources/SwiftAIMCP/MCPClientActor.swift) |
 | Instance Method | `SwiftAIMCP.listResources(cursor:options:)` | `func listResources(cursor: String? = nil, options: MCPRequestOptions? = nil) async throws -> MCPListResourcesResult` | [Packages/swift-ai-mcp/Sources/SwiftAIMCP/MCPClientActor.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-mcp/Sources/SwiftAIMCP/MCPClientActor.swift) |
+| Instance Method | `SwiftAIMCP.listResourceTemplates(cursor:options:)` | `func listResourceTemplates(cursor: String?, options: MCPRequestOptions? = nil) async throws -> MCPListResourceTemplatesResult` | [Packages/swift-ai-mcp/Sources/SwiftAIMCP/MCPClientActor.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-mcp/Sources/SwiftAIMCP/MCPClientActor.swift) |
 | Instance Method | `SwiftAIMCP.listResourceTemplates(options:)` | `func listResourceTemplates(options: MCPRequestOptions? = nil) async throws -> MCPListResourceTemplatesResult` | [Packages/swift-ai-mcp/Sources/SwiftAIMCP/MCPClientActor.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-mcp/Sources/SwiftAIMCP/MCPClientActor.swift) |
 | Instance Method | `SwiftAIMCP.listSubscriptions(cursor:limit:status:options:)` | `func listSubscriptions(cursor: String?, limit: Int?, status: MCPManagedSubscription.Status?, options: MCPRequestOptions?) async throws -> MCPManagedSubscriptionPage` | [Packages/swift-ai-mcp/Sources/SwiftAIMCP/MCPEventAdapter.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-mcp/Sources/SwiftAIMCP/MCPEventAdapter.swift) |
 | Instance Method | `SwiftAIMCP.listSubscriptions(cursor:limit:status:options:)` | `func listSubscriptions(cursor: String? = nil, limit: Int? = nil, status: MCPManagedSubscription.Status? = nil, options: MCPRequestOptions? = nil) async throws -> MCPManagedSubscriptionPage` | [Packages/swift-ai-mcp/Sources/SwiftAIMCP/MCPEvents.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-mcp/Sources/SwiftAIMCP/MCPEvents.swift) |
@@ -632,6 +633,7 @@ to the bridge and convert its serialized JSON result into an MCP tool result.
 | Instance Property | `SwiftAIMCP.nextCursor` | `var nextCursor: String?` | [Packages/swift-ai-mcp/Sources/SwiftAIMCP/MCPEventTypes.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-mcp/Sources/SwiftAIMCP/MCPEventTypes.swift) |
 | Instance Property | `SwiftAIMCP.nextCursor` | `var nextCursor: String?` | [Packages/swift-ai-mcp/Sources/SwiftAIMCP/MCPTypes.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-mcp/Sources/SwiftAIMCP/MCPTypes.swift) |
 | Instance Property | `SwiftAIMCP.nextCursor` | `var nextCursor: String?` | [Packages/swift-ai-mcp/Sources/SwiftAIMCP/MCPTypes.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-mcp/Sources/SwiftAIMCP/MCPTypes.swift) |
+| Instance Property | `SwiftAIMCP.nextCursor` | `var nextCursor: String? { get }` | [Packages/swift-ai-mcp/Sources/SwiftAIMCP/MCPTypes.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-mcp/Sources/SwiftAIMCP/MCPTypes.swift) |
 | Instance Property | `SwiftAIMCP.nextCursor` | `var nextCursor: String?` | [Packages/swift-ai-mcp/Sources/SwiftAIMCP/MCPTypes.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-mcp/Sources/SwiftAIMCP/MCPTypes.swift) |
 | Instance Property | `SwiftAIMCP.notifications` | `let notifications: MCPSubscriptionFilter` | [Packages/swift-ai-mcp/Sources/SwiftAIMCP/MCPNotifications.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-mcp/Sources/SwiftAIMCP/MCPNotifications.swift) |
 | Instance Property | `SwiftAIMCP.notifications` | `let notifications: MCPSubscriptionFilter` | [Packages/swift-ai-mcp/Sources/SwiftAIMCP/MCPNotifications.swift](https://github.com/SwiftAISDK/SwiftAISDK/blob/main/Packages/swift-ai-mcp/Sources/SwiftAIMCP/MCPNotifications.swift) |

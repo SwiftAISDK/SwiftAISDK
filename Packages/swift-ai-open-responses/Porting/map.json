@@ -31,7 +31,8 @@
       "Packages/swift-ai-open-responses/Tests/SwiftAIOpenResponsesTests/OpenResponsesUpstreamParity20260817Tests.swift",
       "Packages/swift-ai-open-responses/Tests/SwiftAIOpenResponsesTests/TestSupport.swift",
       "Packages/swift-ai-open-responses/Tests/SwiftAIOpenResponsesTests/Weekly20261101CredentialsTests.swift",
-      "Packages/swift-ai-open-responses/Tests/SwiftAIOpenResponsesTests/Weekly20261108OpenResponsesTests.swift"
+      "Packages/swift-ai-open-responses/Tests/SwiftAIOpenResponsesTests/Weekly20261108OpenResponsesTests.swift",
+      "Packages/swift-ai-open-responses/Tests/SwiftAIOpenResponsesTests/OpenResponsesExtensionTests.swift"
     ],
     "resources": []
   },

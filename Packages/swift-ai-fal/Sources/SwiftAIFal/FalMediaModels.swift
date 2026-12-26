@@ -366,7 +366,7 @@ func falAPICallError(provider: String, response: AIHTTPResponse, request: AIHTTP
     var error = AIAPICallError(provider: provider, url: request?.url.absoluteString ?? response.url?.absoluteString,
                                requestBody: request?.body.flatMap { try? decodeJSONBody($0) }, statusCode: response.statusCode,
                                responseHeaders: response.headers, responseBody: response.bodyText)
-    error.message = message(response.body)
+    error.message = message(response.body) ?? HTTPURLResponse.localizedString(forStatusCode: response.statusCode)
     return .apiCall(error)
 }
 

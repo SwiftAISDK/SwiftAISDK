@@ -45,7 +45,7 @@ import Testing
     let speechRequest = try #require(await speechTransport.requests().first)
     #expect(speechRequest.url.absoluteString == "https://api.x.ai/v1/tts")
     #expect(speechRequest.headers["authorization"] == "Bearer xai-key")
-    #expect(speechRequest.headers["user-agent"] == "ai-sdk-xai/5.0.62")
+    #expect(speechRequest.headers["user-agent"] == "ai-sdk-xai/5.0.70")
     let speechBody = try decodeJSONBody(try #require(speechRequest.body))
     #expect(speechBody["text"]?.stringValue == "Hello [pause] world")
     #expect(speechBody["voice_id"]?.stringValue == "eve")
@@ -91,7 +91,7 @@ import Testing
     let transcriptionRequest = try #require(await transcriptionTransport.requests().first)
     #expect(transcriptionRequest.url.absoluteString == "https://api.x.ai/v1/stt")
     #expect(transcriptionRequest.headers["authorization"] == "Bearer xai-key")
-    #expect(transcriptionRequest.headers["user-agent"] == "ai-sdk-xai/5.0.62")
+    #expect(transcriptionRequest.headers["user-agent"] == "ai-sdk-xai/5.0.70")
     #expect(transcriptionRequest.headers["content-type"]?.hasPrefix("multipart/form-data; boundary=SwiftAISDK-") == true)
     let transcriptionBody = String(data: try #require(transcriptionRequest.body), encoding: .utf8) ?? ""
     #expect(transcriptionBody.contains("name=\"audio_format\""))
@@ -254,7 +254,7 @@ import Testing
     let imageRequest = try #require(imageRequests.first)
     #expect(imageRequest.url.absoluteString == "https://api.x.ai/v1/images/generations")
     #expect(imageRequest.headers["authorization"] == "Bearer xai-key")
-    #expect(imageRequest.headers["user-agent"] == "ai-sdk-xai/5.0.62")
+    #expect(imageRequest.headers["user-agent"] == "ai-sdk-xai/5.0.70")
     let imageBody = try decodeJSONBody(try #require(imageRequest.body))
     #expect(imageBody["model"]?.stringValue == "grok-2-image")
     #expect(imageBody["prompt"]?.stringValue == "cat")
@@ -286,7 +286,7 @@ import Testing
     #expect(requests.count == 2)
     #expect(requests[0].url.absoluteString == "https://api.x.ai/v1/videos/generations")
     #expect(requests[0].headers["authorization"] == "Bearer xai-key")
-    #expect(requests[0].headers["user-agent"] == "ai-sdk-xai/5.0.62")
+    #expect(requests[0].headers["user-agent"] == "ai-sdk-xai/5.0.70")
     let videoBody = try decodeJSONBody(try #require(requests[0].body))
     #expect(videoBody["model"]?.stringValue == "grok-2-video")
     #expect(videoBody["prompt"]?.stringValue == "cat running")
@@ -296,7 +296,7 @@ import Testing
     #expect(requests[1].method == "GET")
     #expect(requests[1].url.absoluteString == "https://api.x.ai/v1/videos/vid-1")
     #expect(requests[1].headers["authorization"] == "Bearer xai-key")
-    #expect(requests[1].headers["user-agent"] == "ai-sdk-xai/5.0.62")
+    #expect(requests[1].headers["user-agent"] == "ai-sdk-xai/5.0.70")
 
     let editTransport = RecordingTransport(responses: [
         jsonResponse(#"{"request_id":"edit-1"}"#),
@@ -318,9 +318,9 @@ import Testing
     let editRequests = await editTransport.requests()
     #expect(editRequests[0].url.absoluteString == "https://api.x.ai/v1/videos/edits")
     #expect(editRequests[0].headers["authorization"] == "Bearer xai-key")
-    #expect(editRequests[0].headers["user-agent"] == "ai-sdk-xai/5.0.62")
+    #expect(editRequests[0].headers["user-agent"] == "ai-sdk-xai/5.0.70")
     #expect(editRequests[1].headers["authorization"] == "Bearer xai-key")
-    #expect(editRequests[1].headers["user-agent"] == "ai-sdk-xai/5.0.62")
+    #expect(editRequests[1].headers["user-agent"] == "ai-sdk-xai/5.0.70")
     let editBody = try decodeJSONBody(try #require(editRequests[0].body))
     #expect(editBody["video"]?["url"]?.stringValue == "https://x.ai/source.mp4")
     #expect(editBody["aspect_ratio"] == nil)
@@ -905,4 +905,28 @@ import Testing
             providerOptions: ["xai": ["pollIntervalMs": 1]]
         ))
     }
+}
+
+
+@Test func xAIVideoLiteSupports1080pButOmitsKeyframesAndLastFrame() async throws {
+    let create = jsonResponse(#"{"request_id":"video-1"}"#)
+    let done = jsonResponse(#"{"status":"done","video":{"url":"https://x.ai/video-1.mp4","respect_moderation":true}}"#)
+    let transport = RecordingTransport(responses: [create, done, create, done])
+    let provider = try AIProviders.xAI(configuration: .init(apiKey: "xai-key", transport: transport))
+    let model = try provider.videoModel("grok-imagine-video-1.5-lite")
+    let result = try await model.generateVideo(.init(prompt: "cat", frameImages: [
+        .init(image: .init(url: "https://example.com/end.png"), frameType: .lastFrame)
+    ], providerOptions: ["xai": ["keyframes": [["imageUrl": "https://example.com/middle.png", "timestampSeconds": 2.5]], "pollIntervalMs": 1]]))
+    #expect(result.warnings == [
+        .init(type: "unsupported", feature: "keyframes", message: #"xAI only supports keyframes with "grok-imagine-video-1.5"."#),
+        .init(type: "unsupported", feature: "frameImages", message: #"xAI only supports last_frame with "grok-imagine-video-1.5". The last frame was ignored."#)
+    ])
+    let hd = try await model.generateVideo(.init(prompt: "cat", resolution: "1920x1080", providerOptions: ["xai": ["pollIntervalMs": 1]]))
+    #expect(hd.warnings.isEmpty)
+    let requests = await transport.requests()
+    let body = try decodeJSONBody(#require(requests[0].body))
+    #expect(body["model"] == "grok-imagine-video-1.5-lite")
+    #expect(body["last_frame"] == nil)
+    #expect(body["keyframes"] == nil)
+    #expect(try decodeJSONBody(#require(requests[2].body))["resolution"] == "1080p")
 }

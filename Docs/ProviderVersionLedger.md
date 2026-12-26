@@ -32,59 +32,60 @@ metadata and run `node Scripts/sdk.mjs generate`; keep this narrative hand-autho
 
 | Package | Version baseline | Main Swift evidence |
 | --- | --- | --- |
-| `@ai-sdk/alibaba` | `2.0.104` | Packages/swift-ai-alibaba/Porting/upstream-tests.json and Tests/SwiftAISDKTests/MediaOperationCompatibilityTests.swift |
-| `@ai-sdk/amazon-bedrock` | `5.0.161` | `AIProviders.amazonBedrock`, `AIProviders.amazonBedrockAnthropic`, `AIProviders.bedrockMantle`, `AmazonBedrockModels.swift`, `AmazonBedrockTests.swift`, `AnthropicBedrockUpstream202609Tests.swift`; 2026-12-13 delta: Docs/Archive/WeeklyUpstreamAudit20261213.json |
-| `@ai-sdk/anthropic` | `4.0.120` | Packages/swift-ai-anthropic/Porting/upstream-tests.json and Docs/Archive/WeeklyUpstreamAudit20261213.json |
-| `@ai-sdk/anthropic-aws` | `2.0.113` | Packages/swift-ai-anthropic-aws/Porting/upstream-tests.json and Docs/Archive/WeeklyUpstreamAudit20261213.json |
-| `@ai-sdk/assemblyai` | `3.0.96` | `AIProviders.assemblyAI`, `AssemblyAITranscriptionModel`, `AssemblyAIProviderTests.swift`; 2026-12-13 delta: Docs/Archive/WeeklyUpstreamAudit20261213.json |
-| `@ai-sdk/azure` | `4.0.142` | `AIProviders.azure`, `AzureOpenAIProvider`, `AzureOpenAITools`, `AlibabaProdiaAzureQuiverTests.swift`; 2026-12-13 delta: Docs/Archive/WeeklyUpstreamAudit20261213.json |
-| `@ai-sdk/baseten` | `2.1.86` | `AIProviders.baseten`, `OpenAICompatibleProvider`, `BasetenProviderTests.swift`; 2026-12-13 delta: Docs/Archive/WeeklyUpstreamAudit20261213.json |
-| `@ai-sdk/black-forest-labs` | `2.0.96` | Packages/swift-ai-black-forest-labs/Porting/upstream-tests.json and Tests/SwiftAISDKTests/MediaOperationCompatibilityTests.swift |
-| `@ai-sdk/bytedance` | `2.0.97` | `AIProviders.byteDance`, `ByteDanceVideoModel`, `AsyncVideoModel`, `ByteDanceProviderTests.swift`, `ByteDanceAsyncVideoUpstreamParityTests.swift`, `MediaStatusRedirectUpstreamTests.swift`; 2026-12-13 delta: Docs/Archive/WeeklyUpstreamAudit20261213.json |
-| `@ai-sdk/cartesia` | `3.0.87` | `AIProviders.cartesia`, `CartesiaProvider`, `CartesiaSpeechModel`, `CartesiaTranscriptionModel`, `CartesiaStreamingTranscriptionModel`, `Cartesia*Tests.swift`; 2026-12-13 delta: Docs/Archive/WeeklyUpstreamAudit20261213.json |
-| `@ai-sdk/cerebras` | `3.0.106` | `AIProviders.cerebras`, `CerebrasLanguageModel`, `CerebrasProviderTests.swift`; 2026-12-13 delta: Docs/Archive/WeeklyUpstreamAudit20261213.json |
-| `@ai-sdk/cohere` | `4.0.97` | CohereTranscriptionTests.swift, CohereDecemberUpstreamTests.swift and existing package suites. See Packages/swift-ai-cohere/Porting/upstream-tests.json. |
-| `@ai-sdk/deepgram` | `3.1.66` | Packages/swift-ai-deepgram/Porting/upstream-tests.json and Docs/Archive/WeeklyUpstreamAudit20261213.json |
-| `@ai-sdk/deepinfra` | `3.0.107` | `AIProviders.deepInfra`, `OpenAICompatibleProvider`, `DeepInfraProviderTests.swift`; 2026-12-13 delta: Docs/Archive/WeeklyUpstreamAudit20261213.json |
-| `@ai-sdk/deepseek` | `3.0.98` | `AIProviders.deepSeek`, `DeepSeekLanguageModel`, `DeepSeekFileClient`, `DeepSeekProviderTests.swift`, `DeepSeekVisionAndFilesUpstreamParityTests.swift`; 2026-12-13 delta: Docs/Archive/WeeklyUpstreamAudit20261213.json |
-| `@ai-sdk/elevenlabs` | `3.0.97` | `AIProviders.elevenLabs`, `ElevenLabsSpeechModel`, `ElevenLabsTranscriptionModel`, `ElevenLabsProviderTests.swift`; 2026-12-13 delta: Docs/Archive/WeeklyUpstreamAudit20261213.json |
-| `@ai-sdk/fal` | `3.0.95` | `AIProviders.fal`, `FalMediaProviderTests.swift`, `FalProviderTests.swift`; 2026-12-13 delta: Docs/Archive/WeeklyUpstreamAudit20261213.json |
-| `@ai-sdk/fish-audio` | `3.0.70` | `AIProviders.fishAudio`, `FishAudioProvider`, `FishAudioSpeechModel`, `FishAudioTranscriptionModel`, `FishAudio*Tests.swift`; 2026-12-13 delta: Docs/Archive/WeeklyUpstreamAudit20261213.json |
-| `@ai-sdk/fireworks` | `3.0.109` | `AIProviders.fireworks`, `FireworksProviderTests.swift`; 2026-12-13 delta: Docs/Archive/WeeklyUpstreamAudit20261213.json |
-| `@ai-sdk/gateway` | `4.0.167` | Packages/swift-ai-gateway/Porting/upstream-tests.json and Docs/Archive/WeeklyUpstreamAudit20261213.json |
-| `@ai-sdk/gmicloud` | `3.0.78` | `AIProviders.gmiCloud`, `GMICloudProvider`, `OpenAICompatibleChatModel`, `GMICloudProviderTests.swift`; 2026-12-13 delta: Docs/Archive/WeeklyUpstreamAudit20261213.json |
-| `@ai-sdk/gladia` | `3.0.93` | `AIProviders.gladia`, `GladiaTranscriptionModel`, `GladiaProviderTests.swift`; 2026-12-13 delta: Docs/Archive/WeeklyUpstreamAudit20261213.json |
-| `@ai-sdk/google` | `4.0.139` | Packages/swift-ai-google/Porting/upstream-tests.json and Docs/Archive/WeeklyUpstreamAudit20261213.json |
-| `@ai-sdk/google-vertex` | `5.0.161` | Packages/swift-ai-google-vertex/Porting/upstream-tests.json and Docs/Archive/WeeklyUpstreamAudit20261213.json |
-| `@ai-sdk/groq` | `4.0.95` | `AIProviders.groq`, `GroqLanguageModel`, `GroqTranscriptionModel`, `GroqProviderTests.swift`; 2026-12-13 delta: Docs/Archive/WeeklyUpstreamAudit20261213.json |
-| `@ai-sdk/heygen` | `3.0.36` | `AIProviders.heyGen`, `HeyGenVideoModel`, `HeyGenVideoModelOptions`, `HeyGenVideoAsset`, `HeyGen*Tests.swift`; 2026-12-13 delta: Docs/Archive/WeeklyUpstreamAudit20261213.json |
-| `@ai-sdk/huggingface` | `2.0.107` | `AIProviders.huggingFace`, `HuggingFaceProvider`, `HuggingFaceResponsesLanguageModel`, `HuggingFaceProviderTests.swift`; 2026-12-13 delta: Docs/Archive/WeeklyUpstreamAudit20261213.json |
-| `@ai-sdk/hume` | `3.0.92` | `AIProviders.hume`, `HumeSpeechModel`, `HumeProviderTests.swift`; 2026-12-13 delta: Docs/Archive/WeeklyUpstreamAudit20261213.json |
-| `@ai-sdk/klingai` | `4.0.96` | KlingAIV4Tests.swift, KlingAIProviderTests.swift and Packages/swift-ai-klingai/Porting/upstream-tests.json |
+| `@ai-sdk/alibaba` | `2.0.111` | Packages/swift-ai-alibaba/Porting/map.json and the package test suite. Matching-release comparison for 2.0.104 to 2.0.111. |
+| `@ai-sdk/amazon-bedrock` | `5.0.172` | Packages/swift-ai-amazon-bedrock/Porting/map.json and the package test suite. Matching-release comparison for 5.0.161 to 5.0.172. |
+| `@ai-sdk/anthropic` | `4.0.128` | Packages/swift-ai-anthropic/Porting/map.json and the package test suite. Matching-release comparison for 4.0.120 to 4.0.128. |
+| `@ai-sdk/anthropic-aws` | `2.0.121` | Packages/swift-ai-anthropic-aws/Porting/map.json and the package test suite. Matching-release comparison for 2.0.113 to 2.0.121. |
+| `@ai-sdk/assemblyai` | `3.0.103` | Packages/swift-ai-assemblyai/Porting/map.json and the package test suite. Matching-release comparison for 3.0.96 to 3.0.103. |
+| `@ai-sdk/azure` | `4.0.152` | Packages/swift-ai-azure/Porting/map.json and the package test suite. Matching-release comparison for 4.0.142 to 4.0.152. |
+| `@ai-sdk/baseten` | `2.1.93` | Packages/swift-ai-baseten/Porting/map.json and the package test suite. Matching-release comparison for 2.1.86 to 2.1.93. |
+| `@ai-sdk/black-forest-labs` | `2.0.103` | Packages/swift-ai-black-forest-labs/Porting/map.json and the package test suite. Matching-release comparison for 2.0.96 to 2.0.103. |
+| `@ai-sdk/bytedance` | `2.0.105` | Packages/swift-ai-bytedance/Porting/map.json and the package test suite. Matching-release comparison for 2.0.97 to 2.0.105. |
+| `@ai-sdk/cartesia` | `3.0.94` | Packages/swift-ai-cartesia/Porting/map.json and the package test suite. Matching-release comparison for 3.0.87 to 3.0.94. |
+| `@ai-sdk/cerebras` | `3.0.113` | Packages/swift-ai-cerebras/Porting/map.json and the package test suite. Matching-release comparison for 3.0.106 to 3.0.113. |
+| `@ai-sdk/cohere` | `4.0.104` | Packages/swift-ai-cohere/Porting/map.json and the package test suite. Matching-release comparison for 4.0.97 to 4.0.104. |
+| `@ai-sdk/deepgram` | `3.1.73` | Packages/swift-ai-deepgram/Porting/map.json and the package test suite. Matching-release comparison for 3.1.66 to 3.1.73. |
+| `@ai-sdk/deepinfra` | `3.0.114` | Packages/swift-ai-deepinfra/Porting/map.json and the package test suite. Matching-release comparison for 3.0.107 to 3.0.114. |
+| `@ai-sdk/deepseek` | `3.0.105` | Packages/swift-ai-deepseek/Porting/map.json and the package test suite. Matching-release comparison for 3.0.98 to 3.0.105. |
+| `@ai-sdk/elevenlabs` | `3.0.104` | Packages/swift-ai-elevenlabs/Porting/map.json and the package test suite. Matching-release comparison for 3.0.97 to 3.0.104. |
+| `@ai-sdk/fal` | `3.0.102` | Packages/swift-ai-fal/Porting/map.json and the package test suite. Matching-release comparison for 3.0.95 to 3.0.102. |
+| `@ai-sdk/fish-audio` | `3.0.78` | Packages/swift-ai-fish-audio/Porting/map.json and the package test suite. Matching-release comparison for 3.0.70 to 3.0.78. |
+| `@ai-sdk/fireworks` | `3.0.116` | Packages/swift-ai-fireworks/Porting/map.json and the package test suite. Matching-release comparison for 3.0.109 to 3.0.116. |
+| `@ai-sdk/gateway` | `4.0.180` | Packages/swift-ai-gateway/Porting/map.json and the package test suite. Matching-release comparison for 4.0.167 to 4.0.180. |
+| `@ai-sdk/gmicloud` | `3.0.85` | Packages/swift-ai-gmicloud/Porting/map.json and the package test suite. Matching-release comparison for 3.0.78 to 3.0.85. |
+| `@ai-sdk/gladia` | `3.0.100` | Packages/swift-ai-gladia/Porting/map.json and the package test suite. Matching-release comparison for 3.0.93 to 3.0.100. |
+| `@ai-sdk/google` | `4.0.149` | Packages/swift-ai-google/Porting/map.json and the package test suite. Matching-release comparison for 4.0.139 to 4.0.149. |
+| `@ai-sdk/google-vertex` | `5.0.172` | Packages/swift-ai-google-vertex/Porting/map.json and the package test suite. Matching-release comparison for 5.0.161 to 5.0.172. |
+| `@ai-sdk/groq` | `4.0.102` | Packages/swift-ai-groq/Porting/map.json and the package test suite. Matching-release comparison for 4.0.95 to 4.0.102. |
+| `@ai-sdk/heygen` | `3.0.43` | Packages/swift-ai-heygen/Porting/map.json and the package test suite. Matching-release comparison for 3.0.36 to 3.0.43. |
+| `@ai-sdk/huggingface` | `2.0.114` | Packages/swift-ai-huggingface/Porting/map.json and the package test suite. Matching-release comparison for 2.0.107 to 2.0.114. |
+| `@ai-sdk/hume` | `3.0.99` | Packages/swift-ai-hume/Porting/map.json and the package test suite. Matching-release comparison for 3.0.92 to 3.0.99. |
+| `@ai-sdk/klingai` | `4.0.103` | Packages/swift-ai-klingai/Porting/map.json and the package test suite. Matching-release comparison for 4.0.96 to 4.0.103. |
 | `@ai-sdk/lmnt` | `3.0.36` | `AIProviders.lmnt`, `LMNTSpeechModel`, `LMNTProviderTests.swift` |
-| `@ai-sdk/luma` | `3.0.95` | `AIProviders.luma`, `LumaImageModel`, `LumaProviderTests.swift`; 2026-12-13 delta: Docs/Archive/WeeklyUpstreamAudit20261213.json |
-| `@ai-sdk/mcp` | `2.0.115` | Packages/swift-ai-mcp/Porting/upstream-tests.json and Docs/Archive/WeeklyUpstreamAudit20261213.json |
-| `@ai-sdk/minimax` | `3.0.97` | `AIProviders.miniMax`, `MiniMaxProvider`, `AnthropicLanguageModel`, `MiniMaxVideoModel`, `MiniMaxProviderTests.swift`, `MediaStatusRedirectUpstreamTests.swift`; 2026-12-13 delta: Docs/Archive/WeeklyUpstreamAudit20261213.json |
-| `@ai-sdk/mistral` | `4.0.99` | `AIProviders.mistral`, `MistralLanguageModel`, `MistralEmbeddingModel`, `MistralTranscriptionModel`, `MistralSpeechModel`, `PerplexityMistralUpstreamTests.swift`; 2026-12-13 delta: Docs/Archive/WeeklyUpstreamAudit20261213.json |
-| `@ai-sdk/moonshotai` | `3.0.104` | `AIProviders.moonshotAI`, `MoonshotLanguageModel`, `MoonshotAIProviderTests.swift`; 2026-12-13 delta: Docs/Archive/WeeklyUpstreamAudit20261213.json |
-| `@ai-sdk/open-responses` | `2.0.99` | `AIProviders.openResponses`, `ResponsesRequestMode.openResponses`, `OpenResponsesTools`, `ResponsesEndpointTests.swift`, `OpenAIResponsesMessageConversionTests.swift`; 2026-12-13 delta: Docs/Archive/WeeklyUpstreamAudit20261213.json |
-| `@ai-sdk/openai` | `4.0.134` | Packages/swift-ai-openai/Porting/upstream-tests.json and Docs/Archive/WeeklyUpstreamAudit20261213.json |
-| `@ai-sdk/openai-compatible` | `3.0.105` | `AIProviders.openAICompatible`, `OpenAICompatibleProvider`, `OpenAICompatibleTests.swift`; 2026-12-13 delta: Docs/Archive/WeeklyUpstreamAudit20261213.json |
-| `@ai-sdk/perplexity` | `5.0.47` | `AIProviders.perplexity`, `PerplexityLanguageModel`, `PerplexitySonarLanguageModel`, `PerplexityEmbeddingModel`, `PerplexityDecisionModel`, `WeeklyPerplexity20261023Tests.swift`, `PerplexityMistralUpstreamTests.swift`; 2026-12-13 delta: Docs/Archive/WeeklyUpstreamAudit20261213.json |
-| `@ai-sdk/prodia` | `2.0.95` | `AIProviders.prodia`, `ProdiaLanguageModel`, `ProdiaMediaModel`, `ProdiaProviderTests.swift`; 2026-12-13 delta: Docs/Archive/WeeklyUpstreamAudit20261213.json |
-| `@ai-sdk/quiverai` | `2.0.95` | `AIProviders.quiverAI`, `OpenAICompatibleResponsesModel`, `QuiverAITools`, `QuiverAIImageModel`, `QuiverAIProviderTests.swift`; 2026-12-13 delta: Docs/Archive/WeeklyUpstreamAudit20261213.json |
-| `@ai-sdk/replicate` | `3.0.95` | `AIProviders.replicate`, `ReplicateImageModel`, `ReplicateVideoModel`, `ReplicateProviderTests.swift`; 2026-12-13 delta: Docs/Archive/WeeklyUpstreamAudit20261213.json |
-| `@ai-sdk/revai` | `3.0.92` | `AIProviders.revAI`, `RevAITranscriptionModel`, `RevAIProviderTests.swift`; 2026-12-13 delta: Docs/Archive/WeeklyUpstreamAudit20261213.json |
-| `@ai-sdk/togetherai` | `3.0.108` | `AIProviders.togetherAI`, `TogetherAIImageModel`, `TogetherAIRerankingModel`, `TogetherAIProviderTests.swift`; 2026-12-13 delta: Docs/Archive/WeeklyUpstreamAudit20261213.json |
-| `@ai-sdk/topaz` | `3.0.39` | `AIProviders.topaz`, `TopazImageModel`, `TopazVideoModel`, `TopazProviderTests.swift`; 2026-12-13 delta: Docs/Archive/WeeklyUpstreamAudit20261213.json |
-| `@ai-sdk/typesafe-ai` | `3.0.51` | `AIProviders.typeSafeAI`, `TypeSafeAIProvider`, `TypeSafeAIEvaluationModel`, `TypeSafeAIDecisionModel`, `TypeSafeAIDecisionModelOptions`, `WeeklyCore20261018Tests.swift`, `TypesafeAIProviderTests.swift`, `DecisionProviderTests.swift`; 2026-12-13 delta: Docs/Archive/WeeklyUpstreamAudit20261213.json |
+| `@ai-sdk/luma` | `3.0.102` | Packages/swift-ai-luma/Porting/map.json and the package test suite. Matching-release comparison for 3.0.95 to 3.0.102. |
+| `@ai-sdk/mcp` | `2.0.122` | Packages/swift-ai-mcp/Porting/map.json and the package test suite. Matching-release comparison for 2.0.115 to 2.0.122. |
+| `@ai-sdk/minimax` | `3.0.105` | Packages/swift-ai-minimax/Porting/map.json and the package test suite. Matching-release comparison for 3.0.97 to 3.0.105. |
+| `@ai-sdk/mistral` | `4.0.107` | Packages/swift-ai-mistral/Porting/map.json and the package test suite. Matching-release comparison for 4.0.99 to 4.0.107. |
+| `@ai-sdk/moonshotai` | `3.0.111` | Packages/swift-ai-moonshotai/Porting/map.json and the package test suite. Matching-release comparison for 3.0.104 to 3.0.111. |
+| `@ai-sdk/open-responses` | `2.0.106` | Packages/swift-ai-open-responses/Porting/map.json and the package test suite. Matching-release comparison for 2.0.99 to 2.0.106. |
+| `@ai-sdk/openai` | `4.0.144` | Packages/swift-ai-openai/Porting/map.json and the package test suite. Matching-release comparison for 4.0.134 to 4.0.144. |
+| `@ai-sdk/openai-compatible` | `3.0.112` | Packages/swift-ai-openai-compatible/Porting/map.json and the package test suite. Matching-release comparison for 3.0.105 to 3.0.112. |
+| `@ai-sdk/perplexity` | `5.0.55` | Packages/swift-ai-perplexity/Porting/map.json and the package test suite. Matching-release comparison for 5.0.47 to 5.0.55. |
+| `@ai-sdk/prodia` | `2.0.102` | Packages/swift-ai-prodia/Porting/map.json and the package test suite. Matching-release comparison for 2.0.95 to 2.0.102. |
+| `@ai-sdk/quiverai` | `2.0.103` | Packages/swift-ai-quiverai/Porting/map.json and the package test suite. Matching-release comparison for 2.0.95 to 2.0.103. |
+| `@ai-sdk/replicate` | `3.0.102` | Packages/swift-ai-replicate/Porting/map.json and the package test suite. Matching-release comparison for 3.0.95 to 3.0.102. |
+| `@ai-sdk/revai` | `3.0.99` | Packages/swift-ai-revai/Porting/map.json and the package test suite. Matching-release comparison for 3.0.92 to 3.0.99. |
+| `@ai-sdk/togetherai` | `3.0.115` | Packages/swift-ai-togetherai/Porting/map.json and the package test suite. Matching-release comparison for 3.0.108 to 3.0.115. |
+| `@ai-sdk/topaz` | `3.0.46` | Packages/swift-ai-topaz/Porting/map.json and the package test suite. Matching-release comparison for 3.0.39 to 3.0.46. |
+| `@ai-sdk/typesafe-ai` | `3.0.59` | Packages/swift-ai-typesafe-ai/Porting/map.json and the package test suite. Matching-release comparison for 3.0.51 to 3.0.59. |
 | `@ai-sdk/vercel` | `3.0.30` | `AIProviders.vercel`, `VercelProvider`, `ProviderRegistryVercelTests.swift` |
-| `@ai-sdk/voyage` | `2.0.94` | `AIProviders.voyage`, `VoyageEmbeddingModel`, `VoyageRerankingModel`, `VoyageProviderOptionSchemaTests.swift`; 2026-12-13 delta: Docs/Archive/WeeklyUpstreamAudit20261213.json |
-| `@ai-sdk/xai` | `5.0.62` | `AIProviders.xAI`, `XAIResponses.swift`, `XAIResponsesBatchLanguageModel.swift`, `XAITools`, `XAIImageModel`, `XAIVideoModel`, `XAIProviderTests.swift`, `ProviderGroupBUpstreamParity20260831Tests.swift`; 2026-12-13 delta: Docs/Archive/WeeklyUpstreamAudit20261213.json |
-| `@ai-sdk/zai` | `3.0.69` | `AIProviders.zai`, `ZAIProvider`, `ZAILanguageModel`, `ZAIProviderTests.swift`; 2026-12-13 delta: Docs/Archive/WeeklyUpstreamAudit20261213.json |
-| `@ai-sdk/tencent` | `3.0.16` | Packages/swift-ai-tencent/Porting/upstream-tests.json; Packages/swift-ai-tencent/Porting/integration.json; 2026-12-13 delta: Docs/Archive/WeeklyUpstreamAudit20261213.json |
-| `@ai-sdk/parallel` | `3.0.20` | Packages/swift-ai-parallel/Porting/map.json; Packages/swift-ai-parallel/Porting/integration.json; ParallelRequestUpstreamTests.swift; ParallelResponseUpstreamTests.swift; 2026-12-13 delta: Docs/Archive/WeeklyUpstreamAudit20261213.json |
-| `@ai-sdk/scaledown` | `3.0.12` | Packages/swift-ai-scaledown/Porting/upstream-tests.json; ScaleDownDecisionUpstreamTests.swift; ScaleDownExtractionUpstreamTests.swift; ScaleDownNativeTests.swift; 2026-12-13 delta: Docs/Archive/WeeklyUpstreamAudit20261213.json |
-| `@ai-sdk/liquid` | `3.0.10` | Packages/swift-ai-liquid/Porting/map.json; Packages/swift-ai-liquid/Porting/upstream-tests.json; Liquid*UpstreamTests.swift; 2026-12-13 delta: Docs/Archive/WeeklyUpstreamAudit20261213.json |
-| `@ai-sdk/subquadratic` | `3.0.7` | Packages/swift-ai-subquadratic/Porting/upstream-tests.json; 2026-12-13 delta: Docs/Archive/WeeklyUpstreamAudit20261213.json |
-| `@ai-sdk/inworld` | `3.0.1` | Packages/swift-ai-inworld/Porting/upstream-tests.json |
+| `@ai-sdk/voyage` | `2.0.101` | Packages/swift-ai-voyage/Porting/map.json and the package test suite. Matching-release comparison for 2.0.94 to 2.0.101. |
+| `@ai-sdk/xai` | `5.0.70` | Packages/swift-ai-xai/Porting/map.json and the package test suite. Matching-release comparison for 5.0.62 to 5.0.70. |
+| `@ai-sdk/zai` | `3.0.76` | Packages/swift-ai-zai/Porting/map.json and the package test suite. Matching-release comparison for 3.0.69 to 3.0.76. |
+| `@ai-sdk/tencent` | `3.0.23` | Packages/swift-ai-tencent/Porting/map.json and the package test suite. Matching-release comparison for 3.0.16 to 3.0.23. |
+| `@ai-sdk/parallel` | `3.0.27` | Packages/swift-ai-parallel/Porting/map.json and the package test suite. Matching-release comparison for 3.0.20 to 3.0.27. |
+| `@ai-sdk/scaledown` | `3.0.19` | Packages/swift-ai-scaledown/Porting/map.json and the package test suite. Matching-release comparison for 3.0.12 to 3.0.19. |
+| `@ai-sdk/liquid` | `3.0.17` | Packages/swift-ai-liquid/Porting/map.json and the package test suite. Matching-release comparison for 3.0.10 to 3.0.17. |
+| `@ai-sdk/subquadratic` | `3.0.15` | Packages/swift-ai-subquadratic/Porting/map.json and the package test suite. Matching-release comparison for 3.0.7 to 3.0.15. |
+| `@ai-sdk/inworld` | `3.0.8` | Packages/swift-ai-inworld/Porting/map.json and the package test suite. Matching-release comparison for 3.0.1 to 3.0.8. |
+| `@ai-sdk/meta` | `3.0.10` | Packages/swift-ai-meta/Porting/upstream-tests.json |

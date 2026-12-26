@@ -21,7 +21,7 @@ import Testing
     #expect(requests.count == 2)
     #expect(requests[0].url.absoluteString == "https://api.rev.ai/speechtotext/v1/jobs")
     #expect(requests[0].headers["authorization"] == "Bearer rev-key")
-    #expect(requests[0].headers["user-agent"] == "ai-sdk-revai/3.0.92")
+    #expect(requests[0].headers["user-agent"] == "ai-sdk-revai/3.0.99")
     #expect(requests[0].headers["content-type"]?.hasPrefix("multipart/form-data; boundary=SwiftAISDK-") == true)
     let form = String(data: try #require(requests[0].body), encoding: .utf8) ?? ""
     #expect(form.contains("name=\"media\"; filename=\"audio.wav\""))
@@ -58,8 +58,8 @@ import Testing
     #expect(requests[0].headers["authorization"] == "Bearer rev-key")
     #expect(requests[0].headers["custom-provider-header"] == "provider-header-value")
     #expect(requests[0].headers["Custom-Request-Header"] == "request-header-value")
-    #expect(requests[0].headers["user-agent"] == "CustomApp/1.0 ai-sdk-revai/3.0.92")
-    #expect(requests[1].headers["user-agent"] == "CustomApp/1.0 ai-sdk-revai/3.0.92")
+    #expect(requests[0].headers["user-agent"] == "CustomApp/1.0 ai-sdk-revai/3.0.99")
+    #expect(requests[1].headers["user-agent"] == "CustomApp/1.0 ai-sdk-revai/3.0.99")
     #expect(requests[1].headers["custom-provider-header"] == "provider-header-value")
 }
 
@@ -686,7 +686,7 @@ private func revAIUpstreamCustomModel(transport: any AITransport, currentDate: @
     #expect(headers["content-type"]?.hasPrefix("multipart/form-data; boundary=") == true)
     #expect(headers["custom-provider-header"] == "provider-header-value")
     #expect(headers["custom-request-header"] == "request-header-value")
-    #expect(headers["user-agent"]?.contains("ai-sdk-revai/3.0.92") == true)
+    #expect(headers["user-agent"]?.contains("ai-sdk-revai/3.0.99") == true)
 }
 
 @Test func revAIUpstreamExtractsTheTranscriptionText() async throws {
@@ -839,4 +839,54 @@ private func revAIUpstreamCustomModel(transport: any AITransport, currentDate: @
     #expect(spanning.segments.map(\.endSecond) == [3, 4])
     #expect(spanning.durationInSeconds == 4)
     #expect(spanning.text == "firstloose second")
+}
+
+
+@Test func revAIPollTimeoutStaysOutOfJobConfiguration() async throws {
+    let transport = RecordingTransport(responses: try (0..<5).flatMap { _ in try revAIUpstreamFixtureResponses() })
+    let model = try AIProviders.revAI(configuration: .init(apiKey: "test-api-key", transport: transport)).transcriptionModel("machine")
+    let audio = try revAIUpstreamAudioData()
+    for options: JSONValue in [["pollTimeoutMs": 120000], [:], [:], ["language": "fr"], ["pollTimeoutMs": 120000, "language": "fr"]] {
+        _ = try await model.transcribe(.init(audio: audio, mimeType: "audio/wav", providerOptions: ["revai": options]))
+    }
+    let calls = await transport.requests()
+    let configs = try stride(from: 0, to: calls.count, by: 3).map { try #require(revAIMultipartPart(calls[$0].body, name: "config")) }
+    #expect(configs[0] == #"{"transcriber":"machine"}"#)
+    #expect(configs[1].contains(#""language":"en""#))
+    #expect(configs[2] == configs[1])
+    #expect(configs[3].contains(#""language":"fr""#))
+    #expect(configs[4] == configs[3])
+    await #expect(throws: AIError.self) {
+        _ = try await model.transcribe(.init(audio: audio, mimeType: "audio/wav", providerOptions: ["revai": ["pollTimeoutMs": 0]]))
+    }
+    #expect(await transport.requests().count == 15)
+}
+
+@Test(arguments: [false, true]) func revAIPollTimeoutControlsStatusChecks(extended: Bool) async throws {
+    let pending = jsonResponse(#"{"id":"job","status":"in_progress"}"#)
+    let transport = RecordingTransport(responses: [pending, pending, jsonResponse(#"{"id":"job","status":"transcribed"}"#), jsonResponse(#"{"monologues":[]}"#)])
+    let http = AIProviderHTTPClient(providerID: "revai", transport: transport, url: { _, path in try requireURL("https://api.rev.ai" + path) })
+    let time = NSLock()
+    let clock = RevAIPollClock()
+    let model = RevAITranscriptionModel(modelID: "machine", config: .init(http: http, baseURL: "https://api.rev.ai"),
+                                         currentDate: { Date() }, uptime: { time.withLock { clock.tick() } })
+    let options: [String: JSONValue] = extended ? ["revai": ["pollTimeoutMs": 120000, "language": "fr"]] : [:]
+    let request = AudioTranscriptionRequest(audio: try revAIUpstreamAudioData(), mimeType: "audio/wav", providerOptions: options)
+    if extended {
+        #expect(try await model.transcribe(request).text == "")
+    } else {
+        await #expect(throws: AIError.invalidResponse(provider: "revai.transcription", message: "Transcription job polling timed out")) {
+            _ = try await model.transcribe(request)
+        }
+    }
+    let calls = await transport.requests()
+    #expect(calls.filter { $0.url.path.hasSuffix("/jobs/job") }.count == (extended ? 2 : 1))
+}
+
+private final class RevAIPollClock: @unchecked Sendable {
+    private var calls = 0
+    func tick() -> UInt64 {
+        calls += 1
+        return calls <= 2 ? 0 : 61_000_000_000
+    }
 }

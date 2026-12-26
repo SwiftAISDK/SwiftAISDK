@@ -5,6 +5,13 @@ import SwiftAIProviderUtilities
 
 
 public enum AnthropicTools {
+    public static func wait_20261101(maxWaitSeconds: Int? = nil) -> JSONValue {
+        var args: [String: JSONValue] = [:]
+        if let maxWaitSeconds { args["maxWaitSeconds"] = .number(Double(maxWaitSeconds)) }
+        return providerTool(id: "anthropic.wait_20261101", name: "wait", args: args,
+                            inputSchema: ["type": "object", "properties": ["timeout_seconds": ["type": "number", "minimum": 0]]])
+    }
+
     public static func advisor_20260301(model: String, maxUses: Int? = nil, maxTokens: Int? = nil, caching: JSONValue? = nil) -> JSONValue {
         providerTool(id: "anthropic.advisor_20260301", name: "advisor", args: JSONValue.object([
             "model": .string(model),
@@ -457,6 +464,7 @@ public enum AnthropicTools {
 }
 
 public final class AnthropicLanguageModel: LanguageModel, @unchecked Sendable {
+    public var telemetryRedactor: AITelemetryRedactor? { anthropicRedactRequestTelemetry }
     public let providerID: String
     public let modelID: String
     public let supportedURLs: [String: [AISupportedURLPattern]]
@@ -485,7 +493,8 @@ public final class AnthropicLanguageModel: LanguageModel, @unchecked Sendable {
         "anthropic.web_fetch_20260318": "web_fetch",
         "anthropic.tool_search_regex_20251119": "tool_search_tool_regex",
         "anthropic.tool_search_bm25_20251119": "tool_search_tool_bm25",
-        "anthropic.advisor_20260301": "advisor"
+        "anthropic.advisor_20260301": "advisor",
+        "anthropic.wait_20261101": "wait"
     ]
 
     public init(
@@ -530,12 +539,17 @@ public final class AnthropicLanguageModel: LanguageModel, @unchecked Sendable {
         let response = try await config.transport.send(httpRequest)
         guard (200..<300).contains(response.statusCode) else {
             throw anthropicHTTPStatusError(provider: providerID, response: response)
+                .withAnthropicMCPRequestBody(.object(body))
         }
         let raw = try response.jsonValue()
         try anthropicValidateFallbackContent(raw["content"], providerID: providerID)
         try anthropicValidateToolsetBlocks(raw["content"]?.arrayValue ?? [], tools: preparedRequest.preparedTools, providerID: providerID)
+        let failed = raw["stop_reason"] == "schema_enforcement_failed"
+        let content = failed ? JSONValue.array((raw["content"]?.arrayValue ?? []).filter {
+            $0["type"] != "tool_use" && $0["type"] != "text"
+        }) : raw["content"]
         let generatedContent = anthropicGeneratedContent(
-            from: raw["content"],
+            from: content,
             providerID: providerID,
             citationDocuments: anthropicCitationDocuments(from: request.messages),
             usesJSONToolResponseFormat: preparedRequest.usesJSONToolResponseFormat,
@@ -543,7 +557,7 @@ public final class AnthropicLanguageModel: LanguageModel, @unchecked Sendable {
             markCodeExecutionDynamic: preparedRequest.markCodeExecutionDynamic,
             stopReason: raw["stop_reason"]?.stringValue
         )
-        guard let text = generatedContent.text else {
+        guard let text = generatedContent.text ?? (failed ? "" : nil) else {
             throw AIError.invalidResponse(provider: providerID, message: "No text block found in Anthropic response.")
         }
         return TextGenerationResult(
@@ -593,14 +607,24 @@ public final class AnthropicLanguageModel: LanguageModel, @unchecked Sendable {
                         throw anthropicHTTPStatusError(
                             provider: providerID,
                             response: try await bufferedHTTPResponse(from: response, request: httpRequest)
-                        )
+                        ).withAnthropicMCPRequestBody(.object(body))
                     }
                     let responseHead = httpResponseHead(from: response, request: httpRequest)
                     var hasUnfinishedOutput = false
                     var hasStreamError = false
                     var lastFinishUsage: TokenUsage?
                     var lastFinishMetadata: [String: JSONValue] = [:]
+                    let strict = anthropicUsesStrictSchemaEnforcement(modelID) && preparedRequest.preparedTools.contains { $0["strict"] == true }
+                    var deferred: [LanguageStreamPart] = []
                     func emit(_ part: LanguageStreamPart) {
+                        if strict {
+                            switch part {
+                            case .toolCall, .textStart, .textDelta, .textDeltaPart, .textEnd, .textEndWithCitations:
+                                deferred.append(part)
+                                return
+                            default: break
+                            }
+                        }
                         switch part {
                         case let .textDelta(delta), let .reasoningDelta(delta),
                              let .textDeltaPart(_, delta, _), let .reasoningDeltaPart(_, delta, _),
@@ -687,8 +711,9 @@ public final class AnthropicLanguageModel: LanguageModel, @unchecked Sendable {
                                 ))
                                 break
                             }
-                            throw anthropicStreamError(from: raw, provider: providerID, headers: response.headers)
+                            let failure = anthropicStreamError(from: raw, provider: providerID, headers: response.headers)
                                 ?? AIError.invalidResponse(provider: providerID, message: providerError.message)
+                            throw failure.withAnthropicMCPRequestBody(.object(body))
                         }
                         switch raw["type"]?.stringValue {
                         case "ping":
@@ -798,6 +823,9 @@ public final class AnthropicLanguageModel: LanguageModel, @unchecked Sendable {
                         }
                         if let validationError = toolCalls.validationError { throw validationError }
                         if raw["type"]?.stringValue == "message_stop" {
+                            if finishReason == "length" {
+                                for part in toolCalls.finishIncompleteCalls() { emit(part) }
+                            }
                             for source in streamingSources.finishSources() {
                                 emit(.source(source))
                             }
@@ -807,6 +835,10 @@ public final class AnthropicLanguageModel: LanguageModel, @unchecked Sendable {
                             for part in jsonToolText.finishParts() {
                                 emit(part)
                             }
+                            if strict && finishReason != "error" {
+                                for part in deferred { continuation.yield(part) }
+                            }
+                            deferred.removeAll()
                             emit(.finishMetadata(
                                 reason: finishReason ?? "other",
                                 usage: finishUsage,
@@ -987,6 +1019,14 @@ public final class AnthropicLanguageModel: LanguageModel, @unchecked Sendable {
             capabilities: capabilities,
             warnings: &warnings
         )
+        let strictSchemaEnforcement = anthropicUsesStrictSchemaEnforcement(modelID)
+        if strictSchemaEnforcement {
+            var thinking = body["thinking"]?.objectValue ?? [:]
+            thinking["type"] = "adaptive"
+            if thinking["block_binding"] == nil { thinking["block_binding"] = ["prefix_mismatch_behavior": "drop_block"] }
+            body["thinking"] = .object(thinking)
+            for beta in anthropicAutomaticBetas(from: body) where !betas.contains(beta) { betas.append(beta) }
+        }
         anthropicApplyDisabledThinkingEffortLimit(
             to: &body,
             modelID: modelID,
@@ -1002,8 +1042,12 @@ public final class AnthropicLanguageModel: LanguageModel, @unchecked Sendable {
             usesJSONResponseTool = false
         }
         let requestedToolChoice = request.toolChoice ?? providerOptions.toolChoice
-        let selectedTools = usesJSONResponseTool ? request.tools.filter { name, _ in
-            requestedToolChoice?["type"]?.stringValue != "none"
+        let selectedTools = usesJSONResponseTool ? request.tools.filter { name, declaration in
+            if declaration["id"] == "anthropic.wait_20261101", requestedToolChoice?["type"] == "tool" {
+                let selected = requestedToolChoice?["toolName"]?.stringValue ?? requestedToolChoice?["name"]?.stringValue ?? ""
+                return request.tools[selected]?["providerOptions"]?["anthropic"]?["async"] == true
+            }
+            return requestedToolChoice?["type"]?.stringValue != "none"
                 && (requestedToolChoice?["type"]?.stringValue != "tool" || requestedToolChoice?["toolName"]?.stringValue == name || requestedToolChoice?["name"]?.stringValue == name)
         } : request.tools
         let preparedTools = try anthropicPrepareTools(
@@ -1012,6 +1056,7 @@ public final class AnthropicLanguageModel: LanguageModel, @unchecked Sendable {
             disableParallelToolUse: providerOptions.disableParallelToolUse,
             supportsStructuredOutput: usesJSONResponseTool ? false : supportsStructuredOutput,
             supportsStrictTools: supportsStrictToolDefinitions,
+            strictSchemaEnforcement: strictSchemaEnforcement,
             defaultEagerInputStreaming: eagerInputStreaming,
             rejectsForcedToolUse: capabilities.rejectsForcedToolUse || body["thinking"]?["type"]?.stringValue == "enabled",
             cacheNamespace: policy.metadataNamespace,
@@ -1020,6 +1065,21 @@ public final class AnthropicLanguageModel: LanguageModel, @unchecked Sendable {
         )
         if !preparedTools.tools.isEmpty {
             body["tools"] = .array(preparedTools.tools)
+        }
+        let hasWait = preparedTools.tools.contains { $0["type"] == "wait_20261101" }
+        if hasWait && anthropicModelCapabilities(for: modelID)?.endpoints["messages"]?.capabilities["tools"]?["async"] == false {
+            throw AIError.invalidArgument(argument: "tools", message: "Model \(modelID) does not support async tools.")
+        }
+        if !hasWait && thread?["type"] != "continue" && prompt.messages.contains(where: { message in
+            (message["content"]?.arrayValue ?? []).contains { $0["type"] == "tool_result" && $0["status"] == "running" }
+        }) {
+            throw AIError.invalidArgument(argument: "tools", message: "Running tool results require anthropic.tools.wait_20261101() in tools.")
+        }
+        if !hasWait && preparedTools.tools.contains(where: { tool in
+            guard let name = tool["name"]?.stringValue, tool["input_schema"] != nil else { return false }
+            return request.tools[name]?["providerOptions"]?["anthropic"]?["async"] == true
+        }) {
+            throw AIError.invalidArgument(argument: "tools", message: "Async tools require anthropic.tools.wait_20261101() in tools.")
         }
         if let toolChoice = preparedTools.toolChoice {
             body["tool_choice"] = toolChoice
@@ -1222,9 +1282,10 @@ public final class AnthropicLanguageModel: LanguageModel, @unchecked Sendable {
             )
             if message.role == .assistant,
                converted["content"]?.arrayValue?.isEmpty == true {
-                // Upstream still has an (empty) assistant block here, so the user
-                // messages around it stay separate instead of being combined.
-                separatesUserBlocks = true
+                // A running result can be replaced in the same user block when
+                // an empty assistant turn was omitted from the wire.
+                let previous = conversation.last?["content"]?.arrayValue ?? []
+                separatesUserBlocks = !previous.contains { $0["type"] == "tool_result" && $0["status"] == "running" }
                 continue
             }
             let startsNewBlock = separatesConversationBlocks || (separatesUserBlocks && message.role != .assistant)
@@ -1352,7 +1413,8 @@ public final class AnthropicLanguageModel: LanguageModel, @unchecked Sendable {
         var hasReferences = false
         for change in toolChanges {
             if let tool = change.tool {
-                if tool["type"]?.stringValue == "provider", tool["id"]?.stringValue?.hasPrefix("anthropic.computer_") == true {
+                if tool["type"] == "provider", let id = tool["id"]?.stringValue,
+                   id.hasPrefix("anthropic.computer_") || id == "anthropic.wait_20261101" {
                     warnings.append(AIWarning(type: "other", message: "The tool '\(tool["name"]?.stringValue ?? "computer")' cannot be added by value in a tool change. Declare it in the tools option and add it by reference with toolName. The tool change has been ignored."))
                     continue
                 }
@@ -1394,7 +1456,18 @@ public final class AnthropicLanguageModel: LanguageModel, @unchecked Sendable {
             conversation.append(message)
             return
         }
-        let mergedContent = (last["content"]?.arrayValue ?? []) + (message["content"]?.arrayValue ?? [])
+        var mergedContent = last["content"]?.arrayValue ?? []
+        for block in message["content"]?.arrayValue ?? [] {
+            if role == "user", block["type"] == "tool_result",
+               let id = block["tool_use_id"]?.stringValue,
+               let index = mergedContent.firstIndex(where: {
+                   $0["type"] == "tool_result" && $0["status"] == "running" && $0["tool_use_id"]?.stringValue == id
+               }) {
+                mergedContent[index] = block
+            } else {
+                mergedContent.append(block)
+            }
+        }
         lastObject["content"] = .array(mergedContent)
         conversation[conversation.count - 1] = .object(lastObject)
     }
@@ -1735,7 +1808,12 @@ public final class AnthropicLanguageModel: LanguageModel, @unchecked Sendable {
                     "tool_use_id": .string(result.toolCallID),
                     "content": converted.content
                 ]
-                if converted.isError {
+                if let status = result.providerMetadata["anthropic"]?["status"]?.stringValue {
+                    guard ["running", "completed", "failed"].contains(status) else {
+                        throw AIError.invalidArgument(argument: "providerOptions.anthropic.status", message: "Invalid Anthropic tool result status.")
+                    }
+                    block["status"] = .string(status)
+                } else if converted.isError {
                     block["is_error"] = true
                 }
                 if let toolsetName = anthropicToolsetName(from: result.providerMetadata, providerID: providerID) {

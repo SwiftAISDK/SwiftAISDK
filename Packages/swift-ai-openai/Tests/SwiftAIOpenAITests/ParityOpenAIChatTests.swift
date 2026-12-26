@@ -24,6 +24,59 @@ private func parityChatRequest(
 }
 
 private let parityChatHello: [AIMessage] = [.user("Hello")]
+
+@Test(arguments: ["gpt-5.5", "gpt-5.6", "custom-model"])
+func parityOpenAIPromptCacheBreakpointSupport(_ modelID: String) async throws {
+    let cache: JSONValue = ["mode": "explicit"]
+    let request = LanguageModelRequest(messages: [.init(role: .user, content: [
+        .text("Hello", providerMetadata: ["openai": ["promptCacheBreakpoint": cache]])
+    ])])
+    let (chat, warnings) = try await parityChatRequest(modelID, request)
+    let transport = RecordingTransport(response: jsonResponse(#"{"id":"resp-1","status":"completed","output_text":"Hello"}"#))
+    let provider = try AIProviders.openAI(configuration: .init(apiKey: "test-key", transport: transport))
+    let result = try await provider.responses(modelID).generate(request)
+    let responses = try decodeJSONBody(#require(await transport.requests().first?.body))
+    if modelID == "gpt-5.5" {
+        let expected = AIWarning(type: "unsupported", feature: "promptCacheBreakpoint",
+            message: "This model does not support prompt cache breakpoints, so they were not sent.")
+        #expect(warnings == [expected])
+        #expect(result.warnings == [expected])
+        #expect(chat["messages"] == [["role": "user", "content": "Hello"]])
+        #expect(responses["input"] == [["role": "user", "content": [["type": "input_text", "text": "Hello"]]]])
+    } else {
+        #expect(warnings.isEmpty)
+        #expect(result.warnings.isEmpty)
+        #expect(chat["messages"]?[0]?["content"] == [["type": "text", "text": "Hello", "prompt_cache_breakpoint": cache]])
+        #expect(responses["input"]?[0]?["content"] == [["type": "input_text", "text": "Hello", "prompt_cache_breakpoint": cache]])
+    }
+}
+
+@Test func parityOpenAIChatPreservesExplicitPromptCacheBreakpoints() async throws {
+    let cache: JSONValue = ["mode": "explicit"]
+    let options: [String: JSONValue] = ["openai": ["promptCacheBreakpoint": cache]]
+    let (body, _) = try await parityChatRequest("gpt-5.6", .init(messages: [
+        .init(role: .system, content: [.text("Instructions")], providerMetadata: options),
+        .init(role: .user, content: [
+            .text("Hello", providerMetadata: options),
+            .imageURL("https://example.com/image.png", providerMetadata: options),
+            .data(mimeType: "audio/wav", data: Data([0, 1, 2, 3]), providerMetadata: options),
+            .providerReference(mimeType: "application/pdf", reference: ["openai": "file-pdf-123"], providerMetadata: options)
+        ]),
+        .init(role: .assistant, content: [.text("Cached assistant content", providerMetadata: options)]),
+        .init(role: .tool, content: [.toolResult(.init(toolCallID: "cached-tool", toolName: "cached-tool",
+            result: "Cached tool content", modelOutput: ["type": "text", "value": "Cached tool content", "providerOptions": .object(options)]))])
+    ]))
+    let messages = try #require(body["messages"]?.arrayValue)
+    #expect(messages[0]["content"] == [["type": "text", "text": "Instructions", "prompt_cache_breakpoint": cache]])
+    #expect(messages[1]["content"] == [
+        ["type": "text", "text": "Hello", "prompt_cache_breakpoint": cache],
+        ["type": "image_url", "image_url": ["url": "https://example.com/image.png"], "prompt_cache_breakpoint": cache],
+        ["type": "input_audio", "input_audio": ["data": "AAECAw==", "format": "wav"], "prompt_cache_breakpoint": cache],
+        ["type": "file", "file": ["file_id": "file-pdf-123"], "prompt_cache_breakpoint": cache]
+    ])
+    #expect(messages[2]["content"] == [["type": "text", "text": "Cached assistant content", "prompt_cache_breakpoint": cache]])
+    #expect(messages[3]["content"] == [["type": "text", "text": "Cached tool content", "prompt_cache_breakpoint": cache]])
+}
 private let parityChatHelloJSON: JSONValue = .array([.object(["role": "user", "content": "Hello"])])
 
 @Test(arguments: ["gpt-4o-search-preview", "gpt-4o-mini-search-preview", "gpt-4o-mini-search-preview-2025-03-11"])
@@ -284,4 +337,51 @@ func parityOpenAIChatMapsUnsupportedGPT6ReasoningToLowest(reasoning: String) asy
     ))
     #expect(body["tools"] == [["type": "function", "function": ["name": "test-tool", "parameters": schema]]])
     #expect(body["tool_choice"] == ["type": "function", "function": ["name": "test-tool"]])
+}
+
+@Test func openAIRegionalModelAndCachePolicies() {
+    for (name, expected) in [("global.openai.gpt-5.6-sol", true), ("us.openai.gpt-6.1-sol", true),
+        ("openai.gpt-5.6-sol", true), ("global.openai.gpt-4o", false),
+        ("eu.openai.gpt-5-chat-latest", false), ("custom.openai.gpt-5.6-sol", false)] {
+        #expect(openAILanguageModelCapabilities(name).isReasoningModel == expected)
+    }
+    for model in ["gpt-6.3-astra", "gpt-6-sol", "gpt-6-sol-2026-09-01", "gpt-5.6", "gpt-5.6-luna",
+                  "gpt-5.5", "gpt-5.5-2026-04-23", "gpt-5", "gpt-4.1-mini", "gpt-4o", "o4-mini"] {
+        let enabled = model.hasPrefix("gpt-6") || model.hasPrefix("gpt-5.6")
+        for endpoint in ["responses", "chat"] {
+            let caps = openaiModelCapabilities(model)?.endpoints[endpoint]?.capabilities
+            if caps != nil { #expect(caps?["promptCache"]?["breakpoints"]?.boolValue == enabled) }
+        }
+    }
+    #expect(openaiModelCapabilities("gpt-5.6")?.endpoints["responses"]?.capabilities["promptCache"]?["breakpoints"] == true)
+    #expect(openaiModelCapabilities("gpt-5.5")?.endpoints["chat"]?.capabilities["promptCache"]?["breakpoints"] == false)
+}
+
+@Test func openAIWireBreakpointsAreRemovedOnceWithoutEditingData() {
+    let block: JSONValue = ["type": "input_text", "text": "ok", "prompt_cache_breakpoint": ["mode": "explicit"]]
+    let arguments: JSONValue = ["prompt_cache_breakpoint": "user data"]
+    let input: [JSONValue] = [["content": [block, block]], ["output": [block], "arguments": arguments]]
+    var warnings: [AIWarning] = []
+    let filtered = openAIWithoutPromptCacheBreakpoints(input, chat: false, warnings: &warnings)
+    let clean: JSONValue = ["type": "input_text", "text": "ok"]
+    #expect(filtered == [["content": [clean, clean]], ["output": [clean], "arguments": arguments]])
+    #expect(warnings.map(\.feature) == ["promptCacheBreakpoint"])
+    #expect(input[0]["content"]?[0] == block)
+    warnings.removeAll()
+    #expect(openAIWithoutPromptCacheBreakpoints(filtered, chat: false, warnings: &warnings) == filtered)
+    #expect(warnings.isEmpty)
+}
+
+@Test func openAIResponsesOptionsFollowNamespacePriority() throws {
+    let open: JSONValue = ["imageDetail": "low", "promptCacheBreakpoint": ["mode": "explicit"]]
+    let azure: JSONValue = ["imageDetail": "high", "promptCacheBreakpoint": ["mode": "azure"]]
+    for (namespace, metadata, expected) in [
+        ("azure", ["openai": open, "azure": azure], azure),
+        ("azure", ["openai": open, "azure": ["other": true]], open),
+        ("custom", ["openai": open], .null), ("openai", ["azure": azure], .null)] {
+        let input = AIContentPart.imageURL("https://example.com/a.png", providerMetadata: metadata)
+        let result = try openAIResponsesInputContentPart((0, input), providerID: namespace + ".responses")
+        #expect(result?["prompt_cache_breakpoint"] == expected["promptCacheBreakpoint"])
+        #expect(result?["detail"] == expected["imageDetail"])
+    }
 }

@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "package": "swift-ai-amazon-bedrock",
+  "upstream": "@ai-sdk/amazon-bedrock",
+  "version": "5.0.172",
+  "testRef": "a57710c493348f2f5f67140938910ea2d23fbfee",
+  "archiveIntegrity": "sha512-WkARY3m82J61pmM8X6tb1k9Cu74dnSzp0G9GWjMRi/4Zemz0jUV5RV6aCPxolp5StHw0rZLi6svvu5UdT2a96g==",
+  "archiveSHA256": "ab4504a82792390597ee8526e6b48a8cf66113721f87284f7243132442d2827a",
+  "scope": "Matching-release changes and previously unmapped tests reviewed in this pass. The dated audit retains unchanged file hashes, historical evidence boundaries and downstream owners.",
+  "testDispositions": [
+    {
+      "path": "packages/amazon-bedrock/src/amazon-bedrock-chat-language-model.test.ts",
+      "sha256": "26b071928627a06055349179a6bcd8685bea2981c1e3fba14933ac35c9d9b0fd",
+      "disposition": "translated-delta",
+      "swiftTests": [
+        "Packages/swift-ai-amazon-bedrock/Tests/SwiftAIAmazonBedrockTests/Weekly20261114FableTests.swift"
+      ],
+      "detail": "Converse supports Claude Opus and Sonnet 5.6 adaptive thinking, prefix recovery, strict schemas and final stop gating. Preserve both tool results before attachments, warn for omitted custom parts and use UTF-8 text for cited plain documents."
+    },
+    {
+      "path": "packages/amazon-bedrock/src/convert-to-amazon-bedrock-chat-messages.test.ts",
+      "sha256": "253e2b28add7bcec57a53014d8b9f1cef48f141670c0d87d5dd9691f12bff9e4",
+      "disposition": "translated-delta",
+      "swiftTests": [
+        "Packages/swift-ai-amazon-bedrock/Tests/SwiftAIAmazonBedrockTests/AmazonBedrockTests.swift",
+        "Packages/swift-ai-amazon-bedrock/Tests/SwiftAIAmazonBedrockTests/Weekly20261114FableTests.swift"
+      ],
+      "detail": "Converse supports Claude Opus and Sonnet 5.6 adaptive thinking, prefix recovery, strict schemas and final stop gating. Preserve both tool results before attachments, warn for omitted custom parts and use UTF-8 text for cited plain documents."
+    }
+  ],
+  "fixtures": []
+}

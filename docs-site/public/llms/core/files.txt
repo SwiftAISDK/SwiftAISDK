@@ -152,3 +152,18 @@ can read each URL directly. Returning `nil` for a prompt URL keeps the URL in th
 request; generated files must resolve to bytes. Decision and extraction calls
 accept the same `download` callback. Untrusted URLs keep the transport's
 connect-time DNS validation and redirect protections.
+
+## Streaming binary fields in JSON
+
+`AIJSONBinaryFieldScanner` in SwiftAIProviderUtilities extracts canonical
+base64 values as bytes at selected paths. Push network chunks in order, then
+finish once and parse the resulting document. The default threshold is 64 KiB.
+Unmatched, escaped or malformed fields remain in the JSON for ordinary parsing.
+
+```swift
+var scanner = try AIJSONBinaryFieldScanner(paths: ["images[*].data"])
+for try await chunk in bodyChunks {
+    scanner.push(chunk)
+}
+let value = try scanner.finish().parsed()
+```

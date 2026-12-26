@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "package": "swift-ai-core",
+  "upstream": "@ai-sdk/provider",
+  "version": "4.0.43",
+  "testRef": "187b1b2b9cc07f4eee90acd186cad2ec6fe4bf04",
+  "archiveIntegrity": "sha512-DjOYOdZ3dzi5aexmgNpea2TXVOCFqgnfpMmOovSzo8QOXwVLHI4PiG6Xm6YPL283bcPzJ/lfv1QTtdD0HnzTmg==",
+  "archiveSHA256": "4f8074f94e75fbdfa4448cb4db95ba112a836c82720dc7cc1419c9d450ab0fc5",
+  "scope": "Matching-release changes and previously unmapped tests reviewed in this pass. The dated audit retains unchanged file hashes, historical evidence boundaries and downstream owners.",
+  "testDispositions": [
+    {
+      "path": "packages/provider/src/serializable-value/is-serializable-value.test.ts",
+      "sha256": "a3bcb8cd958ee50f3b8aec817595dcd2f792ac25023f3a1463adc9bbe5adf67b",
+      "disposition": "translated-with-js-exclusions",
+      "swiftTests": [
+        "Packages/swift-ai-core/Tests/SwiftAIProviderTests/SerializableValueTests.swift"
+      ],
+      "exclusion": "Test primitives, special numbers, arrays, dictionaries, sets, binary views and rejection of classes. Symbol keys, prototypes and JavaScript accessors are platform-specific."
+    },
+    {
+      "path": "packages/provider/src/serializable-value/serializable-value.test-d.ts",
+      "sha256": "4a1cbf2f9b8d24ca72977bae703a67575a19e2b895215a805c57d9d1eb5e291a",
+      "disposition": "type-only",
+      "swiftTests": [],
+      "exclusion": "The delta checks TypeScript inference at compile time. It has no Swift runtime equivalent."
+    }
+  ],
+  "fixtures": []
+}
