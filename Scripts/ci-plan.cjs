@@ -11,7 +11,7 @@ function plan(files, data, scope = '') {
   if (swift) all();
   for (const file of files) {
     const packageCode = /^Packages\/([^/]+)\/(Sources\/|Tests\/|Package\.swift$)/.exec(file);
-    const common = /^(Package\.swift|Porting\/packages\.json|Scripts\/lib\/(development|generate)\.cjs)$/.test(file);
+    const common = /^(Package\.swift|Porting\/packages\.json|Scripts\/lib\/(compatibility|development|generate)\.cjs)$/.test(file);
     if (packageCode) {
       swift = true;
       if (data.catalog.packages.some(p => p.id === packageCode[1] && p.state === 'extracted')) selected.add(packageCode[1]);

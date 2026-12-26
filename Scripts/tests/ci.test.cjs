@@ -27,6 +27,14 @@ test('core contracts select all packages; facade tests select only the facade', 
   assert.equal(result.swift, true);
   assert.equal(result.packages, '');
 });
+test('the compatibility generator changes the Swift facade and the complete SDK build', () => {
+  const result = plan(['Scripts/lib/compatibility.cjs'], data);
+  assert.equal(result.swift, true);
+  assert.equal(result.docs, true);
+  assert.equal(result.tools, true);
+  assert.deepEqual(result.packages.split(',').sort(), extractedPackageIDs);
+});
+
 test('workflow changes and explicit docs runs do not trigger SDK tests', () => {
   assert.deepEqual(plan(['.github/workflows/docs.yml'], data), {swift:false, docs:true, tools:true, packages:''});
   assert.deepEqual(plan([], data, 'docs'), {swift:false, docs:true, tools:false, packages:''});

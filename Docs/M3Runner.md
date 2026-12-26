@@ -76,6 +76,10 @@ CryptoKit with the pinned 6.3.3 compiler. The existing Command Line Tools macOS
 26.5 SDK passed the Foundation/CryptoKit smoke. iOS verification still selects
 the workflow's explicit simulator SDK; its smoke was checked separately.
 
+The compatibility generator also respects a macOS `SDKROOT` when compiling
+the SwiftSyntax host tool. For cross-compilation or an unset SDK it looks up
+the macOS host SDK through `xcrun`. The selected path is part of its cache key.
+
 Subsequent steps use the pinned compiler, compatible macOS SDK and the workflow's
 runner-specific `DEVELOPER_DIR`. Preparation does not change `xcode-select`,
 the system Swift binary, the installed Xcode or another project's settings.

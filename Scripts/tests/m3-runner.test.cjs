@@ -67,6 +67,21 @@ test('select CLI writes exact labels and kind to the Actions output file', t => 
   assert.deepEqual(JSON.parse(result), {labels: M3, kind: 'm3'});
   assert.equal(fs.readFileSync(output, 'utf8'), `labels=${JSON.stringify(M3)}\nkind=m3\n`);
 });
+test('the host API generator uses the prepared macOS SDK instead of the Xcode default', t => {
+  const {macOSHostSDK} = require('../lib/compatibility.cjs');
+  const sdk = path.join(temporary(t), 'Pinned SDK.sdk');
+  fs.mkdirSync(sdk);
+  const manifest = path.join(sdk, 'SDKSettings.json');
+  fs.writeFileSync(manifest, JSON.stringify({CanonicalName: 'macosx26.5'}));
+  const fallback = () => '/Xcode/MacOSX27.3.sdk';
+  assert.equal(macOSHostSDK({SDKROOT: sdk}, () => assert.fail('unexpected SDK lookup')), sdk);
+  // A cross-compilation SDK must never be used to build the executable host tool.
+  fs.writeFileSync(manifest, JSON.stringify({CanonicalName: 'iphonesimulator26.5'}));
+  for (const env of [{}, {SDKROOT: sdk}, {SDKROOT: 'macosx'}]) {
+    assert.equal(macOSHostSDK(env, fallback), fallback());
+  }
+});
+
 test('hosted preparation does no filesystem or process work', () => {
   assert.deepEqual(prepareToolchain({environment: {RUNNER_ENVIRONMENT: 'github-hosted'}, home: '/does-not-exist',
     run: () => assert.fail('Hosted preparation must not spawn processes')}), {kind: 'github', prepared: false});
