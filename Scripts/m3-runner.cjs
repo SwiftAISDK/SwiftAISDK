@@ -97,7 +97,7 @@ async function watchQueuedJob({api, repository, runID, sha, eventName, ref, pref
   if (!/^[A-Za-z0-9][A-Za-z0-9-]*\/[A-Za-z0-9_.-]+$/.test(repository || '') ||
       ['.', '..'].includes(repository?.split('/')[1]) || !/^[1-9]\d*$/.test(String(runID || '')) ||
       !/^[a-f0-9]{40}$/i.test(sha || '')) throw new Error('Valid repository, run ID and source SHA are required.');
-  if (!['test', 'runner_probe'].includes(jobName)) throw new Error('WATCH_JOB_NAME must be test or runner_probe.');
+  if (!['test', 'tooling', 'runner_probe'].includes(jobName)) throw new Error('WATCH_JOB_NAME must be test, tooling or runner_probe.');
   if (![queueMilliseconds, pollMilliseconds, maxMilliseconds].every(Number.isFinite) ||
       !(queueMilliseconds >= 0 && pollMilliseconds > 0 && maxMilliseconds > queueMilliseconds)) throw new Error('Invalid watchdog timing bounds.');
   const deadline = now() + maxMilliseconds;

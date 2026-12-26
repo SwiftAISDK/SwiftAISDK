@@ -177,6 +177,23 @@ test('watch waits a full 90 seconds then checks main and fresh queue before one 
   assert.deepEqual(fixture.requests.at(-1).body, {ref: 'main', inputs: {scope: 'all', runner: 'github', fallback_from: '1234'}});
   assert.equal(fixture.requests.filter(r => r.method === 'POST').length, 1);
 });
+test('tooling-only changes can fall back once to a full hosted verification', async () => {
+  const fixture = watchdog({jobName: 'tooling'}), api = fixture.options.api;
+  fixture.options.api = async (...args) => {
+    const result = await api(...args);
+    if (args[1].includes('/jobs?')) {
+      result.jobs[0].name = 'tooling';
+      result.jobs.push({name:'test', status:'completed', conclusion:'skipped'});
+      result.total_count = result.jobs.length;
+    }
+    return result;
+  };
+  const result = await watchQueuedJob(fixture.options);
+  assert.equal(result.jobName, 'tooling');
+  assert.deepEqual(result.inputs, {scope:'all', runner:'github', fallback_from:'1234'});
+  assert.equal(fixture.requests.filter(r => r.method === 'POST').length, 1);
+});
+
 test('runner probes fall back to a runner smoke run, not release test evidence', async () => {
   const fixture = watchdog({jobName: 'runner_probe'}), api = fixture.options.api;
   fixture.options.api = async (...args) => {

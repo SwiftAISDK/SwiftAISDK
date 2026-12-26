@@ -56,7 +56,7 @@ jobs:
     needs: changes
     if: >-
       needs.changes.outputs.swift_runner_kind == 'm3' &&
-      (needs.changes.outputs.swift == 'true' || needs.changes.outputs.runner_probe == 'true')
+      (needs.changes.outputs.swift == 'true' || needs.changes.outputs.tools == 'true' || needs.changes.outputs.runner_probe == 'true')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -74,19 +74,28 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           RUNNER_PREFERENCE: ${{ inputs.runner || 'auto' }}
-          WATCH_JOB_NAME: ${{ needs.changes.outputs.runner_probe == 'true' && 'runner_probe' || 'test' }}
+          WATCH_JOB_NAME: ${{ needs.changes.outputs.runner_probe == 'true' && 'runner_probe' || needs.changes.outputs.swift == 'true' && 'test' || 'tooling' }}
   tooling:
-    needs: changes
-    if: needs.changes.outputs.tools == 'true'
-    runs-on: macos-26
+    # Let the SDK job acquire the dedicated runner first. A skipped SDK job
+    # must still allow a tools-only change to run the complete tooling suite.
+    needs: [changes, test]
+    if: >-
+      !cancelled() && needs.changes.result == 'success' && needs.changes.outputs.tools == 'true'
+    runs-on: ${{ fromJSON(needs.changes.outputs.swift_runner) }}
     timeout-minutes: 10
     env:
-      DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer
+      DEVELOPER_DIR: ${{ needs.changes.outputs.swift_runner_kind == 'm3' && '/Applications/Xcode.app/Contents/Developer' || '/Applications/Xcode_26.6.app/Contents/Developer' }}
     steps:
       - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v6
         with:
           node-version: '24'
+      - name: Prepare pinned Swift toolchain
+        run: node Scripts/m3-runner.cjs prepare
+      - name: Check Swift version
+        run: swift --version | grep 'Swift version 6.3.3'
       - name: Check catalog and tooling
         run: |
           node Scripts/sdk.mjs generate --check

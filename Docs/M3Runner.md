@@ -4,7 +4,10 @@ The canonical workflow prefers the dedicated SwiftAISDK runner on **OZ.m3** for
 trusted `push` and `workflow_dispatch` events at `refs/heads/main`. Its labels are
 `self-hosted`, `macOS`, `ARM64`, and `swift-ai-m3`. Every pull request and other
 ref uses GitHub-hosted `macos-26`. Select `runner=github` to force hosted execution.
-Other CI jobs retain their own workflow routing.
+The catalog and tooling job uses the same runner selection and Swift toolchain.
+It follows the SDK job to keep both jobs from competing for the dedicated runner.
+A tools-only change runs the tooling job even when the SDK job is skipped.
+Documentation, deployment and standalone distribution jobs keep their existing routing.
 
 The dedicated runner service lives at
 `~/Library/Developer/SwiftAISDK/ActionsRunner`. It is separate from the existing
@@ -17,7 +20,8 @@ reference](https://docs.github.com/en/actions/reference/runners/self-hosted-runn
 ## Queue fallback
 
 The parallel `m3_watchdog` job runs on `ubuntu-latest`. It polls this workflow
-run's target job (`test`, or `runner_probe` for a smoke run) every ten seconds.
+run's first selected macOS job every ten seconds. It watches `test` for SDK
+checks, `tooling` for tooling-only runs and `runner_probe` for a smoke run.
 The grace period begins when the target is first observed queued. If it remains
 queued for **90 seconds**, the watchdog checks that `main` still points to the
 original `GITHUB_SHA`, then fetches the target's status again. Only a still-queued

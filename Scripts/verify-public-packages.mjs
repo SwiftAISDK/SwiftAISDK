@@ -6,6 +6,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import catalog from './lib/catalog.cjs';
 import release from './lib/release.cjs';
+import {minimumGraph, independentUpgrade} from './lib/public-graphs.cjs';
 const { rootDefault: root, ensure, json } = catalog;
 const [attempt, outputArg, ...extra] = process.argv.slice(2);
 ensure(attempt && outputArg && (extra.length === 0 || (extra.length === 2 && extra[0] === '--umbrella')), 'Usage: verify-public-packages.mjs attempt.json new-report.json [--umbrella version]');
@@ -63,7 +64,7 @@ function runClient(name, manifest, sources, roots, selected, executable, marker,
   fs.writeFileSync(path.join(cwd, 'Package.swift'), manifest);
   const result = command('swift', ['run', '--disable-dependency-cache', '--config-path', path.join(cwd, 'config'),
     '--cache-path', path.join(cwd, 'cache'), '--security-path', path.join(cwd, 'security'),
-    '--scratch-path', path.join(temp, rootReceipt ? 'umbrella-build' : 'modular-build'), '-c', 'release', executable], cwd, name);
+    '--scratch-path', path.join(temp, rootReceipt ? 'umbrella-build' : 'modular-build-' + (selected.get('swift-ai-core')?.version ?? 'standalone')), '-c', 'release', executable], cwd, name);
   ensure(result.includes(marker), 'Missing consumer runtime assertion');
   const lockfile = JSON.parse(fs.readFileSync(path.join(cwd, 'Package.resolved'), 'utf8'));
   const expected = rootReceipt ? ['swiftaisdk', ...roots] : closure(roots, selected);
@@ -92,33 +93,48 @@ try {
     runClient(name, manifest, { path: path.join(root, 'Examples', name, 'Sources') }, roots, latest,
       name === 'CoreOnly' ? 'CoreConsumer' : 'ProviderConsumer', name === 'CoreOnly' ? 'CORE CONSUMER VERIFIED' : name.toUpperCase() + '_OK');
   }
-  for (const p of data.catalog.packages.filter(p => latest.has(p.id))) {
-    const v = latest.get(p.id).version;
-    const manifest = `// swift-tools-version: 6.3\nimport PackageDescription\nlet package = Package(name: "Consumer", platforms: [.macOS("12.0"), .iOS("15.0")], dependencies: [.package(url: "${p.repository}", exact: "${v}")], targets: [.executableTarget(name: "Consumer", dependencies: [${p.modules.map(m => `.product(name: "${m.name}", package: "${p.id}")`).join(',')}])], swiftLanguageModes: [.v6])\n`;
-    let code = p.modules.map(m => 'import ' + m.name).join('\n') + '\n';
-    for (const m of p.modules) for (const name of fs.readdirSync(path.join(root, p.directory, 'Sources', m.name)).filter(f => f.endsWith('.swift'))) {
-      const content = fs.readFileSync(path.join(root, p.directory, 'Sources', m.name, name), 'utf8');
-      for (const match of content.matchAll(/public\s+(?:final\s+)?(?:class|struct)\s+(\w+)\s*:\s*AIProvider\b/g)) code += `let _: ${m.name}.${match[1]}.Type = ${m.name}.${match[1]}.self\n`;
+  const units = data.catalog.packages.filter(p => latest.has(p.id));
+  const exact = pins => [...pins].map(([id,p]) =>
+    '.package(url: "https://github.com/SwiftAISDK/' + id + '.git", exact: "' + p.version + '")').join(',');
+  const client = (name, roots, selected, direct) => {
+    const modules = roots.flatMap(p => p.modules.map(m => ({id:p.id, directory:p.directory, name:m.name})));
+    const products = modules.map(m => '.product(name: "' + m.name + '", package: "' + m.id + '")').join(',');
+    const manifest = `// swift-tools-version: 6.3\nimport PackageDescription\nlet package = Package(name: "Consumer", platforms: [.macOS("12.0"), .iOS("15.0")], dependencies: [${exact(direct)}], targets: [.executableTarget(name: "Consumer", dependencies: [${products}])], swiftLanguageModes: [.v6])\n`;
+    let code = modules.map(m => 'import ' + m.name).join('\n') + '\n';
+    for (const m of modules) {
+      const directory = path.join(root, m.directory, 'Sources', m.name);
+      for (const file of fs.readdirSync(directory).filter(f => f.endsWith('.swift'))) {
+        const content = fs.readFileSync(path.join(directory, file), 'utf8');
+        for (const match of content.matchAll(/public\s+(?:final\s+)?(?:class|struct)\s+(\w+)\s*:\s*AIProvider\b/g)) code += `let _: ${m.name}.${match[1]}.Type = ${m.name}.${match[1]}.self\n`;
+      }
     }
-    runClient(p.id, manifest, code + 'print("PUBLIC_IMPORTS_OK")\n', [p.id], latest, 'Consumer', 'PUBLIC_IMPORTS_OK');
+    runClient(name, manifest, code + 'print("PUBLIC_IMPORTS_OK")\n', roots.map(p => p.id), selected, 'Consumer', 'PUBLIC_IMPORTS_OK');
+  };
+  for (const p of units) {
+    const receipt = latest.get(p.id);
+    client(p.id, [p], latest, new Map([[p.id, receipt]]));
+    const minimum = minimumGraph(receipt, versions);
+    client(p.id + '-minimum', [p], minimum, minimum);
   }
-  // Real independently pinned versions. Keep core and OpenAI fixed while only
-  // Anthropic changes from its first release to the newest published version.
-  const independent = 'swift-ai-anthropic';
-  if ((versions.get(independent)?.length || 0) > 1) {
-    const pins = new Map(latest), beforeVersion = versions.get(independent)[0];
+  client('all-published', units, latest, new Map(units.map(p => [p.id, latest.get(p.id)])));
+  const upgrade = independentUpgrade(versions);
+  if (upgrade) {
+    const {independent, pins, before: beforeVersion, after: afterVersion} = upgrade;
     pins.set(independent, beforeVersion);
     let sourceManifest = fs.readFileSync(path.join(root, 'Examples/MixedProviders/Package.swift'), 'utf8');
     const records = [];
     for (const state of ['before', 'after']) {
-      if (state === 'after') pins.set(independent, latest.get(independent));
+      if (state === 'after') pins.set(independent, afterVersion);
       let manifest = sourceManifest;
       for (const [id, p] of pins) manifest = manifest.replaceAll(`.package(path: "../../Packages/${id}")`, `.package(url: "https://github.com/SwiftAISDK/${id}.git", exact: "${p.version}")`);
       records.push(runClient('independent-upgrade-' + state, manifest, { path: path.join(root, 'Examples/MixedProviders/Sources') },
         ['swift-ai-core', 'swift-ai-openai', independent], pins, 'ProviderConsumer', 'MIXEDPROVIDERS_OK'));
     }
     const before = new Map(records[0].lockfile.pins.map(p => [p.identity, p.state]));
-    for (const pin of records[1].lockfile.pins) if (pin.identity !== independent)
+    const after = records[1].lockfile.pins;
+    ensure(before.size === after.length && before.get(independent).version !== after.find(p => p.identity === independent).state.version,
+      'Independent upgrade must change the provider version and preserve the dependency set');
+    for (const pin of after) if (pin.identity !== independent)
       ensure(json(pin.state) === json(before.get(pin.identity)), 'Updating one provider changed another pin');
   }
   if (umbrellaVersion) for (const version of [umbrellaVersion, '2.8.1']) {
