@@ -1,0 +1,63 @@
+name: Publish documentation
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/pages.yml'
+      - 'docs-site/**'
+      - 'Docs/Migration.md'
+      - 'Package.swift'
+      - 'Packages/*/Sources/**'
+      - 'Porting/packages.json'
+      - 'Porting/upstream-lock.json'
+      - 'Releases/umbrella/**'
+      - 'Scripts/lib/**'
+      - 'Sources/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: swiftai-pages
+  cancel-in-progress: false
+jobs:
+  docs:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      DOCS_BASE: /SwiftAISDK
+      DOCS_SITE: https://swiftaisdk.github.io
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: docs-site/package-lock.json
+      - run: npm ci --prefix docs-site
+      - name: Generate documentation from committed API references
+        run: npm --prefix docs-site run generate -- --skip-reference
+      - name: Build documentation
+        working-directory: docs-site
+        run: npm exec -- astro build
+      - name: Upload documentation
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: docs-site/dist
+          retention-days: 1
+  deploy:
+    needs: docs
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

@@ -193,7 +193,10 @@ linked audit. Do not add AI attribution.
    an intermediate root tag or a root tag for a provider-only release.
 3. If CI was intentionally suspended, restore it only under the user-agreed
    condition. Do not bypass it with a fabricated receipt or a docs-only green run.
-   The canonical workflow currently prefers M3 for trusted `main` SDK checks and
+   Only GitHub Pages is active. Keep SDK and distribution workflows disabled
+   until the maintainer explicitly resumes CI. Preserve unfinished release
+   journals and report missing hosted evidence. When enabled, the manual
+   verification workflow prefers M3 for trusted `main` SDK checks and
    dispatches one GitHub-hosted replacement after a 90-second queued grace period.
    See [M3Runner.md](M3Runner.md). Verify the actual executed `test` job and exact
    SHA; runner probes and cancellation of the original run do not prove SDK success.

@@ -1,15 +1,12 @@
 name: CI
 run-name: ${{ inputs.fallback_from && format('CI hosted fallback from {0}', inputs.fallback_from) || github.workflow }}
 on:
-  push:
-    branches: [main]
-  pull_request:
   workflow_dispatch:
     inputs:
       scope:
         description: Checks to run
         type: choice
-        options: [all, docs, runner]
+        options: [all, runner]
         default: all
       runner:
         description: Prefer M3 or explicitly use GitHub-hosted macOS
@@ -31,7 +28,6 @@ jobs:
     timeout-minutes: 10
     outputs:
       swift: ${{ steps.plan.outputs.swift }}
-      docs: ${{ steps.plan.outputs.docs }}
       packages: ${{ steps.plan.outputs.packages }}
       tools: ${{ steps.plan.outputs.tools }}
       swift_runner: ${{ steps.runner.outputs.labels }}
@@ -146,55 +142,3 @@ jobs:
         run: swift --version | grep 'Swift version 6.3.3'
       - name: Compile and run native Swift probe
         run: swift -e 'import Foundation; import CryptoKit; print("SWIFT_RUNNER_PROBE_OK")'
-  docs:
-    needs: changes
-    if: needs.changes.outputs.docs == 'true'
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-node@v6
-        with:
-          node-version: '24'
-          cache: npm
-          cache-dependency-path: docs-site/package-lock.json
-      - run: npm ci --prefix docs-site
-      # API pages are committed with Swift API changes. Publishing prose needs no Swift build.
-      - name: Generate documentation
-        run: npm --prefix docs-site run generate -- --skip-reference
-        env:
-          DOCS_BASE: /SwiftAISDK
-          DOCS_SITE: https://swiftaisdk.github.io
-      - name: Check and build documentation
-        working-directory: docs-site
-        run: |
-          npm exec -- astro check
-          npm exec -- astro build
-        env:
-          DOCS_BASE: /SwiftAISDK
-          DOCS_SITE: https://swiftaisdk.github.io
-      - name: Upload documentation
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-        uses: actions/upload-pages-artifact@v5
-        with:
-          path: docs-site/dist
-          retention-days: 1
-  deploy:
-    needs: [changes, tooling, test, docs]
-    if: >-
-      always() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' &&
-      needs.changes.result == 'success' && needs.docs.result == 'success' &&
-      (needs.tooling.result == 'success' || needs.tooling.result == 'skipped') &&
-      (needs.test.result == 'success' || needs.test.result == 'skipped')
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v5

@@ -1,13 +1,18 @@
 # Dedicated M3 verification runner
 
-The canonical workflow prefers the dedicated SwiftAISDK runner on **OZ.m3** for
-trusted `push` and `workflow_dispatch` events at `refs/heads/main`. Its labels are
-`self-hosted`, `macOS`, `ARM64`, and `swift-ai-m3`. Every pull request and other
-ref uses GitHub-hosted `macos-26`. Select `runner=github` to force hosted execution.
-The catalog and tooling job uses the same runner selection and Swift toolchain.
-It follows the SDK job to keep both jobs from competing for the dedicated runner.
-A tools-only change runs the tooling job even when the SDK job is skipped.
-Documentation, deployment and standalone distribution jobs keep their existing routing.
+SDK and distribution CI are suspended. Only the [Pages workflow](../.github/workflows/pages.yml)
+runs automatically on site changes to `main`. The manual verification workflow
+is disabled on GitHub. The runner configuration and commands below apply when
+maintainers explicitly resume verification.
+
+## Verification configuration
+
+The manual workflow prefers the dedicated SwiftAISDK runner on **OZ.m3** for
+`workflow_dispatch` on `refs/heads/main`. Its labels are `self-hosted`, `macOS`,
+`ARM64` and `swift-ai-m3`. Other refs use GitHub-hosted `macos-26`. Select
+`runner=github` to force hosted execution. The catalog and tooling job runs
+after the SDK job using the same runner selection and Swift toolchain.
+Pages builds and deploys independently of the Swift runner.
 
 The dedicated runner service lives at
 `~/Library/Developer/SwiftAISDK/ActionsRunner`. It is separate from the existing
