@@ -22,9 +22,8 @@ here; maintainers publish them through the [release pipeline](Releases/README.md
 
 ## Set up local development
 
-Use a macOS/Xcode environment with Swift 6.3 or later. Hosted SDK checks are
-suspended. Run the checks below locally. The [runner guide](Docs/M3Runner.md)
-describes the pinned Swift 6.3.3 configuration. Use the Node
+Use a macOS/Xcode environment with Swift 6.3 or later. [GitHub-hosted checks](Docs/HostedCI.md)
+pin Swift 6.3.3. Run the checks below locally. Use the Node
 and npm requirements in [docs-site/package.json](docs-site/package.json) for
 documentation work. Catalog generation uses the active Xcode Swift parser.
 

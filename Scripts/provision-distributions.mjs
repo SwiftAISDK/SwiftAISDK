@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Create only the new repositories selected by a reviewed release plan.
-// During M7, suspend Actions before the first push and retain restoration data.
+// The generated distribution workflow starts only when a release is published.
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -28,7 +28,6 @@ if (fs.existsSync(file)) {
   const existing = JSON.parse(release.run('gh', ['api', '--paginate', '--slurp', `orgs/${organization}/repos?per_page=100`], root)).flat();
   receipt = { schemaVersion: 1, status: 'in-progress', sourceCommit: candidate.source.commit,
     planSHA256: release.hash(json(candidate)), startedAt: new Date().toISOString(),
-    restoreCondition: 'End of the overall migration goal, after M7 main work and local verification',
     repositories: candidate.packages.map(p => ({ name: `${organization}/${p.package}`,
       existedBefore: existing.some(r => r.full_name === `${organization}/${p.package}`), status: 'pending' })) };
   release.atomicJSON(file, receipt);
@@ -48,19 +47,12 @@ for (const item of receipt.repositories) {
   if (!item.existedBefore) {
     ensure(repo.description === 'Generated Swift package distribution. Source, issues and contributions: SwiftAISDK/SwiftAISDK.' &&
       Date.parse(repo.created_at) >= Date.parse(receipt.startedAt) - 1000, 'Unrecorded existing repository; inspect before adopting');
-    if (!item.originalActionsPermissions) {
-      item.originalActionsPermissions = api(`repos/${item.name}/actions/permissions`);
-      release.atomicJSON(file, receipt);
-    }
-    api(`repos/${item.name}/actions/permissions`, 'PUT', { enabled: false });
-    const current = api(`repos/${item.name}/actions/permissions`);
-    ensure(current.enabled === false, 'Actions suspension failed');
-    item.suspendedActionsPermissions = current;
-  } else {
-    const workflows = api(`repos/${item.name}/actions/workflows`);
-    ensure(workflows.workflows.some(w => w.path === '.github/workflows/ci.yml' && w.state === 'disabled_manually'), 'Existing distribution CI must remain suspended');
   }
-  item.status = 'ready-with-ci-suspended'; release.atomicJSON(file, receipt);
+  // Keep organization policy intact. Existing disabled workflows are handled
+  // only after the publisher verifies the new release-only files on main.
+  ensure(api(`repos/${item.name}/actions/permissions`).enabled,
+    `Actions is unavailable for ${item.name}. Check repository policy before publishing.`);
+  item.status = 'ready'; release.atomicJSON(file, receipt);
   console.log('DESTINATION READY: ' + item.name);
 }
 receipt.status = 'ready'; release.atomicJSON(file, receipt);

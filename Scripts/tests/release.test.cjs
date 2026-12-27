@@ -187,6 +187,9 @@ test("allowlisted exports are deterministic, portable and retain source/test/pro
       ),
       fs.readFileSync(path.join(dir, ".github/workflows/package-check.yml")),
     );
+    const ci = fs.readFileSync(path.join(a, p.package, ".github/workflows/ci.yml"), "utf8");
+    assert.match(ci, /on:\n  release:\n    types: \[published\]\npermissions:/);
+    assert.doesNotMatch(ci, /push:|pull_request:|workflow_dispatch:|self-hosted/);
     const provenance = read(path.join(a, p.package, "PROVENANCE.json"));
     assert.equal(provenance.source.commit, null);
     assert.equal(provenance.source.workingTree, true);

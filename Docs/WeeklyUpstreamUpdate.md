@@ -191,15 +191,13 @@ linked audit. Do not add AI attribution.
    would be published. Commit verified canonical source, push without force, and
    require successful canonical hosted CI on that exact source SHA. Do not create
    an intermediate root tag or a root tag for a provider-only release.
-3. If CI was intentionally suspended, restore it only under the user-agreed
-   condition. Do not bypass it with a fabricated receipt or a docs-only green run.
-   Only GitHub Pages is active. Keep SDK and distribution workflows disabled
-   until the maintainer explicitly resumes CI. Preserve unfinished release
-   journals and report missing hosted evidence. When enabled, the manual
-   verification workflow prefers M3 for trusted `main` SDK checks and
-   dispatches one GitHub-hosted replacement after a 90-second queued grace period.
-   See [M3Runner.md](M3Runner.md). Verify the actual executed `test` job and exact
-   SHA; runner probes and cancellation of the original run do not prove SDK success.
+3. Use GitHub-hosted runners for the canonical workflow. Check the actual
+   `test` job and exact source SHA. If path selection skipped Swift checks on
+   the release source, dispatch the full workflow on that exact `main`.
+   Pages, tooling alone and cancelled runs do not prove SDK success.
+   See [hosted verification](HostedCI.md). Keep the dedicated M3 service off.
+   If a maintainer suspends CI, preserve the journal until they authorize
+   resumption.
 4. Create a release plan, deterministic exports, applicable local rehearsal, and
    dependency checks using [Releases/README.md](../Releases/README.md). Regenerate
    the plan whenever its inputs change; a dirty-tree export is a preview, not
@@ -219,7 +217,8 @@ linked audit. Do not add AI attribution.
    full parity. Save exact notes to a file and pass `--notes-file`. Exclude secrets,
    temporary paths, internal automation narratives, and unverified claims.
 8. Read back real remote branch SHAs, annotated and peeled tags, GitHub Release
-   targets, provenance, and export hashes. Check standalone hosted CI and clean
+   targets, provenance, and export hashes. Verify the standalone release job
+   on the exact tag commit using [hosted verification](HostedCI.md). Check clean
    consumers of actual public tags without mirrors or local overrides; include
    version-specific minimum compatible graphs. A local rehearsal proves neither
    public availability nor published-consumer success.

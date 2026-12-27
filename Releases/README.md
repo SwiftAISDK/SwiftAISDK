@@ -128,8 +128,11 @@ Releases must match exactly; conflicts stop publication. Fresh remote clones ver
 payload hashes. Release notes identify the canonical commit and export digest.
 No per-provider publication workflow or hand-edited distribution source is needed.
 
-`tags-and-releases-ready` is an intermediate state. Run standalone hosted CI and
-public consumer checks, retain their evidence, then finalize the published set.
+`tags-and-releases-ready` is an intermediate state. Verify the
+[release-triggered package check](../Docs/HostedCI.md) and public consumer
+checks, retain their evidence, then finalize the published set. The publisher
+needs permission to enable the two distribution workflows on the first
+release after migration. Existing tags and their exports stay unchanged.
 No new canonical root tag is made while its manifest depends on local packages.
 
 ## Recover a failed standalone release

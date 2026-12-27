@@ -32,6 +32,27 @@ function verifyHostedCI(result, jobs, commit) {
     "Canonical Swift tests have not passed for this exact source commit");
   return { id: result.id, url: result.html_url, sourceCommit: result.head_sha };
 }
+// Old distribution heads still contain push/PR triggers. Only activate the
+// workflows after the publisher has read back a new, release-only export.
+function enableReleaseChecks(repository, api, enable) {
+  const base = `repos/${repository}/actions/workflows`;
+  for (const file of ['package-check.yml', 'ci.yml']) {
+    const endpoint = `${base}/${file}`;
+    const workflow = api(endpoint);
+    if (workflow.state === 'disabled_manually') {
+      enable(endpoint + '/enable');
+      ensure(api(endpoint).state === 'active', `Could not activate ${repository}/${file}`);
+    } else {
+      ensure(workflow.state === 'active', `Unexpected state for ${repository}/${file}: ${workflow.state}`);
+    }
+  }
+}
+function standaloneSourceMatches(run, predecessor) {
+  if (run.head_sha !== predecessor.exportCommit) return false;
+  // Preserve evidence for immutable historical releases.
+  return (run.event === 'push' && run.head_branch === 'main') ||
+    (run.event === 'release' && run.head_branch === predecessor.version);
+}
 function github(root, canonical) {
   const api = (endpoint) => JSON.parse(run("gh", ["api", endpoint], root));
   return {
@@ -60,7 +81,7 @@ function github(root, canonical) {
       const { jobs } = api(`${repo}/actions/runs/${runID}/attempts/${attempt}/jobs`);
       const job = jobs.find((item) => String(item.id) === jobID);
       ensure(String(run.id) === runID && String(run.run_attempt) === attempt &&
-        run.head_sha === predecessor.exportCommit && run.head_branch === "main" && run.event === "push" &&
+        standaloneSourceMatches(run, predecessor) &&
         run.path === ".github/workflows/ci.yml" && run.status === "completed" && run.conclusion === "failure" &&
         job?.name === "package / test" && job.head_sha === predecessor.exportCommit &&
         job.status === "completed" && job.conclusion === "failure" &&
@@ -74,6 +95,8 @@ function github(root, canonical) {
         `repos/${destination.name}/releases?per_page=100`], root)).flat();
       let found = entries.find((r) => r.tag_name === receipt.version);
       if (!found) {
+        enableReleaseChecks(destination.name, api, endpoint =>
+          run("gh", ["api", "--method", "PUT", endpoint], root));
         fs.writeFileSync(notesFile, notes);
         run("gh", ["release", "create", receipt.version, "--repo", destination.name,
           "--verify-tag", "--target", receipt.exportCommit, "--title", `${receipt.package} ${receipt.version}`,
@@ -229,4 +252,4 @@ function publish(root, directory, staging, { ciRun, canonical = "SwiftAISDK/Swif
     return journal;
   } finally { unlock(); }
 }
-module.exports = { publish, verifyRefs, verifyHostedCI };
+module.exports = { publish, verifyRefs, verifyHostedCI, enableReleaseChecks, standaloneSourceMatches };

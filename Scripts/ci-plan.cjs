@@ -4,7 +4,6 @@ const {execFileSync} = require('node:child_process');
 const {readCatalog} = require('./lib/catalog.cjs');
 
 function plan(files, data, scope = '') {
-  if (scope === 'runner') return {swift:false, docs:false, tools:false, packages:''};
   const selected = new Set();
   let swift = scope === 'all', docs = Boolean(scope), tools = scope === 'all';
   const all = () => data.catalog.packages.filter(p => p.state === 'extracted').forEach(p => selected.add(p.id));
@@ -18,9 +17,9 @@ function plan(files, data, scope = '') {
       else all();
     }
     if (/^(Sources|Tests|Examples)\//.test(file)) swift = true;
-    if (common) { swift = true; all(); }
+    if (common || ['.github/workflows/docs.yml', 'Scripts/ci-plan.cjs', 'Scripts/test-packages.mjs'].includes(file)) { swift = true; all(); }
     if (/^(Scripts|Porting|Releases)\//.test(file) || file.startsWith('.github/')) tools = true;
-    if (/^(docs-site\/|Docs\/Migration\.md$|Porting\/(packages|upstream-lock)\.json$|Sources\/|Packages\/[^/]+\/Sources\/)/.test(file) || file === '.github/workflows/docs.yml' || common) docs = true;
+    if (/^(docs-site\/|Docs\/Migration\.md$|Porting\/(packages|upstream-lock)\.json$|Sources\/|Packages\/[^/]+\/Sources\/)/.test(file) || file === '.github/workflows/pages.yml' || common) docs = true;
   }
   for (const id of data.order) {
     const p = data.catalog.packages.find(p => p.id === id);
@@ -33,7 +32,7 @@ if (require.main === module) {
   const event = JSON.parse(fs.readFileSync(process.env.GITHUB_EVENT_PATH, 'utf8'));
   const git = args => execFileSync('git', args, {encoding: 'utf8'}).trim();
   let files = [], scope = '';
-  if (process.env.GITHUB_EVENT_NAME === 'workflow_dispatch') scope = event.inputs?.scope || 'all';
+  if (process.env.GITHUB_EVENT_NAME === 'workflow_dispatch') scope = 'all';
   else {
     const base = event.pull_request?.base.sha || event.before;
     if (!base || /^0+$/.test(base)) scope = 'all';

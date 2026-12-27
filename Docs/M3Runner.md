@@ -1,9 +1,9 @@
-# Dedicated M3 verification runner
+# Retired M3 verification runner
 
-SDK and distribution CI are suspended. Only the [Pages workflow](../.github/workflows/pages.yml)
-runs automatically on site changes to `main`. The manual verification workflow
-is disabled on GitHub. The runner configuration and commands below apply when
-maintainers explicitly resume verification.
+See [Hosted CI](HostedCI.md) for the current workflow. The SwiftAISDK launch
+agent on OZ.m3 is stopped and disabled. The configuration below describes the
+retired workflow for historical troubleshooting. Its dispatch inputs and
+fallback jobs are no longer available.
 
 ## Verification configuration
 

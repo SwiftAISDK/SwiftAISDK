@@ -573,7 +573,7 @@ function exportRelease(root, candidate, destination, { publication = false } = {
       writeFile(
         dir,
         ".github/workflows/ci.yml",
-        "name: Package CI\non:\n  push:\n    branches: [main]\n  pull_request:\n  workflow_dispatch:\npermissions:\n  contents: read\njobs:\n  package:\n    uses: ./.github/workflows/package-check.yml\n",
+        "name: Package CI\non:\n  release:\n    types: [published]\npermissions:\n  contents: read\njobs:\n  package:\n    uses: ./.github/workflows/package-check.yml\n",
       );
       const files = treeFiles(dir);
       exports.push({

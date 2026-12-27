@@ -35,10 +35,14 @@ test('the compatibility generator changes the Swift facade and the complete SDK 
   assert.deepEqual(result.packages.split(',').sort(), extractedPackageIDs);
 });
 
-test('workflow changes and explicit docs runs do not trigger SDK tests', () => {
-  assert.deepEqual(plan(['.github/workflows/docs.yml'], data), {swift:false, docs:true, tools:true, packages:''});
+test('SDK workflow changes and manual runs exercise all packages, Pages stays separate', () => {
+  for (const file of ['.github/workflows/docs.yml','Scripts/ci-plan.cjs','Scripts/test-packages.mjs']) {
+    const selected = plan([file], data);
+    assert(selected.swift && selected.tools);
+    assert.deepEqual(selected.packages.split(',').sort(), extractedPackageIDs);
+  }
+  assert.equal(plan(['.github/workflows/pages.yml'], data).swift, false);
   assert.deepEqual(plan([], data, 'docs'), {swift:false, docs:true, tools:false, packages:''});
-  assert.deepEqual(plan([], data, 'runner'), {swift:false, docs:false, tools:false, packages:''});
   assert.deepEqual(plan([], data, 'all').packages.split(',').sort(), extractedPackageIDs);
 });
 test('publication rejects a green docs-only run and accepts actual exact-source tests', () => {
@@ -51,4 +55,35 @@ test('publication rejects a green docs-only run and accepts actual exact-source 
   assert.throws(() => verifyHostedCI({...run,conclusion:'cancelled'}, passed, 'a'));
   assert.equal(verifyHostedCI(run, passed, 'a').sourceCommit, 'a');
   assert.equal(verifyHostedCI({...run,event:'workflow_dispatch'}, passed, 'a').sourceCommit, 'a');
+});
+
+test('canonical CI uses hosted runners without a fallback dispatch or Pages jobs', () => {
+  const yaml = require('node:fs').readFileSync(require('node:path').join(__dirname, '../../.github/workflows/docs.yml'), 'utf8');
+  assert.match(yaml, /push:\n    branches: \[main\]\n  pull_request:\n  workflow_dispatch:/);
+  assert.deepEqual([...yaml.matchAll(/runs-on: (.+)/g)].map(m => m[1]), ['ubuntu-latest', 'macos-26', 'macos-26']);
+  assert.doesNotMatch(yaml, /self-hosted|m3-runner|actions: write|deploy-pages/);
+});
+
+test('release publication enables disabled callers and dependencies, and fails closed', () => {
+  const {enableReleaseChecks} = require('../lib/publish.cjs');
+  const repo = 'SwiftAISDK/swift-ai-example';
+  const activated = [];
+  const read = path => ({state: activated.includes(path + '/enable') ? 'active' : 'disabled_manually'});
+  const enable = path => activated.push(path);
+  enableReleaseChecks(repo, read, enable);
+  enableReleaseChecks(repo, read, enable);
+  assert.deepEqual(activated, ['package-check.yml','ci.yml'].map(name => 'repos/' + repo + '/actions/workflows/' + name + '/enable'));
+  assert.throws(() => enableReleaseChecks(repo, () => ({state: 'disabled_inactivity'}), enable), /Unexpected state/);
+  assert.throws(() => enableReleaseChecks(repo, () => ({state: 'disabled_manually'}), () => {}), /Could not activate/);
+});
+
+test('standalone recovery matches the release tag and exact commit or a historical push', () => {
+  const {standaloneSourceMatches} = require('../lib/publish.cjs');
+  const expected = {version: '2.0.0', exportCommit: 'abc'};
+  const matches = (event, head_branch, head_sha = 'abc') => standaloneSourceMatches({event, head_branch, head_sha}, expected);
+  assert(matches('release', '2.0.0'));
+  assert(matches('push', 'main'));
+  assert(!matches('release', '1.0.0'));
+  assert(!matches('release', '2.0.0', 'other'));
+  assert(!matches('pull_request', 'main'));
 });

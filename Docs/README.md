@@ -24,7 +24,7 @@ SwiftAISDK. User-facing guides live in the [README](../README.md) and the
 | Inspect upstream test inventory | [UpstreamTestInventory.md](UpstreamTestInventory.md) |
 | Configure DNS-pinned downloads and custom transports | [DownloadSecurity.md](DownloadSecurity.md) |
 | Maintain documentation dependencies | [DocumentationDependencies.md](DocumentationDependencies.md) |
-| Set up or verify the M3 release runner | [M3Runner.md](M3Runner.md) |
+| Verify hosted SDK and package release checks | [HostedCI.md](HostedCI.md) |
 | Prepare, export and publish releases | [Releases/README.md](../Releases/README.md) |
 
 ## Archive
